@@ -25,6 +25,19 @@
 - 仅记录已观察到的事实和有依据的结论，明确假设、证据缺口与待确认项。普通问答或未完成调查不伪装成已结案问题。
 - 每个有价值的问题在任务完成时自动整理沉淀并随本次改动提交；无需等用户提醒。若没有新增、可复用的问题结论，不创建空记录。
 
+## ComfyUI 本机开发与模型环境
+
+- 本机安装了 ComfyUI Desktop，核心运行时与模型环境规范如下：
+  - **核心主程序根目录**：`E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI`
+  - **合法 Python 解释器**：必须使用内置虚拟环境 `E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/Scripts/python.exe`（包含 PyTorch 2.x 与 CUDA），严禁调用外层仅用于引导的 `standalone-env/`。
+  - **模型存储分工**：
+    - 主模型目录：`E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/models/`（含 `diffusion_models/`, `checkpoints/`, `loras/` 等）。
+    - 外部挂载目录：`E:/AI/ComfyUI/`（Desktop 前端程序安装包与 `extra_model_paths.yaml` 挂载的外部大模型）。
+- **国内镜像与直连规范**：
+  - Hugging Face 模型下载必须通过 `HF_ENDPOINT=https://hf-mirror.com` 并设置 `NO_PROXY=*`，清除所有代理环境变量，避免 TUN 拦截造成假死。
+  - pip 依赖安装默认使用阿里云镜像 `-i https://mirrors.aliyun.com/pypi/simple/`。
+- **模型下载优先使用专用技能**：遇到模型下载与依赖部署任务时，统一调用 `.agents/skills/comfy-model-downloader/` 技能。
+
 ## 软链接初始化
 
 本机默认链接为：

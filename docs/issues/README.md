@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [ComfyUI Desktop 多环境混淆与 Hugging Face 镜像直连下载复盘](2026-11-01-comfy-desktop-env-and-hf-mirror-download.md)：记录客户端与运行区目录分工、引导器与核心虚拟环境区别、镜像直连与 `hf-xet` 缓冲机制沉淀。
+
 - [Qwen 图片编辑工作流执行成功但提示词为空](2026-11-01-qwen-workflow-empty-prompt.md)：记录子图转换后关闭增强器分支丢失提示词的证据、修正和生成结果。
 
 - [Windows TUN 开启时尝试实体网卡直连下载](2026-10-31-windows-tun-direct-download.md)：记录 DNS、源地址绑定、路由检查、镜像下载和证据边界。
