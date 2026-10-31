@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [Qwen 图片编辑工作流执行成功但提示词为空](2026-11-01-qwen-workflow-empty-prompt.md)：记录子图转换后关闭增强器分支丢失提示词的证据、修正和生成结果。
+
 - [Windows TUN 开启时尝试实体网卡直连下载](2026-10-31-windows-tun-direct-download.md)：记录 DNS、源地址绑定、路由检查、镜像下载和证据边界。
 
 - [Clash TUN 下 Antigravity 报告地区不支持](2026-10-31-clash-tun-antigravity-location.md)：记录 TUN 已接管、API 地区错误、查询站点 TLS 异常，以及切换美国家宽节点后的用户验证结果。
