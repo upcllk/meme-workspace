@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [Windows 上可灵素材上传与命令提交](2026-10-31-kling-windows-cli-submission.md)：记录服务限流、带查询参数 URL 经 `.cmd` 解析失败，以及官方 PowerShell 入口的提交验证。
+
 - [本地图片工作流的模型预检与直连下载](2026-10-31-comfy-local-image-bootstrap.md)：记录模型目录与权重文件的区别、无效参考图分支及直连下载的验证边界。
 
 - [SDPose 提取动漫舞者动作时的腿部漏检](2026-10-31-sdpose-anime-leg-detection.md)：记录默认全图检测失败、主体框对照和前33帧动作修正的验证边界。
