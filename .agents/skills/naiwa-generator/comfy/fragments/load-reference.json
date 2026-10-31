@@ -1,0 +1,10 @@
+{
+  "_fragment": {
+    "name": "load-reference",
+    "description": "LoadImage adapter derived from the live core node schema; filename is the uploaded server name.",
+    "inputs": {},
+    "outputs": {"image": {"type": "IMAGE", "from": "1", "port": 0}},
+    "params": {"image": {"type": "STRING", "binds": "1.image", "default": "naiwa-reference-front.png"}}
+  },
+  "1": {"class_type": "LoadImage", "inputs": {"image": "naiwa-reference-front.png"}}
+}

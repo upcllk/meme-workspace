@@ -1,0 +1,5 @@
+.comfy/
+outputs/
+assets/
+blueprints/*.compiled.json
+__pycache__/

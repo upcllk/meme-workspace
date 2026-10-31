@@ -1,0 +1,18 @@
+output_prefix: naiwa/local-scarf
+pipeline:
+  - fragment: load-reference
+    alias: reference
+    params:
+      image: $var.reference_image
+  - fragment: klein-edit
+    alias: character
+    inputs:
+      scale_image_to_total_pixels_image: $reference.image
+    params:
+      clip_text_encode_positive_prompt_text: $var.prompt
+      randomnoise_noise_seed: $var.seed
+      scale_image_to_total_pixels_megapixels: $var.megapixels
+      scale_image_to_total_pixels_resolution_steps: 64
+      load_clip_device: cpu
+      flux2scheduler_steps: 4
+      cfg_guider_cfg: 1
