@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [Clash TUN 下 Antigravity 报告地区不支持](2026-10-31-clash-tun-antigravity-location.md)：记录 TUN 已接管、API 地区错误、查询站点 TLS 异常，以及切换美国家宽节点后的用户验证结果。
+
 - [Windows 上可灵素材上传与命令提交](2026-10-31-kling-windows-cli-submission.md)：记录服务限流、带查询参数 URL 经 `.cmd` 解析失败，以及官方 PowerShell 入口的提交验证。
 
 - [本地图片工作流的模型预检与直连下载](2026-10-31-comfy-local-image-bootstrap.md)：记录模型目录与权重文件的区别、无效参考图分支及直连下载的验证边界。
