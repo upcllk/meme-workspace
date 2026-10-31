@@ -32,6 +32,22 @@
 
 上述 SHA256 取自表中对应 Hugging Face 官方文件页面，区别于 Xet hash。同名 `flux2-vae.safetensors` 在其他仓库可能具有不同大小及内容，不凭文件名认定为本次同一文件。
 
+## 背景、清晰度与原生透明
+
+用户要求带背景成品时，直接生成所需场景或摄影棚背景，保留自然接触阴影，不经过色键抠图。透明图则优先提高原始生成分辨率，再抠图或缩小成品；不要把已有 768 图简单放大后称为新增细节，也不把色键边缘变硬等同于提升原始生图精度。
+
+用户强调清晰度时可运行 [高清背景与色键对照蓝图](../comfy/blueprints/naiwa-quality-check.yaml)。它以同一参考图和种子生成带浅灰背景、洋红背景各一张，采用 4 步采样和 `megapixels: 2.36`；本机实际输出为 1600×1600。这里的节点按 `megapixels × 1024 × 1024` 计算，再按 64 像素对齐，不能按十进制直接推断宽高。任务 `0cabebb3-ee06-4a7e-a16c-cb202e9c8a7b` 的两张图已在本机成功生成，总执行约 56.8 秒；洋红版后处理获得有效 alpha、边框透明。提示词和分辨率同时改变，围巾样式也发生变化，不能将视觉差异全部归因于分辨率。带背景版没有色键处理造成的边缘色溢；高分辨率抠图版仍需检查脚边阴影和轮廓。
+
+当前 FLUX.2 Klein 使用的 VAE 解码器输出权重为 `[3, 128, 3, 3]`，只产生 RGB。提示词写透明不会增加第四通道。需要原生透明时，可评估 [Qwen-Image 2.1 官方 RGBA 工作流](https://github.com/Comfy-Org/docs/blob/main/tutorials/image/qwen/qwen-image-2-1.mdx)，并使用其专用 RGBA VAE；当前 Klein 的 VAE 和文字编码器不能直接替代。
+
+截至 2026-10-31 的候选路线如下，均尚未在本机实测 Qwen 生图，文件体积不能当作总显存需求：
+
+- [Comfy 官方量化文件](https://huggingface.co/Comfy-Org/Qwen-Image-2.1)：Turbo INT8 ConvRot 主模型约 7.26 GB；可先评估现有核心节点和分阶段卸载，省去 GGUF 插件兼容迁移。另需 Qwen3-VL 8B 编码器与约 676 MB 的专用 VAE；提示词增强模型是另一份权重，首轮可评估绕过增强器以减少开销。
+- [GGUF 维护者的 Turbo 量化版](https://huggingface.co/molbal/Qwen-Image-2.1-Turbo-GGUF)：Q4_K_M 主模型约 4.47 GB，Q6_K 约 6 GB，模型说明保留 RGBA 输出。适合进一步压低权重占用，但本机 `comfyui-gguf-reboot 26.08.05` 的 `IMG_ARCH_LIST` 没有 `qwen_image21`，需先升级兼容版本并验证；[维护者当前源码](https://github.com/molbal/ComfyUI-GGUF/blob/main/loader.py) 已包含该架构。不要因已安装 GGUF 节点就认定任意新 GGUF 模型可加载。
+- [Unsloth 的 Qwen-Image 2.1 GGUF](https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF) 是另一条量化路线，其示例还需要独立文字编码器和 VAE；不能将 stable-diffusion.cpp 的可运行示例直接当作本机 ComfyUI 插件已兼容。
+
+本机 12 GB 显存、约 48 GB 系统内存具有尝试量化和 CPU 卸载的条件，但尚不能承诺 Qwen 的运行速度、2K 稳定性或边缘质量。建议从 batch 1、约 1024 分辨率、分阶段加载/卸载编码器开始，必要时使用经过验证的 VAE 分块解码。原生 alpha 可以避免色键抠图这一步，但仍须实测边缘。下载额外模型和执行第三方插件升级前，按相应工具与用户授权处理，不自动改动当前已验证环境。
+
 ## 参考图与执行
 
 1. 阅读三视图及说明，普通单角色生成从三视图中提取完整正面，避开其他视图及文字。透明参考图先合成到中性纯色底，避免加载时透明区域变黑。这仅是工作输入，不覆盖图库原图。可用 [prepare_reference.py](../scripts/prepare_reference.py) 显式指定裁剪框：在 `comfy/` 目录执行 `python ../scripts/prepare_reference.py ../references/base/naiwa-reference-board.png outputs/naiwa-reference-front.png --crop 20 135 555 1000 --size 768`。该框只适用于当前基准图，换图后重新观察。中间文件放在本 Skill 的 `comfy/outputs/`（已忽略）或用户指定项目。

@@ -1,0 +1,23 @@
+output_prefix: naiwa/quality-check
+foreach:
+  - id: studio
+    prompt: "Use the reference character. Exactly one full-body Naiwa standing and facing forward, wearing a small royal blue scarf. Keep the yellow pear-shaped body, cream oval belly, round green eyes with black pupils, dark hands and feet, small curved mouth and the reference proportions. Both eyes open. Warm light gray seamless studio backdrop with a subtle soft contact shadow below the feet. Sharp clean silhouette, crisp eyes and scarf details, polished 3D character render, even neutral lighting, no depth of field, no motion blur, no haze, no text. Keep all hands and feet inside the picture."
+  - id: chroma
+    prompt: "Use the reference character. Exactly one full-body Naiwa standing and facing forward, wearing a small royal blue scarf. Keep the yellow pear-shaped body, cream oval belly, round green eyes with black pupils, dark hands and feet, small curved mouth and the reference proportions. Both eyes open. Plain perfectly uniform flat magenta backdrop, no shadows on the backdrop, no reflected magenta light on the character. Sharp clean silhouette, crisp eyes and scarf details, polished 3D character render, even neutral lighting, no depth of field, no motion blur, no haze, no text. Keep all hands and feet inside the picture."
+pipeline:
+  - fragment: load-reference
+    alias: reference
+    params:
+      image: $var.reference_image
+  - fragment: klein-edit
+    alias: character
+    inputs:
+      scale_image_to_total_pixels_image: $reference.image
+    params:
+      clip_text_encode_positive_prompt_text: $item.prompt
+      randomnoise_noise_seed: $var.seed
+      scale_image_to_total_pixels_megapixels: 2.36
+      scale_image_to_total_pixels_resolution_steps: 64
+      load_clip_device: cpu
+      flux2scheduler_steps: 4
+      cfg_guider_cfg: 1
