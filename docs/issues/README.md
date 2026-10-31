@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [SDPose 提取动漫舞者动作时的腿部漏检](2026-10-31-sdpose-anime-leg-detection.md)：记录默认全图检测失败、主体框对照和前33帧动作修正的验证边界。
+
 - [VACE 动作参考重生成时的原片外观混入](2026-10-31-vace-motion-reference-appearance-leak.md)：核对实际提交图、控制分支与输出帧，区分已证实设计缺口及待验证质量因素。
 
 - [多人油画主体替换的人物对应偏差](2026-10-27-naiwa-multiple-subject-correspondence.md)：记录复杂遮挡下的对应问题与待验证的技能改进。
