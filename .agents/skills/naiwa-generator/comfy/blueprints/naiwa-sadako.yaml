@@ -1,0 +1,18 @@
+output_prefix: naiwa/sadako
+pipeline:
+  - fragment: load-reference
+    alias: reference
+    params:
+      image: naiwa-reference-front.png
+  - fragment: klein-edit
+    alias: character
+    inputs:
+      scale_image_to_total_pixels_image: $reference.image
+    params:
+      clip_text_encode_positive_prompt_text: "Use the reference character Naiwa. Exactly one creature crawling out of an old CRT television screen into a dim Japanese tatami room, 3/4 angle side view with deep perspective, crawling scene from The Ring. The character strictly maintains Naiwa's authentic 3D vinyl stylized body: soft yellow pear-shaped body with arched back, a large round bulging pale-cream oval belly in front, dark hands and feet. Completely smooth minimalist round face, strictly NO nose, NO human facial bones, NO ears, NO eyebrows. Two large iconic round green eyes with black pupils wide open, emitting a chilling cold eerie glow, small mouth. Crawling posture: both dark hands planted on the wet tatami mat, one hind leg still inside the glowing blue-white static TV screen. Wet black hair parted to both sides of the head like curtains, tattered soaked white robe open and draped over the shoulders, keeping the face and cream belly completely visible. Atmospheric dark Japanese horror room, blue-white static TV scanline glow highlighting the yellow back and cream belly."
+      randomnoise_noise_seed: 42
+      scale_image_to_total_pixels_megapixels: 1.05
+      scale_image_to_total_pixels_resolution_steps: 64
+      load_clip_device: cpu
+      flux2scheduler_steps: 4
+      cfg_guider_cfg: 1
