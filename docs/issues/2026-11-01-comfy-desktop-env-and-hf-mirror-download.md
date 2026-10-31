@@ -23,8 +23,12 @@
    - `standalone-env/python.exe` 仅为 uv 启动引导器，未包含 PyTorch 及 CUDA 运行时。
    - `ComfyUI-Installs/ComfyUI/ComfyUI/.venv/Scripts/python.exe` 包含完整 `torch 2.12.1+cu130`、`diffusers`、`transformers`、`huggingface_hub`。
 3. **镜像与直连策略证据**：
-   - 设置 `HF_ENDPOINT=https://hf-mirror.com` 并设置 `NO_PROXY=*`、移除代理环境变量后，可直接通过国内镜像稳定直连。
+   - 设置 `HF_ENDPOINT=https://hf-mirror.com` 并设置 `NO_PROXY=*`、移除代理环境变量后，可直接通过国内镜像稳定直连元数据。
    - `hf-xet` 在系统大内存可用时，会优先在 RAM 中构建分块缓冲区（本进程占用达 1.3GB+ RAM），而非即时向磁盘刷写 `.incomplete` 文件，网络吞吐与进程内存持续增长。
+4. **Git-LFS 302 重定向与 TUN 代理分流证据**：
+   - 国内镜像站 `hf-mirror.com` 本地不缓存数十 PB 的大模型二进制权重，请求 `model.safetensors` 时返回 302 重定向至海外 `*.hf.co`（CloudFront / AWS US）。
+   - Clash 在 TUN 规则模式下将海外重定向自动分流至代理节点，从而产生 TUN 代理流量消耗。
+   - 实测绕过 TUN 强制直连海外源站时，TLS 握手耗时高达 7.9s（代理下仅约 100ms），极易遭遇高丢包与超时，因而走代理拉取海外权重是保障速度和稳定性的实际可行解。
 
 ## 根因
 
