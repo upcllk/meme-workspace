@@ -5,7 +5,7 @@ description: 为本机 ComfyUI 高速下载模型权重（Hugging Face、Civitai
 
 # ComfyUI 模型高速安装与下载指南
 
-统一规范本机 ComfyUI 模型的下载、目标目录归类、配套节点安装与网络镜像策略，避免环境混淆与多余试错。
+统一规范本机 ComfyUI 模型的下载、目标目录归类、配套节点安装与网络直连/镜像策略，避免环境混淆与多余试错。
 
 ## 本机 ComfyUI 环境规范
 
@@ -42,53 +42,48 @@ description: 为本机 ComfyUI 高速下载模型权重（Hugging Face、Civitai
 | **VAE 权重** | 独立 VAE 解码器 | `models/vae/` |
 | **ControlNet / 适配器** | ControlNet, IP-Adapter, T2I-Adapter | `models/controlnet/` 或 `models/clip_vision/` |
 
-## 网络与国内镜像下载策略
+## 优先直连策略与国内源规范
 
-本机开启 TUN 时，底层 DNS 可能解析为虚拟 Fake-IP。下载模型必须使用国内镜像直连，绕过代理：
+在开启 TUN 或本地运行代理客户端（如 Clash/Mihomo）的环境中，下载大模型必须遵循以下直连策略，防止系统代理劫持或消耗代理流量：
 
-1. **Hugging Face 模型镜像**：
-   - 官方国内镜像源：`https://hf-mirror.com`
-   - 下载命令必须显式清除代理变量并设置全局无代理：
-     ```python
-     os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
-     os.environ['NO_PROXY'] = '*'
-     for k in ['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy']:
-         os.environ.pop(k, None)
-     ```
-2. **Python 依赖源**：
-   - 统一走阿里云或清华镜像：`-i https://mirrors.aliyun.com/pypi/simple/`。
-3. **`hf-xet` 传输缓冲认知**：
-   - Hugging Face 新传输协议在内存充裕时会自动将分块数据暂存 RAM 缓冲区（最高数 GB），磁盘临时文件大小短期未刷新为正常现象，可通过进程内存或网络吞吐确认。
+### 1. 源站优先级（直连首选）
+- **第一优先级：ModelScope（魔搭社区，100% 国内纯直连）**：
+  - 当模型在魔搭社区存在镜像（如 Qwen 系列、Wan 系列、FLUX、ZhipuAI 等），或用户明确要求**直连不消耗代理流量**时，**首选 ModelScope**。
+  - ModelScope 模型全量存储于国内阿里云 OSS，直连速度通常可跑满宽带（10~50+ MB/s），且彻底不涉及海外 302 重定向。
+- **第二优先级：Hugging Face 官方国内镜像站（hf-mirror.com）**：
+  - 元数据及小文件由大陆镜像直连下发。
+  - 二进制大文件（Git-LFS 权重）因成本原因会被 302 重定向到海外 CDN。若开启 TUN 代理，TUN 规则模式通常将海外重定向请求分流至 PROXY。若用户要求强制直连海外源，需提示海外源直连延迟高（握手 >7s）及丢包风险。
 
-## 关键避坑：镜像站大文件重定向与 TUN 代理分流
+### 2. 彻底屏蔽系统代理环境
+为避免 Python / `requests` / `urllib` 自动读取 Windows 注册表 WinINet 代理（如 `127.0.0.1:7897`）导致流量回环进代理客户端：
+```python
+os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ["NO_PROXY"] = "*"
+os.environ["no_proxy"] = "*"
+for k in ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"]:
+    os.environ.pop(k, None)
 
-### 1. 现象与底层原理
-- **小文件（配置/分词器）**：由 `hf-mirror.com` 大陆镜像直接下发，Clash 规则模式匹配国内规则走 `DIRECT`（直连），不消耗代理流量。
-- **大文件（Git-LFS 权重，如 safetensors/bin）**：国内镜像站因存储成本极高，不会在本地缓存所有海量（数十 PB）二进制模型，而是返回 `HTTP 302` 重定向至底层海外源站（如 `*.hf.co`、`cas-bridge.xethub.hf.co`、`us.aws.cdn.hf.co`）。
-- **TUN 模式下的分流结果**：Clash 的规则模式在捕获到这些 `*.hf.co` 海外请求时，会根据规则将其分流给**代理节点（PROXY）**，从而消耗购买的 TUN 代理流量。
+# 关键：屏蔽 Windows 注册表代理检测钩子
+import urllib.request
+urllib.request.getproxies = lambda: {}
+```
 
-### 2. 若强制直连海外源站会怎样？（实测证据）
-- **直连测试数据**：
-  - TCP 建连延迟高，TLS 握手耗时高达 **7.9 秒**（相比走代理节点的 100ms 慢了近 80 倍）。
-  - 大陆物理网卡直连 AWS CloudFront/US 节点极易出现超时、丢包、限速（常降至几十 KB/s）甚至 HTTP 403/重置。
-- **推荐策略**：
-  - **默认推荐**：允许通过 TUN 代理拉取重定向后的海外权重文件，速度最快、稳定性最高（通常稳定在 4~10 MB/s）。
-  - **若用户严格要求不消耗代理流量**：优先检查并改用 **ModelScope（魔搭社区）** 的官方/社区镜像；若必须直连海外源，提前提示用户直连的高延迟与失败率。
-
-## 配套自定义节点安装流程
-
-若模型依赖专用的 ComfyUI 自定义节点（如 `HiDream_O1-ComfyUI`）：
-1. 进入自定义节点目录：`E:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\custom_nodes\`
-2. 克隆节点仓库：`git clone <git_repo_url>`
-3. 使用 ComfyUI 真正 `.venv` 的 Python 安装依赖：
-   ```powershell
-   & 'E:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\.venv\Scripts\python.exe' -m pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
-   ```
+### 3. pip 依赖安装
+- 统一走阿里云或清华镜像直连：
+  ```powershell
+  $env:no_proxy="*"; $env:NO_PROXY="*"; & 'E:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\.venv\Scripts\python.exe' -m pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+  ```
 
 ## 一键式下载工具使用
 
-本技能提供内置下载辅助脚本 `scripts/download.py`，支持自动配置镜像、屏蔽代理、断点续传及多线程拉取：
+内置下载辅助脚本 `scripts/download.py` 已集成上述屏蔽代理、国内镜像与优先直连逻辑：
 
+**从 Hugging Face 镜像直连高速下载**：
 ```powershell
 & 'E:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\.venv\Scripts\python.exe' .agents/skills/comfy-model-downloader/scripts/download.py --repo "drbaph/HiDream-O1-Image-FP8" --subfolder "diffusion_models/HiDream-O1-Image-fp8"
+```
+
+**从 ModelScope 魔搭社区纯直连下载（100% 国内节点，零代理流量）**：
+```powershell
+& 'E:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\.venv\Scripts\python.exe' .agents/skills/comfy-model-downloader/scripts/download.py --source modelscope --repo "ZhipuAI/CogVideoX-5b" --subfolder "diffusion_models/CogVideoX-5b"
 ```

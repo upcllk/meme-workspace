@@ -7,6 +7,17 @@ description: 当用户提供 Bilibili/B 站普通视频、番剧或电影链接�
 
 使用现有的 `yt-dlp` 下载，使用 `ffmpeg` 合并音视频或做用户明确要求的简单处理。不要为单次下载另造下载器。
 
+## 直连下载与代理规避规范
+
+1. **必须优先直连**：
+   - Windows 环境常有代理客户端（如 Clash/Mihomo）写入 WinINet 系统代理（如 `127.0.0.1:7897`）。`yt-dlp` 底层 Python 库默认会读取系统代理，导致 B 站 CDN 请求被转发至本地代理或海外节点，触发 B 站严格的防盗链与单流 QoS 限速（降至 100~200 KB/s）甚至断流重试。
+   - **执行任何探测或下载前，必须在当前 PowerShell 会话中设置 `$env:no_proxy="*"; $env:NO_PROXY="*"`**，并清理 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 等变量，强制直连。
+2. **多并发分片加速**：
+   - B 站 CDN 服务端对单个未分片连接有限速策略，下载命令中**必须默认携带 `-N 4`（或 `-N 8`）并发分片连接**，以拉满物理网卡直连带宽。
+3. **TUN 虚拟网卡环境说明**：
+   - 当系统开启 TUN 时，只要不经过本地代理端口（如 7897）转发，TUN 的分流规则对大陆直连域名（`*.bilibili.com`、`*.bilivideo.com` 等）会默认判定为 DIRECT 从物理网卡出站。
+   - 若需严格指定物理出口，可动态确认物理网卡 IPv4 地址后追加 `--source-address <物理网卡IPv4>`。
+
 ## 下载流程
 
 1. 检查 `yt-dlp` 是否可用；需要合并或处理时检查 `ffmpeg`。用户未指定保存位置时，Windows 上以 `$env:USERPROFILE\Videos\bilibili` 为根目录；其他系统沿用 `~/Downloads`。下载前按下方规则确定目标目录，使用标题和视频编号命名，避免覆盖已有文件。用户指定的保存位置优先。
@@ -25,12 +36,18 @@ description: 当用户提供 Bilibili/B 站普通视频、番剧或电影链接�
 
 ## 常用命令
 
-单视频，先读取元数据并按上述规则确定 `$DEST`，再下载最高可用视频与音频并合并。普通视频的 Windows PowerShell 示例：
+先探测元数据并确定 `$DEST`，再下载最高可用音视频并合并。必须强制直连并开启并发连接（PowerShell 压缩为单行）：
 
+**普通视频直连高速下载**：
 ```powershell
-yt-dlp --no-playlist --no-overwrites --windows-filenames -f 'bv*+ba/b' --merge-output-format mp4 -P $DEST -o '%(title)s [%(id)s].%(ext)s' $URL
+$DEST = "$env:USERPROFILE\Videos\bilibili\<发布者>\<发布日期>\<BV号>"; $env:no_proxy="*"; $env:NO_PROXY="*"; yt-dlp -N 4 --no-playlist --no-overwrites --windows-filenames -f "bv*+ba/b" --merge-output-format mp4 -P $DEST -o "%(title)s [%(id)s].%(ext)s" "<视频URL>"
 ```
 
-番剧或电影使用相同命令，但将输出模板改为 `'%(title)s [ep%(id)s].%(ext)s'`。仅当用户明确指定的浏览器里已有登录态时，才加入相应的 `--cookies-from-browser firefox` 或其他浏览器名；不要将 Cookie 写入文件。
+**番剧或电影直连高速下载**：
+```powershell
+$DEST = "$env:USERPROFILE\Videos\bilibili\<作品名>"; $env:no_proxy="*"; $env:NO_PROXY="*"; yt-dlp -N 4 --no-playlist --no-overwrites --windows-filenames -f "bv*+ba/b" --merge-output-format mp4 -P $DEST -o "%(title)s [ep%(id)s].%(ext)s" "<视频URL>"
+```
 
-下载完成后用 `ffprobe` 核对文件是否可读、编码、分辨率、时长和大小；向用户提供实际保存路径，并简要说明可用画质或失败原因。
+仅当用户明确指定的浏览器里已有登录态时，才在命令中追加 `--cookies-from-browser firefox` 或对应浏览器名；不要将 Cookie 写入文件。
+
+下载完成后用 `ffmpeg -i <输出文件>`（或 `ffprobe`）核对文件是否可读、编码、分辨率、时长和大小；向用户提供实际保存路径，并简要说明可用画质或失败原因。
