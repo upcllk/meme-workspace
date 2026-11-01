@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [Qwen 换装任务中下半身先验解耦与 Inpaint 重绘实证](2026-11-01-naiwa-inpaint-prior-decoupling.md)：记录百褶裙下方人类修长大腿先验消除、遮罩解耦设计、双参考图引导下半身短粗双腿与深色小脚掌重绘的实证。
+
 - [HiDream-O1 与 Qwen 图像编辑提示词与多主体解耦实证](2026-11-01-hidream-multiref-disentanglement.md)：记录双参考图直接混叠导致的角色并立与肢体异化、多模态注意力注意力机制冲突，以及单主体身份注入+精准文本驱动的终态验证。
 
 - [ChatGPT 分享会话附件鉴权与 Firefox 登录态静默提取](2026-11-01-chatgpt-share-firefox-cookie-auth.md)：记录 ChatGPT 分享原图 401 鉴权机制、Edge 独占锁限制、Firefox 无感换取 AccessToken 流程与 Skill 沉淀。
