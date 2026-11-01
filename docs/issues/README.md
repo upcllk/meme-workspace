@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [ChatGPT 分享会话附件鉴权与 Firefox 登录态静默提取](2026-11-01-chatgpt-share-firefox-cookie-auth.md)：记录 ChatGPT 分享原图 401 鉴权机制、Edge 独占锁限制、Firefox 无感换取 AccessToken 流程与 Skill 沉淀。
+
 - [ComfyUI Desktop 多环境混淆与 Hugging Face 镜像直连下载复盘](2026-11-01-comfy-desktop-env-and-hf-mirror-download.md)：记录客户端与运行区目录分工、引导器与核心虚拟环境区别、镜像直连与 `hf-xet` 缓冲机制沉淀。
 
 - [Qwen 图片编辑工作流执行成功但提示词为空](2026-11-01-qwen-workflow-empty-prompt.md)：记录子图转换后关闭增强器分支丢失提示词的证据、修正和生成结果。
