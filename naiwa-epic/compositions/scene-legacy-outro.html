@@ -182,18 +182,18 @@
       (function () {
         const tl = gsap.timeline({ paused: true });
 
-        // S17 (0 - 11.13s -> 142.37 - 153.50s)
-        tl.fromTo(["#cov1", "#cov2", "#truth-bar"], { y: 16, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.7, stagger: 2.5, ease: "power2.out" }, 0.25);
-        tl.fromTo("#sp-shy", { x: 0 }, { x: -140, duration: 1.0, ease: "steps(1)", repeat: 10 }, 0.2);
-        tl.fromTo("#s17-exit", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.6);
+        // S17 (0 - 9.05s -> 144.45 - 153.50s)
+        tl.fromTo(["#cov1", "#cov2", "#truth-bar"], { y: 16, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.65, stagger: 1.9, ease: "power2.out" }, 0.25);
+        tl.fromTo("#sp-shy", { x: 0 }, { x: -140, duration: 1.0, ease: "steps(1)", repeat: 8 }, 0.2);
+        tl.fromTo("#s17-exit", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in" }, 8.55);
 
-        // S18A (11.13 - 16.68s -> 153.50 - 159.05s)
-        tl.fromTo("#s18-porthole", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 11.13);
-        tl.fromTo("#win-scale", { scale: 0.9 }, { scale: 1.04, duration: 5.5, ease: "power1.out" }, 11.13);
+        // S18A (9.05 - 14.60s -> 153.50 - 159.05s)
+        tl.fromTo("#s18-porthole", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 9.05);
+        tl.fromTo("#win-scale", { scale: 0.9 }, { scale: 1.04, duration: 5.5, ease: "power1.out" }, 9.05);
 
-        // S18B (16.68 - 24.48s -> 159.05 - 166.85s)
-        tl.fromTo("#epi-screen", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 16.68);
-        tl.fromTo("#epi-copy", { opacity: 1 }, { opacity: 0, duration: 2.0, ease: "power2.in" }, 21.8);
+        // S18B (14.60 - 22.40s -> 159.05 - 166.85s)
+        tl.fromTo("#epi-screen", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 14.60);
+        tl.fromTo("#epi-copy", { opacity: 1 }, { opacity: 0, duration: 2.0, ease: "power2.in" }, 19.72);
 
         window.__timelines["scene-legacy-outro"] = tl;
       })();

@@ -20,7 +20,7 @@
       background: radial-gradient(ellipse 72% 58% at 50% 45%, rgba(213, 169, 101, 0.14) 0%, rgba(12, 16, 28, 0.92) 60%, #05070e 100%);
     }
 
-    /* S16A (0 - 5.7s -> 131.60 - 137.30s): 100+ Campuses Real "流动奶蛙" Standees */
+    /* S16A (0 - 5.70s -> 131.60 - 137.30s): 100+ Campuses Crisp Real Standees */
     .campus-pane {
       position: absolute;
       inset: 138px 86px 214px 86px;
@@ -29,7 +29,7 @@
       justify-content: space-between;
       gap: 40px;
     }
-    .campus-left { width: 640px; display: flex; flex-direction: column; gap: 22px; flex-shrink: 0; }
+    .campus-left { width: 620px; display: flex; flex-direction: column; gap: 22px; flex-shrink: 0; }
     .odo-row { display: flex; align-items: baseline; gap: 18px; }
     .odo-num {
       font-family: "Playfair Display", serif;
@@ -52,7 +52,7 @@
 
     .standee-trio {
       flex: 1;
-      height: 540px;
+      height: 550px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
@@ -74,58 +74,125 @@
       min-height: 0;
       border-radius: 8px;
       overflow: hidden;
+      background: #090b12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .stand-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stand-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .stand-cap { font-size: 23px; font-weight: 700; color: #ffd996; text-align: center; flex-shrink: 0; }
 
-    /* S16B (5.7 - 10.77s -> 137.30 - 142.37s): MILK FROG Global Commons */
+    /* S16B (5.70 - 12.85s -> 137.30 - 144.45s): MILK FROG + Progressive 2->4->9->16->25 Grid */
     .world-pane {
       position: absolute;
-      inset: 140px 96px 212px 96px;
+      inset: 136px 80px 212px 80px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 48px;
+      gap: 38px;
       opacity: 0;
     }
-    .globe-wrap { width: 460px; height: 460px; position: relative; flex-shrink: 0; }
-    .world-copy { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+    .world-left {
+      width: 560px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+    .brand-globe-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .globe-wrap { width: 112px; height: 112px; position: relative; flex-shrink: 0; }
     .milk-title {
       font-family: "Playfair Display", serif;
-      font-size: 92px;
+      font-size: 74px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #ffd996;
-      line-height: 1;
-    }
-    .milk-sub { font-size: 32px; color: #f4efe6; line-height: 1.42; }
-    .hub-chips { display: flex; gap: 18px; }
-    .hub-chip {
-      padding: 14px 24px;
-      border: 1px solid rgba(213, 169, 101, 0.5);
-      background: rgba(11, 13, 21, 0.92);
-      font-family: "EB Garamond", serif;
-      font-size: 28px;
-      color: #ffd38c;
       letter-spacing: 0.06em;
+      color: #ffd996;
+      line-height: 0.96;
     }
-    .sticker-strip { display: flex; gap: 20px; align-items: center; }
-    .global-sticker {
-      width: 164px;
-      height: 164px;
-      border: 1.5px solid rgba(213, 169, 101, 0.5);
-      border-radius: 12px;
+    .milk-sub { font-size: 27px; color: #f4efe6; line-height: 1.42; }
+    .hub-chips { display: flex; flex-direction: column; gap: 12px; }
+    .hub-chip {
+      padding: 12px 20px;
+      border: 1px solid rgba(213, 169, 101, 0.56);
+      background: rgba(11, 13, 21, 0.94);
+      font-family: "EB Garamond", serif;
+      font-size: 26px;
+      color: #ffd38c;
+      letter-spacing: 0.05em;
+    }
+    .density-badge {
+      position: relative;
+      align-self: flex-start;
+      width: 310px;
+      height: 56px;
+      border: 1.5px solid #ffd38c;
+      background: rgba(243, 186, 100, 0.14);
+      box-shadow: 0 0 28px rgba(243, 186, 100, 0.22);
+    }
+    .density-step {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffd996;
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+
+    .mosaic-wrap {
+      position: relative;
+      width: 1140px;
+      height: 640px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(213, 169, 101, 0.48);
+      border-radius: 14px;
+      background: rgba(8, 10, 17, 0.92);
+      padding: 10px;
       overflow: hidden;
-      background: #0b0d14;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88);
     }
-    .global-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-stage {
+      position: relative;
+      width: 1120px;
+      height: 620px;
+    }
+    .m-tile {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border: 1px solid rgba(213, 169, 101, 0.44);
+      border-radius: 8px;
+      background: rgba(14, 17, 28, 0.96);
+      padding: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .m-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 5px;
+      display: block;
+    }
   </style>
 
   <div id="root" data-composition-id="scene-global-culture" data-width="1920" data-height="1080">
     <div id="s16-stage" class="stage-box">
       <div class="global-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S16A (0 - 5.7s): 100+ Campuses Real "流动奶蛙" Standees -->
+      <!-- S16A (0 - 5.70s): 100+ Campuses Crisp Real "流动奶蛙" Standees -->
       <div id="s16a-exit" class="campus-pane">
         <div class="campus-left">
           <div class="odo-row">
@@ -133,7 +200,7 @@
             <span class="odo-unit">所高校立牌</span>
           </div>
           <div class="campus-desc">
-            实体“流动奶蛙”冲出屏幕，化作 1:1 纸板立牌：<br />站上宿舍阳台、林荫大道与新生军训场。
+            实体“流动奶蛙”冲出屏幕，化作 1:1 立牌：<br />走进宿舍阳台、迎新广场与新生军训场。
           </div>
           <div class="spots-row">
             <span class="spot-tag">宿舍门口“流动奶蛙”</span>
@@ -143,12 +210,12 @@
 
         <div class="standee-trio">
           <div id="st1" class="stand-card">
-            <div class="stand-img"><img src="assets/images/covers/campus_BV1X5pe63Eyq_cover.jpg" alt="Dormitory Flowing Naiwa" /></div>
+            <div class="stand-img"><img src="assets/images/campus_dorm_guard.jpg" alt="Dormitory Balcony Flowing Naiwa" /></div>
             <div class="stand-cap">高校宿舍流动立牌</div>
           </div>
           <div id="st2" class="stand-card">
-            <div class="stand-img"><img src="assets/images/covers/campus_BV1LFHG67Eeb_cover.jpg" alt="Campus Walk Naiwa" /></div>
-            <div class="stand-cap">全校传抱流动奶蛙</div>
+            <div class="stand-img"><img src="assets/images/campus_hnust_standee.png" alt="HNUST Campus Naiwa" /></div>
+            <div class="stand-cap">湖南科大迎新流动立牌</div>
           </div>
           <div id="st3" class="stand-card">
             <div class="stand-img"><img src="assets/images/campus_military_standee.jpg" alt="Military Training Standee" /></div>
@@ -157,44 +224,120 @@
         </div>
       </div>
 
-      <!-- S16B (5.7 - 10.77s): MILK FROG Global Commons -->
+      <!-- S16B (5.70 - 12.85s): MILK FROG Open Commons & Progressive 2->4->9->16->25 Grid -->
       <div id="s16b-enter" class="world-pane">
-        <div class="globe-wrap">
-          <svg width="460" height="460" viewBox="0 0 460 460" fill="none">
-            <circle cx="230" cy="230" r="196" stroke="#d5a965" stroke-width="1.6" opacity="0.55" />
-            <ellipse cx="230" cy="230" rx="98" ry="196" stroke="#d5a965" stroke-width="1.2" opacity="0.4" />
-            <ellipse cx="230" cy="230" rx="196" ry="74" stroke="#d5a965" stroke-width="1.2" opacity="0.4" />
-            <path d="M 110 270 Q 230 90 365 210" stroke="#ffd38c" stroke-width="3.2" stroke-dasharray="10 8" />
-            <path d="M 110 270 Q 220 380 345 290" stroke="#ffd996" stroke-width="2.6" stroke-dasharray="8 8" />
-            <circle cx="110" cy="270" r="9" fill="#ffd996" />
-            <circle cx="365" cy="210" r="9" fill="#ffd996" />
-            <circle cx="345" cy="290" r="8" fill="#d5a965" />
-          </svg>
+        <div class="world-left">
+          <div class="brand-globe-row">
+            <div class="globe-wrap">
+              <svg width="112" height="112" viewBox="0 0 460 460" fill="none">
+                <circle cx="230" cy="230" r="196" stroke="#d5a965" stroke-width="4" opacity="0.65" />
+                <ellipse cx="230" cy="230" rx="98" ry="196" stroke="#d5a965" stroke-width="3" opacity="0.45" />
+                <ellipse cx="230" cy="230" rx="196" ry="74" stroke="#d5a965" stroke-width="3" opacity="0.45" />
+                <path d="M 110 270 Q 230 90 365 210" stroke="#ffd38c" stroke-width="8" stroke-dasharray="18 12" />
+                <circle cx="110" cy="270" r="18" fill="#ffd996" />
+                <circle cx="365" cy="210" r="18" fill="#ffd996" />
+              </svg>
+            </div>
+            <div class="milk-title">MILK<br />FROG</div>
+          </div>
+
+          <div class="milk-sub">
+            译作“Milk Frog”游向全球开源公地，<br />表情包不断扩列——谁都能下载、魔改、再开一局。
+          </div>
+
+          <div class="hub-chips">
+            <div class="hub-chip">naiwa.meme · 表情包索引站</div>
+            <div class="hub-chip">naiwahub.com · 博物馆档案库</div>
+          </div>
+
+          <div class="density-badge">
+            <span id="lbl-0" class="density-step">开源图阵 · 2 等分</span>
+            <span id="lbl-1" class="density-step">开源图阵 · 4 等分</span>
+            <span id="lbl-2" class="density-step">开源图阵 · 9 等分</span>
+            <span id="lbl-3" class="density-step">开源图阵 · 16 等分</span>
+            <span id="lbl-4" class="density-step">开源图阵 · 25 等分</span>
+          </div>
         </div>
 
-        <div class="world-copy">
-          <div class="milk-title">MILK FROG</div>
-          <div class="milk-sub">译作“Milk Frog”翻越大洋，进入全球网友共享的开源图库：<br />谁都能下载、魔改、再开一局。</div>
-          <div class="hub-chips">
-            <span class="hub-chip">naiwa.meme · 表情包索引站</span>
-            <span class="hub-chip">naiwahub.com · 博物馆档案库</span>
-          </div>
-          <div class="sticker-strip">
-            <div class="global-sticker"><img src="assets/images/stickers/h15_dot-naiwa-0204-poster.png" alt="Global Meme 1" /></div>
-            <div class="global-sticker"><img src="assets/images/stickers/h12_dot-naiwa-0132-poster.png" alt="Global Meme 2" /></div>
-            <div class="global-sticker"><img src="assets/images/stickers/s031.jpg" alt="Global Meme 3" /></div>
-          </div>
+        <div class="mosaic-wrap">
+          <div id="mosaic-stage" class="mosaic-stage"></div>
         </div>
       </div>
     </div>
 
     <script>
       (function () {
+        const stickerList = [
+          "assets/images/stickers/m55_thumb.png",
+          "assets/images/stickers/m36_fist.png",
+          "assets/images/stickers/m45_noodle.png",
+          "assets/images/stickers/m54_idphoto.png",
+          "assets/images/stickers/m07_chef.png",
+          "assets/images/stickers/m08_cliff.png",
+          "assets/images/stickers/m09_sausage.png",
+          "assets/images/stickers/m38_angel.png",
+          "assets/images/stickers/m39_green.png",
+          "assets/images/stickers/m10_wok.png",
+          "assets/images/stickers/m14_run.png",
+          "assets/images/stickers/m16_cushion.png",
+          "assets/images/stickers/m17_plush.png",
+          "assets/images/stickers/m21_twins.png",
+          "assets/images/stickers/m23_kick.png",
+          "assets/images/stickers/m42_highkick.png",
+          "assets/images/stickers/m40_book.png",
+          "assets/images/stickers/m41_brick.png",
+          "assets/images/stickers/m43_lookback.png",
+          "assets/images/stickers/m47_glasses.png",
+          "assets/images/stickers/m49_desk.png",
+          "assets/images/stickers/m50_sword.png",
+          "assets/images/stickers/m51_pray.png",
+          "assets/images/stickers/m52_hug.png",
+          "assets/images/stickers/m62_tactical.png",
+        ];
+
+        // Topological shell coordinate: 0..1 -> row 0; 2..3 -> row 1 of 2x2;
+        // 4..8 -> col 2 & row 2 of 3x3; 9..15 -> outer shell of 4x4; 16..24 -> outer shell of 5x5
+        const coords = [[0, 0], [0, 1], [1, 0], [1, 1]];
+        for (let k = 3; k <= 5; k++) {
+          for (let r = 0; r < k - 1; r++) coords.push([r, k - 1]);
+          for (let c = 0; c < k; c++) coords.push([k - 1, c]);
+        }
+
+        const stageW = 1120;
+        const stageH = 620;
+        const gap = 10;
+        const mosaicEl = document.getElementById("mosaic-stage");
+        const tileEls = stickerList.map((src, i) => {
+          const el = document.createElement("div");
+          el.id = "tile-" + i;
+          el.className = "m-tile";
+          el.setAttribute("data-layout-ignore", "");
+          el.setAttribute("data-layout-allow-overflow", "");
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "Naiwa Meme " + (i + 1);
+          el.appendChild(img);
+          mosaicEl.appendChild(el);
+          return el;
+        });
+
+        function rectFor(idx, cols, rows) {
+          const [r, c] = coords[idx];
+          const cw = (stageW - (cols - 1) * gap) / cols;
+          const ch = (stageH - (rows - 1) * gap) / rows;
+          return {
+            x: c * (cw + gap),
+            y: r * (ch + gap),
+            width: cw,
+            height: ch,
+          };
+        }
+
         const tl = gsap.timeline({ paused: true });
         const odo = { v: 0 };
         const odoEl = document.getElementById("campus-num");
 
-        // S16A (0 - 5.7s)
+        // S16A (0 - 5.70s -> 131.60 - 137.30s)
         tl.to(odo, {
           v: 100,
           duration: 2.6,
@@ -206,10 +349,67 @@
         tl.fromTo(["#st1", "#st2", "#st3"], { y: 20, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.52, ease: "back.out(1.5)" }, 0.25);
         tl.fromTo("#s16a-exit", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.3);
 
-        // S16B (5.7 - 10.77s)
-        tl.fromTo("#s16b-enter", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.65);
-        tl.fromTo(".hub-chip", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.5, stagger: 1.56, ease: "power2.out" }, 6.1);
-        tl.fromTo(".globe-wrap", { scale: 0.96, rotation: -3 }, { scale: 1.03, rotation: 3, duration: 5.0, ease: "none" }, 5.7);
+        // S16B (5.70 - 12.85s -> 137.30 - 144.45s)
+        tl.fromTo("#s16b-enter", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.68);
+        tl.fromTo(".globe-wrap", { rotation: -6 }, { rotation: 6, duration: 7.1, ease: "none" }, 5.70);
+
+        const stages = [
+          { time: 5.75, count: 2, cols: 2, rows: 1 },
+          { time: 7.05, count: 4, cols: 2, rows: 2 },
+          { time: 8.40, count: 9, cols: 3, rows: 3 },
+          { time: 9.75, count: 16, cols: 4, rows: 4 },
+          { time: 11.10, count: 25, cols: 5, rows: 5 },
+        ];
+
+        let prevCount = 0;
+        stages.forEach((st, sIdx) => {
+          tl.to(`#lbl-${sIdx}`, { opacity: 1, duration: 0.18, ease: "power2.out" }, st.time);
+          if (sIdx > 0) {
+            tl.to(`#lbl-${sIdx - 1}`, { opacity: 0, duration: 0.12, ease: "power2.in" }, st.time);
+          }
+
+          for (let i = 0; i < prevCount; i++) {
+            const r = rectFor(i, st.cols, st.rows);
+            tl.to(tileEls[i], {
+              x: r.x,
+              y: r.y,
+              width: r.width,
+              height: r.height,
+              duration: 0.52,
+              ease: "power3.inOut",
+            }, st.time);
+          }
+
+          for (let i = prevCount; i < st.count; i++) {
+            const r = rectFor(i, st.cols, st.rows);
+            const [rowIdx, colIdx] = coords[i];
+            const fromRight = st.count === 2 ? (i === 0 ? -160 : 160) : (colIdx === st.cols - 1 && rowIdx < st.rows - 1 ? 180 : 0);
+            const fromBottom = st.count === 2 ? 0 : (rowIdx === st.rows - 1 ? 180 : 0);
+            tl.fromTo(
+              tileEls[i],
+              {
+                x: r.x + fromRight,
+                y: r.y + fromBottom,
+                width: r.width,
+                height: r.height,
+                opacity: 0,
+                scale: 0.88,
+              },
+              {
+                x: r.x,
+                y: r.y,
+                width: r.width,
+                height: r.height,
+                opacity: 1,
+                scale: 1,
+                duration: 0.52,
+                ease: "power3.out",
+              },
+              st.time + 0.04 + (i - prevCount) * 0.025
+            );
+          }
+          prevCount = st.count;
+        });
 
         window.__timelines["scene-global-culture"] = tl;
       })();

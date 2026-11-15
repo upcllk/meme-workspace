@@ -41,18 +41,18 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    .life-row-6 {
+    .life-row-8 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 24px;
-      height: 550px;
+      gap: 20px;
+      height: 556px;
     }
     .life-card {
       border: 1px solid rgba(213, 169, 101, 0.45);
       border-radius: 12px;
-      background: rgba(11, 13, 21, 0.94);
-      padding: 10px;
+      background: rgba(13, 16, 26, 0.95);
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -62,7 +62,7 @@
     .life-card img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 8px;
       display: block;
     }
@@ -79,13 +79,15 @@
           <div class="neon-pill"># 发疯无需体面</div>
         </div>
 
-        <div class="life-row-6">
+        <div class="life-row-8">
           <div id="l1" class="life-card"><img src="assets/images/stickers/h00_community-naiwa-7e11d2dd647e-poster.png" alt="Deep Think Naiwa" /></div>
-          <div id="l2" class="life-card"><img src="assets/images/stickers/h19_dot-naiwa-0248-poster.png" alt="Rainy Field Naiwa" /></div>
-          <div id="l3" class="life-card"><img src="assets/images/stickers/h23_dot-naiwa-0254-poster.png" alt="Basketball Hoodie Naiwa" /></div>
+          <div id="l2" class="life-card"><img src="assets/images/stickers/m46_pole.png" alt="Pole Workout" /></div>
+          <div id="l3" class="life-card"><img src="assets/images/stickers/m02_gym.png" alt="After Work Gym" /></div>
           <div id="l4" class="life-card"><img src="assets/images/stickers/h29_dot-naiwa-0287-poster.png" alt="Bicycle Naiwa" /></div>
-          <div id="l5" class="life-card"><img src="assets/images/stickers/h09_dot-naiwa-0051-poster.png" alt="Three Side-Eye Naiwa" /></div>
-          <div id="l6" class="life-card"><img src="assets/images/stickers/h04_dot-naiwa-0016-poster.png" alt="Mirror Selfie Naiwa" /></div>
+          <div id="l5" class="life-card"><img src="assets/images/stickers/m48_floor.png" alt="Collapsed Floor" /></div>
+          <div id="l6" class="life-card"><img src="assets/images/stickers/m58_toilet.png" alt="Toilet Breakdown" /></div>
+          <div id="l7" class="life-card"><img src="assets/images/stickers/h04_dot-naiwa-0016-poster.png" alt="Mirror Selfie Naiwa" /></div>
+          <div id="l8" class="life-card"><img src="assets/images/stickers/m64_chin.png" alt="Blank Stare" /></div>
         </div>
       </div>
     </div>
@@ -94,8 +96,8 @@
       (function () {
         const tl = gsap.timeline({ paused: true });
         tl.fromTo("#s07-pills", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
-        ["#l1", "#l2", "#l3", "#l4", "#l5", "#l6"].forEach((sel, idx) => {
-          tl.fromTo(sel, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.5)" }, 0.25 + idx * 0.45);
+        ["#l1", "#l2", "#l3", "#l4", "#l5", "#l6", "#l7", "#l8"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" }, 0.22 + idx * 0.34);
         });
         window.__timelines["scene-decompression"] = tl;
       })();
