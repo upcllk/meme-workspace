@@ -20,39 +20,34 @@
       background: radial-gradient(ellipse 74% 58% at 50% 42%, rgba(213, 169, 101, 0.16) 0%, rgba(16, 18, 28, 0.92) 60%, #05070e 100%);
     }
 
-    /* Gallery Beat 1 (0 - 3.75s) & Beat 2 (3.75 - 7.91s) */
+    /* Gallery Beat 1-2 (0 - 7.91s -> 117.50 - 125.41s): 4-Card Multi-Round Oil Painting Flip Gallery */
     .gal-pane {
       position: absolute;
-      inset: 140px 88px 248px 88px;
+      inset: 185px 88px 315px 88px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .gal-inner {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      opacity: 0;
-      min-height: 0;
+      gap: 18px;
     }
     .gal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 24px;
+      position: relative;
+      height: 62px;
+      padding: 0 24px;
       border: 1px solid rgba(213, 169, 101, 0.42);
       background: rgba(11, 13, 21, 0.92);
       flex-shrink: 0;
     }
+    .gal-header-layer {
+      position: absolute;
+      inset: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
     .gal-quote { font-size: 30px; font-weight: 700; color: #ffd996; }
     .gal-credit { font-family: "EB Garamond", serif; font-size: 20px; letter-spacing: 0.1em; color: rgba(244, 239, 230, 0.78); }
 
-    .paint-row4,
-    .paint-row3 {
+    .paint-row4 {
       display: flex;
       gap: 22px;
       flex: 1;
@@ -66,20 +61,54 @@
       overflow: hidden;
       border: 1.5px solid rgba(213, 169, 101, 0.56);
       background: #0b0c12;
-      padding: 10px 10px 14px 10px;
+      padding: 12px 12px 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       box-shadow: 0 26px 66px rgba(0, 0, 0, 0.85);
     }
     .paint-img-wrap {
+      position: relative;
       flex: 1;
       width: 100%;
       overflow: hidden;
       min-height: 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 211, 140, 0.25);
+      perspective: 900px;
     }
-    .paint-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .paint-cap { font-size: 28px; font-weight: 700; color: #f4efe6; text-align: center; flex-shrink: 0; line-height: 1.15; }
+    .paint-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      backface-visibility: hidden;
+    }
+    .paint-foot {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .paint-swap-box {
+      position: relative;
+      width: 100%;
+    }
+    .paint-cap-box { height: 34px; }
+    .paint-sub-box { height: 22px; }
+    .paint-swap-item {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .paint-cap { font-size: 28px; font-weight: 700; color: #f4efe6; line-height: 34px; }
+    .paint-sub { font-family: "EB Garamond", serif; font-size: 17px; color: rgba(255, 211, 140, 0.78); letter-spacing: 0.06em; line-height: 22px; }
 
     /* Beat 3 (7.91 - 14.10s -> 125.41 - 131.60s): Real 《奶蛙学》 Textbook Cover + Archive */
     .book-pane {
@@ -142,54 +171,19 @@
     <div id="s15-stage" class="stage-box">
       <div class="gallery-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- Paintings Set 1 (0 - 3.75s) -->
-      <div id="gal1-exit" class="gal-pane">
+      <!-- Paintings Flip Gallery (0 - 7.91s -> 117.50 - 125.41s): 4 Cards x 5 Rounds = 20 Oil Paintings -->
+      <div id="gal-exit" class="gal-pane">
         <div class="gal-header">
-          <div class="gal-quote">大油画时代 · 西方美术史全员“蛙化”</div>
-          <div class="gal-credit" data-layout-ignore>泽央zeyang · BV13yJR68EXH (180.2万播)</div>
-        </div>
-        <div id="row4-box" class="paint-row4">
-          <div id="pc1" class="paint-card">
-            <div class="paint-img-wrap"><img src="assets/images/paintings/napoleon_0380.jpg" alt="Napoleon" /></div>
-            <div class="paint-cap">《拿破仑翻越山》</div>
+          <div id="gh-0" class="gal-header-layer">
+            <div class="gal-quote">大油画时代 · 西方美术史全员“蛙化”</div>
+            <div class="gal-credit" data-layout-ignore>泽央zeyang · BV13yJR68EXH · 20幅名画典藏</div>
           </div>
-          <div id="pc2" class="paint-card">
-            <div class="paint-img-wrap"><img src="assets/images/paintings/great_wave_0351.jpg" alt="Great Wave" /></div>
-            <div class="paint-cap">《神奈川冲浪里》</div>
-          </div>
-          <div id="pc3" class="paint-card">
-            <div class="paint-img-wrap"><img src="assets/images/paintings/scream_0353.jpg" alt="The Scream" /></div>
-            <div class="paint-cap">《呐喊》</div>
-          </div>
-          <div id="pc4" class="paint-card">
-            <div class="paint-img-wrap"><img src="assets/images/paintings/starry_night_0354.jpg" alt="Starry Night" /></div>
-            <div class="paint-cap">《星月夜》</div>
+          <div id="gh-1" class="gal-header-layer" style="opacity:0;visibility:hidden;">
+            <div class="gal-quote">雅俗共赏 · 殿堂艺术走进百万流水席</div>
+            <div class="gal-credit" data-layout-ignore>NAIWAHUB GALLERY · 5 ROUND EXHIBITION</div>
           </div>
         </div>
-      </div>
-
-      <!-- Paintings Set 2 (3.75 - 7.91s) -->
-      <div id="gal2-exit" class="gal-pane">
-        <div id="gal2-enter" class="gal-inner">
-          <div class="gal-header">
-            <div class="gal-quote">雅俗共赏 · 脱离严肃走向群众</div>
-            <div class="gal-credit" data-layout-ignore>NAIWAHUB GALLERY · CLASSICAL REMIXES</div>
-          </div>
-          <div id="row3-box" class="paint-row3">
-            <div id="pc5" class="paint-card">
-              <div class="paint-img-wrap"><img src="assets/images/paintings/last_supper_0357.jpg" alt="Last Supper" /></div>
-              <div class="paint-cap">《最后的晚餐》</div>
-            </div>
-            <div id="pc6" class="paint-card">
-              <div class="paint-img-wrap"><img src="assets/images/paintings/water_lilies_0350.jpg" alt="Water Lilies" /></div>
-              <div class="paint-cap">《睡莲》</div>
-            </div>
-            <div id="pc7" class="paint-card">
-              <div class="paint-img-wrap"><img src="assets/images/paintings/school_of_naiwa_0692.jpg" alt="School of Naiwa" /></div>
-              <div class="paint-cap">《雅典学院》</div>
-            </div>
-          </div>
-        </div>
+        <div id="row4-box" class="paint-row4"></div>
       </div>
 
       <!-- Beat 3 (7.91 - 14.10s): Real 《奶蛙学》 Textbook Cover -->
@@ -215,16 +209,139 @@
 
     <script>
       (function () {
+        const slotRounds = [
+          [
+            { src: "assets/images/paintings/napoleon_0380.jpg", title: "《拿破仑翻越圣伯纳山》", sub: "DAVID · CLASSICAL OIL" },
+            { src: "assets/images/paintings/last_supper_0357.jpg", title: "《最后的晚餐》", sub: "DA VINCI · RENAISSANCE" },
+            { src: "assets/images/covers/BV1a4nr6tEkT_cover.jpg", title: "《维特鲁威蛙》", sub: "泽央ZEYANG · 300万+播" },
+            { src: "assets/images/paintings/medusa_raft.png", title: "《梅杜萨之筏》", sub: "GÉRICAULT · ROMANTICISM" },
+            { src: "assets/images/paintings/renoir_umbrellas.png", title: "《雨伞》", sub: "RENOIR · IMPRESSIONISM" },
+          ],
+          [
+            { src: "assets/images/paintings/great_wave_0351.jpg", title: "《神奈川冲浪里》", sub: "HOKUSAI · UKIYO-E" },
+            { src: "assets/images/paintings/water_lilies_0350.jpg", title: "《睡莲》", sub: "MONET · WATER LILIES" },
+            { src: "assets/images/covers/BV1jfjA6EEY1_cover.jpg", title: "《拿破仑加冕大典》", sub: "泽央ZEYANG · 391万+播" },
+            { src: "assets/images/paintings/fallen_angel.png", title: "《堕落天使》", sub: "CABANEL · ACADEMIC ART" },
+            { src: "assets/images/paintings/cafe_salon.png", title: "《茶座与街角沙龙》", sub: "BELLE ÉPOQUE · OIL" },
+          ],
+          [
+            { src: "assets/images/paintings/scream_0353.jpg", title: "《呐喊》", sub: "MUNCH · EXPRESSIONISM" },
+            { src: "assets/images/paintings/school_of_naiwa_0692.jpg", title: "《雅典学院》", sub: "RAPHAEL · FRESCO" },
+            { src: "assets/images/covers/BV1s6j26JEF3_cover.jpg", title: "《自由引导奶龙》", sub: "泽央ZEYANG · 192万+播" },
+            { src: "assets/images/paintings/socrates_death.png", title: "《苏格拉底之死》", sub: "DAVID · NEOCLASSICISM" },
+            { src: "assets/images/paintings/madonna_icon.png", title: "《圣殿金箔圣像》", sub: "BYZANTINE · TEMPERA" },
+          ],
+          [
+            { src: "assets/images/paintings/starry_night_0354.jpg", title: "《星月夜》", sub: "VAN GOGH · POST-IMPRESSION" },
+            { src: "assets/images/paintings/vermeer_milkmaid.png", title: "《倒牛奶的女仆》", sub: "VERMEER · DUTCH GOLDEN" },
+            { src: "assets/images/paintings/ruins_temple.png", title: "《古典神殿废墟》", sub: "PIRANESI · GRAND TOUR OIL" },
+            { src: "assets/images/paintings/las_meninas.png", title: "《宫娥与镜框》", sub: "VELÁZQUEZ · BAROQUE" },
+            { src: "assets/images/paintings/chirico_mystery.png", title: "《街道的神秘与忧郁》", sub: "DE CHIRICO · METAPHYSICAL" },
+          ],
+        ];
+
+        const rowBox = document.getElementById("row4-box");
+        slotRounds.forEach((rounds, idx) => {
+          const card = document.createElement("div");
+          card.id = `pcard-${idx}`;
+          card.className = "paint-card";
+
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "paint-img-wrap";
+
+          const foot = document.createElement("div");
+          foot.className = "paint-foot";
+
+          const capBox = document.createElement("div");
+          capBox.className = "paint-cap paint-swap-box paint-cap-box";
+
+          const subBox = document.createElement("div");
+          subBox.className = "paint-sub paint-swap-box paint-sub-box";
+          subBox.setAttribute("data-layout-ignore", "");
+
+          rounds.forEach((rd, rIdx) => {
+            const initOp = rIdx === 0 ? "1" : "0";
+            const initVis = rIdx === 0 ? "visible" : "hidden";
+
+            const im = document.createElement("img");
+            im.id = `pimg-${idx}-${rIdx}`;
+            im.src = rd.src;
+            im.alt = rd.title;
+            im.style.opacity = initOp;
+            im.style.visibility = initVis;
+            im.style.zIndex = String(rIdx + 1);
+            imgWrap.appendChild(im);
+
+            const cap = document.createElement("span");
+            cap.id = `pcap-${idx}-${rIdx}`;
+            cap.className = "paint-swap-item";
+            cap.style.opacity = initOp;
+            cap.style.visibility = initVis;
+            cap.textContent = rd.title;
+            capBox.appendChild(cap);
+
+            const sub = document.createElement("span");
+            sub.id = `psub-${idx}-${rIdx}`;
+            sub.className = "paint-swap-item";
+            sub.style.opacity = initOp;
+            sub.style.visibility = initVis;
+            sub.textContent = rd.sub;
+            subBox.appendChild(sub);
+          });
+
+          foot.appendChild(capBox);
+          foot.appendChild(subBox);
+          card.appendChild(imgWrap);
+          card.appendChild(foot);
+          rowBox.appendChild(card);
+        });
+
         const tl = gsap.timeline({ paused: true });
 
-        // Paintings Set 1 (0 - 3.75s -> hits 117.50 -> 121.25 beat)
-        tl.fromTo(["#pc1", "#pc2", "#pc3", "#pc4"], { y: 18, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.38, stagger: 0.52, ease: "power2.out" }, 0.1);
-        tl.fromTo("#gal1-exit", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.in" }, 3.45);
+        // Show all 4 paintings in full brightness cleanly first (0.04 -> 0.45s)
+        tl.fromTo(
+          ["#pcard-0", "#pcard-1", "#pcard-2", "#pcard-3"],
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, stagger: 0.07, ease: "power2.out" },
+          0.04
+        );
 
-        // Paintings Set 2 (3.75 - 7.91s -> 121.25 - 125.41 beat)
-        tl.fromTo("#gal2-enter", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.75);
-        tl.fromTo(["#pc5", "#pc6", "#pc7"], { scale: 0.94, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 0.42, stagger: 1.04, ease: "power2.out" }, 3.9);
-        tl.set("#gal2-exit", { opacity: 0 }, 7.86);
+        // Header Beat Swap at 3.70s (121.20s global)
+        tl.to("#gh-0", { autoAlpha: 0, duration: 0.20, ease: "none" }, 3.65);
+        tl.to("#gh-1", { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, 3.85);
+
+        // 4 relaxed flip waves (5 rounds = 20 distinct oil paintings), 1.60s per wave, true opaque 2-phase 3D card flip
+        const waveStarts = [1.15, 2.75, 4.35, 5.95];
+        waveStarts.forEach((t0, wIdx) => {
+          const prevIdx = wIdx;
+          const nextIdx = wIdx + 1;
+          for (let idx = 0; idx < 4; idx++) {
+            const t = t0 + idx * 0.20;
+            tl.fromTo(
+              `#pimg-${idx}-${prevIdx}`,
+              { transformPerspective: 900, rotationY: 0 },
+              { transformPerspective: 900, rotationY: 90, duration: 0.16, ease: "power2.in" },
+              t
+            );
+            tl.set(`#pimg-${idx}-${prevIdx}`, { autoAlpha: 0 }, t + 0.16);
+            tl.set(`#pimg-${idx}-${nextIdx}`, { autoAlpha: 1 }, t + 0.16);
+            tl.fromTo(
+              `#pimg-${idx}-${nextIdx}`,
+              { transformPerspective: 900, rotationY: -90 },
+              { transformPerspective: 900, rotationY: 0, duration: 0.20, ease: "power2.out" },
+              t + 0.16
+            );
+            tl.to([`#pcap-${idx}-${prevIdx}`, `#psub-${idx}-${prevIdx}`], { autoAlpha: 0, duration: 0.08, ease: "none" }, t + 0.08);
+            tl.fromTo(
+              [`#pcap-${idx}-${nextIdx}`, `#psub-${idx}-${nextIdx}`],
+              { autoAlpha: 0, y: 5 },
+              { autoAlpha: 1, y: 0, duration: 0.20, ease: "power2.out" },
+              t + 0.16
+            );
+          }
+        });
+
+        tl.fromTo("#gal-exit", { opacity: 1 }, { opacity: 0, duration: 0.26, ease: "power2.in" }, 7.62);
 
         // Real 《奶蛙学》 Textbook Cover (7.91 - 14.10s -> hits 125.41 & 127.86!)
         tl.fromTo("#book-enter", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, 7.91);
