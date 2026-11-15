@@ -1,0 +1,21 @@
+# 审片与质量核验记录 v2（导演剪辑版 `166.85s`）
+
+- **最终成品**：`out/naiwa-epic-full.mp4`
+- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264` · `30 fps` · `166.866667s` · `AAC 48000 Hz stereo` · `42,103,989` 字节（约 `40.15 MB`）。
+- **自动化体检（`npx --yes hyperframes@0.9.52 check --json`）**：
+  - `lint`: `ok: True`（`0 errors`）
+  - `runtime`: `0 errors, 0 warnings`
+  - `layout`: `0 errors, 0 warnings`（已修复世界名画展区卡片高度边界与底部字幕区隔离）
+  - `contrast`: `ok: True`
+  - `craft`: `0 errors`（`16` 条低级别小标签字号/静默期建议提示，均属辅助元数据/叙事停顿范畴）
+  - `audio`: `0 errors, 0 warnings`
+- **声音客观测量（`npx --yes hyperframes@0.9.52 audio out/naiwa-epic-full.mp4 --json`）**：
+  - 注：由信号工具测算，未人工耳听。
+  - Track 5 笑声特效全部切分自用户提供的原声视频 `Naiwa.mp4`，经 `-16 LUFS / -3 dB TP` 响度均衡后按关键节拍卡点嵌入；Track 4 主配乐音量设 `0.88`。
+  - `lufsIntegrated`: `-10.3 LUFS`，`lufsShortTermMax`: `-9 LUFS`
+  - `samplePeakDb`: `-2.4 dB`，`truePeakDb`: `-2.4 dB`
+  - `clipping.count`: `0`（全片零削波爆音）
+- **成片抽帧视觉复核（`ffmpeg` 直接从 `out/naiwa-epic-full.mp4` 抽取 `2.5s / 36s / 64s / 93.5s / 122s / 158s` 核验）**：
+  - 左上角 HUD 随故事推进精准切换（如 `算力边缘的意外`、`赛博第一次笑出声`、`失传媒体通缉令`、`小奶蛙找到妈妈`、`大油画时代与百所高校`、`无主之梗 · 免费狂欢`）。
+  - 第 5 幕（`36s`）中心大笑精灵已更换为基于 `Naiwa.mp4` 抠出的 12 帧高清透明精灵表 `sprite-laugh-belly-hd.png`，头部完整无裁切、动作流畅。
+  - 世界名画（`119s / 122s`）、星野原始证据三联屏（`64s`）、雨夜寻母与 92s 副歌《创造奶蛙》（`86s / 93.5s`）、黄金舷窗告别（`158s`）及单行防裁切中英双语字幕均显示正常。

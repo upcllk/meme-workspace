@@ -1,0 +1,167 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 58px;
+      display: flex;
+      justify-content: center;
+      padding: 0 100px;
+    }
+    .cap-anim {
+      text-align: center;
+    }
+    .cap-zh {
+      font-family: "STSongLocal", serif;
+      font-size: 45px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.025em;
+      color: #f8f4ec;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.94), 0 1px 4px rgba(0, 0, 0, 0.98);
+    }
+    .cap-en {
+      margin-top: 8px;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.25;
+      color: rgba(244, 239, 230, 0.74);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+
+  <div id="root" data-composition-id="overlay-captions" data-width="1920" data-height="1080">
+    <div id="caps-mount"></div>
+  </div>
+
+  <script>
+    (function () {
+      const lines = [
+        // S01: 0.0 - 4.8s
+        { s: 0.25, d: 2.25, zh: "一切始于 2024 年 10 月 2 日深夜的一次算力偏航。", en: "It began on the night of October 2, 2024, in an accidental latent drift." },
+        { s: 2.55, d: 2.15, zh: "星野 ID zNCvQDKfXy 里，一只“龟龟胖猫”黄皮生物悄然落盘。", en: "Inside Xingye ID zNCvQDKfXy, a weirdly prompted yellow anomaly took shape." },
+        // S02: 4.8 - 10.5s
+        { s: 4.9, d: 2.9, zh: "商业团队用精密算力打磨出合家欢“奶龙 1.0”；", en: "Commercial pipelines engineered Nailong 1.0 for safe, mass-market smiles;" },
+        { s: 7.9, d: 2.5, zh: "而失真的采样却吐出了一只凸肚、黑手、眼神游离的“怪胎”。", en: "while drifting weights spat out a potbellied, black-handed misfit." },
+        // S03: 10.5 - 18.5s
+        { s: 10.7, d: 3.6, zh: "顶着动漫头像的作者“纲手[百豪]”随手点下了公开按钮；", en: "Creator Gangshou[Baihao], under a Sora Kasugano avatar, hit publish;" },
+        { s: 14.5, d: 3.85, zh: "没人料到，这只随手生成的怪东西后来收割了全网 48 万星光。", en: "no one foresaw this throwaway bot harvesting 480k starlight across Xingye." },
+        // S04: 18.5 - 33.0s
+        { s: 18.8, d: 4.2, zh: "它在 2024 年底随“恐龙世”截屏流入公域，却因原号停更断了线；", en: "After a Dec 2024 screenshot vanished with an inactive account, its trail went cold;" },
+        { s: 23.2, d: 4.7, zh: "有人上街当传单发给路人，有人误认成后期二创，更多人叫它“奶蛙”；", en: "people passed out flyers of it, mistook late remixes for origin, and dubbed it Naiwa;" },
+        { s: 28.1, d: 4.65, zh: "被反复压缩成 144P 后，它成了人人用过却来历不明的电子幽灵。", en: "compressed past 144p in group chats, it drifted like an anonymous ghost." },
+        // S05: 33.0 - 41.5s
+        { s: 33.2, d: 4.0, zh: "直到鬼畜剪辑师把魔性狂笑与空耳“安迪”“嘎嘎滴辣虾”塞进它嘴里；", en: "Until remixers jammed manic laughter and misheard chants straight into its jaw;" },
+        { s: 37.4, d: 3.95, zh: "死鱼眼配震颤狂笑，荒诞瞬间击穿防线——赛博世界第一次笑出了声。", en: "deadpan eyes met thunderous laughter — and cyberspace burst into its first laugh." },
+        // S06: 41.5 - 48.0s
+        { s: 41.7, d: 3.1, zh: "捧腹、悬空、躺平、像素蹦迪——只要笑得够癫，荒诞就追不上我；", en: "Belly-laughing, rolling flat, pixel dancing — outlaugh absurdity before it catches you;" },
+        { s: 45.0, d: 2.85, zh: "《捧腹大笑舞》与两千小时纯享版瞬间霸占 B 站鬼畜榜。", en: "Belly-laugh dances and 2000-hour loops instantly hijacked Bilibili feeds." },
+        // S07: 48.0 - 53.0s
+        { s: 48.2, d: 4.55, zh: "零攻击性、极度松弛，它接住了当代年轻人所有“没绷住”的崩溃时刻。", en: "Zero malice, pure decompression — it caught every unhinged breakdown of our era." },
+        // S08: 53.0 - 61.5s
+        { s: 53.2, d: 4.2, zh: "2026 年 7 月 30 日，B 站 UP 主“看仙碎”发布八分半深度溯源；", en: "On July 30, 2026, Bilibili creator Kanxiansui launched an 8.5-minute hunt;" },
+        { s: 57.6, d: 3.7, zh: "全网最诡异的“失传媒体悬案”正式立案——第一只奶蛙到底在哪？", en: "the web's strangest lost-media cold case began: where was the very first Naiwa?" },
+        // S09: 61.5 - 70.0s
+        { s: 61.7, d: 4.0, zh: "8 月 8 日“優纱yusa”与“看仙碎”实锤锁定：根本不是什么儿童邪典；", en: "By Aug 8, Yusa and Kanxiansui proved the source — no creepypasta at all;" },
+        { s: 65.9, d: 3.9, zh: "真身竟是星野里一个叫“奶龙 ♂”、坐拥 48 万星光值的冷门智能体。", en: "just an obscure Xingye chatbot named Nailong quietly holding 480k starlight." },
+        // S10: 70.0 - 76.5s
+        { s: 70.2, d: 3.25, zh: "就在出处曝光的同时，一则悲情又爆笑的“弃子文学”血洗了二创区；", en: "As its roots went public, a tragicomic \"abandoned child\" lore swept fan edits;" },
+        { s: 73.65, d: 2.7, zh: "“连你也对我感到畏惧吗，母亲？”——丑孩子成了赛博新晋哈姆雷特。", en: "\"Do even you fear me, Mother?\" — an AI misfit became the internet's Hamlet." },
+        // S11: 76.5 - 83.0s
+        { s: 76.7, d: 3.25, zh: "面对泼天流量与版权压力，“纲手[百豪]”悄然将智能体设为私密避险；", en: "Under viral spotlight and copyright pressure, Gangshou[Baihao] locked the bot;" },
+        { s: 80.15, d: 2.7, zh: "而评论区千万只奶蛙却开启了共同企划：“寻找奶蛙之母！”", en: "while millions of orphaned frogs chanted one mission: \"Find Naiwa's Mother!\"" },
+        // S12: 83.0 - 90.0s
+        { s: 83.2, d: 3.55, zh: "暴雨夜窗外，湿透的畸变奶蛙望着暖灯下圆润得体的同类；", en: "Outside in cold rain, the drenched anomaly stared at warmth meant for a cuter twin;" },
+        { s: 86.95, d: 2.9, zh: "原曲最安静的七秒里，它只想等创作者回头认出自己的名字。", en: "in the score's quietest seven seconds, it waited for its maker to look back." },
+        // S13: 90.0 - 97.5s
+        { s: 90.1, d: 2.1, zh: "2024 年 10 月 2 日——造物主与失散两年的孩子，指尖终于重逢！", en: "October 2, 2024 — creator and wandering misfit finally touched fingertips!" },
+        { s: 92.35, d: 4.95, zh: "当“寻找奶蛙之母”完成和解，属于所有网友的荒诞文艺复兴正式加冕！", en: "As mother and meme reconciled, a grass-roots Renaissance was crowned!" },
+        // S14: 97.5 - 116.5s
+        { s: 97.7, d: 4.75, zh: "奶蛋、奶鼠、奶豆、豆奶、奶狗接踵而来，“奶家人”长出了完整族谱；", en: "Naidan, Naishu, Naidou, Dounai, Naigou arrived — turning an error into a pantheon;" },
+        { s: 102.65, d: 5.05, zh: "观众甚至为了给奶蛙维权，险些在弹幕区开启《第一次奶界大战》；", en: "viewers nearly waged the First Nai-Verse War just to defend Naiwa's spotlight;" },
+        { s: 107.9, d: 8.3, zh: "奶史_、暖气杀手aaaa、铃溪AIGC 接棒用 AI 剧场把一张图拍成连续剧。", en: "Creators Naishi, Nuanqi, and Lingxi turned one glitch image into serialized cinema." },
+        // S15: 116.5 - 130.0s
+        { s: 116.7, d: 4.75, zh: "拿破仑、神奈川冲浪里、呐喊、星月夜与雅典学院——名画全员连夜“蛙化”；", en: "Napoleon, The Great Wave, The Scream, Athens — canonical art went delightfully frog;" },
+        { s: 121.65, d: 3.45, zh: "殿堂艺术褪去高冷外衣，坐上了百万播放的搞笑流水席；", en: "museum masterpieces shed solemnity and joined a million-view public feast;" },
+        { s: 125.3, d: 4.5, zh: "甚至还有 8 位学者用 LaTeX 编出了 132 页《奶蛙学》教材和期末考卷。", en: "eight authors even typeset a 132-page LaTeX \"Naiwa Studies\" textbook and exam." },
+        // S16: 130.0 - 143.0s
+        { s: 130.2, d: 5.55, zh: "它冲出屏幕，成了全国上百所高校草坪、宿舍和毕业照里的 1:1 纸板图腾；", en: "Breaking out of screens, life-size cardboard Naiwas invaded over 100 campuses;" },
+        { s: 135.95, d: 6.75, zh: "它被译作“Milk Frog”游向海外，谁都能下载、魔改、再开一局。", en: "translated as \"Milk Frog,\" it sailed overseas into an open commons for everyone." },
+        // S17: 143.0 - 153.5s
+        { s: 143.2, d: 4.75, zh: "不卖周边、不碰商战红线，靠千万网友的默契守住这场无偿狂欢；", en: "No merch cash-grab, no crossing commercial lines — netizens kept this joy pure;" },
+        { s: 148.15, d: 5.1, zh: "这大概是中文互联网上，唯一一场没有资本领衔的去中心化胜利。", en: "perhaps the rarest decentralized victory online — won without a single sponsor." },
+        // S18: 153.5 - 166.85s
+        { s: 153.7, d: 5.25, zh: "最初的链接或许已经关闭，但算法意外点燃的笑声仍在聊天框里飘荡；", en: "The original bot may be locked, yet its accidental laughter still drifts across chats;" },
+        { s: 159.15, d: 4.25, zh: "奶蛙从不是什么伟大作品——它只是我们在严肃世界里留出的一口喘息。", en: "Naiwa was never a grand masterpiece — just the pocket of nonsense we saved to breathe." },
+      ];
+
+      const mount = document.getElementById("caps-mount");
+      const tl = gsap.timeline({ paused: true });
+
+      lines.forEach((item, idx) => {
+        const clip = document.createElement("div");
+        clip.id = "cap-clip-" + idx;
+        clip.className = "clip";
+        clip.setAttribute("data-start", String(item.s));
+        clip.setAttribute("data-duration", String(item.d));
+        clip.setAttribute("data-layout-allow-caption-zone", "");
+
+        const wrap = document.createElement("div");
+        wrap.className = "cap-wrap";
+
+        const exitEl = document.createElement("div");
+        exitEl.id = "cap-out-" + idx;
+        exitEl.className = "cap-anim";
+
+        const enterEl = document.createElement("div");
+        enterEl.id = "cap-in-" + idx;
+        enterEl.className = "cap-anim";
+
+        const zh = document.createElement("div");
+        zh.className = "cap-zh";
+        zh.textContent = item.zh;
+
+        const en = document.createElement("div");
+        en.className = "cap-en";
+        en.textContent = item.en;
+
+        enterEl.appendChild(zh);
+        enterEl.appendChild(en);
+        exitEl.appendChild(enterEl);
+        wrap.appendChild(exitEl);
+        clip.appendChild(wrap);
+        mount.appendChild(clip);
+
+        tl.fromTo(
+          "#" + enterEl.id,
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+          item.s
+        );
+        tl.fromTo(
+          "#" + exitEl.id,
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(4px)", duration: 0.2, ease: "power2.in" },
+          Math.max(item.s + 0.3, item.s + item.d - 0.22)
+        );
+      });
+
+      window.__timelines["overlay-captions"] = tl;
+    })();
+  </script>
+</template>

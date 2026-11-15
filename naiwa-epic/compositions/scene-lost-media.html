@@ -1,0 +1,332 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .deep-navy {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 54% at 50% 44%, rgba(56, 70, 115, 0.26) 0%, rgba(16, 20, 36, 0.92) 60%, #05070e 100%);
+    }
+    .beat-pane {
+      position: absolute;
+      inset: 140px 88px 212px 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .beat-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    /* Anonymous Detective Badge */
+    .anon-badge {
+      padding: 26px 32px;
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      background: rgba(11, 13, 22, 0.94);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .anon-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid #d5a965;
+      background: #0b0c12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .det-meta { font-family: "EB Garamond", serif; font-size: 16px; letter-spacing: 0.2em; color: rgba(243, 186, 100, 0.9); }
+    .det-name { font-size: 36px; font-weight: 700; color: #f4efe6; margin-top: 2px; }
+    .det-desc { font-size: 24px; color: rgba(244, 239, 230, 0.78); margin-top: 4px; }
+
+    /* Beat S08 (0 - 8.5s) */
+    .s08-left { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+    .case-banner {
+      padding: 28px 34px;
+      border-left: 4px solid #ff5f46;
+      background: rgba(255, 95, 70, 0.08);
+      font-size: 32px;
+      color: #f4efe6;
+      line-height: 1.45;
+    }
+    .think-panel {
+      width: 440px;
+      height: 460px;
+      border: 1px solid rgba(213, 169, 101, 0.4);
+      background: rgba(10, 12, 20, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+    .think-box { width: 260px; height: 260px; overflow: hidden; }
+    .think-img { height: 260px; width: auto; display: block; }
+
+    /* Beat S09 (8.5 - 17.0s): Real Evidence Frames */
+    .s09-pane { opacity: 0; }
+    .screens-trio {
+      display: flex;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+    .ev-phone {
+      width: 242px;
+      height: 520px;
+      border: 2px solid rgba(243, 186, 100, 0.65);
+      border-radius: 14px;
+      padding: 6px;
+      background: #0b0d14;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .ev-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .s09-right { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+    .hot-comment {
+      padding: 22px 28px;
+      border: 1px solid #ffd38c;
+      background: rgba(243, 186, 100, 0.12);
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffd996;
+      line-height: 1.4;
+    }
+
+    /* Beat S10 (17.0 - 23.5s): Fear Mother */
+    .s10-pane { opacity: 0; }
+    .fear-frame {
+      width: 820px;
+      height: 500px;
+      border: 2px solid rgba(213, 169, 101, 0.55);
+      padding: 10px;
+      background: #090a10;
+      flex-shrink: 0;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
+    }
+    .fear-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .poem-col { flex: 1; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .poem-card {
+      width: 100%;
+      padding: 30px 34px;
+      border-left: 4px solid #ffd38c;
+      background: rgba(11, 13, 21, 0.94);
+      font-size: 38px;
+      font-weight: 700;
+      color: #f4efe6;
+      line-height: 1.5;
+    }
+    .fist-box {
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      border-radius: 12px;
+    }
+    .fist-img { height: 220px; width: auto; display: block; }
+
+    /* Beat S11 (23.5 - 30.0s): Locking Bot & Find Mother */
+    .s11-pane { opacity: 0; flex-direction: column; justify-content: center; gap: 28px; }
+    .s11-top { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .notice-box {
+      width: 100%;
+      padding: 26px 36px;
+      border: 1px solid rgba(255, 105, 80, 0.55);
+      background: rgba(20, 12, 16, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .sora-small {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid #d5a965;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sora-small img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+
+  <div id="root" data-composition-id="scene-lost-media" data-width="1920" data-height="1080">
+    <div id="s0811-stage" class="stage-box">
+      <div class="deep-navy" data-layout-ignore data-layout-allow-overflow></div>
+
+      <!-- S08 (0 - 8.5s): Kanxiansui Investigation Opens -->
+      <div id="s08-exit" class="beat-pane">
+        <div class="s08-left">
+          <div class="anon-badge">
+            <div class="anon-ring">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="22" r="11" fill="#23283c" stroke="#d5a965" stroke-width="1.8" />
+                <path d="M12 56 C12 40 52 40 52 56" fill="#23283c" stroke="#d5a965" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div>
+              <div class="det-meta">FORENSIC PART I · 2026.07.30 · BV1er3x68EZT (59.4万播)</div>
+              <div class="det-name">看仙碎 · 八分半深度考据</div>
+              <div class="det-desc">排查全网传闻与二创时间线 · 失传媒体正式立案</div>
+            </div>
+          </div>
+
+          <div class="case-banner">
+            档案状态：<span style="color:#ff846e;font-weight:700;">SOURCE UNVERIFIED（源头缺失）</span><br />
+            “表情包在全网疯传两年，最初出处却一度查无此蛙。”
+          </div>
+        </div>
+
+        <div class="think-panel">
+          <div class="think-box">
+            <img id="sp-think" class="think-img" src="assets/sprites/sprite-pixel-think.png" alt="Thinking Naiwa" data-layout-ignore data-layout-allow-overflow />
+          </div>
+          <div style="font-size:26px;color:#ffd996;font-weight:700;">挠头推理中 (`s051`)</div>
+        </div>
+      </div>
+
+      <!-- S09 (8.5 - 17.0s): Evidence Locked zNCvQDKfXy -->
+      <div id="s09-exit" class="beat-pane">
+        <div id="s09-enter" class="beat-inner s09-pane">
+          <div class="screens-trio">
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_xingye_id.png" alt="ID zNCvQDKfXy" /></div>
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_xingye_chat.png" alt="Intro Prompt" /></div>
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_naishu_pool.png" alt="48w Starlight" /></div>
+          </div>
+
+          <div class="s09-right">
+            <div class="anon-badge">
+              <div class="anon-ring">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="22" r="11" fill="#23283c" stroke="#ffd38c" stroke-width="1.8" />
+                  <path d="M12 56 C12 40 52 40 52 56" fill="#23283c" stroke="#ffd38c" stroke-width="1.8" />
+                </svg>
+              </div>
+              <div>
+                <div class="det-meta">CASE SOLVED · 2026.08.08 · BV1ndMk65EwM (141.5万播)</div>
+                <div class="det-name">優纱yusa × 看仙碎 锁定原档</div>
+                <div class="det-desc">星野 `ID: zNCvQDKfXy` · 创建 `2024-10-02 23:23`</div>
+              </div>
+            </div>
+
+            <div class="hot-comment">
+              B站 7,468 赞高赞热评：<br />
+              “没想到世界上第一只奶蛙居然在星野！”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S10 (17.0 - 23.5s): Fear Mother Reveal -->
+      <div id="s10-exit" class="beat-pane">
+        <div id="s10-enter" class="beat-inner s10-pane">
+          <div class="fear-frame">
+            <img src="assets/images/meme-fear-mother.jpg" alt="Do Even You Fear Me Mother" />
+          </div>
+
+          <div class="poem-col">
+            <div class="poem-card">
+              <div style="font-family:'EB Garamond',serif;font-size:17px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:8px;">COMMUNITY LORE · BV1mMgL6EEPK (3,950 LIKES)</div>
+              “母惧兄厌，父恨人嫌。<br />非龙不蛙，何为真我？”
+            </div>
+            <div class="fist-box">
+              <img id="sp-fist" class="fist-img" src="assets/sprites/sprite-fist.png" alt="Clenched Fist" data-layout-ignore data-layout-allow-overflow />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S11 (23.5 - 30.0s): Privacy & Find Mother -->
+      <div id="s11-enter" class="beat-pane s11-pane">
+        <div class="s11-top">
+          <div class="anon-badge">
+            <div class="anon-ring">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="22" r="11" fill="#23283c" stroke="#d5a965" stroke-width="1.8" />
+                <path d="M12 56 C12 40 52 40 52 56" fill="#23283c" stroke="#d5a965" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div>
+              <div class="det-meta">UP · 2026.08.20 · BV1T18c64EKd</div>
+              <div class="det-name">梗的知识：《奶蛙之母》</div>
+              <div class="det-desc">全网发起“寻找奶蛙之母”接力</div>
+            </div>
+          </div>
+
+          <div class="anon-badge">
+            <div class="anon-ring">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="22" r="11" fill="#23283c" stroke="#ffd38c" stroke-width="1.8" />
+                <path d="M12 56 C12 40 52 40 52 56" fill="#23283c" stroke="#ffd38c" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div>
+              <div class="det-meta">UP · 54万播 · BV1mMgL6EEPK</div>
+              <div class="det-name">妙木山牛蛙仙人：《奶蛙之父》</div>
+              <div class="det-desc">“梗是一个群人玩的，官司是一个人背的”</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="sora-small"><img src="assets/images/gangshou-avatar.png" alt="Creator" /></div>
+          <div style="flex:1;">
+            <div style="font-size:28px;font-weight:700;color:#ff8f7a;">看仙碎置顶档案公告</div>
+            <div style="font-size:25px;color:rgba(244,239,230,0.88);margin-top:4px;">原智能体已转为私密/无法搜索分享，原作者低调退居幕后。</div>
+          </div>
+          <div style="font-size:32px;font-weight:700;color:#ffd996;">“寻找奶蛙之母！”</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // S08 (0 - 8.5s)
+        tl.fromTo(".s08-left .anon-badge", { y: 12, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.3);
+        tl.fromTo(".case-banner", { y: 14, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 3.3);
+        tl.fromTo("#sp-think", { x: 0 }, { x: -1300, duration: 1.0, ease: "steps(5)", repeat: 7 }, 0.2);
+        tl.fromTo("#s08-exit", { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.45, ease: "power2.in" }, 8.1);
+
+        // S09 (8.5 - 17.0s)
+        tl.fromTo("#s09-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.5);
+        tl.fromTo(".ev-phone", { y: 18, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.65, stagger: 1.6, ease: "power2.out" }, 8.7);
+        tl.fromTo(".hot-comment", { y: 14, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 13.6);
+        tl.set("#s09-exit", { opacity: 0 }, 16.95);
+
+        // S10 (17.0 - 23.5s)
+        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 17.0);
+        tl.fromTo("#sp-fist", { x: 0 }, { x: -2420, duration: 1.2, ease: "steps(11)", repeat: 4 }, 17.1);
+        tl.set("#s10-exit", { opacity: 0 }, 23.45);
+
+        // S11 (23.5 - 30.0s)
+        tl.fromTo("#s11-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 23.5);
+
+        window.__timelines["scene-lost-media"] = tl;
+      })();
+    </script>
+  </div>
+</template>

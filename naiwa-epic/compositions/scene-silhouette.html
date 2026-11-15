@@ -1,0 +1,153 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .twilight-sky {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 58% at 50% 62%, rgba(243, 186, 100, 0.24) 0%, rgba(92, 46, 26, 0.16) 44%, rgba(5, 7, 14, 0.96) 78%),
+        linear-gradient(to bottom, #05070e 0%, #101322 65%, #06070d 100%);
+    }
+    .ridge-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 1920px;
+      height: 360px;
+    }
+    .creator-dock {
+      position: absolute;
+      left: 112px;
+      top: 195px;
+      padding: 26px 34px;
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      background: rgba(10, 12, 20, 0.88);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .ring-outer {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2.5px solid #d5a965;
+      padding: 4px;
+      background: #0b0c12;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(243, 186, 100, 0.32);
+    }
+    .ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .ring-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .creator-eyebrow {
+      font-family: "EB Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: rgba(243, 186, 100, 0.88);
+    }
+    .creator-name {
+      font-size: 40px;
+      font-weight: 700;
+      color: #f4efe6;
+      margin-top: 4px;
+    }
+    .creator-sub {
+      font-size: 23px;
+      color: rgba(244, 239, 230, 0.78);
+      margin-top: 6px;
+    }
+    .publish-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 18px;
+      border: 1px solid #ffd38c;
+      background: rgba(243, 186, 100, 0.16);
+      color: #ffd996;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .hero-silhouette {
+      position: absolute;
+      right: 260px;
+      bottom: 205px;
+      height: 490px;
+      width: auto;
+      filter: drop-shadow(0 0 42px rgba(243, 186, 100, 0.45)) drop-shadow(0 28px 54px rgba(0, 0, 0, 0.92));
+    }
+    .shy-sprite-box {
+      position: absolute;
+      left: 140px;
+      bottom: 230px;
+      width: 190px;
+      height: 190px;
+      overflow: hidden;
+    }
+    .shy-sprite-img {
+      height: 190px;
+      width: auto;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-silhouette" data-width="1920" data-height="1080">
+    <div id="s03-stage" class="stage-box">
+      <div class="twilight-sky" data-layout-ignore data-layout-allow-overflow></div>
+
+      <svg class="ridge-svg" viewBox="0 0 1920 360" preserveAspectRatio="none" data-layout-ignore data-layout-allow-overflow>
+        <path d="M0 360 L0 210 Q380 120 760 195 T1460 155 T1920 205 L1920 360 Z" fill="#070910" />
+        <path d="M0 360 L0 255 Q460 205 960 245 T1920 235 L1920 360 Z" fill="#05070e" />
+      </svg>
+
+      <div id="creator-card" class="creator-dock">
+        <div class="ring-outer">
+          <div class="ring-inner">
+            <img src="assets/images/gangshou-avatar.png" alt="Gangshou Avatar" />
+          </div>
+        </div>
+        <div>
+          <div class="creator-eyebrow">XINGYE ORIGIN AUTHOR · UNWITTING CREATOR</div>
+          <div class="creator-name">纲手【百豪】</div>
+          <div class="creator-sub">星野头像：春日野穹 · 初始粉丝 72 人</div>
+          <div id="pub-pill" class="publish-btn">[ 点下公开智能体 ]</div>
+        </div>
+      </div>
+
+      <img id="hero-sil" class="hero-silhouette" src="assets/images/naiwa-front.png" alt="Naiwa Twilight" />
+
+      <div id="shy-box" class="shy-sprite-box" data-layout-ignore>
+        <img id="shy-strip" class="shy-sprite-img" src="assets/sprites/sprite-shy.png" alt="Shy Naiwa" data-layout-ignore data-layout-allow-overflow />
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#creator-card", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.75, ease: "power3.out" }, 0.15);
+        tl.fromTo("#pub-pill", { scale: 0.92, opacity: 0.6 }, { scale: 1.04, opacity: 1, duration: 0.45, ease: "power2.out" }, 1.2);
+        tl.fromTo("#hero-sil", { opacity: 0, y: 28, filter: "brightness(0.18) contrast(1.4)" }, { opacity: 1, y: 0, filter: "brightness(1) contrast(1)", duration: 2.2, ease: "power2.out" }, 1.5);
+        tl.fromTo("#shy-box", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 4.6);
+        tl.fromTo("#shy-strip", { x: 0 }, { x: -190, duration: 0.55, ease: "steps(1)", repeat: 5 }, 4.8);
+        window.__timelines["scene-silhouette"] = tl;
+      })();
+    </script>
+  </div>
+</template>
