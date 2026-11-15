@@ -26,20 +26,20 @@
       background: radial-gradient(circle 820px at 50% 46%, rgba(255, 214, 134, 0.3) 0%, rgba(164, 108, 36, 0.16) 48%, #05070e 88%);
     }
 
-    /* S12 (0 - 7.2s -> 83.0 - 90.2s): Poetic Rainy Window + Memory Plate Mosaic */
+    /* S12 (0 - 7.2s -> 83.0 - 90.2s): Rainy Window + Crisp Cropped Horizontal Clue Cards */
     .rain-plate {
       position: absolute;
-      inset: 140px 104px 212px 104px;
+      inset: 140px 92px 210px 92px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 48px;
+      gap: 46px;
     }
     .rain-frame {
       position: relative;
-      width: 680px;
+      width: 650px;
       height: 590px;
-      border: 1.5px solid rgba(213, 169, 101, 0.56);
+      border: 2px solid rgba(213, 169, 101, 0.65);
       padding: 12px;
       background: #090a10;
       box-shadow: 0 34px 90px rgba(0, 0, 0, 0.88);
@@ -71,17 +71,29 @@
       );
       opacity: 0.55;
     }
+    .rain-badge {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 12px 18px;
+      background: rgba(6, 8, 15, 0.86);
+      border-left: 3px solid #ffd996;
+      font-size: 22px;
+      color: #f4efe6;
+      z-index: 2;
+    }
     .rain-copy {
       flex: 1;
       height: 590px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 18px;
       min-width: 0;
     }
     .rain-title {
-      font-size: 54px;
+      font-size: 46px;
       font-weight: 700;
       color: #f4efe6;
       line-height: 1.24;
@@ -92,34 +104,50 @@
       font-style: normal;
       color: #ffd996;
     }
-    .memory-quad {
+    .clue-rows {
       flex: 1;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
       min-height: 0;
     }
-    .mem-card {
-      position: relative;
-      border-radius: 10px;
-      border: 1.5px solid rgba(213, 169, 101, 0.45);
-      background: rgba(11, 14, 24, 0.94);
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+    .clue-row {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 12px 20px;
+      border: 1.5px solid rgba(213, 169, 101, 0.5);
+      border-radius: 12px;
+      background: rgba(12, 16, 28, 0.94);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
       opacity: 0;
     }
-    .mem-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .clue-crop {
+      width: 310px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 211, 140, 0.38);
+      background: #14120c;
     }
-    .mem-card.is-contain img {
-      object-fit: contain;
-      padding: 6px;
-      background: #0a0d16;
+    .clue-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clue-ava {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #ffd38c;
+      margin: 0 99px;
     }
+    .clue-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clue-info { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .clue-step { font-size: 16px; letter-spacing: 0.16em; color: #ffd38c; font-family: "EB Garamond", serif; }
+    .clue-title { font-size: 27px; font-weight: 700; color: #fff8eb; }
+    .clue-sub { font-size: 19px; color: rgba(244, 239, 230, 0.78); line-height: 1.36; }
 
     /* S13A (7.2 - 9.30s -> 90.2 - 92.30s): Build-up Beats 2024.10.02 */
     .monument-wrap {
@@ -202,28 +230,41 @@
       <div class="bridge-bg" data-layout-ignore data-layout-allow-overflow></div>
       <div id="aurora-glow" class="aurora-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S12 (0 - 7.2s): Cinematic Rainy Window + Archival Memory Quad -->
+      <!-- S12 (0 - 7.2s): Cinematic Rainy Window + Crisp Cropped Clue Cards -->
       <div id="s12-exit" class="rain-plate">
         <div class="rain-frame">
           <div class="rain-stage" data-layout-ignore>
             <img id="rain-img" src="assets/images/meme-rain-window.jpg" alt="Rainy Window Reunion" data-layout-ignore data-layout-allow-overflow />
             <div id="rain-sheen" class="rain-sheen" data-layout-ignore data-layout-allow-overflow></div>
+            <div class="rain-badge" data-layout-ignore>窗内正版被温柔捧在手心 · 窗外畸变孤影淋雨凝望</div>
           </div>
         </div>
         <div class="rain-copy">
-          <div class="rain-title">窗内是被怀抱的正版<br />窗外是<em>寻找归处</em>的孤影</div>
-          <div class="memory-quad">
-            <div id="mem-1" class="mem-card is-contain">
-              <img src="assets/images/keyframes/kf_xingye_id.png" alt="Xingye Origin ID" />
+          <div class="rain-title">顺着三块残片接力拼图<br />一路追寻<em>创造它的“母亲”</em></div>
+          <div class="clue-rows">
+            <div id="mem-1" class="clue-row">
+              <div class="clue-crop"><img src="assets/images/keyframes/xingye_top_id.png" alt="Xingye Top ID" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 01 · XINGYE ARCHIVE</div>
+                <div class="clue-title">锁定原始智能体 ID: zNCvQDKfXy</div>
+                <div class="clue-sub">星野主页清晰记录初代画稿与作者署名</div>
+              </div>
             </div>
-            <div id="mem-2" class="mem-card is-contain">
-              <img src="assets/images/keyframes/kf_xingye_chat.png" alt="Xingye Origin Chat" />
+            <div id="mem-2" class="clue-row">
+              <div class="clue-crop"><img src="assets/images/keyframes/xingye_time_strip.png" alt="Origin Timestamp" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 02 · ORIGIN TIMESTAMP</div>
+                <div class="clue-title">诞生实锤：2024-10-02 23:23</div>
+                <div class="clue-sub">48.4 万星光值的冷门对话保留了最初火种</div>
+              </div>
             </div>
-            <div id="mem-3" class="mem-card is-contain">
-              <img src="assets/images/keyframes/kf_naishu_pool.png" alt="480k Starlight Archive" />
-            </div>
-            <div id="mem-4" class="mem-card">
-              <img src="assets/images/gangshou-avatar.png" alt="Creator Mother" />
+            <div id="mem-3" class="clue-row">
+              <div class="clue-ava"><img src="assets/images/gangshou-avatar.png" alt="Creator Mother" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 03 · THE CREATOR</div>
+                <div class="clue-title">认出创立者“纲手[百豪]”</div>
+                <div class="clue-sub">她的春日野穹头像，就此成为二创宇宙里的“母亲”</div>
+              </div>
             </div>
           </div>
         </div>
@@ -263,8 +304,8 @@
         // S12 (0 - 7.2s): Continuous rainy-window push-in + drifting rain + 4 archival plates emerging cleanly
         tl.fromTo("#rain-img", { scale: 1.09, x: -12 }, { scale: 1.0, x: 0, duration: 6.8, ease: "none" }, 0);
         tl.fromTo("#rain-sheen", { y: -24, x: 10 }, { y: 24, x: -10, duration: 6.8, ease: "none" }, 0);
-        ["#mem-1", "#mem-2", "#mem-3", "#mem-4"].forEach((sel, idx) => {
-          tl.fromTo(sel, { opacity: 0, scale: 0.92, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.35 + idx * 1.45);
+        ["#mem-1", "#mem-2", "#mem-3"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, x: 24, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.35 + idx * 1.75);
         });
         tl.fromTo("#s12-exit", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.8);
 

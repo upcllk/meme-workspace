@@ -1,11 +1,14 @@
-# 奶蛙纪录片史诗工程规格书 v7（`naiwa-epic` · 导演剪辑版）
+# 奶蛙纪录片史诗工程规格书 v8（`naiwa-epic` · 导演剪辑版）
 
-- **工程目标**：严格复刻暗夜暮光电影质感与完整 `bgm-full.m4a`（`166.85s`，`~115.4 BPM`）配乐节拍，构建 12 个独立 HTML 子场景、18 幕踩点鼓点分镜与动态演进的左上角 HUD 主标题，融合星野/B站考据关键帧、专精系列 UP 真实头像与高密度多轮代表作封面、纯正奶蛙梗图库（`naiwa.meme` / `naiwahub.com`，全量 `object-fit: contain` 零裁切呈现）、《奶蛙学》实体封面、清晰高校“流动奶蛙”立牌及加大音量且不切碎的 `Naiwa.mp4` 狂笑原声。
+- **工程目标**：严格复刻暗夜暮光电影质感与完整 `bgm-full.m4a`（`166.85s`，`~115.4 BPM`）配乐节拍，构建 12 个独立 HTML 子场景、18 幕踩点鼓点分镜与动态演进的左上角 HUD 主标题，融合星野/B站考据关键帧、专精系列 UP 真实头像与多轮同步封面/标题/BV号/播放量、全片零重复的 223 张纯正奶蛙梗图（`S06` + `S07` + `S16B` + `S18A` 互不重合）、《奶蛙学》实体封面、清晰高校“流动奶蛙”立牌及完整 `Naiwa.mp4` 狂笑原声。
 - **画幅与音轨**：`1920x1080` · `30fps` · `166.85s`（配乐 `assets/audio/bgm-full.m4a` `data-volume="0.68"` + Track 5 完整分段 `assets/audio/v3/laugh-*.m4a` `data-volume="0.46–0.90"`）。
-- **核心信源与视觉核正**：
-  - 个人诞生与重逢时间线：普通个人玩家 `纲手[百豪]` 于星野 App（`ID: zNCvQDKfXy` · `2024-10-02 23:23`）随手生成初代原图；经历群聊潜伏与鬼畜爆火后，于两年后的 **`2026.08`** 全网寻根重逢（清晰区分 `2024` 初创与 `2026` 重逢节点），严格区分于《第七印象》商业 IP 《奶龙》。
-  - 真实 UP 主与高校实拍：全部考据/二创卡片均配置真实 B 站头像（`assets/images/avatars/`）与封面（`assets/images/covers/`），为 `S14B` 6 位专精系列 UP（`奶史_`、`暖气杀手aaaa`、`铃溪AIGC`、`格里奶斯`、`泽央zeyang`、`肥鸡煲`）各自核验并配齐 **6 张独立真作品封面（全幕共 36 张）**；《奶蛙学》教材实拍封面（`assets/images/naiwa_textbook_cover.png`）；高校 `S16A` 保持三张清晰“流动奶蛙”校园实拍。
-  - 纯正表情包与镜头级排版：`S06`（`41.5–48.0s`）与 `S07`（`48.0–53.0s`）统一为 **`6×4 = 24` 格**风格协调的密排无裁切纯正奶蛙表情包矩阵；`S10` 优化为 **`5×2 = 10` 格近正方形卡片**；`S12` 重构为雨夜持续推镜（`.rain-frame` + 流动斜光 `.rain-sheen`）与右翼 `2×2` 记忆残片拼图（`.memory-quad`，彻底去除生硬条目列表与提纲文案）；`S16B` 实现加速渐缩扩张至 `10×10 = 100` 格密密麻麻纯正奶蛙图阵。
+- **核心信源与 v8 视觉升级**：
+  - **全片表情包去重池**：`S06`（24 张）、`S07`（24 张）、`S16B`（169 张）与 `S18A`（6 张）全量去重，共 223 张引用零跨幕重复。
+  - **`S10` 弃子文学特辑**（`compositions/scene-lost-media.html`）：左侧保留“连你也对我感到畏惧吗，母亲？”名台词原画，右侧重构为弃子文学经典引文 + 3 张 B 站二创代表画面（`assets/images/fanart/BV1boaW6PEko.jpg`、`BV14jnb62EMn.jpg`、`BV1N9YA6zEvw.jpg`）+ 3 条 B 站高赞实名热评摘要（`@桃饱想会员`、`@地下海的Zombies`、`@七月的一只三花猫`）。
+  - **`S12` 清晰横向寻母残片**（`compositions/scene-root-reunion.html`）：用清晰高辨识度横向局部截取（`assets/images/keyframes/xingye_top_id.png`、`xingye_time_strip.png`）与创始人圆形头像（`assets/images/avatars/gangshou-avatar.png`）构建 `CLUE 01–03` 寻母线索卡，保留左翼暴雨夜推镜画框与斜向雨雾光泽。
+  - **`S14B` 10 轮多要素同步极速连弹**（`compositions/scene-nai-family.html`）：`6` 位专精 UP（`奶史_`、`暖气杀手aaaa`、`铃溪AIGC`、`格里奶斯`、`泽央zeyang`、`肥鸡煲`）压缩至 `0.12s` 错峰登场（`8.38–8.98s` 局部），每 **`0.85s`** 触发一轮封面翻换（共 **10 轮**，组内 `0.05s` 波浪错峰），**确定性 `autoAlpha` 同步更新每张卡片顶部的 `BV` 号及底部的《作品名》与播放量数据**（全程无回调函数，支持多进程随机 seek 帧抓取）。
+  - **`S16B` 再增三层 `13×13 = 169` 高密矩阵**（`compositions/scene-global-culture.html`）：`MILK FROG` 开源表情墙由 `10×10` 再扩 3 层至 **`13×13`（169 张独立梗图）**，并在 `5.72–11.02s` 局部内加速推满整框。
+  - **`S18A` 对称双层告别星座**（`compositions/scene-legacy-outro.html`）：保留金色舞动奶蛙舷窗与上排 6 元素，在两侧下方对称增设两枚宽幅记忆卡片（`assets/images/meme-creation-of-naiwa.jpg`、`campus_hnust_standee.png`）、两枚纯正像素动态精灵（`assets/sprites/sprite-shy.png`、`sprite-crawl.png`）及两枚未使用方形贴纸（`v5a_n011_dot-naiwa-0126.png`、`v5a_n045_dot-naiwa-0569.png`），底沿安全避让 `y>=740px` 字幕区。
 
 ## 动态 HUD 主标题章节总表
 
@@ -24,11 +27,11 @@
 2. `S02` (`4.8 – 10.5s`) `compositions/scene-formula.html`：`1.000` 商业 IP（第七印象）红线划除 → `0.0033` 个人玩家`纲手[百豪]`随手跑偏畸变。
 3. `S03` (`10.5 – 18.5s`) `compositions/scene-silhouette.html`：`纲手[百豪]`点击公开，山脊金光剪影首登 + `15.6s` 窃笑铺垫。
 4. `S04` (`18.5 – 33.0s`) `compositions/scene-drifting.html`：`恐龙世`（2024.12 截屏停更断点）、144P 群聊漂流、`2025-01-25 龙蛙/奶蛙` 命名点。
-5. `S05–S06` (`33.0 – 48.0s`) `compositions/scene-belly-laugh.html`：全片唯一放大版高清捧腹大笑 `sprite-laugh-belly-hd.png` 配 `33.5s` 起完整 `12.55s` 原声笑段 → `41.5s` 起 `6×4` 共 `24` 格无文字、零裁切正统奶蛙表情包矩阵（与 `S07` 保持一致视觉节律）。
-6. `S07` (`48.0 – 53.0s`) `compositions/scene-decompression.html`：#考公考研破防专用 `6×4` 共 24 格风格统一的纯正奶蛙生活减压梗图（无裁切、零底层描述标签）。
-7. `S08–S11` (`53.0 – 83.0s`) `compositions/scene-lost-media.html`：`看仙碎`真实头像与封面立案（`BV1er3x68EZT`） → `看仙碎 × 溯源网友` `2026.08.05`（`BV1ndMk65EwM`）三屏锁定 `zNCvQDKfXy` → 《连你也对我感到畏惧吗，母亲？》配 `5×2` 共 `10` 格近正方形弃子文学纯正奶蛙反应阵 → `乌一666` × `看仙碎` 溯源双卡 + `纲手[百豪]`私密避险公告。
-8. `S12–S13` (`83.0 – 98.53s`) `compositions/scene-root-reunion.html`：雨夜画框缓推 + 光影流动（`scale 1.09→1.0` + `.rain-sheen`）配诗意主标题“窗内是被怀抱的正版 / 窗外是寻找归处的孤影”及 `2×2` 原档拼图依次点亮 → `90.2–92.30s` 以 `2024 → 2026` 点明两年跨度（HUD 同步标注 `2026.08`） → **`92.30s` 主高潮爆点**精准全屏点亮《创造奶蛙》。
-9. `S14` (`98.53 – 117.50s`) `compositions/scene-nai-family.html`：六大“奶家人”立绘 1 拍一弹 + 许愿池归档 → **`106.91s`（局部 `8.38s`）副歌鼓点爆发**：6 位 B 站专精系列 UP 主（`奶史_`、`暖气杀手aaaa`、`铃溪AIGC`、`格里奶斯`、`泽央zeyang`、`肥鸡煲`）压缩至 **`0.13s` 极速步长**（`8.38s` 至 `9.03s`，`0.24s` 弹入）连袂登场，随即以压缩后的 **`1.70s` 轮播周期**（`[9.40, 11.10, 12.80, 14.50, 16.20]`，组内 `0.08s` 波浪错峰 / `0.20s` 翻页）连续闪回 **5 轮翻换（共 6 轮 / 36 张）**各自核验通过的真实代表作封面。
-10. `S15` (`117.50 – 131.60s`) `compositions/scene-paintings-study.html`：7 幅世界名画重绘踩点轮展（致敬 `泽央zeyang`） → `125.41s` 展示《奶蛙学》132 页真实实体黄色教材封面（`assets/images/naiwa_textbook_cover.png`）。
-11. `S16` (`131.60 – 144.45s`) `compositions/scene-global-culture.html`：`100+` 高校立牌与三张清晰“流动奶蛙”校园实拍（宿舍阳台保安、湖南科技大学迎新立牌、新生军训立牌） → `137.30s` 起 `MILK FROG`（`naiwa.meme` / `naiwahub.com`）100 张纯正奶蛙加速渐缩扩张图阵（隐藏分格数字标签，高密度铺满整屏）。
-12. `S17–S18` (`144.45 – 166.85s`) `compositions/scene-legacy-outro.html`：无主之梗双层契约 → `153.50s` 动态黄金舷窗告别（中心 12 帧敬礼热舞奶蛙动画 `sprite-dance.png` + 流动云光与环绕星群贴纸记忆） → `159.05s` 终幕题词淡出黑幕。
+5. `S05–S06` (`33.0 – 48.0s`) `compositions/scene-belly-laugh.html`：高清捧腹大笑 `sprite-laugh-belly-hd.png` 配 `33.5s` 起完整原声笑段 → `41.5s` 起 `6×4` 共 24 格独立表情包矩阵（与 `S07`/`S16B`/`S18A` 零重复）。
+6. `S07` (`48.0 – 53.0s`) `compositions/scene-decompression.html`：`6×4` 共 24 格独立奶蛙减压梗图（无裁切、与其余场景零重复）。
+7. `S08–S11` (`53.0 – 83.0s`) `compositions/scene-lost-media.html`：`看仙碎`立案 → `2026.08.05` 锁定 `zNCvQDKfXy` → `S10` 弃子文学二创画幅与 3 条 B 站热评 → `乌一666` × `看仙碎` 溯源双卡 + `纲手[百豪]`公告。
+8. `S12–S13` (`83.0 – 98.53s`) `compositions/scene-root-reunion.html`：雨夜画框 + `CLUE 01–03` 清晰横向证据条（`2024-10-02 23:23` 诞生时间戳与头像） → `2024 → 2026` 两年重逢节点 → **`92.30s` 主高潮爆点**全屏点亮《创造奶蛙》。
+9. `S14` (`98.53 – 117.50s`) `compositions/scene-nai-family.html`：六大“奶家人”立绘 1 拍一弹 + 许愿池归档 → `106.91s` 起 6 位专精 UP **10 轮极速同步连弹**（封面 / BV / 《标题》 / 播放量四同步，`0.85s` 间隔）。
+10. `S15` (`117.50 – 131.60s`) `compositions/scene-paintings-study.html`：7 幅世界名画重绘踩点轮展（致敬 `泽央zeyang`） → `125.41s` 展示《奶蛙学》132 页实体黄色教材封面。
+11. `S16` (`131.60 – 144.45s`) `compositions/scene-global-culture.html`：`100+` 高校立牌与三张“流动奶蛙”校园实拍 → `137.30s` 起 `MILK FROG`（`naiwa.meme` / `naiwahub.com`） **`13×13` 共 169 张**全独立纯正奶蛙梗图加速扩张至满框。
+12. `S17–S18` (`144.45 – 166.85s`) `compositions/scene-legacy-outro.html`：无主之梗双层契约 → `153.50s` 金色舷窗敬礼热舞奶蛙与上下两排对称 12 元素记忆星座告别 → `159.05s` 终幕题词淡出黑幕。

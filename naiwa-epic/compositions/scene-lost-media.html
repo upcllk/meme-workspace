@@ -125,64 +125,103 @@
       line-height: 1.4;
     }
 
-    /* Beat S10 (17.0 - 23.5s): Fear Mother + Hamlet Reaction Grid */
-    .s10-pane { opacity: 0; }
+    /* Beat S10 (17.0 - 23.5s): Fear Mother + Abandoned-Child Lore Fanart & Real Hot Comments */
+    .s10-pane { opacity: 0; align-items: stretch; }
     .fear-frame {
-      width: 680px;
-      height: 530px;
-      border: 2px solid rgba(213, 169, 101, 0.55);
-      padding: 10px;
-      background: #090a10;
+      width: 670px;
+      height: 100%;
+      border: 2px solid rgba(213, 169, 101, 0.7);
+      padding: 12px;
+      background: #0a0c14;
       flex-shrink: 0;
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
-    }
-    .fear-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .poem-col {
-      flex: 1;
-      height: 530px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
+    }
+    .fear-img-box { flex: 1; min-height: 0; overflow: hidden; border: 1px solid rgba(255, 211, 140, 0.28); }
+    .fear-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fear-cap {
+      padding: 12px 16px;
+      background: rgba(18, 22, 34, 0.95);
+      border-left: 3px solid #f5b961;
+      font-size: 24px;
+      color: #f4efe6;
+      line-height: 1.42;
+      flex-shrink: 0;
+    }
+    .poem-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
       gap: 14px;
       min-width: 0;
     }
     .poem-card {
       width: 100%;
-      padding: 18px 26px;
-      border-left: 4px solid #ffd38c;
-      background: rgba(11, 13, 21, 0.94);
+      padding: 15px 22px;
+      border-left: 4px solid #f5b961;
+      background: linear-gradient(90deg, rgba(243, 186, 100, 0.14), rgba(14, 17, 28, 0.94));
       font-size: 32px;
       font-weight: 700;
-      color: #f4efe6;
-      line-height: 1.4;
+      color: #fff8eb;
+      line-height: 1.38;
       flex-shrink: 0;
     }
-    .hamlet-grid {
-      flex: 1;
+    .fanart-trio {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 10px;
-      min-height: 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      height: 214px;
+      flex-shrink: 0;
     }
-    .hamlet-card {
-      border: 1px solid rgba(213, 169, 101, 0.45);
+    .fan-card {
+      position: relative;
+      border: 1.5px solid rgba(213, 169, 101, 0.5);
       border-radius: 10px;
-      background: rgba(12, 15, 25, 0.96);
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
+      background: #0c0f19;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
     }
-    .hamlet-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block;
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fan-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 12px 8px 12px;
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 14, 0.94) 60%);
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffd996;
     }
+    .comments-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cmt-card {
+      padding: 11px 16px;
+      border: 1px solid rgba(213, 169, 101, 0.36);
+      border-left: 3px solid rgba(255, 198, 110, 0.85);
+      border-radius: 8px;
+      background: rgba(13, 17, 29, 0.93);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmt-meta {
+      font-size: 15px;
+      color: rgba(255, 211, 140, 0.88);
+      display: flex;
+      justify-content: space-between;
+      font-family: "EB Garamond", serif;
+    }
+    .cmt-txt { font-size: 22px; color: #f4efe6; line-height: 1.34; }
 
     /* Beat S11 (23.5 - 30.0s): Verified Trace Creators + Creator Notice */
     .s11-pane { opacity: 0; flex-direction: column; justify-content: center; gap: 26px; }
@@ -289,29 +328,53 @@
         </div>
       </div>
 
-      <!-- S10 (17.0 - 23.5s): Fear Mother Reveal + 6-Tile Hamlet Meme Grid -->
+      <!-- S10 (17.0 - 23.5s): Fear Mother + Abandoned-Child Lore Fanart & Real Hot Comments -->
       <div id="s10-exit" class="beat-pane">
         <div id="s10-enter" class="beat-inner s10-pane">
           <div class="fear-frame">
-            <img src="assets/images/meme-fear-mother.jpg" alt="Do Even You Fear Me Mother" />
+            <div class="fear-img-box">
+              <img src="assets/images/meme-fear-mother.jpg" alt="Do Even You Fear Me Mother" />
+            </div>
+            <div class="fear-cap">
+              <span style="color:#ffd996;font-weight:700;">经典名台词</span>：“连你也对我感到畏惧吗，母亲？”<br />
+              <span style="font-size:18px;color:rgba(244,239,230,0.74);">丑孩子立于雨雾与质疑之中，成了赛博世界的新晋哈姆雷特。</span>
+            </div>
           </div>
 
           <div class="poem-col">
             <div class="poem-card">
-              <div style="font-family:'EB Garamond',serif;font-size:17px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:6px;">COMMUNITY LORE · 失传档案名场面</div>
-              “母惧兄厌，父恨人嫌。<br />非龙不蛙，何为真我？”
+              <div style="font-family:'EB Garamond',serif;font-size:16px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:5px;" data-layout-ignore>ABANDONED CHILD LORE · 二创“弃子文学”代表作</div>
+              “生母惧我，长兄厌我；似龙非龙，似蛙非蛙空悲切！”
             </div>
-            <div class="hamlet-grid">
-              <div id="hm1" class="hamlet-card"><img src="assets/images/stickers/v5a_n006_dot-naiwa-0024.png" alt="Tearful Naiwa" /></div>
-              <div id="hm2" class="hamlet-card"><img src="assets/images/stickers/m44_sad.png" alt="Sad Kneeling" /></div>
-              <div id="hm3" class="hamlet-card"><img src="assets/images/stickers/v5b_b036_dot-naiwa-1089.png" alt="Praying Question" /></div>
-              <div id="hm4" class="hamlet-card"><img src="assets/images/stickers/v5b_b059_dot-naiwa-1231.png" alt="Lonely Naiwa" /></div>
-              <div id="hm5" class="hamlet-card"><img src="assets/images/stickers/m48_floor.png" alt="Floor Despair" /></div>
-              <div id="hm6" class="hamlet-card"><img src="assets/images/stickers/m51_pray.png" alt="Pleading Hands" /></div>
-              <div id="hm7" class="hamlet-card"><img src="assets/images/stickers/v5a_n026_dot-naiwa-0277.png" alt="Weary Eyes" /></div>
-              <div id="hm8" class="hamlet-card"><img src="assets/images/stickers/v5b_b039_dot-naiwa-1099.png" alt="Gazing Up" /></div>
-              <div id="hm9" class="hamlet-card"><img src="assets/images/stickers/v5b_b084_dot-naiwa-1728.png" alt="Shadow Plaza" /></div>
-              <div id="hm10" class="hamlet-card"><img src="assets/images/stickers/v5b_b085_dot-naiwa-1730.png" alt="Mirror Selves" /></div>
+
+            <div class="fanart-trio">
+              <div id="fan1" class="fan-card">
+                <img src="assets/images/fanart/BV1boaW6PEko.jpg" alt="Unable to Reunite with Mother" />
+                <div class="fan-label">《永世不能与生母相认吗》</div>
+              </div>
+              <div id="fan2" class="fan-card">
+                <img src="assets/images/fanart/BV14jnb62EMn.jpg" alt="Mother Returns" />
+                <div class="fan-label">《突然回来的妈妈》(512万播)</div>
+              </div>
+              <div id="fan3" class="fan-card">
+                <img src="assets/images/fanart/BV1N9YA6zEvw.jpg" alt="Leftover Bones for Self" />
+                <div class="fan-label">《儿食剩骨，正餐奉母！》</div>
+              </div>
+            </div>
+
+            <div class="comments-stack">
+              <div id="cmt1" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@桃饱想会员 · B站高赞热评</span><span>👍 2,120</span></div>
+                <div class="cmt-txt">“玩梗一起玩，被告一人抗”——母子相认的尽头，是又好笑又心酸的避险跑路。</div>
+              </div>
+              <div id="cmt2" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@地下海的Zombies · 评论区追认</span><span>👍 276</span></div>
+                <div class="cmt-txt">“糊涂啊，这些二创里的亲妈都是假的，你真正的亲妈是‘纲手[百豪]’。”</div>
+              </div>
+              <div id="cmt3" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@七月的一只三花猫 · 同人长评摘录</span><span>社区共鸣</span></div>
+                <div class="cmt-txt">“大家都觉得这个畸变体丑得荒诞好笑，可二创故事里的它，只是想找回造出自己的人。”</div>
+              </div>
             </div>
           </div>
         </div>
@@ -373,12 +436,18 @@
         tl.set("#s09-exit", { opacity: 0 }, 16.95);
 
         // S10 (17.0 - 23.5s)
-        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 17.0);
+        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 17.0);
         tl.fromTo(
-          ["#hm1", "#hm2", "#hm3", "#hm4", "#hm5", "#hm6", "#hm7", "#hm8", "#hm9", "#hm10"],
-          { y: 16, scale: 0.88, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.34, stagger: 0.24, ease: "back.out(1.4)" },
+          ["#fan1", "#fan2", "#fan3"],
+          { y: 18, scale: 0.9, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.36, stagger: 0.28, ease: "back.out(1.4)" },
           17.2
+        );
+        tl.fromTo(
+          ["#cmt1", "#cmt2", "#cmt3"],
+          { x: 24, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.42, stagger: 1.05, ease: "power3.out" },
+          18.15
         );
         tl.set("#s10-exit", { opacity: 0 }, 23.45);
 

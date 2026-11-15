@@ -164,10 +164,36 @@
       object-fit: cover;
       display: block;
     }
+    .up-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swap-box {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .swap-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .up-bv-box { height: 22px; }
+    .up-work-box { height: 28px; flex: 1; min-width: 0; }
+    .up-stat-box { height: 28px; width: 138px; flex-shrink: 0; }
+    .up-stat-box .swap-item { text-align: right; }
     .up-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-size: 20px;
       flex-shrink: 0;
     }
@@ -228,144 +254,207 @@
           <div class="relay-meta">DEDICATED NAI-VERSE CREATORS · CHORUS DROP</div>
         </div>
 
-        <div class="creator-grid-6">
-          <div id="up1" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV1t4uh6tENG_avatar.jpg" alt="奶史_" /></div>
-              <div>
-                <div class="up-name">奶史_</div>
-                <div class="up-bv">BV1gaao68EaU · 19部奶家族</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV1gaao68EaU_cover.jpg" alt="躲猫猫废弃医院" />
-              <img id="up1-b" src="assets/images/covers/BV1rQpg6oEPZ_cover.jpg" alt="深山城堡" style="opacity:0;" />
-              <img id="up1-c" src="assets/images/covers/BV1YPnb6REPn_cover.jpg" alt="南瓜庄园" style="opacity:0;" />
-              <img id="up1-d" src="assets/images/covers/BV1WXgV66EjY_cover.jpg" alt="选择奶鼠还是奶蛋" style="opacity:0;" />
-              <img id="up1-e" src="assets/images/covers/BV1De4q6ZE8y_cover.jpg" alt="老旧剧院" style="opacity:0;" />
-              <img id="up1-f" src="assets/images/covers/BV1t4uh6tENG_cover.jpg" alt="奶蛙还是豆奶" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《奶家人躲猫猫》</span>
-              <span class="up-stat">569万+ 播放</span>
-            </div>
-          </div>
-
-          <div id="up2" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV1GmYT6FEzd_avatar.jpg" alt="暖气杀手aaaa" /></div>
-              <div>
-                <div class="up-name">暖气杀手aaaa</div>
-                <div class="up-bv">BV11qJ96LEKx · 10部奶系</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV11qJ96LEKx_cover.jpg" alt="逃生者模式工厂" />
-              <img id="up2-b" src="assets/images/covers/BV15p8g6AEfp_cover.jpg" alt="选择奶蛙还是牛来" style="opacity:0;" />
-              <img id="up2-c" src="assets/images/covers/BV1Sda26AEkD_cover.jpg" alt="奶家杯艾伦格" style="opacity:0;" />
-              <img id="up2-d" src="assets/images/covers/BV1Kw4q6DEvC_cover.jpg" alt="海上游轮" style="opacity:0;" />
-              <img id="up2-e" src="assets/images/covers/BV1GmYT6FEzd_cover.jpg" alt="植物大战奶龙" style="opacity:0;" />
-              <img id="up2-f" src="assets/images/covers/BV1fyba6YE9r_cover.jpg" alt="魅奶菇还是咖奶蛋" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《奶家杯 / 植战》</span>
-              <span class="up-stat">173万+ 播放</span>
-            </div>
-          </div>
-
-          <div id="up3" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV1U7bN6TEMc_avatar.jpg" alt="铃溪AIGC" /></div>
-              <div>
-                <div class="up-name">铃溪AIGC</div>
-                <div class="up-bv">BV1RFYz6HELP · 系列连载</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV1RFYz6HELP_cover.jpg" alt="一百分的家2" />
-              <img id="up3-b" src="assets/images/covers/BV1iVnq6DEAo_cover.jpg" alt="一百分的家合集" style="opacity:0;" />
-              <img id="up3-c" src="assets/images/covers/BV1U7bN6TEMc_cover.jpg" alt="一百分的家1" style="opacity:0;" />
-              <img id="up3-d" src="assets/images/covers/BV15La864Euk_cover.jpg" alt="一百分的家3" style="opacity:0;" />
-              <img id="up3-e" src="assets/images/covers/BV1qxaS6nEea_cover.jpg" alt="一百分的家4" style="opacity:0;" />
-              <img id="up3-f" src="assets/images/covers/BV1LnnE6PE8e_cover.jpg" alt="一百分的家5" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《一百分的家》</span>
-              <span class="up-stat">261万+ 播放</span>
-            </div>
-          </div>
-
-          <div id="up4" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV1ev8z62EU4_avatar.jpg" alt="格里奶斯" /></div>
-              <div>
-                <div class="up-name">格里奶斯</div>
-                <div class="up-bv">BV1ev8z62EU4 · 7部衍生作</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV1ev8z62EU4_cover.jpg" alt="大战僵尸" />
-              <img id="up4-b" src="assets/images/covers/BV1PCXwBjEyf_cover.jpg" alt="奶之刻" style="opacity:0;" />
-              <img id="up4-c" src="assets/images/covers/BV1Cbo8BPEqa_cover.jpg" alt="宏观奶龙" style="opacity:0;" />
-              <img id="up4-d" src="assets/images/covers/BV1eAX2BHECc_cover.jpg" alt="奶龙大合体" style="opacity:0;" />
-              <img id="up4-e" src="assets/images/covers/BV1T67e6REMa_cover.jpg" alt="奶风传奇" style="opacity:0;" />
-              <img id="up4-f" src="assets/images/covers/BV1ZsRrBUEp3_cover.jpg" alt="情绪处理机制" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《僵尸 / 宏观奶》</span>
-              <span class="up-stat">194万+ 播放</span>
-            </div>
-          </div>
-
-          <div id="up5" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV13yJR68EXH_avatar.jpg" alt="泽央zeyang" /></div>
-              <div>
-                <div class="up-name">泽央zeyang</div>
-                <div class="up-bv">BV1a4nr6tEkT · 油画宇宙</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV1a4nr6tEkT_cover.jpg" alt="维特鲁威蛙" />
-              <img id="up5-b" src="assets/images/covers/BV1wm7a6GEFr_cover.jpg" alt="创造奶龙" style="opacity:0;" />
-              <img id="up5-c" src="assets/images/covers/BV1okTq69EQe_cover.jpg" alt="奶龙帝国" style="opacity:0;" />
-              <img id="up5-d" src="assets/images/covers/BV1Hqnc6bEAh_cover.jpg" alt="太阳系仪奶蛙" style="opacity:0;" />
-              <img id="up5-e" src="assets/images/covers/BV13yJR68EXH_cover.jpg" alt="思想的广场" style="opacity:0;" />
-              <img id="up5-f" src="assets/images/covers/BV1mKbk6gECZ_cover.jpg" alt="奶龙十字军" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《维特鲁威蛙》</span>
-              <span class="up-stat">300万+ 播放</span>
-            </div>
-          </div>
-
-          <div id="up6" class="up-card">
-            <div class="up-top">
-              <div class="up-ava"><img src="assets/images/avatars/BV1B8hw6JEsn_avatar.jpg" alt="肥鸡煲" /></div>
-              <div>
-                <div class="up-name">肥鸡煲</div>
-                <div class="up-bv">BV1B8hw6JEsn · 奶蛙剧场</div>
-              </div>
-            </div>
-            <div class="up-cover-box">
-              <img src="assets/images/covers/BV1B8hw6JEsn_cover.jpg" alt="奶蛙和朋友" />
-              <img id="up6-b" src="assets/images/covers/BV1oQ4M69EKj_cover.jpg" alt="奶蛙的生日3" style="opacity:0;" />
-              <img id="up6-c" src="assets/images/covers/BV1yNtn6qE57_cover.jpg" alt="他的生日1" style="opacity:0;" />
-              <img id="up6-d" src="assets/images/covers/BV16t4F6MEp3_cover.jpg" alt="奶蛙的生日2" style="opacity:0;" />
-              <img id="up6-e" src="assets/images/covers/BV1TVpX69EQZ_cover.jpg" alt="我家的包子" style="opacity:0;" />
-              <img id="up6-f" src="assets/images/covers/BV1N9YA6zEvw_cover.jpg" alt="儿食剩骨" style="opacity:0;" />
-            </div>
-            <div class="up-foot">
-              <span class="up-work">《奶蛙的生日》</span>
-              <span class="up-stat">27万+ 连载剧场</span>
-            </div>
-          </div>
-        </div>
+        <div id="creator-grid" class="creator-grid-6"></div>
       </div>
     </div>
 
     <script>
       (function () {
+        const upData = [
+          {
+            id: "up1",
+            name: "奶史_",
+            avatar: "assets/images/avatars/BV1t4uh6tENG_avatar.jpg",
+            tag: "19部奶家族",
+            rounds: [
+              { bv: "BV1gaao68EaU", work: "《奶家人躲猫猫·废弃医院》", stat: "570万+ 播放" },
+              { bv: "BV1rQpg6oEPZ", work: "《奶家人躲猫猫·深山城堡》", stat: "442万+ 播放" },
+              { bv: "BV1YPnb6REPn", work: "《奶家人躲猫猫·南瓜庄园》", stat: "231万+ 播放" },
+              { bv: "BV1WXgV66EjY", work: "《选择奶鼠还是奶蛋？》", stat: "254万+ 播放" },
+              { bv: "BV1De4q6ZE8y", work: "《奶家人躲猫猫·老旧剧院》", stat: "88.7万+ 播放" },
+              { bv: "BV1t4uh6tENG", work: "《选择奶蛙还是豆奶？》", stat: "51.2万+ 播放" },
+              { bv: "BV1ncbC6YEHv", work: "《选择奶蛙还是奶瓶？》", stat: "227万+ 播放" },
+              { bv: "BV1aN8n6sEGP", work: "《选择奶蛋还是奶蛙？》", stat: "211万+ 播放" },
+              { bv: "BV1WGGN6XE2U", work: "《选择奶蛙还是奶蛋？》", stat: "163万+ 播放" },
+              { bv: "BV1JcKH6CEeH", work: "《奶龟和奶兔赛跑》", stat: "160万+ 播放" },
+            ],
+          },
+          {
+            id: "up2",
+            name: "暖气杀手aaaa",
+            avatar: "assets/images/avatars/BV1GmYT6FEzd_avatar.jpg",
+            tag: "10部奶系",
+            rounds: [
+              { bv: "BV11qJ96LEKx", work: "《奶家杯逃生者模式-工厂》", stat: "128万+ 播放" },
+              { bv: "BV15p8g6AEfp", work: "《选择奶蛙还是牛来?》", stat: "173万+ 播放" },
+              { bv: "BV1Sda26AEkD", work: "《奶家杯吃鸡模式·艾伦格》", stat: "79.0万+ 播放" },
+              { bv: "BV1Kw4q6DEvC", work: "《奶家杯捣蛋鬼·海上游轮》", stat: "69.3万+ 播放" },
+              { bv: "BV1GmYT6FEzd", work: "《植物大战奶龙 1-5集》", stat: "7.7万+ 播放" },
+              { bv: "BV1fyba6YE9r", work: "《选择魅奶菇还是咖奶蛋?》", stat: "88.4万+ 播放" },
+              { bv: "BV1YcRsBcEdh", work: "《奶植大战奶尸》", stat: "444万+ 播放" },
+              { bv: "BV1EhdhBZEg8", work: "《奶龙大战僵尸》", stat: "256万+ 播放" },
+              { bv: "BV1CQQuBFEuR", work: "《植物大战奶龙》", stat: "227万+ 播放" },
+              { bv: "BV1GSAGzEEEz", work: "《周处除三害：奶龙》", stat: "180万+ 播放" },
+            ],
+          },
+          {
+            id: "up3",
+            name: "铃溪AIGC",
+            avatar: "assets/images/avatars/BV1U7bN6TEMc_avatar.jpg",
+            tag: "系列连载",
+            rounds: [
+              { bv: "BV1RFYz6HELP", work: "《奶蛙：一百分的家》第2集", stat: "262万+ 播放" },
+              { bv: "BV1iVnq6DEAo", work: "《一百分的家》系列合集", stat: "228万+ 播放" },
+              { bv: "BV1U7bN6TEMc", work: "《奶蛙：一百分的家》第1集", stat: "43.3万+ 播放" },
+              { bv: "BV15La864Euk", work: "《奶蛙：一百分的家》第3集", stat: "12.8万+ 播放" },
+              { bv: "BV1qxaS6nEea", work: "《奶蛙：一百分的家》第4集", stat: "6.7万+ 播放" },
+              { bv: "BV1LnnE6PE8e", work: "《奶蛙：一百分的家》第5集", stat: "3.9万+ 播放" },
+              { bv: "BV1eThQ6EEFi", work: "《叫醒我的人》", stat: "11.1万+ 播放" },
+              { bv: "BV1iVnq6DEAo", work: "《一百分的家》完整合集", stat: "228万+ 播放" },
+              { bv: "BV1RFYz6HELP", work: "《一百分的家·第2集》", stat: "262万+ 播放" },
+              { bv: "BV1U7bN6TEMc", work: "《一百分的家·第1集》", stat: "43.3万+ 播放" },
+            ],
+          },
+          {
+            id: "up4",
+            name: "格里奶斯",
+            avatar: "assets/images/avatars/BV1ev8z62EU4_avatar.jpg",
+            tag: "衍生剧场",
+            rounds: [
+              { bv: "BV1ev8z62EU4", work: "《奶龙大战僵尸最终版》", stat: "193万+ 播放" },
+              { bv: "BV1PCXwBjEyf", work: "《比奶之刻更残酷的景象》", stat: "194万+ 播放" },
+              { bv: "BV1Cbo8BPEqa", work: "《宏观奶龙》", stat: "156万+ 播放" },
+              { bv: "BV1eAX2BHECc", work: "《奶龙大合体！》", stat: "54.0万+ 播放" },
+              { bv: "BV1T67e6REMa", work: "《奶风传奇(三)守护天使》", stat: "36.2万+ 播放" },
+              { bv: "BV1ZsRrBUEp3", work: "《奶龙的情绪处理机制》", stat: "28.0万+ 播放" },
+              { bv: "BV1NM9cBLEYn", work: "《最后的大合体！》", stat: "102万+ 播放" },
+              { bv: "BV14C5L6FEW3", work: "《奶喷菇大战蒋石》", stat: "84.8万+ 播放" },
+              { bv: "BV1padvBCE3i", work: "《微观奶龙》", stat: "72.6万+ 播放" },
+              { bv: "BV1XFVL6vEDS", work: "《现代最唐vs史上最唐》", stat: "57.4万+ 播放" },
+            ],
+          },
+          {
+            id: "up5",
+            name: "泽央zeyang",
+            avatar: "assets/images/avatars/BV13yJR68EXH_avatar.jpg",
+            tag: "油画宇宙",
+            rounds: [
+              { bv: "BV1a4nr6tEkT", work: "《维特鲁威蛙》", stat: "300万+ 播放" },
+              { bv: "BV1wm7a6GEFr", work: "《创造奶龙》", stat: "281万+ 播放" },
+              { bv: "BV1okTq69EQe", work: "《奶龙帝国成立》", stat: "225万+ 播放" },
+              { bv: "BV1Hqnc6bEAh", work: "《讲解太阳系仪的奶蛙》", stat: "197万+ 播放" },
+              { bv: "BV13yJR68EXH", work: "《奶蛙学院：思想的广场》", stat: "180万+ 播放" },
+              { bv: "BV1mKbk6gECZ", work: "《奶龙十字军东征》", stat: "64.3万+ 播放" },
+              { bv: "BV1jfjA6EEY1", work: "《奶破龙的加冕典礼》", stat: "391万+ 播放" },
+              { bv: "BV1Xb7p6YEHJ", work: "《奶破龙翻越阿尔卑斯山》", stat: "160万+ 播放" },
+              { bv: "BV1nGjt6dEV8", work: "《最唐的晚餐》", stat: "245万+ 播放" },
+              { bv: "BV1s6j26JEF3", work: "《自由引导奶龙》", stat: "192万+ 播放" },
+            ],
+          },
+          {
+            id: "up6",
+            name: "肥鸡煲",
+            avatar: "assets/images/avatars/BV1B8hw6JEsn_avatar.jpg",
+            tag: "奶蛙剧场",
+            rounds: [
+              { bv: "BV1B8hw6JEsn", work: "《奶蛙和朋友玩的怎样啊》", stat: "27.0万+ 播放" },
+              { bv: "BV1oQ4M69EKj", work: "《奶蛙的生日(第三集)》", stat: "11.4万+ 播放" },
+              { bv: "BV1yNtn6qE57", work: "《只有两个馒头(第一集)》", stat: "17.8万+ 播放" },
+              { bv: "BV16t4F6MEp3", work: "《奶蛙的生日(第二集)》", stat: "2.3万+ 播放" },
+              { bv: "BV1TVpX69EQZ", work: "《我家的包子，吃了不烧心》", stat: "19.5万+ 播放" },
+              { bv: "BV1N9YA6zEvw", work: "《儿食剩骨，正餐奉母！》", stat: "14.0万+ 播放" },
+              { bv: "BV1UNWC6wEMK", work: "《东西或许半价，爱却不是》", stat: "160万+ 播放" },
+              { bv: "BV1epJY6NEVw", work: "《沙县爱情》", stat: "53.6万+ 播放" },
+              { bv: "BV1bY346REbA", work: "《偷吃流泪的小小自己！》", stat: "84.0万+ 播放" },
+              { bv: "BV1TY8M6mEoJ", work: "《一百万包野生狗奶！》", stat: "1.6万+ 播放" },
+            ],
+          },
+        ];
+
+        const gridEl = document.getElementById("creator-grid");
+        upData.forEach((up) => {
+          const card = document.createElement("div");
+          card.id = up.id;
+          card.className = "up-card";
+
+          const top = document.createElement("div");
+          top.className = "up-top";
+
+          const ava = document.createElement("div");
+          ava.className = "up-ava";
+          const avaImg = document.createElement("img");
+          avaImg.src = up.avatar;
+          avaImg.alt = up.name;
+          ava.appendChild(avaImg);
+
+          const meta = document.createElement("div");
+          meta.className = "up-meta";
+          const nameEl = document.createElement("div");
+          nameEl.className = "up-name";
+          nameEl.textContent = up.name;
+
+          const bvBox = document.createElement("div");
+          bvBox.className = "up-bv swap-box up-bv-box";
+
+          const coverBox = document.createElement("div");
+          coverBox.className = "up-cover-box";
+
+          const foot = document.createElement("div");
+          foot.className = "up-foot";
+          const workBox = document.createElement("div");
+          workBox.className = "up-work swap-box up-work-box";
+          const statBox = document.createElement("div");
+          statBox.className = "up-stat swap-box up-stat-box";
+
+          up.rounds.forEach((rd, rIdx) => {
+            const initOp = rIdx === 0 ? "1" : "0";
+            const initVis = rIdx === 0 ? "visible" : "hidden";
+
+            const bvItem = document.createElement("span");
+            bvItem.id = `${up.id}-bv-${rIdx}`;
+            bvItem.className = "swap-item";
+            bvItem.style.opacity = initOp;
+            bvItem.style.visibility = initVis;
+            bvItem.textContent = `${rd.bv} · ${up.tag}`;
+            bvBox.appendChild(bvItem);
+
+            const coverImg = document.createElement("img");
+            coverImg.id = `${up.id}-cov-${rIdx}`;
+            coverImg.src = `assets/images/covers/${rd.bv}_cover.jpg`;
+            coverImg.alt = rd.work;
+            coverImg.style.opacity = initOp;
+            coverImg.style.zIndex = String(rIdx + 1);
+            coverBox.appendChild(coverImg);
+
+            const workItem = document.createElement("span");
+            workItem.id = `${up.id}-wk-${rIdx}`;
+            workItem.className = "swap-item";
+            workItem.style.opacity = initOp;
+            workItem.style.visibility = initVis;
+            workItem.textContent = rd.work;
+            workBox.appendChild(workItem);
+
+            const statItem = document.createElement("span");
+            statItem.id = `${up.id}-st-${rIdx}`;
+            statItem.className = "swap-item";
+            statItem.style.opacity = initOp;
+            statItem.style.visibility = initVis;
+            statItem.textContent = rd.stat;
+            statBox.appendChild(statItem);
+          });
+
+          meta.appendChild(nameEl);
+          meta.appendChild(bvBox);
+          top.appendChild(ava);
+          top.appendChild(meta);
+          foot.appendChild(workBox);
+          foot.appendChild(statBox);
+          card.appendChild(top);
+          card.appendChild(coverBox);
+          card.appendChild(foot);
+          gridEl.appendChild(card);
+        });
+
         const tl = gsap.timeline({ paused: true });
 
         // S14A (0 - 8.38s -> 98.53 - 106.91s)
@@ -373,20 +462,29 @@
         tl.fromTo("#sp-crawl", { x: 0 }, { x: -1400, duration: 1.2, ease: "steps(7)", repeat: 6 }, 0.2);
         tl.fromTo("#s14a-exit", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.02);
 
-        // S14B (8.38s = 106.91s): Ultra-snappy 0.13s UP entrance + 5 compressed cover-flip waves (6 rounds total)
+        // S14B (8.38s = 106.91s): Fast 0.12s UP entrance + 9 synchronized cover/title/BV/stat flip waves (10 rounds total)
         tl.fromTo("#s14b-enter", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 8.38);
-        const hits = [8.38, 8.51, 8.64, 8.77, 8.90, 9.03];
-        ["#up1", "#up2", "#up3", "#up4", "#up5", "#up6"].forEach((sel, idx) => {
-          tl.fromTo(sel, { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, hits[idx]);
+        const hits = [8.38, 8.50, 8.62, 8.74, 8.86, 8.98];
+        upData.forEach((up, idx) => {
+          tl.fromTo(`#${up.id}`, { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(1.5)" }, hits[idx]);
         });
-        // 5 rapid cover-flip rounds (-b..-f) every 1.70s, 0.08s ripple across cards
-        const waveStarts = [9.40, 11.10, 12.80, 14.50, 16.20];
-        const suffixes = ["b", "c", "d", "e", "f"];
+
+        // 9 compressed flip rounds (rIdx = 1..9) spaced every 0.85s, 0.05s ripple across cards
+        const waveStarts = [9.35, 10.20, 11.05, 11.90, 12.75, 13.60, 14.45, 15.30, 16.15];
         waveStarts.forEach((t0, wIdx) => {
-          const suf = suffixes[wIdx];
-          for (let idx = 0; idx < 6; idx++) {
-            tl.fromTo(`#up${idx + 1}-${suf}`, { opacity: 0, scale: 1.07 }, { opacity: 1, scale: 1, duration: 0.20, ease: "power3.out" }, t0 + idx * 0.08);
-          }
+          const prevIdx = wIdx;
+          const nextIdx = wIdx + 1;
+          upData.forEach((up, idx) => {
+            const t = t0 + idx * 0.05;
+            tl.fromTo(`#${up.id}-cov-${nextIdx}`, { opacity: 0, scale: 1.07 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, t);
+            tl.to([`#${up.id}-bv-${prevIdx}`, `#${up.id}-wk-${prevIdx}`, `#${up.id}-st-${prevIdx}`], { autoAlpha: 0, duration: 0.05, ease: "none" }, t);
+            tl.fromTo(
+              [`#${up.id}-bv-${nextIdx}`, `#${up.id}-wk-${nextIdx}`, `#${up.id}-st-${nextIdx}`],
+              { autoAlpha: 0, y: 4 },
+              { autoAlpha: 1, y: 0, duration: 0.13, ease: "power2.out" },
+              t + 0.05
+            );
+          });
         });
 
         window.__timelines["scene-nai-family"] = tl;

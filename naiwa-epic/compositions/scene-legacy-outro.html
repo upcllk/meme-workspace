@@ -166,12 +166,19 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
       z-index: 2;
     }
+    .constellation-card.wide {
+      width: 178px;
+      height: 112px;
+    }
     .constellation-card img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       border-radius: 10px;
       display: block;
+    }
+    .constellation-card.cover-fit img {
+      object-fit: cover;
     }
 
     .epigraph-wrap {
@@ -227,16 +234,25 @@
         </div>
       </div>
 
-      <!-- S18A (9.05 - 14.60s): Animated Golden Porthole Farewell + Memory Constellation -->
+      <!-- S18A (9.05 - 14.60s): Animated Golden Porthole Farewell + Symmetrical Dual-Tier Constellation -->
       <div id="s18-porthole" class="porthole-pane">
         <div id="c-l1" class="constellation-card" style="left:165px;top:210px;" data-layout-ignore data-layout-allow-overflow>
           <img src="assets/images/stickers/v5a_n010_dot-naiwa-0079.png" alt="Angel Glow" />
         </div>
-        <div id="c-l2" class="constellation-card" style="left:285px;top:410px;" data-layout-ignore data-layout-allow-overflow>
+        <div id="c-l2" class="constellation-card" style="left:285px;top:375px;" data-layout-ignore data-layout-allow-overflow>
           <img src="assets/images/stickers/v5b_b068_dot-naiwa-1318.png" alt="Finger Heart" />
         </div>
-        <div id="sp-wing-l" class="sky-sprite" style="left:385px;top:230px;" data-layout-ignore data-layout-allow-overflow>
+        <div id="sp-wing-l" class="sky-sprite" style="left:385px;top:210px;" data-layout-ignore data-layout-allow-overflow>
           <img id="img-look" src="assets/sprites/sprite-look.png" alt="Peeking Pixel" />
+        </div>
+        <div id="c-bl1" class="constellation-card wide cover-fit" style="left:88px;top:556px;" data-layout-ignore data-layout-allow-overflow>
+          <img src="assets/images/meme-creation-of-naiwa.jpg" alt="Creation of Naiwa" />
+        </div>
+        <div id="sp-bl" class="sky-sprite" style="left:286px;top:540px;" data-layout-ignore data-layout-allow-overflow>
+          <img id="img-shy" src="assets/sprites/sprite-shy.png" alt="Shy Pixel" />
+        </div>
+        <div id="c-bl2" class="constellation-card cover-fit" style="left:444px;top:546px;" data-layout-ignore data-layout-allow-overflow>
+          <img src="assets/images/stickers/v5a_n011_dot-naiwa-0126.png" alt="Cloud Dream" />
         </div>
 
         <div id="win-scale" class="gold-window">
@@ -248,14 +264,23 @@
           </div>
         </div>
 
-        <div id="sp-wing-r" class="sky-sprite" style="right:385px;top:230px;" data-layout-ignore data-layout-allow-overflow>
+        <div id="sp-wing-r" class="sky-sprite" style="right:385px;top:210px;" data-layout-ignore data-layout-allow-overflow>
           <img id="img-smug" src="assets/sprites/sprite-smug.png" alt="Winking Pixel" />
         </div>
         <div id="c-r1" class="constellation-card" style="right:165px;top:210px;" data-layout-ignore data-layout-allow-overflow>
           <img src="assets/images/stickers/v5b_b086_dot-naiwa-1734.png" alt="Warm Shelter" />
         </div>
-        <div id="c-r2" class="constellation-card" style="right:285px;top:410px;" data-layout-ignore data-layout-allow-overflow>
+        <div id="c-r2" class="constellation-card" style="right:285px;top:375px;" data-layout-ignore data-layout-allow-overflow>
           <img src="assets/images/stickers/m52_hug.png" alt="Warm Hug" />
+        </div>
+        <div id="c-br1" class="constellation-card cover-fit" style="right:444px;top:546px;" data-layout-ignore data-layout-allow-overflow>
+          <img src="assets/images/stickers/v5a_n045_dot-naiwa-0569.png" alt="Classic Salon" />
+        </div>
+        <div id="sp-br" class="sky-sprite" style="right:286px;top:540px;" data-layout-ignore data-layout-allow-overflow>
+          <img id="img-crawl" src="assets/sprites/sprite-crawl.png" alt="Crawl Pixel" />
+        </div>
+        <div id="c-br2" class="constellation-card wide cover-fit" style="right:88px;top:556px;" data-layout-ignore data-layout-allow-overflow>
+          <img src="assets/images/campus_hnust_standee.png" alt="Campus Standee" />
         </div>
       </div>
 
@@ -277,7 +302,7 @@
         tl.fromTo("#sp-shy", { x: 0 }, { x: -140, duration: 1.0, ease: "steps(1)", repeat: 8 }, 0.2);
         tl.fromTo("#s17-exit", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in" }, 8.55);
 
-        // S18A (9.05 - 14.60s -> 153.50 - 159.05s): Dynamic Sprite Dance + Orbiting Constellation
+        // S18A (9.05 - 14.60s -> 153.50 - 159.05s): Dynamic Sprite Dance + Symmetrical Dual-Tier Constellation
         tl.fromTo("#s18-porthole", { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "power2.out" }, 9.05);
         tl.fromTo("#win-scale", { scale: 0.9 }, { scale: 1.04, duration: 5.5, ease: "power1.out" }, 9.05);
         tl.fromTo("#sun-rays", { rotation: -12 }, { rotation: 24, duration: 5.6, ease: "none" }, 9.05);
@@ -287,11 +312,13 @@
         tl.fromTo("#dance-bob", { y: 8 }, { y: -10, duration: 0.9, yoyo: true, repeat: 5, ease: "sine.inOut" }, 9.05);
         tl.fromTo("#img-look", { x: 0 }, { x: -700, duration: 1.1, ease: "steps(5)", repeat: 4 }, 9.05);
         tl.fromTo("#img-smug", { x: 0 }, { x: -700, duration: 1.1, ease: "steps(5)", repeat: 4 }, 9.05);
+        tl.fromTo("#img-shy", { x: 0 }, { x: -140, duration: 0.9, ease: "steps(1)", repeat: 5 }, 9.05);
+        tl.fromTo("#img-crawl", { x: 0 }, { x: -980, duration: 1.1, ease: "steps(7)", repeat: 4 }, 9.05);
         tl.fromTo(
-          ["#c-l1", "#c-r1", "#sp-wing-l", "#sp-wing-r", "#c-l2", "#c-r2"],
-          { y: 42, scale: 0.85, opacity: 0 },
-          { y: -12, scale: 1, opacity: 1, duration: 1.0, stagger: 0.22, ease: "power3.out" },
-          9.20
+          ["#c-l1", "#c-r1", "#sp-wing-l", "#sp-wing-r", "#c-l2", "#c-r2", "#c-bl1", "#c-br2", "#sp-bl", "#sp-br", "#c-bl2", "#c-br1"],
+          { y: 36, scale: 0.85, opacity: 0 },
+          { y: -8, scale: 1, opacity: 1, duration: 0.85, stagger: 0.14, ease: "power3.out" },
+          9.15
         );
 
         // S18B (14.60 - 22.40s -> 159.05 - 166.85s)
