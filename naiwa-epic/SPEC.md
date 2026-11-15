@@ -5,7 +5,7 @@
 - **核心信源与 v9 视觉升级（继承 v8）**：
   - **全片表情包去重池**：`S06`（24 张）、`S07`（24 张）、`S16B`（169 张）与 `S18A`（6 张）全量去重，共 223 张引用零跨幕重复。
   - **`S10` 弃子文学特辑**（`compositions/scene-lost-media.html`）：左侧保留“连你也对我感到畏惧吗，母亲？”名台词原画，右侧重构为弃子文学经典引文 + 3 张 B 站二创代表画面（`assets/images/fanart/BV1boaW6PEko.jpg`、`BV14jnb62EMn.jpg`、`BV1N9YA6zEvw.jpg`）+ 3 条 B 站高赞实名热评摘要（`@桃饱想会员`、`@地下海的Zombies`、`@七月的一只三花猫`）。
-  - **`S12` 清晰横向寻母残片**（`compositions/scene-root-reunion.html`）：用清晰高辨识度横向局部截取（`assets/images/keyframes/xingye_top_id.png`、`xingye_time_strip.png`）与创始人圆形头像（`assets/images/avatars/gangshou-avatar.png`）构建 `CLUE 01–03` 寻母线索卡，保留左翼暴雨夜推镜画框与斜向雨雾光泽。
+  - **`S12` 清晰横向寻母残片**（`compositions/scene-root-reunion.html`）：用清晰高辨识度横向局部截取（`assets/images/keyframes/xingye_top_id.png`、`xingye_time_strip.png`）与创始人圆形头像（`assets/images/gangshou-avatar.png`）构建 `CLUE 01–03` 寻母线索卡，保留左翼暴雨夜推镜画框与斜向雨雾光泽。
   - **`S14B` 7 轮稳健 3D 翻牌同步连弹**（`compositions/scene-nai-family.html`）：`6` 位专精 UP（`奶史_`、`暖气杀手aaaa`、`铃溪AIGC`、`格里奶斯`、`泽央zeyang`、`肥鸡煲`）依次登场后，以 **`1.50s` 轮次间隔**触发 **6 次波浪翻牌（共 7 轮 / 42 部互异代表作）**，组内卡片翻转级联放慢至 **`0.14s`**（约 3 倍慢速）；采用不透明**两段式 3D Y 轴翻牌**（旧封面 `0→90°` 隐藏后新封面 `-90°→0` 显露，零半透重影）并同步更新顶部 `BV` 号及底部《作品名》与播放量。
   - **`S15` 20 幅世界名画 5 轮 3D 翻牌展**（`compositions/scene-paintings-study.html`）：在 `0–7.91s` 局部（接《奶蛙学》前）重构为大油画时代 4 框亮屏联展，开场 4 张全亮展示后，按卡 `1 → 2 → 3 → 4` 顺序进行 **4 次波浪翻牌（共 5 轮 / 20 幅互异油画素材，存于 `assets/images/paintings/`）**；轮次间隔 **`1.60s`**、组内级联 **`0.20s`**，搭配近 `1:1` 博物馆画框（`inset: 185px 88px 315px 88px`）与两段式 3D 翻牌同步更新画作名与流派署名，顶栏展标于中途从《西方美术史全员“蛙化”》平滑切换至《雅俗共赏 · 殿堂艺术走进百万流水席》。
   - **`S16B` 再增三层 `13×13 = 169` 高密矩阵**（`compositions/scene-global-culture.html`）：`MILK FROG` 开源表情墙由 `10×10` 再扩 3 层至 **`13×13`（169 张独立梗图）**，并在 `5.72–11.02s` 局部内加速推满整框。
