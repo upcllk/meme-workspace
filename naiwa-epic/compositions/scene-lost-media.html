@@ -125,10 +125,10 @@
       line-height: 1.4;
     }
 
-    /* Beat S10 (17.0 - 23.5s): Fear Mother */
+    /* Beat S10 (17.0 - 23.5s): Fear Mother + Hamlet Reaction Grid */
     .s10-pane { opacity: 0; }
     .fear-frame {
-      width: 820px;
+      width: 760px;
       height: 500px;
       border: 2px solid rgba(213, 169, 101, 0.55);
       padding: 10px;
@@ -137,25 +137,50 @@
       box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
     }
     .fear-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .poem-col { flex: 1; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .poem-col {
+      flex: 1;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
     .poem-card {
       width: 100%;
-      padding: 30px 34px;
+      padding: 24px 30px;
       border-left: 4px solid #ffd38c;
       background: rgba(11, 13, 21, 0.94);
-      font-size: 38px;
+      font-size: 34px;
       font-weight: 700;
       color: #f4efe6;
-      line-height: 1.5;
+      line-height: 1.45;
     }
-    .fist-box {
-      width: 220px;
-      height: 220px;
-      overflow: hidden;
+    .hamlet-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+      min-height: 0;
+    }
+    .hamlet-card {
       border: 1px solid rgba(213, 169, 101, 0.45);
-      border-radius: 12px;
+      border-radius: 10px;
+      background: rgba(12, 15, 25, 0.96);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
     }
-    .fist-img { height: 220px; width: auto; display: block; }
+    .hamlet-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
 
     /* Beat S11 (23.5 - 30.0s): Verified Trace Creators + Creator Notice */
     .s11-pane { opacity: 0; flex-direction: column; justify-content: center; gap: 26px; }
@@ -247,12 +272,9 @@
               <div class="up-avatar">
                 <img src="assets/images/avatars/BV1ndMk65EwM_avatar.jpg" alt="看仙碎 Avatar" />
               </div>
-              <div class="up-avatar" style="margin-left:-12px;">
-                <img src="assets/images/avatars/BV1h4uG61EcT_avatar.jpg" alt="優纱yusa Avatar" />
-              </div>
               <div>
-                <div class="det-meta">CASE SOLVED · 2026.08.08 · BV1ndMk65EwM (141.5万播)</div>
-                <div class="det-name">看仙碎 × 優纱yusa 锁定原档</div>
+                <div class="det-meta">CASE SOLVED · 2026.08.05 · BV1ndMk65EwM (141.5万播)</div>
+                <div class="det-name">看仙碎 × 溯源网友 确认原档</div>
                 <div class="det-desc">星野 ID: zNCvQDKfXy · 创建于 2024-10-02 23:23</div>
               </div>
             </div>
@@ -265,7 +287,7 @@
         </div>
       </div>
 
-      <!-- S10 (17.0 - 23.5s): Fear Mother Reveal -->
+      <!-- S10 (17.0 - 23.5s): Fear Mother Reveal + 6-Tile Hamlet Meme Grid -->
       <div id="s10-exit" class="beat-pane">
         <div id="s10-enter" class="beat-inner s10-pane">
           <div class="fear-frame">
@@ -274,11 +296,16 @@
 
           <div class="poem-col">
             <div class="poem-card">
-              <div style="font-family:'EB Garamond',serif;font-size:17px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:8px;">COMMUNITY LORE · 失传档案名场面</div>
+              <div style="font-family:'EB Garamond',serif;font-size:17px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:6px;">COMMUNITY LORE · 失传档案名场面</div>
               “母惧兄厌，父恨人嫌。<br />非龙不蛙，何为真我？”
             </div>
-            <div class="fist-box">
-              <img id="sp-fist" class="fist-img" src="assets/sprites/sprite-fist.png" alt="Clenched Fist" data-layout-ignore data-layout-allow-overflow />
+            <div class="hamlet-grid">
+              <div id="hm1" class="hamlet-card"><img src="assets/images/stickers/v5a_n006_dot-naiwa-0024.png" alt="Tearful Naiwa" /></div>
+              <div id="hm2" class="hamlet-card"><img src="assets/images/stickers/m44_sad.png" alt="Sad Kneeling" /></div>
+              <div id="hm3" class="hamlet-card"><img src="assets/images/stickers/v5b_b036_dot-naiwa-1089.png" alt="Praying Question" /></div>
+              <div id="hm4" class="hamlet-card"><img src="assets/images/stickers/v5b_b059_dot-naiwa-1231.png" alt="Lonely Naiwa" /></div>
+              <div id="hm5" class="hamlet-card"><img src="assets/images/stickers/v5b_b080_dot-naiwa-1602.png" alt="Foggy Solitude" /></div>
+              <div id="hm6" class="hamlet-card"><img src="assets/images/stickers/m51_pray.png" alt="Pleading Hands" /></div>
             </div>
           </div>
         </div>
@@ -340,8 +367,13 @@
         tl.set("#s09-exit", { opacity: 0 }, 16.95);
 
         // S10 (17.0 - 23.5s)
-        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 17.0);
-        tl.fromTo("#sp-fist", { x: 0 }, { x: -2420, duration: 1.2, ease: "steps(11)", repeat: 4 }, 17.1);
+        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 17.0);
+        tl.fromTo(
+          ["#hm1", "#hm2", "#hm3", "#hm4", "#hm5", "#hm6"],
+          { y: 18, scale: 0.88, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.38, stagger: 0.42, ease: "back.out(1.4)" },
+          17.2
+        );
         tl.set("#s10-exit", { opacity: 0 }, 23.45);
 
         // S11 (23.5 - 30.0s)

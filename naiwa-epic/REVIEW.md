@@ -1,22 +1,24 @@
-# 审片与质量核验记录 v4（导演剪辑精修版 `166.85s`）
+# 审片与质量核验记录 v5（导演剪辑精修版 `166.85s`）
 
 - **最终成品**：`out/naiwa-epic-full.mp4`
-- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264 (High)` · `30 fps` · `5006` 帧 · `166.866667s` · `AAC 48000 Hz stereo` · `44,086,853` 字节（`2,113,632 bps`）。
+- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264 (High)` · `30 fps` · `5006` 帧 · `166.866667s` · `AAC 48000 Hz stereo` · `46,468,137` 字节（`2,227,797 bps`）。
 - **自动化体检（`npx --yes hyperframes@0.9.52 check --json`）**：
-  - `ok: True`，`lint: ok (0 errors)`
-  - `runtime`: `0 errors, 0 warnings`
-  - `layout`: `0 errors, 0 warnings`
-  - `contrast`: `ok: True (0 errors)`
-  - `audio`: `0 errors, 0 warnings`
-  - `craft`: `0 errors`（仅存 `21` 条非阻断可读性/静默提示 warning）
+  - `ok: True`，`lint: True (0 errors)`
+  - `runtime`: `0 errors`
+  - `layout`: `0 errors`
+  - `contrast`: `0 errors`
+  - `audio`: `0 errors`
+  - `craft`: `0 errors`（仅存 `17` 条非阻断可读性/静默提示 warning）
 - **声音客观测量（`npx --yes hyperframes@0.9.52 audio out/naiwa-epic-full.mp4 --json`）**：
   - 注：由信号工具测算，未人工耳听。
   - `lufsIntegrated`: `-12.2 LUFS`，`lufsShortTermMax`: `-10.4 LUFS`
   - `samplePeakDb`: `-1.4 dB`，`truePeakDb`: `-1.3 dB`
   - `clipping.count`: `0`（`firstAt: null`，全片零削波）
-- **成片抽帧与 v4 专项核验**：
-  - 已直接从 `out/naiwa-epic-full.mp4` 抽帧检视 `45.5s`、`51.2s`、`135.0s`、`138.0s`、`140.7s`、`143.5s`：
-    - `45.5s`（`S06`）：`5×2` 10 格纯正奶蛙表情包全部 `object-fit: contain` 完整入框无裁切；底部进度栏标题“《大笑舞 / 两千小时》扩散度”单行完整显示。
-    - `51.2s`（`S07`）：`4×2` 8 格生活减压奶蛙表情包完整无裁切且无底栏描述标签。
-    - `135.0s`（`S16A`）：清晰的宿舍阳台保安“流动奶蛙”立牌（`assets/images/campus_dorm_guard.jpg`）、湖南科技大学迎新立牌（`assets/images/campus_hnust_standee.png`）与军训立牌三连完整呈现，左侧说明两行齐整无孤字换行。
-    - `138.0s` / `140.7s` / `143.5s`（`S16B`）：随 `naiwa.meme` 与 `naiwahub.com` 开源图阵从 `2 等分 → 4 等分 → 9 等分 → 16 等分 → 25 等分` 平滑渐缩扩张，新格自外侧滑入归位，25 张纯正奶蛙梗图均无遮挡、无裁切且与同步标签状态一致。
+- **成片抽帧与 v5 专项核验**：
+  - 已直接从最终 rendered `out/naiwa-epic-full.mp4` 抽取并目检 `52.0s`、`64.0s`、`73.5s`、`86.5s`、`89.0s`、`143.5s`、`156.5s` 成片帧：
+    - `52.0s`（`S07`）：升级为 `6×4` 共 `24` 张风格统一、零裁切、零描述标签的纯正奶蛙减压表情包墙。
+    - `64.0s`（`S09`）：移除事后鉴赏 UP 主 `優纱yusa`，更正为 `2026.08.05 看仙碎 × 溯源网友 确认原档`（`BV1ndMk65EwM`）。
+    - `73.5s`（`S10`）：移除右侧单一重复循环 GIF，替换为 `3×2` 共 `6` 张风格统一的悲情/哈姆雷特弃子文学奶蛙反应阵。
+    - `86.5s / 89.0s`（`S12`）：删除“原曲最安静的七秒”等表述，改为 `3` 幕视觉演进（暴雨夜孤影 → 星野 `48` 万星光池档案与 `zNCvQDKfXy` 拼图 → 暖心庇护与创始人穹妹头像线索）同步渐亮提示条。
+    - `143.5s`（`S16B`）：删除所有“第 2/4/9/16/25 等分”屏幕文本标签，加速渐缩扩张至 **`10×10 = 100` 张**绝不重样纯正奶蛙密密麻麻铺满展示窗，无缺图、无裁切。
+    - `156.5s`（`S18A`）：将结尾静态立绘升级为 `12` 帧敬礼热舞动画 `sprite-dance.png` 配合光束与云层视差、两侧动态像素奶蛙及升空贴纸记忆群落。
