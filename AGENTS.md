@@ -54,6 +54,11 @@ ln -s /path/to/pig-pet-mac pig-pet-mac
 
 创建前确认同名路径不存在，避免覆盖真实文件或目录。链接建立后核验目标可访问，并用 `git -C pig-pet-mac rev-parse --show-toplevel` 确认其独立仓库根目录。
 
+## 角色设定与知识库沉淀
+
+- 工作区在 `docs/naiwa/`（及对应 Skill 的 `references/`）维护奶娃 / 奶蛙（Milk Frog，语音/别名常作“乃琳”）的身世起源、失传媒体考据、演化时间线、家族谱系与二创合规准则。
+- 相关生成技能（如 `.agents/skills/naiwa-generator/`）的背景认知以该档案为基准；后续新增考据、二创梗或家族角色时在此统一增补维护。
+
 ## Agent Skills
 
 - 本工作区的所有 Agent Skill 都是项目级，统一放在根目录 `.agents/skills/<skill-name>/` 并随根仓库维护；不将本工作区 Skill 安装或链接到用户级 `~/.agents/skills/`。
