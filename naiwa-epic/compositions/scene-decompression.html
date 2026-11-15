@@ -41,59 +41,29 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    .life-row {
+    .life-row-6 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-      height: 410px;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 24px;
+      height: 550px;
     }
     .life-card {
-      border: 1px solid rgba(213, 169, 101, 0.42);
-      background: rgba(11, 13, 21, 0.92);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-    .life-thumb {
-      width: 260px;
-      height: 260px;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #0d1019;
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      border-radius: 12px;
+      background: rgba(11, 13, 21, 0.94);
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .life-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .smug-box {
-      width: 240px;
-      height: 240px;
       overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8);
     }
-    .smug-img {
-      height: 240px;
-      width: auto;
-      display: block;
-    }
-    .life-caption {
-      font-size: 28px;
-      font-weight: 700;
-      color: #f4efe6;
-    }
-    .corner-roar {
-      position: absolute;
-      right: 48px;
-      bottom: 204px;
-      width: 170px;
-      height: 170px;
-      overflow: hidden;
-    }
-    .corner-roar img {
-      height: 170px;
-      width: auto;
+    .life-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
       display: block;
     }
   </style>
@@ -109,30 +79,14 @@
           <div class="neon-pill"># 发疯无需体面</div>
         </div>
 
-        <div class="life-row">
-          <div id="l1" class="life-card">
-            <div class="life-thumb"><img src="assets/images/stickers/s056_reading.png" alt="Reading" /></div>
-            <div class="life-caption">深夜复习破防 (`s056`)</div>
-          </div>
-          <div id="l2" class="life-card">
-            <div class="life-thumb"><img src="assets/images/stickers/s041_school.jpg" alt="School" /></div>
-            <div class="life-caption">早八书包上学 (`s041`)</div>
-          </div>
-          <div id="l3" class="life-card">
-            <div class="life-thumb"><img src="assets/images/stickers/s038_milktea.jpg" alt="Milktea" /></div>
-            <div class="life-caption">奶茶续命现场 (`s038`)</div>
-          </div>
-          <div id="l4" class="life-card">
-            <div class="smug-box">
-              <img id="sp-smug" class="smug-img" src="assets/sprites/sprite-smug.png" alt="Smug" data-layout-ignore data-layout-allow-overflow />
-            </div>
-            <div class="life-caption">鼓腮得意动态 (`s043`)</div>
-          </div>
+        <div class="life-row-6">
+          <div id="l1" class="life-card"><img src="assets/images/stickers/h00_community-naiwa-7e11d2dd647e-poster.png" alt="Deep Think Naiwa" /></div>
+          <div id="l2" class="life-card"><img src="assets/images/stickers/h19_dot-naiwa-0248-poster.png" alt="Rainy Field Naiwa" /></div>
+          <div id="l3" class="life-card"><img src="assets/images/stickers/h23_dot-naiwa-0254-poster.png" alt="Basketball Hoodie Naiwa" /></div>
+          <div id="l4" class="life-card"><img src="assets/images/stickers/h29_dot-naiwa-0287-poster.png" alt="Bicycle Naiwa" /></div>
+          <div id="l5" class="life-card"><img src="assets/images/stickers/h09_dot-naiwa-0051-poster.png" alt="Three Side-Eye Naiwa" /></div>
+          <div id="l6" class="life-card"><img src="assets/images/stickers/h04_dot-naiwa-0016-poster.png" alt="Mirror Selfie Naiwa" /></div>
         </div>
-      </div>
-
-      <div id="corner-laugh" class="corner-roar" data-layout-ignore>
-        <img id="sp-corner-roar" src="assets/sprites/sprite-laugh-belly.png" alt="Corner Laugh" data-layout-ignore data-layout-allow-overflow />
       </div>
     </div>
 
@@ -140,12 +94,9 @@
       (function () {
         const tl = gsap.timeline({ paused: true });
         tl.fromTo("#s07-pills", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
-        ["#l1", "#l2", "#l3", "#l4"].forEach((sel, idx) => {
-          tl.fromTo(sel, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.25 + idx * 0.22);
+        ["#l1", "#l2", "#l3", "#l4", "#l5", "#l6"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.5)" }, 0.25 + idx * 0.45);
         });
-        tl.fromTo("#sp-smug", { x: 0 }, { x: -1200, duration: 0.9, ease: "steps(5)", repeat: 4 }, 0.3);
-        tl.fromTo("#corner-laugh", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 1.2);
-        tl.fromTo("#sp-corner-roar", { x: 0 }, { x: -2550, duration: 0.95, ease: "steps(15)", repeat: 3 }, 1.2);
         window.__timelines["scene-decompression"] = tl;
       })();
     </script>

@@ -161,18 +161,15 @@
         </div>
       </div>
 
-      <!-- S18A (10.5 - 18.5s): Golden Porthole Farewell -->
+      <!-- S18A (11.13 - 16.68s): Golden Porthole Farewell -->
       <div id="s18-porthole" class="porthole-pane">
         <div id="win-scale" class="gold-window">
           <div class="cloud-band" data-layout-ignore data-layout-allow-overflow></div>
           <img class="wave-frog" src="assets/images/naiwa-front.png" alt="Naiwa Farewell" />
         </div>
-        <div class="milktea-echo" data-layout-ignore>
-          <img src="assets/images/stickers/s038_milktea.jpg" alt="Gentle Memory" data-layout-ignore />
-        </div>
       </div>
 
-      <!-- S18B (18.5 - 23.85s -> global 161.5 - 166.85s): Final Epigraph & Fade Black -->
+      <!-- S18B (16.68 - 24.48s -> global 159.05 - 166.85s): Final Epigraph & Fade Black -->
       <div id="epi-screen" class="epigraph-wrap">
         <div id="epi-copy" style="display:flex;flex-direction:column;align-items:center;gap:18px;">
           <div class="epi-zh">致敬每一次不被定义的失控笑声</div>
@@ -185,18 +182,18 @@
       (function () {
         const tl = gsap.timeline({ paused: true });
 
-        // S17 (0 - 10.5s)
+        // S17 (0 - 11.13s -> 142.37 - 153.50s)
         tl.fromTo(["#cov1", "#cov2", "#truth-bar"], { y: 16, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.7, stagger: 2.5, ease: "power2.out" }, 0.25);
-        tl.fromTo("#sp-shy", { x: 0 }, { x: -140, duration: 1.0, ease: "steps(1)", repeat: 9 }, 0.2);
-        tl.fromTo("#s17-exit", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.0);
+        tl.fromTo("#sp-shy", { x: 0 }, { x: -140, duration: 1.0, ease: "steps(1)", repeat: 10 }, 0.2);
+        tl.fromTo("#s17-exit", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.6);
 
-        // S18A (10.5 - 18.5s -> 153.5 - 161.5s)
-        tl.fromTo("#s18-porthole", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 10.5);
-        tl.fromTo("#win-scale", { scale: 0.9 }, { scale: 1.04, duration: 7.8, ease: "power1.out" }, 10.5);
+        // S18A (11.13 - 16.68s -> 153.50 - 159.05s)
+        tl.fromTo("#s18-porthole", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 11.13);
+        tl.fromTo("#win-scale", { scale: 0.9 }, { scale: 1.04, duration: 5.5, ease: "power1.out" }, 11.13);
 
-        // S18B (18.5 - 23.85s -> 161.5 - 166.85s)
-        tl.fromTo("#epi-screen", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 18.5);
-        tl.fromTo("#epi-copy", { opacity: 1 }, { opacity: 0, duration: 1.9, ease: "power2.in" }, 21.3);
+        // S18B (16.68 - 24.48s -> 159.05 - 166.85s)
+        tl.fromTo("#epi-screen", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 16.68);
+        tl.fromTo("#epi-copy", { opacity: 1 }, { opacity: 0, duration: 2.0, ease: "power2.in" }, 21.8);
 
         window.__timelines["scene-legacy-outro"] = tl;
       })();

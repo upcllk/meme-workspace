@@ -20,7 +20,7 @@
       background: radial-gradient(ellipse 74% 58% at 50% 44%, rgba(213, 169, 101, 0.14) 0%, rgba(16, 20, 34, 0.92) 60%, #05070e 100%);
     }
 
-    /* S14A (0 - 10.0s -> 97.5 - 107.5s): 6-Member Nai Family Pantheon + Pool Evidence */
+    /* S14A (0 - 8.38s -> 98.53 - 106.91s): 6-Member Nai Family Pantheon + Pool Evidence */
     .pane-a {
       position: absolute;
       inset: 140px 88px 212px 88px;
@@ -92,66 +92,94 @@
     .crawl-box { width: 200px; height: 200px; overflow: hidden; flex-shrink: 0; }
     .crawl-img { height: 200px; width: auto; display: block; }
 
-    /* S14B (10.0 - 19.0s -> 107.5 - 116.5s): 3 Bilibili Creator Relay Cards */
+    /* S14B (8.38 - 18.97s -> 106.91 - 117.50s): Climax-Synced 6-UP Bilibili Creator Showcase */
     .pane-b {
       position: absolute;
-      inset: 140px 88px 212px 88px;
+      inset: 136px 84px 244px 84px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 28px;
+      justify-content: space-between;
+      gap: 14px;
       opacity: 0;
     }
     .relay-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(213, 169, 101, 0.4);
-      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(213, 169, 101, 0.42);
+      padding-bottom: 10px;
     }
-    .relay-title { font-size: 40px; font-weight: 700; color: #ffd996; }
-    .relay-meta { font-family: "EB Garamond", serif; font-size: 20px; letter-spacing: 0.18em; color: rgba(244, 239, 230, 0.7); }
-    .creator-trio { display: flex; gap: 28px; }
-    .up-card {
+    .relay-title { font-size: 38px; font-weight: 700; color: #ffd996; }
+    .relay-meta { font-family: "EB Garamond", serif; font-size: 20px; letter-spacing: 0.18em; color: rgba(244, 239, 230, 0.75); }
+    .creator-grid-6 {
       flex: 1;
-      height: 410px;
-      border: 1.5px solid rgba(213, 169, 101, 0.5);
-      background: rgba(11, 14, 22, 0.94);
-      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      min-height: 0;
+    }
+    .up-card {
+      border: 1.5px solid rgba(213, 169, 101, 0.54);
+      background: rgba(11, 14, 22, 0.96);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85);
-    }
-    .up-bv { font-family: "EB Garamond", serif; font-size: 18px; letter-spacing: 0.18em; color: #ffd38c; }
-    .up-name { font-size: 42px; font-weight: 700; color: #f4efe6; margin-top: 6px; }
-    .up-work { font-size: 28px; font-weight: 700; color: #ffd996; }
-    .up-desc { font-size: 23px; color: rgba(244, 239, 230, 0.78); line-height: 1.44; }
-    .up-stat {
-      padding-top: 14px;
-      border-top: 1px solid rgba(213, 169, 101, 0.28);
-      font-size: 22px;
-      color: #ff9f7f;
-      font-weight: 700;
-    }
-
-    .dance-corner {
-      position: absolute;
-      right: 92px;
-      top: 136px;
-      width: 150px;
-      height: 150px;
+      gap: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
       overflow: hidden;
-      opacity: 0;
     }
-    .dance-corner img { height: 150px; width: auto; display: block; }
+    .up-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .up-ava {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #ffd38c;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .up-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .up-name { font-size: 26px; font-weight: 700; color: #f4efe6; line-height: 1.1; }
+    .up-bv { font-family: "EB Garamond", serif; font-size: 16px; color: #ffd38c; letter-spacing: 0.08em; }
+    .up-cover-box {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 211, 140, 0.35);
+    }
+    .up-cover-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .up-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .up-work { color: #ffd996; font-weight: 700; }
+    .up-stat { color: #ff9f7f; font-weight: 700; font-family: "EB Garamond", serif; }
   </style>
 
   <div id="root" data-composition-id="scene-nai-family" data-width="1920" data-height="1080">
     <div id="s14-stage" class="stage-box">
       <div class="cosmos-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S14A (0 - 10.0s): 6-Member Nai Family + First Nai War Comment -->
+      <!-- S14A (0 - 8.38s): 6-Member Nai Family + First Nai War Comment -->
       <div id="s14a-exit" class="pane-a">
         <div class="family-grid">
           <div class="fam-card">
@@ -183,7 +211,7 @@
         <div class="war-strip">
           <div class="pool-thumb"><img src="assets/images/keyframes/kf_naishu_pool.png" alt="Naishu Wish Pool" /></div>
           <div class="war-copy">
-            <div class="war-tag">XINGYE WISH POOL ARCHIVE × BV1t4uh6tENG (51.2万播)</div>
+            <div class="war-tag">XINGYE WISH POOL ARCHIVE × BV1t4uh6tENG</div>
             <div class="war-quote">“不回调奶蛙，就开启第一次奶界大战！”</div>
             <div class="war-sub">许愿池的奶鼠与衍生族谱接踵而来，一只废稿独自长出六脉同宗的赛博宇宙。</div>
           </div>
@@ -193,54 +221,122 @@
         </div>
       </div>
 
-      <!-- S14B (10.0 - 19.0s): Creator Relay Trio -->
+      <!-- S14B (8.38 - 18.97s -> 106.91 - 117.50s): Climax Beat-Synced Creator Showcase -->
       <div id="s14b-enter" class="pane-b">
         <div class="relay-header">
-          <div class="relay-title">B 站二创剧场接力 · 静态表情包拍成连续剧</div>
-          <div class="relay-meta">OPEN-SOURCE NAI-VERSE CINEMA</div>
+          <div class="relay-title">B站专精二创大神接力 · 静态表情包拍成百万系列剧</div>
+          <div class="relay-meta">DEDICATED NAI-VERSE CREATORS · CHORUS DROP</div>
         </div>
 
-        <div class="creator-trio">
-          <div class="up-card">
-            <div>
-              <div class="up-bv">UP · BV1t4uh6tENG</div>
-              <div class="up-name">奶史_</div>
+        <div class="creator-grid-6">
+          <div id="up1" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV1t4uh6tENG_avatar.jpg" alt="奶史_" /></div>
+              <div>
+                <div class="up-name">奶史_</div>
+                <div class="up-bv">BV1gaao68EaU · 19部奶家族</div>
+              </div>
             </div>
-            <div>
-              <div class="up-work">《奶蛙编年史与星野溯源》</div>
-              <div class="up-desc">系统整理星野许愿池演变与“奶家人”早期生态图谱。</div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV1gaao68EaU_cover.jpg" alt="躲猫猫废弃医院" />
+              <img id="up1-b" src="assets/images/covers/BV1rQpg6oEPZ_cover.jpg" alt="深山城堡" style="opacity:0;" />
             </div>
-            <div class="up-stat">51.2 万播放 · 高赞名场面策源</div>
+            <div class="up-foot">
+              <span class="up-work">《奶家人躲猫猫》</span>
+              <span class="up-stat">569万+ 播放</span>
+            </div>
           </div>
 
-          <div class="up-card">
-            <div>
-              <div class="up-bv">UP · BV1GmYT6FEzd</div>
-              <div class="up-name">暖气杀手aaaa</div>
+          <div id="up2" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV1GmYT6FEzd_avatar.jpg" alt="暖气杀手aaaa" /></div>
+              <div>
+                <div class="up-name">暖气杀手aaaa</div>
+                <div class="up-bv">BV11qJ96LEKx · 10部奶系</div>
+              </div>
             </div>
-            <div>
-              <div class="up-work">《植物大战奶龙》宇宙整活</div>
-              <div class="up-desc">脑洞大开的塔防二创系列，将畸变幽默推向动作鬼畜巅峰。</div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV11qJ96LEKx_cover.jpg" alt="逃生者模式工厂" />
+              <img id="up2-b" src="assets/images/covers/BV1fyba6YE9r_cover.jpg" alt="魅奶菇" style="opacity:0;" />
             </div>
-            <div class="up-stat">49.4 万播放 · 整活序列代表作</div>
+            <div class="up-foot">
+              <span class="up-work">《奶家杯 / 植战》</span>
+              <span class="up-stat">127万+ 播放</span>
+            </div>
           </div>
 
-          <div class="up-card">
-            <div>
-              <div class="up-bv">UP · BV1U7bN6TEMc</div>
-              <div class="up-name">铃溪AIGC</div>
+          <div id="up3" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV1U7bN6TEMc_avatar.jpg" alt="铃溪AIGC" /></div>
+              <div>
+                <div class="up-name">铃溪AIGC</div>
+                <div class="up-bv">BV1RFYz6HELP · 连载三集</div>
+              </div>
             </div>
-            <div>
-              <div class="up-work">《一百分的家》温情连续剧</div>
-              <div class="up-desc">用 AI 视听叙事把抽象梗拍成治愈与眼泪并存的家族群像剧。</div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV1RFYz6HELP_cover.jpg" alt="一百分的家" />
+              <img id="up3-b" src="assets/images/covers/BV1U7bN6TEMc_cover.jpg" alt="一百分的家1" style="opacity:0;" />
             </div>
-            <div class="up-stat">43.2 万播放 · AI 叙事代表作</div>
+            <div class="up-foot">
+              <span class="up-work">《一百分的家》</span>
+              <span class="up-stat">261万+ 播放</span>
+            </div>
+          </div>
+
+          <div id="up4" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV1ev8z62EU4_avatar.jpg" alt="格里奶斯" /></div>
+              <div>
+                <div class="up-name">格里奶斯</div>
+                <div class="up-bv">BV1ev8z62EU4 · 7部衍生作</div>
+              </div>
+            </div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV1ev8z62EU4_cover.jpg" alt="大战僵尸" />
+              <img id="up4-b" src="assets/images/covers/BV1Cbo8BPEqa_cover.jpg" alt="宏观奶龙" style="opacity:0;" />
+            </div>
+            <div class="up-foot">
+              <span class="up-work">《僵尸 / 宏观奶》</span>
+              <span class="up-stat">193万+ 播放</span>
+            </div>
+          </div>
+
+          <div id="up5" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV13yJR68EXH_avatar.jpg" alt="泽央zeyang" /></div>
+              <div>
+                <div class="up-name">泽央zeyang</div>
+                <div class="up-bv">BV1a4nr6tEkT · 油画宇宙</div>
+              </div>
+            </div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV1a4nr6tEkT_cover.jpg" alt="维特鲁威蛙" />
+              <img id="up5-b" src="assets/images/covers/BV1Hqnc6bEAh_cover.jpg" alt="太阳系仪奶蛙" style="opacity:0;" />
+            </div>
+            <div class="up-foot">
+              <span class="up-work">《维特鲁威蛙》</span>
+              <span class="up-stat">300万+ 播放</span>
+            </div>
+          </div>
+
+          <div id="up6" class="up-card">
+            <div class="up-top">
+              <div class="up-ava"><img src="assets/images/avatars/BV1B8hw6JEsn_avatar.jpg" alt="肥鸡煲" /></div>
+              <div>
+                <div class="up-name">肥鸡煲</div>
+                <div class="up-bv">BV1B8hw6JEsn · 奶蛙剧场</div>
+              </div>
+            </div>
+            <div class="up-cover-box">
+              <img src="assets/images/covers/BV1B8hw6JEsn_cover.jpg" alt="奶蛙和朋友" />
+              <img id="up6-b" src="assets/images/covers/BV1YPnb6REPn_cover.jpg" alt="南瓜庄园" style="opacity:0;" />
+            </div>
+            <div class="up-foot">
+              <span class="up-work">《奶蛙的生日》</span>
+              <span class="up-stat">系列连载热播</span>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div id="dance-badge" class="dance-corner" data-layout-ignore>
-        <img id="sp-dance" src="assets/sprites/sprite-dance.png" alt="Dancing Naiwa" data-layout-ignore data-layout-allow-overflow />
       </div>
     </div>
 
@@ -248,16 +344,21 @@
       (function () {
         const tl = gsap.timeline({ paused: true });
 
-        // S14A (0 - 10.0s)
-        tl.fromTo(".fam-card", { y: 18, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.55, stagger: 1.35, ease: "power2.out" }, 0.2);
-        tl.fromTo("#sp-crawl", { x: 0 }, { x: -1400, duration: 1.2, ease: "steps(7)", repeat: 7 }, 0.2);
-        tl.fromTo("#s14a-exit", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in" }, 9.6);
+        // S14A (0 - 8.38s -> 98.53 - 106.91s)
+        tl.fromTo(".fam-card", { y: 18, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.52, ease: "back.out(1.4)" }, 0.15);
+        tl.fromTo("#sp-crawl", { x: 0 }, { x: -1400, duration: 1.2, ease: "steps(7)", repeat: 6 }, 0.2);
+        tl.fromTo("#s14a-exit", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.02);
 
-        // S14B (10.0 - 19.0s)
-        tl.fromTo("#s14b-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.0);
-        tl.fromTo(".up-card", { y: 20, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.65, stagger: 2.35, ease: "power2.out" }, 10.2);
-        tl.fromTo("#dance-badge", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 10.2);
-        tl.fromTo("#sp-dance", { x: 0 }, { x: -1650, duration: 1.2, ease: "steps(11)", repeat: 6 }, 10.2);
+        // S14B (8.38s = EXACT 106.91s chorus hit! Cards punch on 0.52s/1.04s drum beats!)
+        tl.fromTo("#s14b-enter", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 8.38);
+        const hits = [8.38, 9.42, 10.46, 12.03, 13.07, 14.11];
+        ["#up1", "#up2", "#up3", "#up4", "#up5", "#up6"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.6)" }, hits[idx]);
+        });
+        // Second wave hit covers flip in strictly on beats 15.15 / 15.67 / 16.19 / 16.71 / 17.23 / 17.75
+        ["#up1-b", "#up2-b", "#up3-b", "#up4-b", "#up5-b", "#up6-b"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.32, ease: "power3.out" }, 15.15 + idx * 0.52);
+        });
 
         window.__timelines["scene-nai-family"] = tl;
       })();

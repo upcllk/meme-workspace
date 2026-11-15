@@ -23,10 +23,10 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      background: radial-gradient(circle 820px at 50% 46%, rgba(255, 214, 134, 0.28) 0%, rgba(164, 108, 36, 0.14) 48%, #05070e 88%);
+      background: radial-gradient(circle 820px at 50% 46%, rgba(255, 214, 134, 0.3) 0%, rgba(164, 108, 36, 0.16) 48%, #05070e 88%);
     }
 
-    /* S12 (0 - 7.0s -> 83.0 - 90.0s): Quiet Bridge Rain Window */
+    /* S12 (0 - 7.2s -> 83.0 - 90.2s): Quiet Bridge Rain Window */
     .rain-plate {
       position: absolute;
       inset: 140px 104px 212px 104px;
@@ -72,7 +72,7 @@
       color: #ffd996;
     }
 
-    /* S13A (7.0 - 9.0s -> 90.0 - 92.0s): Luminous 2024.10.02 Crest */
+    /* S13A (7.2 - 9.30s -> 90.2 - 92.30s): Build-up Beats 2024.10.02 */
     .monument-wrap {
       position: absolute;
       inset: 140px 96px 212px 96px;
@@ -118,10 +118,10 @@
       margin-top: 4px;
     }
 
-    /* S13B (9.0 - 14.5s -> 92.0 - 97.5s): Chorus Creation of Naiwa */
+    /* S13B (9.30 - 15.53s -> 92.30 - 98.53s): Exact Main Chorus Explosion! */
     .creation-pane {
       position: absolute;
-      inset: 140px 104px 212px 104px;
+      inset: 136px 96px 210px 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -130,12 +130,12 @@
       opacity: 0;
     }
     .creation-frame {
-      width: 1120px;
-      height: 616px;
-      border: 2px solid rgba(255, 211, 140, 0.78);
+      width: 1180px;
+      height: 626px;
+      border: 2px solid rgba(255, 211, 140, 0.85);
       padding: 12px;
       background: #0b0c12;
-      box-shadow: 0 0 96px rgba(243, 186, 100, 0.36), 0 36px 90px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 0 110px rgba(243, 186, 100, 0.42), 0 36px 90px rgba(0, 0, 0, 0.9);
     }
     .creation-inner { width: 100%; height: 100%; overflow: hidden; }
     .creation-inner img { width: 100%; height: 100%; object-fit: cover; }
@@ -146,32 +146,6 @@
       color: #ffd996;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
     }
-
-    /* Chorus Reaction Sprites (sides, clear of center mural & bottom captions) */
-    .side-hands {
-      position: absolute;
-      left: 72px;
-      bottom: 240px;
-      width: 220px;
-      height: 220px;
-      overflow: hidden;
-      opacity: 0;
-    }
-    .side-hands img { height: 220px; width: auto; display: block; }
-    .side-victory {
-      position: absolute;
-      right: 76px;
-      bottom: 245px;
-      width: 210px;
-      height: 210px;
-      border: 1.5px solid rgba(255, 211, 140, 0.6);
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(11, 13, 20, 0.88);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85);
-      opacity: 0;
-    }
-    .side-victory img { width: 100%; height: 100%; object-fit: cover; }
   </style>
 
   <div id="root" data-composition-id="scene-root-reunion" data-width="1920" data-height="1080">
@@ -179,7 +153,7 @@
       <div class="bridge-bg" data-layout-ignore data-layout-allow-overflow></div>
       <div id="aurora-glow" class="aurora-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S12 (0 - 7.0s): Quiet Rain Bridge -->
+      <!-- S12 (0 - 7.2s): Quiet Rain Bridge -->
       <div id="s12-exit" class="rain-plate">
         <div class="rain-frame">
           <div class="rain-frame-inner" data-layout-ignore>
@@ -187,14 +161,14 @@
           </div>
         </div>
         <div class="rain-copy">
-          <div class="rain-eyebrow" data-layout-ignore>THE QUIET BRIDGE · 83.0S — 90.0S</div>
+          <div class="rain-eyebrow" data-layout-ignore>THE QUIET BRIDGE · 83.0S — 90.2S</div>
           <div class="rain-title">窗内是被怀抱的正版<br />窗外是雨水里的误差</div>
           <div class="rain-sub">在全曲最轻的弦乐桥段里，<br />走失两年的小奶蛙，只想等造物主回头看一眼。</div>
           <div class="quiet-quote">“我是那只被忘在服务器边缘的星野初代对话。”</div>
         </div>
       </div>
 
-      <!-- S13A (7.0 - 9.0s): Luminous 2024.10.02 -->
+      <!-- S13A (7.2 - 9.30s -> Build-up Beats 90.25/90.78/91.30/91.81) -->
       <div id="s13a-exit" class="monument-wrap">
         <div id="s13a-enter" class="monument-inner">
           <div class="giant-date">2024 · 10 · 02</div>
@@ -210,7 +184,7 @@
         </div>
       </div>
 
-      <!-- S13B (9.0 - 14.5s): 92s Chorus Explosion -->
+      <!-- S13B (9.30 - 15.53s -> Exact Chorus Hit at 92.30s!) -->
       <div id="s13b-enter" class="creation-pane">
         <div class="creation-frame">
           <div class="creation-inner">
@@ -219,35 +193,27 @@
         </div>
         <div class="creation-banner">《创造奶蛙》· 属于全网网友的荒诞文艺复兴正式加冕</div>
       </div>
-
-      <div id="hands-wrap" class="side-hands" data-layout-ignore>
-        <img id="sp-hands" src="assets/sprites/sprite-laugh-hands.png" alt="Clapping Laugh" data-layout-ignore data-layout-allow-overflow />
-      </div>
-      <div id="victory-wrap" class="side-victory" data-layout-ignore>
-        <img src="assets/images/stickers/s036_victory.png" alt="Victory Naiwa" data-layout-ignore />
-      </div>
     </div>
 
     <script>
       (function () {
         const tl = gsap.timeline({ paused: true });
 
-        // S12 (0 - 7.0s)
-        tl.fromTo("#rain-img", { scale: 1.08, x: -10 }, { scale: 1.0, x: 0, duration: 6.8, ease: "none" }, 0);
-        tl.fromTo("#s12-exit", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in" }, 6.55);
+        // S12 (0 - 7.2s)
+        tl.fromTo("#rain-img", { scale: 1.08, x: -10 }, { scale: 1.0, x: 0, duration: 7.0, ease: "none" }, 0);
+        tl.fromTo("#s12-exit", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.8);
 
-        // S13A (7.0 - 9.0s -> 90.0 - 92.0s)
-        tl.fromTo("#s13a-enter", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1.02, duration: 0.65, ease: "power3.out" }, 7.0);
-        tl.set("#s13a-exit", { opacity: 0 }, 8.95);
+        // S13A (7.2 - 9.30s -> hits 90.25 / 90.78 / 91.30 / 91.81 build beats)
+        tl.fromTo("#s13a-enter", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1.0, duration: 0.5, ease: "power4.out" }, 7.25);
+        tl.to("#s13a-enter", { scale: 1.04, duration: 0.22, ease: "power2.out" }, 7.78);
+        tl.to("#s13a-enter", { scale: 1.08, duration: 0.22, ease: "power2.out" }, 8.30);
+        tl.to("#s13a-enter", { scale: 1.13, duration: 0.22, ease: "power2.out" }, 8.81);
+        tl.set("#s13a-exit", { opacity: 0 }, 9.26);
 
-        // S13B (9.0 - 14.5s -> 92.0 - 97.5s Chorus Hit!)
-        tl.fromTo("#aurora-glow", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power3.out" }, 9.0);
-        tl.fromTo("#s13b-enter", { opacity: 0, scale: 0.93 }, { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" }, 9.0);
-        tl.fromTo("#creation-img", { scale: 1.08 }, { scale: 1.0, duration: 5.5, ease: "none" }, 9.0);
-
-        tl.fromTo("#hands-wrap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.25);
-        tl.fromTo("#sp-hands", { x: 0 }, { x: -2420, duration: 1.2, ease: "steps(11)", repeat: 3 }, 9.25);
-        tl.fromTo("#victory-wrap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.35);
+        // S13B (9.30s = EXACT 92.30s Chorus Explosion!)
+        tl.fromTo("#aurora-glow", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power4.out" }, 9.30);
+        tl.fromTo("#s13b-enter", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 9.30);
+        tl.fromTo("#creation-img", { scale: 1.09 }, { scale: 1.0, duration: 6.2, ease: "none" }, 9.30);
 
         window.__timelines["scene-root-reunion"] = tl;
       })();

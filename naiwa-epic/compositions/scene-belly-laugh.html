@@ -22,7 +22,7 @@
         linear-gradient(to bottom, #05070e 0%, #0d101c 62%, #07080e 100%);
     }
 
-    /* Beat S05 (0 - 8.5s): Sound Injection + Giant Belly Laughing Sprites */
+    /* Beat S05 (0 - 8.5s): Single Giant Hero Laughing Naiwa + Sound Injection */
     .beat-s05 {
       position: absolute;
       inset: 142px 92px 214px 92px;
@@ -31,38 +31,25 @@
       justify-content: space-between;
       gap: 56px;
     }
-    .laugh-duo-stage {
+    .laugh-hero-stage {
       position: relative;
-      width: 680px;
-      height: 560px;
+      width: 660px;
+      height: 580px;
       flex-shrink: 0;
-      border: 1px solid rgba(243, 186, 100, 0.4);
-      background: radial-gradient(circle at 50% 52%, rgba(255, 206, 120, 0.16) 0%, rgba(8, 10, 18, 0.92) 76%);
+      border: 1px solid rgba(243, 186, 100, 0.45);
+      background: radial-gradient(circle at 50% 52%, rgba(255, 206, 120, 0.18) 0%, rgba(8, 10, 18, 0.92) 76%);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .main-sprite-box {
-      width: 360px;
-      height: 360px;
+      width: 470px;
+      height: 470px;
       overflow: hidden;
     }
     .main-sprite-img {
-      height: 360px;
-      width: auto;
-      display: block;
-    }
-    .side-sprite-box {
-      position: absolute;
-      right: 22px;
-      bottom: 22px;
-      width: 210px;
-      height: 210px;
-      overflow: hidden;
-    }
-    .side-sprite-img {
-      height: 210px;
+      height: 470px;
       width: auto;
       display: block;
     }
@@ -70,7 +57,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 28px;
     }
     .danmaku-burst {
       display: flex;
@@ -87,19 +74,19 @@
       text-shadow: 0 0 18px rgba(243, 186, 100, 0.65);
     }
     .wave-card {
-      padding: 28px 34px;
+      padding: 32px 36px;
       border: 1px solid rgba(213, 169, 101, 0.38);
       background: rgba(11, 13, 21, 0.9);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
-    .wave-title { font-size: 38px; font-weight: 700; color: #f4efe6; }
+    .wave-title { font-size: 40px; font-weight: 700; color: #f4efe6; line-height: 1.3; }
     .wave-bars {
       display: flex;
       align-items: flex-end;
       gap: 10px;
-      height: 86px;
+      height: 92px;
     }
     .wb {
       flex: 1;
@@ -107,9 +94,8 @@
       border-radius: 3px;
       transform-origin: bottom center;
     }
-    .src-credit { font-family: "EB Garamond", serif; font-size: 18px; letter-spacing: 0.14em; color: rgba(243, 186, 100, 0.85); }
 
-    /* Beat S06 (8.5 - 15.0s): 4-Way GIF Explosion + Bar Comparison */
+    /* Beat S06 (8.5 - 15.0s): Rich Authentic Naiwa Sticker Pack (Zero Labels Beneath) */
     .beat-s06 {
       position: absolute;
       inset: 140px 84px 212px 84px;
@@ -118,70 +104,74 @@
       justify-content: space-between;
       opacity: 0;
     }
-    .quad-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-      height: 360px;
-    }
-    .gif-card {
-      border: 1px solid rgba(213, 169, 101, 0.45);
-      background: linear-gradient(to bottom, rgba(20, 22, 36, 0.94) 0%, rgba(9, 11, 18, 0.96) 100%);
-      padding: 18px;
+    .pack-header {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
     }
-    .cell-220 {
-      width: 220px;
-      height: 220px;
-      overflow: hidden;
+    .pack-title {
+      font-size: 40px;
+      font-weight: 700;
+      color: #f4efe6;
+      letter-spacing: 0.04em;
     }
-    .cell-220 img {
-      height: 220px;
-      width: auto;
-      display: block;
-    }
-    .gif-label {
-      font-size: 26px;
+    .pack-stat {
+      font-family: "EB Garamond", serif;
+      font-size: 28px;
       font-weight: 700;
       color: #ffd996;
-      text-align: center;
+      padding: 6px 20px;
+      border: 1px solid rgba(243, 186, 100, 0.45);
+      background: rgba(243, 186, 100, 0.12);
+    }
+    .meme-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      height: 495px;
+    }
+    .meme-tile {
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      border-radius: 10px;
+      background: rgba(11, 13, 21, 0.94);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+    }
+    .meme-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
     }
     .stat-compare {
-      padding: 24px 36px;
+      padding: 18px 34px;
       border: 1px solid rgba(213, 169, 101, 0.42);
       background: rgba(11, 13, 21, 0.94);
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .bar-line {
-      display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
     }
     .bar-name { width: 320px; font-size: 26px; color: #f4efe6; font-weight: 700; flex-shrink: 0; }
     .bar-track { flex: 1; height: 22px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
     .bar-fill-gold { width: 92%; height: 100%; background: linear-gradient(90deg, #d5a965, #ffd996); transform-origin: left center; }
-    .bar-fill-dim { width: 16%; height: 100%; background: rgba(160, 185, 225, 0.5); transform-origin: left center; }
-    .bar-val { width: 210px; text-align: right; font-family: "EB Garamond", serif; font-size: 26px; color: #ffd996; font-weight: 700; flex-shrink: 0; }
+    .bar-val { width: 210px; text-align: right; font-family: "EB Garamond", serif; font-size: 28px; color: #ffd996; font-weight: 700; flex-shrink: 0; }
   </style>
 
   <div id="root" data-composition-id="scene-belly-laugh" data-width="1920" data-height="1080">
     <div id="s0506-stage" class="stage-box">
       <div class="warm-abyss" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S05: Sound Injection -->
+      <!-- S05: Single Big Laughing Naiwa + Sound Injection -->
       <div id="s05-exit" class="beat-s05">
-        <div id="s05-duo" class="laugh-duo-stage">
+        <div id="s05-duo" class="laugh-hero-stage">
           <div class="main-sprite-box">
             <img id="sp-main-belly" class="main-sprite-img" src="assets/sprites/sprite-laugh-belly-hd.png" alt="Belly Laugh" data-layout-ignore data-layout-allow-overflow />
-          </div>
-          <div class="side-sprite-box">
-            <img id="sp-side-hands" class="side-sprite-img" src="assets/sprites/sprite-laugh-hands.png" alt="Hands Head Laugh" data-layout-ignore data-layout-allow-overflow />
           </div>
         </div>
 
@@ -193,7 +183,6 @@
           </div>
 
           <div class="wave-card">
-            <div class="src-credit">GUICHU AUDIO INJECTION · BV14Q4u6CEVV · BV1i14y1R7Wg</div>
             <div class="wave-title">死鱼眼 + 雷霆捧腹狂笑 = 赛博第一次笑出声</div>
             <div class="wave-bars">
               <div id="wb-1" class="wb" style="height:36px"></div>
@@ -211,46 +200,28 @@
         </div>
       </div>
 
-      <!-- S06: 4-Split Animated GIF Rampage -->
+      <!-- S06: Authentic Clean Naiwa Meme Pack (No Text Labels Beneath) -->
       <div id="s06-enter" class="beat-s06">
-        <div class="quad-grid">
-          <div id="q1" class="gif-card">
-            <div class="cell-220">
-              <img id="sp-q1" src="assets/sprites/sprite-laugh-pixel.png" alt="Pixel Laugh" data-layout-ignore data-layout-allow-overflow />
-            </div>
-            <div class="gif-label">像素风捧腹狂笑 (`s033`)</div>
-          </div>
-          <div id="q2" class="gif-card">
-            <div class="cell-220">
-              <img id="sp-q2" src="assets/sprites/sprite-laugh-jump.png" alt="Jump Laugh" data-layout-ignore data-layout-allow-overflow />
-            </div>
-            <div class="gif-label">笑到悬空起飞 (`s034`)</div>
-          </div>
-          <div id="q3" class="gif-card">
-            <div class="cell-220">
-              <img id="sp-q3" src="assets/sprites/sprite-laugh-lieflat.png" alt="Lieflat Laugh" data-layout-ignore data-layout-allow-overflow />
-            </div>
-            <div class="gif-label">四脚朝天笑翻 (`s046`)</div>
-          </div>
-          <div id="q4" class="gif-card">
-            <div class="cell-220" style="border-radius:10px;border:1px solid rgba(243,186,100,0.4);">
-              <img id="sp-q4" src="assets/sprites/sprite-dance.png" alt="Street Dance" data-layout-ignore data-layout-allow-overflow />
-            </div>
-            <div class="gif-label">大笑魔性摇摆舞 (`nw53`)</div>
-          </div>
+        <div class="pack-header">
+          <div class="pack-title">全网表情包宇宙暴走</div>
+          <div class="pack-stat">4.72 亿次鬼畜与聊天转发</div>
+        </div>
+
+        <div class="meme-grid-8">
+          <div id="m1" class="meme-tile"><img src="assets/images/stickers/h05_dot-naiwa-0028-poster.png" alt="Meme 1" /></div>
+          <div id="m2" class="meme-tile"><img src="assets/images/stickers/h07_dot-naiwa-0035-poster.png" alt="Meme 2" /></div>
+          <div id="m3" class="meme-tile"><img src="assets/images/stickers/h08_dot-naiwa-0039-poster.png" alt="Meme 3" /></div>
+          <div id="m4" class="meme-tile"><img src="assets/images/stickers/h10_dot-naiwa-0053-poster.png" alt="Meme 4" /></div>
+          <div id="m5" class="meme-tile"><img src="assets/images/stickers/h13_dot-naiwa-0135-poster.png" alt="Meme 5" /></div>
+          <div id="m6" class="meme-tile"><img src="assets/images/stickers/h14_dot-naiwa-0196-poster.png" alt="Meme 6" /></div>
+          <div id="m7" class="meme-tile"><img src="assets/images/stickers/h27_dot-naiwa-0283-poster.png" alt="Meme 7" /></div>
+          <div id="m8" class="meme-tile"><img src="assets/images/stickers/s035.jpg" alt="Meme 8" /></div>
         </div>
 
         <div id="s06-bars" class="stat-compare">
-          <div class="bar-line">
-            <div class="bar-name">《大笑舞 / 两千小时》鬼畜扩散</div>
-            <div class="bar-track"><div id="fill-gold" class="bar-fill-gold"></div></div>
-            <div class="bar-val">4.72 亿次转发</div>
-          </div>
-          <div class="bar-line">
-            <div class="bar-name">常规商业萌宠表情包基准</div>
-            <div class="bar-track"><div id="fill-dim" class="bar-fill-dim"></div></div>
-            <div class="bar-val" style="color:rgba(244,239,230,0.6);">1.0x Baseline</div>
-          </div>
+          <div class="bar-name">《大笑舞 / 两千小时》扩散度</div>
+          <div class="bar-track"><div id="fill-gold" class="bar-fill-gold"></div></div>
+          <div class="bar-val">4.72 亿次</div>
         </div>
       </div>
     </div>
@@ -258,13 +229,11 @@
     <script>
       (function () {
         const tl = gsap.timeline({ paused: true });
-        // S05 entrance (0 - 8.5s)
+        // S05 entrance (0 - 8.5s): Single huge 470px HD laughing Naiwa
         tl.fromTo("#s05-duo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" }, 0.1);
         tl.fromTo("#s05-right", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 0.3);
-        // 12 frames * 360px = 4320 -> max x = -3960 (11 steps)
-        tl.fromTo("#sp-main-belly", { x: 0 }, { x: -3960, duration: 1.05, ease: "steps(11)", repeat: 8 }, 0.2);
-        // 12 frames * 210px -> max x = -2310 (11 steps)
-        tl.fromTo("#sp-side-hands", { x: 0 }, { x: -2310, duration: 0.85, ease: "steps(11)", repeat: 9 }, 0.2);
+        // 12 frames * 470px = 5640 -> max x = -5170 (11 steps)
+        tl.fromTo("#sp-main-belly", { x: 0 }, { x: -5170, duration: 1.05, ease: "steps(11)", repeat: 7 }, 0.2);
 
         for (let i = 1; i <= 10; i++) {
           tl.fromTo(`#wb-${i}`, { scaleY: 0.35 }, { scaleY: 1.05, duration: 0.28 + (i % 3) * 0.08, yoyo: true, repeat: 18, ease: "sine.inOut" }, 0.4);
@@ -272,16 +241,14 @@
 
         // Crossfade S05 -> S06 at 8.1s
         tl.fromTo("#s05-exit", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96, duration: 0.45, ease: "power2.in" }, 8.05);
-        tl.fromTo("#s06-enter", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 8.45);
+        tl.fromTo("#s06-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.45);
 
-        // Animate 4 cards synchronously (220px per frame)
-        tl.fromTo("#sp-q1", { x: 0 }, { x: -880, duration: 0.55, ease: "steps(4)", repeat: 11 }, 8.45);
-        tl.fromTo("#sp-q2", { x: 0 }, { x: -880, duration: 0.5, ease: "steps(4)", repeat: 12 }, 8.45);
-        tl.fromTo("#sp-q3", { x: 0 }, { x: -880, duration: 0.55, ease: "steps(4)", repeat: 11 }, 8.45);
-        tl.fromTo("#sp-q4", { x: 0 }, { x: -2420, duration: 0.95, ease: "steps(11)", repeat: 6 }, 8.45);
+        // Stagger 8 pure-Naiwa memes popping tightly on rhythm (~0.38s steps)
+        ["#m1", "#m2", "#m3", "#m4", "#m5", "#m6", "#m7", "#m8"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, scale: 0.84, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 8.55 + idx * 0.35);
+        });
 
-        tl.fromTo("#fill-gold", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power3.out" }, 9.0);
-        tl.fromTo("#fill-dim", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 9.2);
+        tl.fromTo("#fill-gold", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.out" }, 9.2);
 
         window.__timelines["scene-belly-laugh"] = tl;
       })();

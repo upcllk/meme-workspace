@@ -1,21 +1,20 @@
-# 审片与质量核验记录 v2（导演剪辑版 `166.85s`）
+# 审片与质量核验记录 v3（导演剪辑精修版 `166.85s`）
 
 - **最终成品**：`out/naiwa-epic-full.mp4`
-- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264` · `30 fps` · `166.866667s` · `AAC 48000 Hz stereo` · `42,103,989` 字节（约 `40.15 MB`）。
+- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264` · `30 fps` · `5006` 帧 · `166.866667s` · `AAC 48000 Hz stereo` · `42,978,259` 字节（约 `40.99 MB`）。
 - **自动化体检（`npx --yes hyperframes@0.9.52 check --json`）**：
   - `lint`: `ok: True`（`0 errors`）
   - `runtime`: `0 errors, 0 warnings`
-  - `layout`: `0 errors, 0 warnings`（已修复世界名画展区卡片高度边界与底部字幕区隔离）
-  - `contrast`: `ok: True`
-  - `craft`: `0 errors`（`16` 条低级别小标签字号/静默期建议提示，均属辅助元数据/叙事停顿范畴）
+  - `layout`: `0 errors, 0 warnings`（已核对 `115.5s` 六宫格 UP 卡片与底部双行字幕间距安全无重叠）
+  - `contrast`: `ok: True`（`0 errors`）
   - `audio`: `0 errors, 0 warnings`
+  - `craft`: `0 errors`（仅存低级别小字号/叙事静默提示，无阻断错误）
 - **声音客观测量（`npx --yes hyperframes@0.9.52 audio out/naiwa-epic-full.mp4 --json`）**：
   - 注：由信号工具测算，未人工耳听。
-  - Track 5 笑声特效全部切分自用户提供的原声视频 `Naiwa.mp4`，经 `-16 LUFS / -3 dB TP` 响度均衡后按关键节拍卡点嵌入；Track 4 主配乐音量设 `0.88`。
-  - `lufsIntegrated`: `-10.3 LUFS`，`lufsShortTermMax`: `-9 LUFS`
-  - `samplePeakDb`: `-2.4 dB`，`truePeakDb`: `-2.4 dB`
-  - `clipping.count`: `0`（全片零削波爆音）
-- **成片抽帧视觉复核（`ffmpeg` 直接从 `out/naiwa-epic-full.mp4` 抽取 `2.5s / 36s / 64s / 93.5s / 122s / 158s` 核验）**：
-  - 左上角 HUD 随故事推进精准切换（如 `算力边缘的意外`、`赛博第一次笑出声`、`失传媒体通缉令`、`小奶蛙找到妈妈`、`大油画时代与百所高校`、`无主之梗 · 免费狂欢`）。
-  - 第 5 幕（`36s`）中心大笑精灵已更换为基于 `Naiwa.mp4` 抠出的 12 帧高清透明精灵表 `sprite-laugh-belly-hd.png`，头部完整无裁切、动作流畅。
-  - 世界名画（`119s / 122s`）、星野原始证据三联屏（`64s`）、雨夜寻母与 92s 副歌《创造奶蛙》（`86s / 93.5s`）、黄金舷窗告别（`158s`）及单行防裁切中英双语字幕均显示正常。
+  - Track 5 改用由 `Naiwa.mp4` 切分的 `-14 LUFS / -2.5 dB TP` 完整狂笑乐段（`assets/audio/v3/laugh-complete-12s.m4a` 等 `4.5s–12.55s` 整段），`data-volume` 提升至 `0.60–0.90` 并与配乐 `0.68` 平衡叠加。
+  - `lufsIntegrated`: `-12.2 LUFS`，`lufsShortTermMax`: `-10.4 LUFS`
+  - `samplePeakDb`: `-1.4 dB`，`truePeakDb`: `-1.3 dB`
+  - `clipping.count`: `0`（`firstAt: null`，全片零削波爆音）
+- **成片抽帧与修订条目终审**：
+  - 已从成片直接抽帧核验 `36.0s`、`44.5s`、`93.5s`、`115.5s`、`129.0s`、`135.5s`（`129s`《奶蛙学》必修第一册真实教材封面、`135.5s` 三校“流动奶蛙”真实纸板立牌、`115.5s` 6 位专精 B 站 UP 真实头像与百万系列封面、`36.0s` 全片唯一大型透明狂笑奶蛙、`44.5s` 无任何底栏文字的 8 格纯正奶蛙梗图）。
+  - 已核查全部 `.html` 与 `SPEC.md`，`EspressoOcean`、`梗的知识`、`妙木山牛蛙仙人` 及 Q 版奶龙混淆素材已彻底清零。

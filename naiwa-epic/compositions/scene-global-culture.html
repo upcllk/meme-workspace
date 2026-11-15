@@ -20,51 +20,65 @@
       background: radial-gradient(ellipse 72% 58% at 50% 45%, rgba(213, 169, 101, 0.14) 0%, rgba(12, 16, 28, 0.92) 60%, #05070e 100%);
     }
 
-    /* S16A (0 - 6.0s -> 130.0 - 136.0s): 100+ Campuses Odometer */
+    /* S16A (0 - 5.7s -> 131.60 - 137.30s): 100+ Campuses Real "流动奶蛙" Standees */
     .campus-pane {
       position: absolute;
-      inset: 140px 96px 212px 96px;
+      inset: 138px 86px 214px 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 48px;
+      gap: 40px;
     }
-    .campus-left { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+    .campus-left { width: 640px; display: flex; flex-direction: column; gap: 22px; flex-shrink: 0; }
     .odo-row { display: flex; align-items: baseline; gap: 18px; }
     .odo-num {
       font-family: "Playfair Display", serif;
-      font-size: 168px;
+      font-size: 162px;
       font-weight: 700;
       line-height: 0.92;
       color: #ffd996;
       text-shadow: 0 0 60px rgba(243, 186, 100, 0.56);
     }
-    .odo-unit { font-size: 46px; font-weight: 700; color: #f4efe6; }
-    .campus-desc { font-size: 32px; color: rgba(244, 239, 230, 0.86); line-height: 1.42; }
+    .odo-unit { font-size: 44px; font-weight: 700; color: #f4efe6; }
+    .campus-desc { font-size: 30px; color: rgba(244, 239, 230, 0.88); line-height: 1.42; }
     .spots-row { display: flex; gap: 14px; flex-wrap: wrap; }
     .spot-tag {
       padding: 10px 20px;
       border: 1px solid rgba(255, 211, 140, 0.54);
       background: rgba(243, 186, 100, 0.1);
-      font-size: 28px;
+      font-size: 26px;
       color: #ffd996;
     }
 
-    .campus-right { display: flex; flex-direction: column; align-items: center; gap: 20px; flex-shrink: 0; }
-    .school-grid { display: flex; gap: 20px; }
-    .st-box {
-      width: 240px;
-      height: 240px;
-      border: 1.5px solid #d5a965;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0b0d14;
+    .standee-trio {
+      flex: 1;
+      height: 540px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-    .st-box img { width: 100%; height: 100%; object-fit: cover; }
-    .jump-box { width: 190px; height: 190px; overflow: hidden; }
-    .jump-box img { height: 190px; width: auto; display: block; }
+    .stand-card {
+      border: 2px solid rgba(255, 211, 140, 0.65);
+      border-radius: 12px;
+      background: #0b0d14;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .stand-img {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stand-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stand-cap { font-size: 23px; font-weight: 700; color: #ffd996; text-align: center; flex-shrink: 0; }
 
-    /* S16B (6.0 - 13.0s -> 136.0 - 143.0s): MILK FROG Global Commons */
+    /* S16B (5.7 - 10.77s -> 137.30 - 142.37s): MILK FROG Global Commons */
     .world-pane {
       position: absolute;
       inset: 140px 96px 212px 96px;
@@ -75,7 +89,7 @@
       opacity: 0;
     }
     .globe-wrap { width: 460px; height: 460px; position: relative; flex-shrink: 0; }
-    .world-copy { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .world-copy { flex: 1; display: flex; flex-direction: column; gap: 22px; }
     .milk-title {
       font-family: "Playfair Display", serif;
       font-size: 92px;
@@ -95,16 +109,23 @@
       color: #ffd38c;
       letter-spacing: 0.06em;
     }
-    .beach-row { display: flex; gap: 22px; align-items: center; }
-    .beach-box { width: 190px; height: 190px; overflow: hidden; }
-    .beach-box img { height: 190px; width: auto; display: block; }
+    .sticker-strip { display: flex; gap: 20px; align-items: center; }
+    .global-sticker {
+      width: 164px;
+      height: 164px;
+      border: 1.5px solid rgba(213, 169, 101, 0.5);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0d14;
+    }
+    .global-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style>
 
   <div id="root" data-composition-id="scene-global-culture" data-width="1920" data-height="1080">
     <div id="s16-stage" class="stage-box">
       <div class="global-bg" data-layout-ignore data-layout-allow-overflow></div>
 
-      <!-- S16A (0 - 6.0s): 100+ Campuses -->
+      <!-- S16A (0 - 5.7s): 100+ Campuses Real "流动奶蛙" Standees -->
       <div id="s16a-exit" class="campus-pane">
         <div class="campus-left">
           <div class="odo-row">
@@ -112,27 +133,31 @@
             <span class="odo-unit">所高校立牌</span>
           </div>
           <div class="campus-desc">
-            它冲出手机屏幕，化作 1:1 纸板图腾<br />占领了全国上百所高校的图书馆、食堂与毕业照。
+            实体“流动奶蛙”冲出屏幕，化作 1:1 纸板立牌：<br />站上宿舍阳台、林荫大道与新生军训场。
           </div>
           <div class="spots-row">
-            <span class="spot-tag">1:1 纸板立牌阵列</span>
-            <span class="spot-tag">宿舍门口打卡点</span>
-            <span class="spot-tag">毕业典礼 C 位嘉宾</span>
+            <span class="spot-tag">宿舍门口“流动奶蛙”</span>
+            <span class="spot-tag">1:1 校园打卡立牌</span>
           </div>
         </div>
 
-        <div class="campus-right">
-          <div class="school-grid">
-            <div class="st-box"><img src="assets/images/stickers/s041_school.jpg" alt="Campus Naiwa" /></div>
-            <div class="st-box"><img src="assets/images/stickers/s055_notes.png" alt="Exam Prep" /></div>
+        <div class="standee-trio">
+          <div id="st1" class="stand-card">
+            <div class="stand-img"><img src="assets/images/covers/campus_BV1X5pe63Eyq_cover.jpg" alt="Dormitory Flowing Naiwa" /></div>
+            <div class="stand-cap">高校宿舍流动立牌</div>
           </div>
-          <div class="jump-box">
-            <img id="sp-jump" src="assets/sprites/sprite-laugh-jump.png" alt="Jump Laugh" data-layout-ignore data-layout-allow-overflow />
+          <div id="st2" class="stand-card">
+            <div class="stand-img"><img src="assets/images/covers/campus_BV1LFHG67Eeb_cover.jpg" alt="Campus Walk Naiwa" /></div>
+            <div class="stand-cap">全校传抱流动奶蛙</div>
+          </div>
+          <div id="st3" class="stand-card">
+            <div class="stand-img"><img src="assets/images/campus_military_standee.jpg" alt="Military Training Standee" /></div>
+            <div class="stand-cap">1:1 立牌督导军训</div>
           </div>
         </div>
       </div>
 
-      <!-- S16B (6.0 - 13.0s): MILK FROG Global Commons -->
+      <!-- S16B (5.7 - 10.77s): MILK FROG Global Commons -->
       <div id="s16b-enter" class="world-pane">
         <div class="globe-wrap">
           <svg width="460" height="460" viewBox="0 0 460 460" fill="none">
@@ -154,9 +179,10 @@
             <span class="hub-chip">naiwa.meme · 表情包索引站</span>
             <span class="hub-chip">naiwahub.com · 博物馆档案库</span>
           </div>
-          <div class="beach-row">
-            <div class="beach-box"><img id="sp-beach" src="assets/sprites/sprite-beach.png" alt="Beach Naiwa" data-layout-ignore data-layout-allow-overflow /></div>
-            <div class="beach-box"><img id="sp-lie" src="assets/sprites/sprite-laugh-lieflat.png" alt="Lie Flat Laugh" data-layout-ignore data-layout-allow-overflow /></div>
+          <div class="sticker-strip">
+            <div class="global-sticker"><img src="assets/images/stickers/h15_dot-naiwa-0204-poster.png" alt="Global Meme 1" /></div>
+            <div class="global-sticker"><img src="assets/images/stickers/h12_dot-naiwa-0132-poster.png" alt="Global Meme 2" /></div>
+            <div class="global-sticker"><img src="assets/images/stickers/s031.jpg" alt="Global Meme 3" /></div>
           </div>
         </div>
       </div>
@@ -168,24 +194,22 @@
         const odo = { v: 0 };
         const odoEl = document.getElementById("campus-num");
 
-        // S16A (0 - 6.0s)
+        // S16A (0 - 5.7s)
         tl.to(odo, {
           v: 100,
-          duration: 3.2,
+          duration: 2.6,
           ease: "power2.out",
           onUpdate: function () {
             odoEl.textContent = Math.round(odo.v) + "+";
           },
         }, 0.15);
-        tl.fromTo("#sp-jump", { x: 0 }, { x: -760, duration: 0.65, ease: "steps(4)", repeat: 8 }, 0.1);
-        tl.fromTo("#s16a-exit", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in" }, 5.55);
+        tl.fromTo(["#st1", "#st2", "#st3"], { y: 20, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.52, ease: "back.out(1.5)" }, 0.25);
+        tl.fromTo("#s16a-exit", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.3);
 
-        // S16B (6.0 - 13.0s)
-        tl.fromTo("#s16b-enter", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 5.75);
-        tl.fromTo(".hub-chip", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.6, stagger: 2.2, ease: "power2.out" }, 6.4);
-        tl.fromTo(".globe-wrap", { scale: 0.96, rotation: -3 }, { scale: 1.03, rotation: 3, duration: 6.4, ease: "none" }, 6.3);
-        tl.fromTo("#sp-beach", { x: 0 }, { x: -2090, duration: 1.2, ease: "steps(11)", repeat: 5 }, 6.1);
-        tl.fromTo("#sp-lie", { x: 0 }, { x: -760, duration: 0.65, ease: "steps(4)", repeat: 9 }, 6.1);
+        // S16B (5.7 - 10.77s)
+        tl.fromTo("#s16b-enter", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.65);
+        tl.fromTo(".hub-chip", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.5, stagger: 1.56, ease: "power2.out" }, 6.1);
+        tl.fromTo(".globe-wrap", { scale: 0.96, rotation: -3 }, { scale: 1.03, rotation: 3, duration: 5.0, ease: "none" }, 5.7);
 
         window.__timelines["scene-global-culture"] = tl;
       })();
