@@ -128,8 +128,8 @@
     /* Beat S10 (17.0 - 23.5s): Fear Mother + Hamlet Reaction Grid */
     .s10-pane { opacity: 0; }
     .fear-frame {
-      width: 760px;
-      height: 500px;
+      width: 680px;
+      height: 530px;
       border: 2px solid rgba(213, 169, 101, 0.55);
       padding: 10px;
       background: #090a10;
@@ -139,35 +139,37 @@
     .fear-frame img { width: 100%; height: 100%; object-fit: cover; }
     .poem-col {
       flex: 1;
-      height: 500px;
+      height: 530px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
     }
     .poem-card {
       width: 100%;
-      padding: 24px 30px;
+      padding: 18px 26px;
       border-left: 4px solid #ffd38c;
       background: rgba(11, 13, 21, 0.94);
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
       color: #f4efe6;
-      line-height: 1.45;
+      line-height: 1.4;
+      flex-shrink: 0;
     }
     .hamlet-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
       min-height: 0;
     }
     .hamlet-card {
       border: 1px solid rgba(213, 169, 101, 0.45);
       border-radius: 10px;
       background: rgba(12, 15, 25, 0.96);
-      padding: 5px;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -304,8 +306,12 @@
               <div id="hm2" class="hamlet-card"><img src="assets/images/stickers/m44_sad.png" alt="Sad Kneeling" /></div>
               <div id="hm3" class="hamlet-card"><img src="assets/images/stickers/v5b_b036_dot-naiwa-1089.png" alt="Praying Question" /></div>
               <div id="hm4" class="hamlet-card"><img src="assets/images/stickers/v5b_b059_dot-naiwa-1231.png" alt="Lonely Naiwa" /></div>
-              <div id="hm5" class="hamlet-card"><img src="assets/images/stickers/v5b_b080_dot-naiwa-1602.png" alt="Foggy Solitude" /></div>
+              <div id="hm5" class="hamlet-card"><img src="assets/images/stickers/m48_floor.png" alt="Floor Despair" /></div>
               <div id="hm6" class="hamlet-card"><img src="assets/images/stickers/m51_pray.png" alt="Pleading Hands" /></div>
+              <div id="hm7" class="hamlet-card"><img src="assets/images/stickers/v5a_n026_dot-naiwa-0277.png" alt="Weary Eyes" /></div>
+              <div id="hm8" class="hamlet-card"><img src="assets/images/stickers/v5b_b039_dot-naiwa-1099.png" alt="Gazing Up" /></div>
+              <div id="hm9" class="hamlet-card"><img src="assets/images/stickers/v5b_b084_dot-naiwa-1728.png" alt="Shadow Plaza" /></div>
+              <div id="hm10" class="hamlet-card"><img src="assets/images/stickers/v5b_b085_dot-naiwa-1730.png" alt="Mirror Selves" /></div>
             </div>
           </div>
         </div>
@@ -369,9 +375,9 @@
         // S10 (17.0 - 23.5s)
         tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 17.0);
         tl.fromTo(
-          ["#hm1", "#hm2", "#hm3", "#hm4", "#hm5", "#hm6"],
-          { y: 18, scale: 0.88, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.38, stagger: 0.42, ease: "back.out(1.4)" },
+          ["#hm1", "#hm2", "#hm3", "#hm4", "#hm5", "#hm6", "#hm7", "#hm8", "#hm9", "#hm10"],
+          { y: 16, scale: 0.88, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.34, stagger: 0.24, ease: "back.out(1.4)" },
           17.2
         );
         tl.set("#s10-exit", { opacity: 0 }, 23.45);
