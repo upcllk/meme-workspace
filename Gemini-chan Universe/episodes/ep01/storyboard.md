@@ -18,7 +18,7 @@
 
 ### A2. DeepSeek 娘 · 冬日乘客定妆图
 - **参考图**：`Gemini-chan Universe/assets/characters/deepseek/turnarounds/turnaround-01.jpg`
-- **建议保存路径**：`Gemini-chan Universe/assets/characters/deepseek/outfits/ep01-winter-passenger.png`
+- **当前定稿路径（顶铁饭盆版）**：`Gemini-chan Universe/assets/characters/deepseek/outfits/ep01-winter-passenger-head.png`
 - **生成提示词（可复制）**：
 ```text
 保持参考图中的角色头部、深蓝色波波头/长发、鲸鱼鳍耳朵、蓝色小蝴蝶结和鲸鱼尾巴完全一致，画风为清晰精致的日系二次元动画赛璐璐风格。
