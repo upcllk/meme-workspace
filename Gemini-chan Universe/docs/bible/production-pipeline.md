@@ -36,15 +36,15 @@
     - 震惊/破防 → **急推近（crash zoom in）**至面部与猫耳并短暂停帧。
   - **写清主体位移终点**：明确离屏方向（左/右/远景）或最终落点，禁止只写模糊的“跑出画面”。
 - 短剧多用 **半身/大头反应特写** 扛台词，远景只留 `1–2s` 交代环境。
-- **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒，耗时 `29s`）；`hailuo-h3`（`768P / 5s / firstlast` + 分秒运镜提示词）实测扣 `250` 积分（`50` 积分/秒，耗时 `5m35s`，实测解决“原地踏步”）；**实测 `hailuo-h3` `ref2v` 会静默丢弃 `ref_audios`（`source_params` 未回显且模型自行瞎编“亲，记得给个五星好评哦”），因此禁止依赖它做参考音频对口型**——统一走 **无声画面（后期静音） + Fish Audio `fa` CLI（`s3-pro-free`）批量干声 + 剪映 / HyperFrames 对轨**；网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
+- **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒，耗时 `29s`）；`hailuo-h3`（`768P / 5s / firstlast` + 分秒运镜提示词）实测扣 `250` 积分（`50` 积分/秒，耗时 `5m35s`，实测解决“原地踏步”）；**实测 `hailuo-h3` `ref2v` 会静默丢弃 `ref_audios`（`source_params` 未回显且模型自行瞎编“亲，记得给个五星好评哦”），因此禁止依赖它做参考音频对口型**——先看原片，再按需要换对白并保留环境音与动作音效；网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
 
 #### 画布台词和参考音频（2026-12-20 复核）
 
 全文放在独立文本节点，按镜标出说话人，导演备注另列。创建后用 `node get --full` 检查 `text_content`。本次新建时正文为空，向同一空节点补写后回读一致。详见[复盘](../../../docs/issues/2026-12-20-updream-cli-文本正文与参考音频回读.md)。
 
-视频节点只写当前镜头的说话人、逐字台词、听者反应和停顿。对白驱动表演时要求无背景音乐，保留对白与动作音效。试片中原声的口型可作为剪辑参照。后期可先试分离人声、保留环境声，再贴 Fish 干声。检查漏字、串台、嘴部开合和残留人声。该分离方案尚未在 S06 验证。
+视频节点只写当前镜头的说话人、逐字台词、听者反应和停顿。对白驱动表演时要求无背景音乐，保留对白与动作音效。试片中原声的口型可作为剪辑参照。后期可先试分离人声、保留环境声，再贴 Fish 干声。检查漏字、串台、嘴部开合和残留人声。S06 的 Q4 试片已验证用同镜无对白风声补底，尚未验证重叠音效的人声分离。
 
-**CLI 0.2.0 只读查询**　`updream model get vidu-q4 --type video`。同时查 `min_tier`、`max_ref_audios`、`operation_constraints.reference_to_video.audios.max` 和具体操作对图片、视频的要求。下表为当次配置，未对新模型发起计费验证。
+**CLI 0.2.0 只读查询**　`updream model get vidu-q4 --type video`。同时查 `min_tier`、`max_ref_audios`、`operation_constraints.reference_to_video.audios.max` 和具体操作对图片、视频的要求。下表为当次配置。Q4 的一次计费结果见下文。
 
 | 档位 | 全能参考模型 | 音频段数上限（两处配置一致） |
 | --- | --- | --- |
@@ -55,7 +55,9 @@
 
 两款 director 曾返回 403。`hailuo-h3`、`sed2`、`sed2-fast`、`sed2-mini`、`wan-3.0` 及其增强版的模型总表和全能参考上限不一致，不计入上表。
 
-**传参待验证**　已有项目素材先用 `asset list --type audio` 查找。需要新增素材时再通过 `asset upload` 取得音频 URL。全能参考模式选 `generate_type=ref2v`，在 `--params-json` 文件中以 `ref_images` 和 `ref_audios` 两个 URL 数组分别传图和声音。文件名、本机路径和 Fish 音色 ID 不能替代素材 URL。此次未验证 Q4 是否保留该字段。经批准生成后查 `source_params` 及节点历史，最后试听成片。
+**参考素材传参**　已有项目素材先用 `asset list --type audio` 查找。需要新增素材时再通过 `asset upload` 取得音频 URL。全能参考模式选 `generate_type=ref2v`，在 `--params-json` 文件中以 `ref_images` 和 `ref_audios` 两个 URL 数组分别传图和声音。文件名、本机路径和 Fish 音色 ID 不能替代素材 URL。经批准生成后查 `source_params` 及节点历史，最后试听成片。
+
+**S06 第 27 句实测**　Q4 Preview 全能参考，9:16、720p、5 秒、原生声音开启，1 条实扣 200 积分。任务和节点均未回显参考音频，详见[回读记录](../../../docs/issues/2026-12-20-vidu-q4-参考音频未回显.md)。[原片](../../episodes/ep01/clips/S06_27_vidu_q4_preview_ref2v_720p_5s.mp4)读对了“下车可以，先点五星嘛。”，但约 0.6 秒已开口，早于提示的 1.2 秒。约 2.76 秒收声，[原声短版](../../episodes/ep01/clips/S06_27_vidu_q4_native_cut.mp4)在 3.125 秒切走。[另存的换声测试](../../episodes/ep01/clips/S06_27_vidu_q4_xanbox_ambience.mp4)保留全长画面，用同镜尾部风声交叉淡化补底，分两段贴上 xan box 干声。试片均未替换全集。
 
 [Vidu Q4 官方说明](https://go.vidu.com/zh/vidu-q4)描述了音色参考和同步生成口型，未承诺复用输入波形或逐字时码。保留指定录音时，把录音当作剪辑基准。需要精确口型时另做音频驱动对嘴验证，不能从 `supports_audio_only_ref` 推断精度。
 

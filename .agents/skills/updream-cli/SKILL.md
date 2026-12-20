@@ -107,6 +107,12 @@ updream node get <node_id>                      # result_url；history_count/lat
   - 都不传：只生成，不上画布，结果只在任务里。
 - `node generate <id>` 未传 `--prompt`/`--model` 时沿用节点上的值。
 
+## Q4 参考音频验收
+
+- 生成前用 `model get vidu-q4 --type video` 查当前操作限制。此次 Preview 的全能参考 `ref2v` 支持最多 3 段参考音频，普通图生视频上限为 0。把说话人、唯一逐字台词、停顿和动作写入提示词。原生声音、参考音色、复用原录音和逐字对口型要分别验证。
+- EP01 S06 在 CLI 0.2.0 通过 `--params-json` 传了 `ref_images`、`ref_audios` 两组项目素材 URL 和 `audio=true`。成片有声，台词正确，任务 `data.result.source_params` 只有图片引用，节点历史 `reference_audios` 为空。该传法的参考音频效果未证实，不能据此判断丢失在哪一层或断言模型不支持音频。
+- 回读 `task get` 时若 `source_params` 是 JSON 字符串，先解析再查字段。通过 `node get --full` 按任务 ID 匹配对应历史，比较引用数量和原声。余额以完成后冻结释放时为准。遇到缺失先查接口和素材绑定，不自动再付费重跑。见[实测记录](../../../docs/issues/2026-12-20-vidu-q4-参考音频未回显.md)。
+
 ## 预发染色（调试）
 
 只在需要把请求打到预发/测试泳道时使用。染色值写进请求头 `x1-bilispy-color`，只发给 Updream backend，不会发给对象存储和 CDN（素材直传、直链下载）。
