@@ -20,7 +20,8 @@
    - **竖屏构图**为主，多用**半身/大头正经反应特写**扛台词，远景仅用 1–2 秒交代职业场景。
    - 字幕默认**底部居中极简白字黑边**；仅在 `尼美舒利`、`咕噜米`、`拖进回收站` 等触发点叠轻微花字或抖动。
 3. **共享素材目录结构**：
-   - `assets/characters/<role>/base/`（母版 / 三视图 / Q 版）
+   - `assets/characters/<role>/base/`（原设正比大图 / Q 版截帧 / 社区原图）
+   - `assets/characters/<role>/turnarounds/`（**五位全齐**：`turnaround-01.jpg` 三视图、`expressions-02.jpg` 8 表情差分、`sheet-overview.jpg` 完整横版设定板预览）
    - `assets/characters/<role>/outfits/`（按集职业服装定妆图，如 `driver.png`、`delivery.png`）
    - `assets/characters/<role>/expressions/`（高频复用反应图）
 

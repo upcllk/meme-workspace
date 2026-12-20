@@ -12,4 +12,16 @@
 | **Claude 娘** | `claude/base/adult-zipzippipe-pixiv-148186519-p02.jpg`<br>`claude/base/chibi-zipzippipe-BV1tE9XBbErS-17s.png` | **ZipZipPipe（胖次狐）**：《AI娘化》（Pixiv `148186519`）、《大AI和小AI们》（B站 `BV1tE9XBbErS`） | 作者公开说明允许分享与再创作；请保留署名与出处 |
 | **豆包娘** | `doubao/base/official-doubao-avatar.png`<br>`doubao/base/generated-doubao-fullbody.jpg`<br>`doubao/base/generated-doubao-turnaround.jpg` | 官方头像源自豆包官网公开 CDN；全身图与三视图源自 `shuaizenge/ai-girls` 社区生成参考 | 豆包官方形象与商标权利归豆包 / 字节跳动等权利人所有，非开放许可同人素材 |
 
+## 二、三视图与横版设定板（`assets/characters/*/turnarounds/`）
+
+以下 15 张设定图（每角色 3 张：`turnaround-01.jpg` 三视图、`expressions-02.jpg` 8 表情差分、`sheet-overview.jpg` 完整设定板预览）均来自开源仓库 **[`lmy414/ai-chan-sheets`](https://github.com/lmy414/ai-chan-sheets)**，补全部分采用 **CC BY-NC-SA 4.0** 许可（署名、非商业使用、相同方式共享），原始角色形象与立绘权利归 **ZipZipPipe（胖次狐）** / **上善无形** 等原作者所有。
+
+| 本地目录 | 对应上游目录 | 包含文件 |
+| :--- | :--- | :--- |
+| `gemini/turnarounds/` | `设定图/10_Gemini娘/` | `turnaround-01.jpg`、`expressions-02.jpg`、`sheet-overview.jpg` |
+| `chatgpt/turnarounds/` | `设定图/02_GPT娘_白龙娘/` | `turnaround-01.jpg`、`expressions-02.jpg`、`sheet-overview.jpg` |
+| `deepseek/turnarounds/` | `设定图/03_DeepSeek娘_鲸鱼娘/` | `turnaround-01.jpg`、`expressions-02.jpg`、`sheet-overview.jpg` |
+| `claude/turnarounds/` | `设定图/11_Claude娘_Anthropic/` | `turnaround-01.jpg`、`expressions-02.jpg`、`sheet-overview.jpg` |
+| `doubao/turnarounds/` | `设定图/07_豆包Seed娘/` | `turnaround-01.jpg`、`expressions-02.jpg`、`sheet-overview.jpg` |
+
 > 各大模型名称与商标归各自权利人所有。除明确标注的豆包官方头像外，其余均为社区拟人二创形象，不代表厂商官方角色或合作关系。
