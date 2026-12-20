@@ -17,6 +17,7 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 5. `Gemini-chan Universe/docs/bible/visual-voice-cards.md`：社区原设底图锚点、Fish Audio 音色 ID 与 `[...]` 语气标签速查。
 6. `Gemini-chan Universe/docs/bible/production-pipeline.md`：标准化 6 步制作流程（SOP：默认输出生图提示词与参考图路径，不批量烧 agy 生图额度）。
 7. 本技能参考文档：
+   - [项目导演技能分工](../DIRECTING.md) 用于全片复审和跨镜头衔接。按问题选模块，汇总为一份对照稿，原定稿先保留。
    - [配音生成与语气标注](references/audio-generation.md) 供配音、试听和节奏复审时读取，含 EP01 逐句示例。
    - [`references/script-structure.md`](references/script-structure.md)：剧本组织、真实痛点嫁接、去“套梗”与节奏模板。
    - [`references/mj-subtitles-corpus.md`](references/mj-subtitles-corpus.md)：23 集《司凤校园》《MJ宇宙校园》Whisper 真实字幕语料与词频统计。
