@@ -6,11 +6,11 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
-[音源与试音](episodes/ep01/voices.html)可对比 S06 的原有试音及正式干声。[画布全文](episodes/ep01/EP01_canvas.txt)保留七镜对白，未定的动作放在末尾导演备注里。
+[音源与试音](episodes/ep01/voices.html)可以逐句对比司机的 19 句配音。A 是哈Gemi 原版，B 是 xan box 试听版。可直接听[逐句对比](episodes/ep01/audio/compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3)或[新版全集](episodes/ep01/audio/compare-xanbox/EP01_full_xanbox.mp3)。B 版沿用 v2 文本与气口，按 1.15 倍语速合成，乘客沿用原声。[新版时间清单](episodes/ep01/audio/compare-xanbox/manifest.json)独立保存，原版时间轴不变。[画布全文](episodes/ep01/EP01_canvas.txt)保留七镜对白，未定的动作放在末尾导演备注里。
 
 先打开[图文剧本](episodes/ep01/script.html)，可从头阅读七镜、放大关键帧、试听单句或播放全集。单句试听使用本集 `audio/lines/` 下的 34 条 MP3。定妆图、尾帧对照和视频试片在页面下方。音频和部分试片仅保存在本机。
 
-双击 [timeline.html](episodes/ep01/timeline.html) 播放 110.96 秒配音，点击分镜或台词可跳转。页面使用本集 `keyframes/` 和本地的 `audio/EP01_preview_full_v2.mp3`。音频未纳入版本控制，单独克隆仓库需另备。页面内嵌了 `audio/EP01_dialogue_manifest_v2.json` 的节拍与台词快照，点“读取清单”可在本次打开期间加载更新的同版清单。
+双击 [timeline.html](episodes/ep01/timeline.html) 播放 110.96 秒配音，点击分镜或台词可跳转。页面使用本集 `keyframes/` 和本地的 `audio/EP01_preview_full_v2.mp3`。原版全集、原版单句和早期试音未纳入版本控制，单独克隆仓库需另备。页面内嵌了 `audio/EP01_dialogue_manifest_v2.json` 的节拍与台词快照，点“读取清单”可在本次打开期间加载更新的同版清单。
 
 [S07 远景试片](episodes/ep01/clips/S07_far_hailuo_h3_768p_5s.mp4) 单独查看。试片约 5.18 秒，整镜配音约 12.81 秒。预览页在狂奔动作开始时从首帧切到远景尾帧，动作和音效仅作文字提示。
 

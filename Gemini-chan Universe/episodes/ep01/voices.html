@@ -21,24 +21,36 @@ button{background:none;border:0;padding:10px;font:inherit;text-align:left;border
 b{color:#e2bcfa;font-size:14px;min-width:145px}
 .fish b{color:var(--blue)}
 p,.item a,small{color:var(--muted);font-size:14px}
-#compare{background:var(--blue);color:#10141c;font-weight:bold;font-size:14px}
+#compare,#both{background:var(--blue);color:#10141c;font-weight:bold;font-size:14px}
+.pair{display:grid;grid-template-columns:55px 1fr auto auto auto;align-items:center;gap:8px;border-bottom:1px solid #293341;padding:8px 0}
+.pair button{font-size:14px;border:1px solid #364153;padding:6px 11px}
+.pair button:first-of-type{color:#e2bcfa}
+.pair button.on,.pair button:hover{background:#263e55}
+.pair button:last-child{color:#ffcf88}
+.pair small{font:14px Consolas,monospace}
+@media(max-width:700px){.pair{grid-template-columns:46px auto auto 1fr}.pair span{grid-column:2/-1}.pair button:first-of-type{grid-column:2}.pair button{justify-self:start}}
 #now{font-size:14px;max-width:45%;color:var(--blue)}
 details{margin-top:22px}
 summary{cursor:pointer;color:var(--blue)}
 @media(max-width:640px){.item button{display:block;padding:7px;font-size:14px}b{display:block}audio{min-width:100%}.bar{gap:6px}#now{max-width:55%}}
 </style>
 <main>
-<h1>EP01　音源与试音</h1>
-<p>点击名字打开 Fish Audio 的公开音源。司机定稿用哈Gemi，乘客定稿用蓝色大肥鱼。</p>
+<h1>EP01　哈Gemi 与 xan box</h1>
+<p>A 为哈Gemi 原版，B 为 xan box 新配。两版都保留蓝色大肥鱼的原声。点击下方名字访问公开音源。</p>
 <nav>
 <a href="https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/">哈Gemi ↗</a>
 <a href="https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/">蓝色大肥鱼 ↗</a>
 <a href="https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/">Gemini（xan box）↗</a>
 <a href="https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/">猫系少女Gemini ↗</a>
 </nav>
-<div class="bar"><button id="compare">▶ 连听 8 条</button><span id="now">第 29 句 · 正式版</span><audio controls preload="metadata" src="audio/lines/29_S06_gemini.mp3"></audio></div>
+<div class="bar"><button id="both">▶ 连听 19 组</button><span id="now">每句先 A 后 B</span><audio controls preload="metadata" src="audio/compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3"></audio></div>
+<div id="versions"></div>
+<h2>司机的 19 句台词</h2>
+<p>点 A 或 B 单听一版，点「对比」依次播放两版。序号沿用全剧台词编号。</p>
+<div id="pairs"></div>
 <h2>「尼美舒利，你点不点？」</h2>
 <p>第一条是配音 v2 的原声，下面七条是 S06 早期试音，按文件名标注。点击任一行单听，点击 MP3 保存原文件。</p>
+<button id="compare">▶ 连听原有 8 条</button>
 <div id="tests"></div>
 <h2>乘客接话与整集配音</h2>
 <div id="full"></div>
@@ -95,10 +107,11 @@ const player=document.querySelector('audio'), now=document.querySelector('#now')
 const group=document.querySelector('#tests');
 let next=-1, active;
 function play(button){
+  second=null;
   active?.classList.remove('on');
   active=button;
   active.classList.add('on');
-  now.textContent=button.textContent;
+  now.textContent=(button.closest('.pair')?.querySelector('small').textContent || '')+' '+button.textContent;
   player.src=button.dataset.src;
   player.play().catch(e=>{if(e.name!=='AbortError')now.textContent='请检查 '+button.dataset.src});
 }
@@ -121,12 +134,46 @@ function rows(parent,items){
     parent.append(item);
   }
 }
+const folder='compare-xanbox/';
+rows(document.querySelector('#versions'),[
+  [folder+'EP01_AB_haGemi_then_xanbox.mp3','逐句对比','先哈Gemi，后 xan box · 119.48 秒'],
+  [folder+'EP01_full_xanbox.mp3','B　xan box','新配全集 · 108.92 秒'],
+  ['EP01_preview_full_v2.mp3','A　哈Gemi','原版全集 · 110.96 秒']
+]);
+document.querySelector('#both').onclick=()=>document.querySelector('#versions button').click();
+let second=null;
+for(const [file,role,title] of lines){
+  if(!file.endsWith('_gemini.mp3')) continue;
+  const pair=document.createElement('div');
+  pair.className='pair';
+  const id=role.slice(0,2);
+  const number=document.createElement('small'), text=document.createElement('span');
+  number.textContent=file.slice(9,12)+'·'+id;
+  text.textContent=title;
+  pair.append(number,text);
+  function take(label,path){
+    const btn=document.createElement('button');
+    btn.textContent=label;
+    btn.title=id+'　'+title;
+    btn.dataset.src='audio/'+path;
+    btn.onclick=()=>{next=-1;play(btn)};
+    pair.append(btn);
+    return btn;
+  }
+  const a=take('A 哈Gemi',file), b=take('B xan box',folder+file);
+  const ab=document.createElement('button');
+  ab.textContent='对比';
+  ab.onclick=()=>{a.click();second=b};
+  pair.append(ab);
+  document.querySelector('#pairs').append(pair);
+}
 rows(group,tests);
 rows(document.querySelector('#full'),[lines[27],lines[29],['EP01_preview_full_v2.mp3','全剧 v2','含铺垫拍 · 110.96 秒'],['EP01_preview_full.mp3','初版','早期节奏对照']]);
 rows(document.querySelector('#lines'),lines);
 function advance(){play(group.children[next++].querySelector('button'))}
 document.querySelector('#compare').onclick=()=>{next=0;advance()};
 player.onended=()=>{
+  if(second){second.click();return}
   if(next>=0&&next<tests.length)advance();
   else{next=-1;active?.classList.remove('on')}
 };

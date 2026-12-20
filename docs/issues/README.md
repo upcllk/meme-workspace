@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [faster-whisper 读取 MP3 时 PyAV 拒绝 metadata_errors](2026-12-20-faster-whisper-读取-mp3-时-pyav-拒绝-metadata_errors.md)：路径输入在解码阶段失败时，可用 FFmpeg 转成 16 kHz 单声道 float32 数组交给转写器。
+
 - [Updream CLI 文本正文与参考音频回读](2026-12-20-updream-cli-文本正文与参考音频回读.md)：创建文本后核对正文，参考音频需分别核对模型、操作约束与任务回显。
 
 - [MiniMax H3 FL2VA 尾帧与纵深运动冲突](2026-12-20-minimax-h3-fl2va-尾帧与纵深运动冲突.md)：首尾帧生成前先核对人物尺度与朝向，避免跑远后折返。
