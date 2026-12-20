@@ -27,15 +27,21 @@
 
 ## 三、五位 AI 娘视觉锚点与配音参数卡
 
-> **配音总路线**：前期采用 **「固定通用 TTS 音色 + 统一 1.15x 倍速 + 冷静棒读感（拒绝甜腻萌番腔）」** + **「3 个魔性词固定音效贴片」**；后续如需精修重音/防平台下架，再平滑升级到 **CosyVoice / GPT-SoVITS / Fish Audio**（每人固定 5–10 秒干声参考）。
+> **配音总路线（已拍板）**：主用 **Fish Audio** 现成社区音色（在线生成 / API 调用），配合 **英文半角方括号 `[...]` 情绪与副语言标签** 控制反差演技（旧版 S1 才是 `(...)`）；3 个魔性词仍建议固化为独立 SFX 贴片。
 
-| 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（对齐爆火社区设定，换衣不换） | 职业/反差服装方向 | 音色画像（起步 TTS 选型） | 默认语速 | 备注 / 升级接口 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/`（正比 `adult-*.jpg` + Q 版 `chibi-*.png`） | **紫蓝渐变长发、标志性异色瞳、猫耳/双子星科技元素** | 廉价反光马甲、外卖服、网吧围裙、保安帽、袖套 | 清亮偏平直的年轻女声（像笑眯眯但急着下班的客服） | `1.15x` | 音色 ID / 干声参考：`待填` |
-| **ChatGPT 娘**（白龙娘） | `assets/characters/chatgpt/base/`（正比 `adult-*.jpg` + Q 版 `chibi-*.png`） | **银白色长发、西方龙角/龙尾元素、高贵大姐头气场** | 假精致西装外套、物业主管工牌、假名牌大衣 | 字正腔圆的新闻播音 / 端水知性女声 | `1.10x` | 前半句端着，后半句急眼；音色 ID：`待填` |
-| **DeepSeek 娘**（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/`（正比 + Q 版 + **正比/Q 版三视图**） | **深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装** | 朴素针织开衫、菜市场/小卖部实用工装、铁饭盆道具 | 干脆利落、带算盘味的脆声女声 | `1.20x` | 音色 ID / 干声参考：`待填` |
-| **Claude 娘**（克劳姬/圣女） | `assets/characters/claude/base/`（正比 `adult-*.jpg` + Q 版 `chibi-*.png`） | **标志性橙色长发、厚书本、严谨英伦/圣女风纪委员气质** | 规范衬衫、红袖章/纪检工牌、免责声明文件夹 | 偏轻、软、礼貌且略带犹豫的学生妹声 | `1.10x` | 音色 ID / 干声参考：`待填` |
-| **豆包娘**（邻家萌妹） | `assets/characters/doubao/base/`（官方头像 + 社区全身图/三视图） | **官方圆润亲和邻家少女、元气治愈系笑脸** | 亮色休闲卫衣/围裙、热心志愿者马甲 | 音调偏高、元气快嘴的自来熟闺蜜声 | `1.20x` | 音色 ID / 干声参考：`待填` |
+| 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（换衣不换） | Fish Audio 锁定音色（ID / 链接） | 推荐语气标签模板 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | **紫蓝渐变长发、异色瞳、猫耳/双子星元素** | 主推 **Gemini**（`xan box`，[`a59edc48...`](https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/)）<br>备选：[`哈Gemi`](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/) / [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/) | `[cheerful polite customer-service smile, flat deadpan delivery]` / `[chuckling]` / `[whispering]` |
+| **ChatGPT 娘**（白龙娘） | `assets/characters/chatgpt/base/` + `turnarounds/` | **银白色长发、西方龙角/龙尾、高贵大姐头** | `待拍板`（候选：[`央视播音腔1`](https://fish.audio/zh-CN/m/188fedbaa43e40508a8fefdaddac66c6/) / [`董卿`](https://fish.audio/zh-CN/m/a77af925ec904f468fe386e64deb8942/)） | 前半句端水播音腔，后半句 `[forcing a smile, holding back anger]` |
+| **DeepSeek 娘**（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/` + `turnarounds/` | **深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装** | **蓝色大肥鱼**（`大大大肥鱼`，[`fe50cdf3...`](https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/)） | `[impatient, sharp fast delivery]` / `[pause]` |
+| **Claude 娘**（克劳姬/圣女） | `assets/characters/claude/base/` + `turnarounds/` | **橙色长发、厚书本、严谨圣女/风纪委员气质** | 主推 **理智书卷克劳德**（`flower Sun`，[`09cc8c7b...`](https://fish.audio/zh-CN/m/09cc8c7be7414dddb2c501f566ae62e7/)）<br>备选：[`克劳德`](https://fish.audio/zh-CN/m/6057d32dade54aae8e1065ff76270725/) | `[hesitant, overly polite and nervous]` / `[sighing]` |
+| **豆包娘**（邻家萌妹） | `assets/characters/doubao/base/` + `turnarounds/` | **官方圆润亲和邻家少女、元气治愈系笑脸** | `待拍板`（候选：[`豆包`](https://fish.audio/zh-CN/m/33f931ec7a8749c88cda37f1100a4809/) / [`豆包-清澈梓梓-01`](https://fish.audio/zh-CN/m/da679c6d5f6b4c3bb52cfd236bd1943c/)） | `[bright, cheerful, excited fast delivery]` |
+
+### Fish Audio 情绪与节奏速查
+- **基础情绪**：`[happy]` `[excited]` `[angry]` `[sad]` `[calm]` `[embarrassed]`
+- **副语言与停顿**：`[laughing]` `[chuckling]` `[sighing]` `[whispering]` `[soft]` `[clear throat]` `[pause]` `[long pause]`
+- **局部包裹**：`<whisper>只压低这几个字</whisper>`
+- **进阶描述**：直接写英文语气短语（如 `[through gritted teeth, keeping voice down]`），表现力远高于单个情绪词。
 
 ## 四、固定音效贴片清单（`assets/sfx/`，禁止每集重念）
 
