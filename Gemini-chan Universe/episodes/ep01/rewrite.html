@@ -9,7 +9,8 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 <body>
 <b>EP01　/　冬日省电版</b><h1>S01 整幕对照 · 三句改词试听</h1>
 <p>司机新配用 Gemini（xan box），语速 1.15×。第 25 句借司机声线试读乘客的台词。原剧本、B 版全集和上轮标签试音均保留。</p>
-<header><span id="status">先听原句，再听改词。每组间隔 1 秒。</span><audio controls preload="metadata" id="player"></audio></header>
+<header><span id="status">S01 新开场 · 先听摔门，再听司机回头抱怨</span><audio controls preload="metadata" id="player"></audio></header>
+<button id="slam" style="background:#87eddf;color:#092531">▶ 新开场 · 13.19 秒</button><button id="dry">▶ 六句纯对白</button>
 <button id="pairs">▶ 连听三组 · 24.24 秒</button><button id="scene">▶ 旧稿干声 · 16.91 秒</button> <a href="#plan">看分段提示词 ↓</a>
 <section id="newS01"><b>本轮改稿 · 先嫌摔门，再报尾号</b><h2>砰！大肥鱼刚坐下，头顶的铁盆跟着一颤。</h2>
 <div style="padding:6px 0"><strong style="color:#d7b8ff">Gemini 娘</strong>　老牧师的，你关门能不能轻点儿？ <small>摔门声刚落就回头，脱口而出，重音在「轻点儿」。</small></div>
@@ -19,8 +20,9 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 <div style="padding:6px 0"><strong style="color:#d7b8ff">Gemini 娘</strong>　哈哈哈，六七六七！ <small>突然放声大笑，肩膀抖两下，笑完再故意念错。</small></div>
 <div style="padding:6px 0"><strong style="color:#91e7de">大肥鱼</strong>　扎啤吧你，六六七七。 <small>全程冷脸，看她笑完才纠正。第二次报号逐字咬清。</small></div>
 <p>全段保持双人中景，门只关一次。纠正完尾号，大肥鱼伸手去摸出风口。下一幕从冷风接起。</p>
+<button id="driver">▶ 司机新配 · 2.56 秒</button><button id="passenger">▶ 大肥鱼新配 · 1.91 秒</button>
 <button id="four">▶ 试听后四句 · 旧 B 版干声</button>
-<p>前两句是新词，未配音。这一稿还没有重拍。下方视频、整幕干声和原分镜均属上一稿，供比较。</p></section>
+<p>前两句已配，后四句沿用 B 版。新版只在开头用了旧片的脚步、衣料和摔门声。下方视频和分段提案是旧稿，新版尚未重拍。</p></section>
 <section id="full">
 <h2>上一稿 · 上车、报尾号、重关门</h2>
 <div class="scene"><div>
@@ -220,11 +222,102 @@ const meta={
   "图1为人物和车内轴线参考。冬日手绘二次元，车停着。仅两人。仪表台向后看的双人中景。画面左前紫发猫耳司机穿荧光黄马甲，暖手宝在腿上。画面右后蓝发乘客顶着铁饭盆，右手始终握计算器，左手刚碰到肩侧安全带。后门关着。右侧窗外飘雪。\n\n0–2.19 秒，司机忽然收起笑，眼睛瞟向后门，叫住乘客。乘客左手松开没扣上的安全带，顺着司机的视线摸到后门内把手。\n2.19–3.03 秒，两人都闭嘴。镜头向画面右侧缓慢推近，停在乘客半身、蓝袖、门把和门缝都看得清的位置。乘客左手扳动内把手，用前臂把门向车外推开一掌宽，前缘铰链固定，后缘透进一道冷光。她仍坐着。\n3.03–4.98 秒，镜头固定。司机在画外认真交代。乘客扶住内拉手，保持门缝，愣一下，抬眼看向左前方，终于听明白了。\n5.37–7.70 秒，乘客小声抱怨，左手用内拉手极轻地把门带回来。画面停在门缝的光刚消失、门即将扣住的一瞬。铁盆和整扇门完好在位。\n\n声音：0.19–2.19 秒，司机明亮的声线突然认真：“哎，安全带先别系。把门再开一下。”\n停到门缝透光，只听见把手轻响和风声变大。\n3.03–4.98 秒，司机在画外慢悠悠补充：“这回轻点儿关，我这门金贵着呢。”\n5.37–7.47 秒，乘客声音偏低，叹口气嘟囔：“……大冷天折腾人。”\n普通话，仅说引号里的台词。听者闭嘴。结尾风声收小，不再摔门，不加落锁声。无配乐、无旁白、无字幕。"
 ], media={}, home='';
 const el=id=>document.getElementById(id), a=el('player'), statusText=el('status');
+const opening={
+  "shot": "S01",
+  "version": "slam",
+  "model": "s3-pro-free",
+  "new_speed": 1.15,
+  "paths_relative_to": "episodes/ep01",
+  "lines": [
+    {
+      "order": 1,
+      "source": "new",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/S01-slam/01_gemini.mp3",
+      "tts": "[startled, irritated] 老牧师的，[exasperated, stressing the last words] 你关门能不能轻点儿？",
+      "offset_s": 1.34,
+      "duration_s": 2.56,
+      "in_s": 1.474,
+      "out_s": 3.701
+    },
+    {
+      "order": 2,
+      "source": "new",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/S01-slam/02_deepseek.mp3",
+      "tts": "[impatient, brushing it off] 好了好了，[curt, muttering] 知道了。",
+      "offset_s": 3.9,
+      "duration_s": 1.90694,
+      "in_s": 4.045,
+      "out_s": 5.581
+    },
+    {
+      "order": 3,
+      "source": "B",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/compare-xanbox/lines/01_S01_gemini.mp3",
+      "tts": "[calm flat deadpan] 报下尾号。",
+      "offset_s": 5.91274,
+      "duration_s": 0.91429,
+      "in_s": 6.031,
+      "out_s": 6.594
+    },
+    {
+      "order": 4,
+      "source": "B",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/lines/02_S01_deepseek.mp3",
+      "tts": "[shivering] 六六七七。",
+      "offset_s": 6.85075,
+      "duration_s": 1.82857,
+      "in_s": 6.995,
+      "out_s": 8.536
+    },
+    {
+      "order": 5,
+      "source": "B",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/compare-xanbox/lines/03_S01_gemini.mp3",
+      "tts": "[sudden smug chuckle] 哈哈哈，六七六七！",
+      "offset_s": 8.7468,
+      "duration_s": 1.88082,
+      "in_s": 8.886,
+      "out_s": 10.389
+    },
+    {
+      "order": 6,
+      "source": "B",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/lines/04_S01_deepseek.mp3",
+      "tts": "[deadpan annoyed] 扎啤吧你，六六七七。",
+      "offset_s": 10.66315,
+      "duration_s": 2.40327,
+      "in_s": 10.798,
+      "out_s": 12.853
+    }
+  ],
+  "duration_s": 13.1864,
+  "dry": "audio/S01-slam/S01_dialogue.mp3",
+  "preview": "audio/S01-slam/S01_preview.mp3",
+  "opening_sfx": {
+    "source": "clips/S01_full_vidu_q4_720p_16s.mp4",
+    "start_s": 0.38,
+    "end_s": 1.81,
+    "fade_out_s": 0.06
+  }
+};
+Object.assign(media,{});
 const src=f=>media[f]||f, scene=meta.S01, ref="keyframes/S01.png";
 const local=f=>home?home+f.replaceAll('/','\\'):decodeURIComponent(new URL(f,location.href).pathname).replace(/^\/(\w:)/,'$1').replaceAll('/','\\');
 const node=(p,t,s,cls='')=>{let x=document.createElement(t);x.textContent=s;x.className=cls;p.append(x);return x};
 const btn=(p,s,fn)=>{let x=node(p,'button',s);x.onclick=fn;return x};
-let current=meta.compare, label='',endAt=Infinity;
+let current=opening.preview, label='',endAt=Infinity;
 a.src=src(current);el('ref').src=src(ref);
 function play(f,title,start=0,stop=Infinity){
  if(current!==f){current=f;a.src=src(f)}
@@ -264,9 +357,16 @@ a.ontimeupdate=()=>{const t=a.currentTime;
  if(t>=endAt&&!a.paused){a.pause();endAt=Infinity}
  const active=current===scene.preview?cues.findLast(c=>c.t<=t):null;
  for(const c of cues)c.button.classList.toggle('on',c===active);
- if(current===meta.compare){const l=rows.findLast(x=>x.start<=t)||rows[0];statusText.textContent='第 '+l.index+' 句　'+(t>=l.new_start?'改词 · xan box':l.index===25?'原句 · 蓝色大肥鱼':'原句 · xan box')}
+ const cue=(current===opening.preview||current===opening.dry)?opening.lines.findLast(l=>l.offset_s<=t):null;
+ document.querySelectorAll('#newS01>div').forEach((node,i)=>node.style.background=cue?.order===i+1?'#21364c':'');
+ if(cue)statusText.textContent=(cue.role==='gemini'?'司机':'大肥鱼')+'　'+cue.tts.replace(/\[.*?\]\s*/g,'');
+ else if(current===meta.compare){const l=rows.findLast(x=>x.start<=t)||rows[0];statusText.textContent='第 '+l.index+' 句　'+(t>=l.new_start?'改词 · xan box':l.index===25?'原句 · 蓝色大肥鱼':'原句 · xan box')}
  else statusText.textContent=active?.s||label
 }
+el('slam').onclick=()=>play(opening.preview,'S01 新开场');
+el('dry').onclick=()=>play(opening.dry,'S01 纯对白');
+el('driver').onclick=()=>play(opening.lines[0].file,'司机 · xan box');
+el('passenger').onclick=()=>play(opening.lines[1].file,'乘客 · 蓝色大肥鱼');
 el('four').onclick=()=>play(scene.preview,'报号与纠正',1.98,9.19);
 const versions=[el('native16'),el('fish16')], choices=[el('q4btn'),el('fishbtn')];
 let currentTake=0;

@@ -1,0 +1,90 @@
+{
+  "shot": "S01",
+  "version": "slam",
+  "model": "s3-pro-free",
+  "new_speed": 1.15,
+  "paths_relative_to": "episodes/ep01",
+  "lines": [
+    {
+      "order": 1,
+      "source": "new",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/S01-slam/01_gemini.mp3",
+      "tts": "[startled, irritated] 老牧师的，[exasperated, stressing the last words] 你关门能不能轻点儿？",
+      "offset_s": 1.34,
+      "duration_s": 2.56,
+      "in_s": 1.474,
+      "out_s": 3.701
+    },
+    {
+      "order": 2,
+      "source": "new",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/S01-slam/02_deepseek.mp3",
+      "tts": "[impatient, brushing it off] 好了好了，[curt, muttering] 知道了。",
+      "offset_s": 3.9,
+      "duration_s": 1.90694,
+      "in_s": 4.045,
+      "out_s": 5.581
+    },
+    {
+      "order": 3,
+      "source": "B",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/compare-xanbox/lines/01_S01_gemini.mp3",
+      "tts": "[calm flat deadpan] 报下尾号。",
+      "offset_s": 5.91274,
+      "duration_s": 0.91429,
+      "in_s": 6.031,
+      "out_s": 6.594
+    },
+    {
+      "order": 4,
+      "source": "B",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/lines/02_S01_deepseek.mp3",
+      "tts": "[shivering] 六六七七。",
+      "offset_s": 6.85075,
+      "duration_s": 1.82857,
+      "in_s": 6.995,
+      "out_s": 8.536
+    },
+    {
+      "order": 5,
+      "source": "B",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "file": "audio/compare-xanbox/lines/03_S01_gemini.mp3",
+      "tts": "[sudden smug chuckle] 哈哈哈，六七六七！",
+      "offset_s": 8.7468,
+      "duration_s": 1.88082,
+      "in_s": 8.886,
+      "out_s": 10.389
+    },
+    {
+      "order": 6,
+      "source": "B",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "file": "audio/lines/04_S01_deepseek.mp3",
+      "tts": "[deadpan annoyed] 扎啤吧你，六六七七。",
+      "offset_s": 10.66315,
+      "duration_s": 2.40327,
+      "in_s": 10.798,
+      "out_s": 12.853
+    }
+  ],
+  "duration_s": 13.1864,
+  "dry": "audio/S01-slam/S01_dialogue.mp3",
+  "preview": "audio/S01-slam/S01_preview.mp3",
+  "opening_sfx": {
+    "source": "clips/S01_full_vidu_q4_720p_16s.mp4",
+    "start_s": 0.38,
+    "end_s": 1.81,
+    "fade_out_s": 0.06
+  }
+}
