@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP01 · 三句改词试听与 S01 拍摄提案</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 18px 72px;max-width:1080px;background:#101621;color:#edf2fa;font:16px/1.65 "Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}small,p,summary{color:#b6c5da}b,em{font-style:normal;color:#85e6de}button,a{font:inherit;color:#b5e9ff}button{border-radius:9px;border:1px solid #3d536e;background:#1c2c42;padding:7px 13px;cursor:pointer;margin:4px 5px 4px 0}button:hover,button.active{color:#081c29;background:#93e6ee}audio{width:100%;height:38px}section,article{border-top:1px solid #324156;padding:17px 0}header{background:#172133;position:sticky;top:0;padding:12px 16px;border-radius:12px;z-index:2}#status{display:block;margin-bottom:6px;color:#a3edec}summary{cursor:pointer}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 Consolas,"Microsoft YaHei",sans-serif}pre{padding:15px;background:#192334;border-radius:12px}code{color:#e4caff}
+.scene{display:grid;grid-template-columns:32% 1fr;gap:24px}img{width:100%;border-radius:16px}.cue{display:block;width:100%;text-align:left;border:none;margin:4px 0;padding:8px 10px;font-size:15px}.cue.on{box-shadow:inset 4px 0 #91e7de;color:#91e7de}#shots article{scroll-margin-top:120px} @media(max-width:660px){.scene{display:block}img{width:45%;margin:4px auto;display:block}header{padding:8px}#status{font-size:14px}}
+</style>
+<body>
+<b>EP01　/　冬日省电版</b><h1>三句改词试听 · S01 拍摄提案</h1>
+<p>司机新配用 Gemini（xan box），语速 1.15×。第 25 句借司机声线试读乘客的台词。原剧本、B 版全集和上轮标签试音均保留。</p>
+<header><span id="status">先听原句，再听改词。每组间隔 1 秒。</span><audio controls preload="metadata" id="player"></audio></header>
+<button id="pairs">▶ 连听三组 · 24.24 秒</button><button id="scene">▶ 听完整 S01 · 16.91 秒</button> <a href="#plan">看视频提示词 ↓</a>
+<div id="lines"></div>
+<h2 id="plan">S01　从上车到轻轻关门</h2>
+<div class="scene"><div><img id="ref" alt="S01 摔门后车内参考图"><small>图 1 · 参考摔门后的构图。开场门敞着，大肥鱼刚钻进来。</small></div><div>
+<p>点台词可从该处接着听。开头约 2.1 秒给上车、摔门和回头。这里仅有干声，音效留给视频。轻关门的「咔」放在 S02 开头，只响一次。</p><div id="cues"></div></div></div>
+<h2>准备发给 VIDU Q4 Preview 的三段提示词</h2>
+<p>仅供审阅，未上传或提交。计划用全能参考，每段各一条，9:16、720p、原生声音开启。每次只传图 1 和该段正文。上一轮 Q4 没有回显音频参考，这版先靠逐字对白驱动口型，用上面的干声控制剪辑，保留原生动作声。若换音色，单独处理原声中的对白。</p>
+<p>下方路径给本地操作用。实际提交时 ref_images 传图 1 的项目素材 URL，prompt 只传正文。时间从每条视频的 0 秒起算，按实际开口和动作剪。</p>
+<div id="shots"></div>
+<script>
+const meta={
+  "model": "s3-pro-free",
+  "voice_id": "a59edc4841314f749e14894888cfca46",
+  "voice": "Gemini (xan box)",
+  "speed": 1.15,
+  "sample_rate": 44100,
+  "mp3_kbps": 128,
+  "paths_relative_to": "episodes/ep01",
+  "compare": "audio/compare-rewrite/EP01_05_12_25_B_compare.mp3",
+  "comparison": [
+    {
+      "index": 5,
+      "role": "gemini",
+      "original": "audio/compare-xanbox/lines/05_S01_gemini.mp3",
+      "original_text": "[flat annoyed] 行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。",
+      "original_voice_id": "a59edc4841314f749e14894888cfca46",
+      "original_s": 4.3102,
+      "start": 0.0,
+      "trial": "audio/compare-rewrite/lines/05_S01_xanbox.mp3",
+      "words": "哎，安全带先别系。把门再开一下。这回轻点儿关，我这门金贵着呢。",
+      "trial_s": 5.0776,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/05a_S01_xanbox.mp3",
+          "tts": "[firm, cutting in] 哎，安全带先别系。[matter-of-fact] 把门再开一下。"
+        },
+        {
+          "file": "audio/compare-rewrite/lines/05b_S01_xanbox.mp3",
+          "tts": "[unhurried, slightly annoyed] 这回轻点儿关，[dead serious] 我这门金贵着呢。"
+        }
+      ],
+      "inserted_pause_s": 0.48,
+      "new_start": 4.8602
+    },
+    {
+      "index": 12,
+      "role": "gemini",
+      "original": "audio/compare-xanbox/lines/12_S02_gemini.mp3",
+      "original_text": "[cheerful polite] 我要打方向盘呀，手冻僵了咱俩一起撞大运啊？",
+      "original_voice_id": "a59edc4841314f749e14894888cfca46",
+      "original_s": 3.2131,
+      "start": 10.9378,
+      "trial": "audio/compare-rewrite/lines/12_S02_xanbox.mp3",
+      "words": "我得打方向呀。手冻僵了，咱俩一起撞大运啊？",
+      "trial_s": 3.5265,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/12_S02_xanbox.mp3",
+          "tts": "[bright, matter-of-fact] 我得打方向呀。[slower, questioning] 手冻僵了，咱俩一起撞大运啊？"
+        }
+      ],
+      "new_start": 14.7008
+    },
+    {
+      "index": 25,
+      "role": "deepseek",
+      "original": "audio/lines/25_S06_deepseek.mp3",
+      "original_text": "[stunned, angry] 这离车站还有三百米呢！",
+      "original_voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "original_s": 2.1159,
+      "start": 19.2273,
+      "trial": "audio/compare-rewrite/lines/25_S06_xanbox.mp3",
+      "words": "还差三百米呢，你咋就结单了？",
+      "trial_s": 2.351,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/25_S06_xanbox.mp3",
+          "tts": "[incredulous] 还差三百米呢，[annoyed, rising pitch] 你咋就结单了？"
+        }
+      ],
+      "new_start": 21.8933
+    }
+  ],
+  "S01": {
+    "preview": "audio/compare-rewrite/S01_B_readthrough.mp3",
+    "segments": [
+      {
+        "id": "A",
+        "request_s": 5,
+        "start": 0.0,
+        "cues": [
+          {
+            "line": 1,
+            "speaker": "Gemini 娘",
+            "start": 1.98,
+            "in": 2.1,
+            "out": 2.66,
+            "words": "报下尾号。"
+          },
+          {
+            "line": 2,
+            "speaker": "大肥鱼",
+            "start": 2.9643,
+            "in": 3.11,
+            "out": 4.65,
+            "words": "六六七七。"
+          }
+        ],
+        "trim_s": 4.7929
+      },
+      {
+        "id": "B",
+        "request_s": 5,
+        "start": 4.7929,
+        "cues": [
+          {
+            "line": 3,
+            "speaker": "Gemini 娘",
+            "start": 0.08,
+            "in": 0.22,
+            "out": 1.72,
+            "words": "哈哈哈，六七六七！"
+          },
+          {
+            "line": 4,
+            "speaker": "大肥鱼",
+            "start": 2.0108,
+            "in": 2.15,
+            "out": 4.2,
+            "words": "扎啤吧你，六六七七。"
+          }
+        ],
+        "trim_s": 4.4141
+      },
+      {
+        "id": "C",
+        "request_s": 8,
+        "start": 9.2069,
+        "cues": [
+          {
+            "line": "05a",
+            "speaker": "Gemini 娘",
+            "start": 0.06,
+            "in": 0.19,
+            "out": 2.19,
+            "words": "哎，安全带先别系。把门再开一下。"
+          },
+          {
+            "line": "05b",
+            "speaker": "Gemini 娘",
+            "start": 2.891,
+            "in": 3.03,
+            "out": 4.98,
+            "words": "这回轻点儿关，我这门金贵着呢。"
+          },
+          {
+            "line": 6,
+            "speaker": "大肥鱼",
+            "start": 5.2176,
+            "in": 5.37,
+            "out": 7.47,
+            "words": "……大冷天折腾人。"
+          }
+        ],
+        "trim_s": 7.6992
+      }
+    ],
+    "duration_s": 16.9061
+  },
+  "duration_s": 24.2443
+}, prompts=[
+  "图1只参考人物、车内布局和摔门后的构图。开场车门敞开。冬日手绘二次元，雪光从画面右侧照进车。车停在路边。仅两人。仪表台固定机位向后看，前景左侧紫发猫耳司机穿荧光黄马甲，粉色暖手宝在腿上。右后排蓝发乘客穿藏青羽绒服，头顶倒扣铁饭盆，右手攥计算器。\n\n0–1.45 秒，乘客低头从画面右侧钻进后排，收进双脚，左手拉住后门内侧拉手把门带上。门绕前缘铰链合拢，砰！镜头随车身轻震一次，盆沿颤一下，盆还在头上。\n1.45–2.10 秒，风声立刻变闷。司机猫耳一抖，先斜眼看后排，再慢慢扭过头。到图1的构图后镜头停稳。\n2.10–4.8 秒，司机板着脸询问。乘客刚坐稳，哈着白气回答，眼神看向司机。司机听到最后一个数字时嘴角刚动。车一直没发动。\n\n声音：前 2.1 秒只有风雪、衣料和一声沉重的摔门声。\n2.10–2.66 秒，司机平声问：“报下尾号。”\n3.11–4.65 秒，乘客冻得微颤，逐个报数：“六六七七。”\n普通话，司机声线明亮，乘客声线偏低。只说引号里的字，一人说话另一人闭嘴。无配乐、无旁白、无字幕。",
+  "图1为人物和轴线参考。冬日手绘二次元，车停在雪地，后门已关。仅两人。紫发猫耳司机穿荧光黄马甲在画面左前，粉色暖手宝在腿上。右后排蓝发乘客头顶倒扣铁饭盆，右手握计算器。冷色窗光从画面右侧进来。\n\n0–1.8 秒，沿仪表台向后看的同一轴线，从司机回头的脸部近景开始。镜头固定。司机绷着嘴角，突然笑出声，故意把数字念岔，挑眉看后排。\n1.8 秒硬切同轴后排中近景。乘客没有跟着笑，眼皮一抬，瞪一眼司机，咬清四个数字。4.2 秒说完，左手从门边抬向肩侧的安全带，指尖刚碰到织带。带子还没扣上。不要重演摔门。\n\n声音：低低的隔窗风声。\n0.22–1.72 秒，司机声线明亮，笑着抢答：“哈哈哈，六七六七！”\n2.15–4.20 秒，乘客声线偏低，没好气地纠正：“扎啤吧你，六六七七。”\n两人报的数字顺序不同，按原字读。普通话，仅说引号里的台词。听者闭嘴。无配乐、无旁白、无字幕。",
+  "图1为人物和车内轴线参考。冬日手绘二次元，车停着。仅两人。仪表台向后看的双人中景。画面左前紫发猫耳司机穿荧光黄马甲，暖手宝在腿上。画面右后蓝发乘客顶着铁饭盆，右手始终握计算器，左手刚碰到肩侧安全带。后门关着。右侧窗外飘雪。\n\n0–2.19 秒，司机忽然收起笑，眼睛瞟向后门，叫住乘客。乘客左手松开没扣上的安全带，顺着司机的视线摸到后门内把手。\n2.19–3.03 秒，两人都闭嘴。镜头向画面右侧缓慢推近，停在乘客半身、蓝袖、门把和门缝都看得清的位置。乘客左手扳动内把手，用前臂把门向车外推开一掌宽，前缘铰链固定，后缘透进一道冷光。她仍坐着。\n3.03–4.98 秒，镜头固定。司机在画外认真交代。乘客扶住内拉手，保持门缝，愣一下，抬眼看向左前方，终于听明白了。\n5.37–7.70 秒，乘客小声抱怨，左手用内拉手极轻地把门带回来。画面停在门缝的光刚消失、门即将扣住的一瞬。铁盆和整扇门完好在位。\n\n声音：0.19–2.19 秒，司机明亮的声线突然认真：“哎，安全带先别系。把门再开一下。”\n停到门缝透光，只听见把手轻响和风声变大。\n3.03–4.98 秒，司机在画外慢悠悠补充：“这回轻点儿关，我这门金贵着呢。”\n5.37–7.47 秒，乘客声音偏低，叹口气嘟囔：“……大冷天折腾人。”\n普通话，仅说引号里的台词。听者闭嘴。结尾风声收小，不再摔门，不加落锁声。无配乐、无旁白、无字幕。"
+], media={}, home='';
+const el=id=>document.getElementById(id), a=el('player'), statusText=el('status');
+const src=f=>media[f]||f, scene=meta.S01, ref="keyframes/S01.png";
+const local=f=>home?home+f.replaceAll('/','\\'):decodeURIComponent(new URL(f,location.href).pathname).replace(/^\/(\w:)/,'$1').replaceAll('/','\\');
+const node=(p,t,s,cls='')=>{let x=document.createElement(t);x.textContent=s;x.className=cls;p.append(x);return x};
+const btn=(p,s,fn)=>{let x=node(p,'button',s);x.onclick=fn;return x};
+let current=meta.compare, label='',endAt=Infinity;
+a.src=src(current);el('ref').src=src(ref);
+function play(f,title,start=0,stop=Infinity){
+ if(current!==f){current=f;a.src=src(f)}
+ label=title;endAt=stop;a.currentTime=start;statusText.textContent=title;a.play().catch(err=>statusText.textContent='播放失败 · '+err.message)
+}
+el('pairs').onclick=()=>play(meta.compare,'三组连听');
+el('scene').onclick=()=>play(scene.preview,'上车 · 摔门 · 回头');
+const rows=meta.comparison;
+for(const [j,l] of rows.entries()){
+ const p=node(el('lines'),'section',''), k=String(l.index).padStart(2,'0');
+ node(p,'h3',k+'　'+['轻点关门','暖手宝','提前结单'][j]+'　·　'+['司机','司机','乘客台词，xan box 试读'][j]);
+ node(p,'p','原　'+l.original_text.replace(/\[.*?\]\s*/g,''));
+ node(p,'b','新　'+l.words);node(p,'br','');
+ btn(p,'▶ 原句 '+l.original_s.toFixed(2)+'s',()=>l.index===25&&!media[l.original]?play(meta.compare,k+' 原句',l.start,l.new_start-0.40):play(l.original,k+' 原句'));
+ btn(p,'▶ 改词 '+l.trial_s.toFixed(2)+'s',()=>play(l.trial,k+' 新配'));
+ btn(p,'原 → 新',()=>play(meta.compare,k+' 对比',l.start,(rows[j+1]?.start??Infinity)-0.85));
+ if(j<2)btn(p,'上轮标签版',()=>play('audio/compare-tags/lines/'+k+'_S0'+(j+1)+'_gemini.mp3',k+' 上轮标签版'));
+ let d=node(p,'details','');node(d,'summary','查看实际送给 Fish Audio 的文本');node(d,'code',l.takes.map(t=>t.tts).join('\n剪辑留白 0.48 秒\n'));
+}
+const cues=[{t:0,s:'上车 · 摔门 · 回头'}];
+for(const [j,seg] of scene.segments.entries()){
+ for(const q of seg.cues)cues.push({t:seg.start+q.start,s:q.speaker+'　'+q.words});
+ const p=node(el('shots'),'article',''),k='S01'+seg.id;
+ node(p,'h3',k+'　'+['上车报号','故意念错','开门重关'][j]+'　·　申请 '+seg.request_s+' 秒，预计用 '+seg.trim_s.toFixed(2)+' 秒');
+ const full='参考图 1　'+local(ref)+'\n目标保存　'+local('clips/'+k+'_vidu_q4_720p_'+seg.request_s+'s.mp4')+'\nvidu-q4 · ref2v · 9:16 · 720p · audio=true · '+seg.request_s+'s × 1\n\n'+prompts[j];
+ btn(p,'▶ 只听该段',()=>play(scene.preview,k,seg.start,seg.start+seg.trim_s));
+ for(const [text,value] of [['复制提示词正文',prompts[j]],['复制含路径全文',full]]){
+ const button=btn(p,text,async()=>{try{await navigator.clipboard.writeText(value);button.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(pre);if(value!==full)r.setStart(pre.firstChild,full.length-value.length);getSelection().removeAllRanges();getSelection().addRange(r);button.textContent='已选中，按 Ctrl+C'}setTimeout(()=>button.textContent=text,1800)})}
+ const pre=node(p,'pre',full)
+}
+for(const c of cues){c.button=btn(el('cues'),c.t.toFixed(2)+'　'+c.s,()=>play(scene.preview,c.s,c.t));c.button.className='cue'}
+a.ontimeupdate=()=>{const t=a.currentTime;
+ if(t>=endAt&&!a.paused){a.pause();endAt=Infinity}
+ const active=current===scene.preview?cues.findLast(c=>c.t<=t):null;
+ for(const c of cues)c.button.classList.toggle('on',c===active);
+ if(current===meta.compare){const l=rows.findLast(x=>x.start<=t)||rows[0];statusText.textContent='第 '+l.index+' 句　'+(t>=l.new_start?'改词 · xan box':l.index===25?'原句 · 蓝色大肥鱼':'原句 · xan box')}
+ else statusText.textContent=active?.s||label
+}
+</script></body></html>
