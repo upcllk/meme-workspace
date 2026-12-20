@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP01 · 音源与试音</title>
+<style>
+:root{color-scheme:dark;--blue:#99e2fa;--muted:#aebed0}
+body{margin:0;background:#10141c;color:#f3f6ff;font:16px/1.6 "Microsoft YaHei UI",sans-serif}
+main{width:min(920px,92%);margin:auto;padding:24px 0 90px}
+h1,h2,p{margin:4px 0 10px}h1{font-size:26px}h2{font-size:19px;margin-top:24px}
+a,button{color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+nav,.bar,.item,button{display:flex;align-items:center;gap:13px}
+nav{flex-wrap:wrap;gap:8px 18px}
+.bar{position:sticky;top:0;background:#10141cfa;padding:16px 0;border-bottom:1px solid #394659;flex-wrap:wrap}
+audio{flex:1;min-width:190px;height:40px}
+button{background:none;border:0;padding:10px;font:inherit;text-align:left;border-radius:7px}
+.item{border-bottom:1px solid #242e3d;padding:2px 0}
+.item button{flex:1;min-width:0;color:white}
+.item button:hover,.item .on{background:#223949}
+b{color:#e2bcfa;font-size:14px;min-width:145px}
+.fish b{color:var(--blue)}
+p,.item a,small{color:var(--muted);font-size:14px}
+#compare{background:var(--blue);color:#10141c;font-weight:bold;font-size:14px}
+#now{font-size:14px;max-width:45%;color:var(--blue)}
+details{margin-top:22px}
+summary{cursor:pointer;color:var(--blue)}
+@media(max-width:640px){.item button{display:block;padding:7px;font-size:14px}b{display:block}audio{min-width:100%}.bar{gap:6px}#now{max-width:55%}}
+</style>
+<main>
+<h1>EP01　音源与试音</h1>
+<p>点击名字打开 Fish Audio 的公开音源。司机定稿用哈Gemi，乘客定稿用蓝色大肥鱼。</p>
+<nav>
+<a href="https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/">哈Gemi ↗</a>
+<a href="https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/">蓝色大肥鱼 ↗</a>
+<a href="https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/">Gemini（xan box）↗</a>
+<a href="https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/">猫系少女Gemini ↗</a>
+</nav>
+<div class="bar"><button id="compare">▶ 连听 8 条</button><span id="now">第 29 句 · 正式版</span><audio controls preload="metadata" src="audio/lines/29_S06_gemini.mp3"></audio></div>
+<h2>「尼美舒利，你点不点？」</h2>
+<p>第一条是配音 v2 的原声，下面七条是 S06 早期试音，按文件名标注。点击任一行单听，点击 MP3 保存原文件。</p>
+<div id="tests"></div>
+<h2>乘客接话与整集配音</h2>
+<div id="full"></div>
+<details><summary>展开全部 34 句干声</summary><div id="lines"></div></details>
+</main>
+<script>
+const lines=[
+["lines/01_S01_gemini.mp3","01　哈Gemi","报下尾号。"],
+["lines/02_S01_deepseek.mp3","02　蓝色大肥鱼","六六七七。"],
+["lines/03_S01_gemini.mp3","03　哈Gemi","哈哈哈，六七六七！"],
+["lines/04_S01_deepseek.mp3","04　蓝色大肥鱼","扎啤吧你，六六七七。"],
+["lines/05_S01_gemini.mp3","05　哈Gemi","行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。"],
+["lines/06_S01_deepseek.mp3","06　蓝色大肥鱼","……大冷天折腾人。"],
+["lines/07_S02_deepseek.mp3","07　蓝色大肥鱼","暖风开一下，冷死了。"],
+["lines/08_S02_gemini.mp3","08　哈Gemi","开着呢，自然风。热风掉续航，要吹？加钱。"],
+["lines/09_S02_deepseek.mp3","09　蓝色大肥鱼","十二块八没暖风，退我两块！"],
+["lines/10_S02_gemini.mp3","10　哈Gemi","退不了一点。冷点清醒，省得坐过站。"],
+["lines/11_S02_deepseek.mp3","11　蓝色大肥鱼","那你自个儿抱个暖手宝？"],
+["lines/12_S02_gemini.mp3","12　哈Gemi","我要打方向盘呀，手冻僵了咱俩一起撞大运啊？"],
+["lines/13_S03_deepseek.mp3","13　蓝色大肥鱼","车里啥构思味儿啊？窗户怎么打不开？"],
+["lines/14_S03_gemini.mp3","14　哈Gemi","我锁着呢。开窗加风阻，费电。"],
+["lines/15_S03_gemini.mp3","15　哈Gemi","忍忍，免费香薰，别人想闻还没呢。"],
+["lines/16_S04_deepseek.mp3","16　蓝色大肥鱼","导航让走高架，你拐这儿干嘛？"],
+["lines/17_S04_gemini.mp3","17　哈Gemi","高架五块，走巷子省五块。"],
+["lines/18_S04_gemini.mp3","18　哈Gemi","你看我多替你着想，少交五块过路费。"],
+["lines/19_S04_deepseek.mp3","19　蓝色大肥鱼","多绕八分钟，我赶车呢！你扎啤吧？"],
+["lines/20_S04_gemini.mp3","20　哈Gemi","急什么，多坐八分钟你就赚了呀。"],
+["lines/21_S05_deepseek.mp3","21　蓝色大肥鱼","老牧师的，你脚抽筋了？"],
+["lines/22_S05_gemini.mp3","22　哈Gemi","别叫，黄金脚法，省电。"],
+["lines/23_S05_gemini.mp3","23　哈Gemi","一脚电门一脚刹，电费全省回来了。"],
+["lines/24_S05_deepseek.mp3","24　蓝色大肥鱼","十八码的，早饭全晃出来了！停车！"],
+["lines/25_S06_deepseek.mp3","25　蓝色大肥鱼","这离车站还有三百米呢！"],
+["lines/26_S06_gemini.mp3","26　哈Gemi","前面不好掉头，费电。走两步正好暖和。"],
+["lines/27_S06_gemini.mp3","27　哈Gemi","下车可以，先点五星嘛。"],
+["lines/28_S06_deepseek.mp3","28　蓝色大肥鱼","不开暖风还扔半路，凭啥五星？"],
+["lines/29_S06_gemini.mp3","29　哈Gemi","尼美舒利，你点不点？"],
+["lines/30_S06_deepseek.mp3","30　蓝色大肥鱼","我超威……已老实，五星！"],
+["lines/31_S07_gemini.mp3","31　哈Gemi","慢走哦，记得轻点——"],
+["lines/32_S07_deepseek.mp3","32　蓝色大肥鱼","修门钱从那五块里扣！"],
+["lines/33_S07_gemini.mp3","33　哈Gemi","我造密码，别跑！"],
+["lines/34_S07_gemini.mp3","34　哈Gemi","……坏了，这下玩大了。"]
+];
+const tests=[
+ [lines[28][0],'哈Gemi','第 29 句 · 正式版'],
+ ['S06_raw_haGemi.mp3','哈Gemi','原声测试 · raw'],
+ ['S06_flat_haGemi.mp3','哈Gemi','平声测试 · flat'],
+ ['S06_gemini_opt1_haGemi.mp3','哈Gemi','备选 1'],
+ ['S06_flat_xanbox.mp3','Gemini / xan box','平声测试 · flat'],
+ ['S06_flat_catgirl.mp3','猫系少女Gemini','平声测试 · flat'],
+ ['S06_gemini_opt2_catgirl.mp3','猫系少女Gemini','备选 2'],
+ ['S06_gemini_test.mp3','音源待核','早期测试']
+];
+const player=document.querySelector('audio'), now=document.querySelector('#now');
+const group=document.querySelector('#tests');
+let next=-1, active;
+function play(button){
+  active?.classList.remove('on');
+  active=button;
+  active.classList.add('on');
+  now.textContent=button.textContent;
+  player.src=button.dataset.src;
+  player.play().catch(e=>{if(e.name!=='AbortError')now.textContent='请检查 '+button.dataset.src});
+}
+function rows(parent,items){
+  for(const [file,role,title] of items){
+    const item=document.createElement('div');
+    item.className='item'+(role.includes('大肥鱼')?' fish':'');
+    const btn=document.createElement('button');
+    btn.dataset.src='audio/'+file;
+    btn.title=file;
+    const name=document.createElement('b');
+    name.textContent='▶ '+role+' ';
+    btn.append(name,title);
+    btn.onclick=()=>{next=-1;play(btn)};
+    const link=document.createElement('a');
+    link.href=btn.dataset.src;
+    link.download=file.split('/').pop();
+    link.textContent='MP3 ↓';
+    item.append(btn,link);
+    parent.append(item);
+  }
+}
+rows(group,tests);
+rows(document.querySelector('#full'),[lines[27],lines[29],['EP01_preview_full_v2.mp3','全剧 v2','含铺垫拍 · 110.96 秒'],['EP01_preview_full.mp3','初版','早期节奏对照']]);
+rows(document.querySelector('#lines'),lines);
+function advance(){play(group.children[next++].querySelector('button'))}
+document.querySelector('#compare').onclick=()=>{next=0;advance()};
+player.onended=()=>{
+  if(next>=0&&next<tests.length)advance();
+  else{next=-1;active?.classList.remove('on')}
+};
+</script>
+</html>

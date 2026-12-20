@@ -80,14 +80,14 @@ video{width:100%;border-radius:10px;background:#050607;aspect-ratio:9/16}
   <span id="status">34 句配音</span>
   <audio controls preload="metadata" src="audio/EP01_preview_full_v2.mp3"></audio>
   <label><input type="checkbox" id="tags"> 剧本语气</label>
-  <a href="#refs">定妆图</a><a href="#videos">试片</a>
+  <a href="voices.html">音源与试音</a><a href="#refs">定妆图</a><a href="#videos">试片</a>
   <span role="alert" id="message"></span>
 </div>
 <nav aria-label="跳到分镜"></nav>
 <div id="scenes"></div>
 <section id="ends">
-<h2>S07 · 尾帧对照</h2>
-<p class="muted">剧本写到乘客跑出画面。定稿尾帧保留了右上角的小背影，可以直接看出她跑了多远。</p>
+<h2>S07 · 首尾帧对照</h2>
+<p class="muted">新版后门铰链在前，乘客从外侧推门。原试片沿用<a href="keyframes/S07_start.png" target="_blank" rel="noopener">旧首帧</a>，尚未重拍。尾帧右上角保留跑远的小背影。</p>
 <div class="gallery"></div>
 </section>
 <section id="refs">
@@ -160,7 +160,7 @@ const scenes = [
     [30,"deepseek","我超威……已老实，五星！",2.978,"048566ed8feb211101aded9ae205cdcda000","[defeated, fast]","lines/30_S06_deepseek.mp3",94.774]
    ]},
   {title:"摔门跑路物理闭环",start:98.152,
-   action:"门解锁，DeepSeek 娘拎铁饭盆下车狠狠甩门——整扇车门“哐当”掉进雪地！她愣半秒甩句狠话，抱紧铁饭盆 2 倍速一溜烟窜进雪地跑没影。Gemini 娘探头破防。",sound:"门砸雪地“哐当” + 卡通滑步狂奔音效 → 猫耳蔫掉歪边，定格 0.5 秒 + gulumi.wav → 直接黑屏",
+   action:"门锁弹开。DeepSeek 娘下车，转身一掌推上后门。手刚松开，整扇车门就掉进了雪地！她愣半秒，甩下一句狠话，按住头上的饭盆往雪街深处狂奔。Gemini 娘探头破防。",sound:"门砸雪地“哐当” + 卡通滑步狂奔音效 → 猫耳蔫掉歪边，定格 0.5 秒 + gulumi.wav → 直接黑屏",
    lines:[
     [31,"gemini","慢走哦，记得轻点——",1.724,"002dc6dfdffdb1110489927758aedd810000","[cheerful waving]","lines/31_S07_gemini.mp3",99.552],
     [32,"deepseek","修门钱从那五块里扣！",2.116,"0022cccbb84ceda112cccda85dd757ff3000","[cold smug smirk, backing away]","lines/32_S07_deepseek.mp3",102.676],
@@ -241,13 +241,13 @@ const directions = {
   6:'推开车门，再轻轻拉上。',
   29:'死寂 1 秒，镜头推近她清澈微笑的异色瞳。',
   31:'“哐当”一声，整扇车门摔掉。',
-  32:'抱紧铁饭盆一溜烟狂奔，雪花四溅，跑出画面。',
+  32:'一手按住饭盆，背向镜头往右上方跑远，雪花四溅。',
   33:'Gemini 娘从空门框探头，愣住，猫耳蔫掉。'
 };
 scenes.forEach((s,i)=>{
   const id = 'S0'+(i+1);
   const end = scenes[i+1]?.start ?? 110.96;
-  const src = 'keyframes/'+id+(i===6?'_start':'')+'.png';
+  const src = 'keyframes/'+id+(i===6?'_start_v2':'')+'.png';
   const link = add($('nav'),'a');
   link.href = '#'+id;
   const thumb = add(link,'img');
@@ -269,6 +269,7 @@ scenes.forEach((s,i)=>{
     const btn = add(body,'button','','line '+role);
     const row = {button:btn,start,end:start+length};
     rows.push(row);
+    if(index===29) add(body,'p','威胁动作待选　① 大肥鱼伸手去拉车门，Gemini 娘把手指从解锁键上挪开。② 两指捏住饭盆沿，刚提起一点，大肥鱼立刻伸手护住。二选一，整句后静一秒。','direction');
     btn.title = '试听 '+file;
     btn.onclick = ()=>listen('audio/'+file,'第 '+index+' 句',0,Infinity,row);
     add(btn,'span',pad(index),'index');
@@ -284,7 +285,7 @@ scenes.forEach((s,i)=>{
   }
 });
 const ends = $('#ends .gallery'), refs = $('#refs .gallery');
-photo(ends,'keyframes/S07_start.png','首帧 · 下车');
+photo(ends,'keyframes/S07_start_v2.png','新版首帧 · 下车推门');
 photo(ends,'keyframes/S07_end_far.png','定稿 · 雪街远景');
 photo(ends,'keyframes/S07_end.png','备用 · 近景');
 photo(refs,'../../assets/characters/gemini/outfits/ep01-winter-driver.png','A1 · Gemini 娘 / 司机');

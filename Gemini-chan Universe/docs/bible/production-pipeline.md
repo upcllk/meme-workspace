@@ -38,6 +38,27 @@
 - 短剧多用 **半身/大头反应特写** 扛台词，远景只留 `1–2s` 交代环境。
 - **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒，耗时 `29s`）；`hailuo-h3`（`768P / 5s / firstlast` + 分秒运镜提示词）实测扣 `250` 积分（`50` 积分/秒，耗时 `5m35s`，实测解决“原地踏步”）；**实测 `hailuo-h3` `ref2v` 会静默丢弃 `ref_audios`（`source_params` 未回显且模型自行瞎编“亲，记得给个五星好评哦”），因此禁止依赖它做参考音频对口型**——统一走 **无声画面（后期静音） + Fish Audio `fa` CLI（`s3-pro-free`）批量干声 + 剪映 / HyperFrames 对轨**；网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
 
+#### 画布台词和参考音频（2026-12-20 复核）
+
+全文放在独立文本节点，按镜标出说话人，导演备注另列。创建后用 `node get --full` 检查 `text_content`。本次新建时正文为空，向同一空节点补写后回读一致。详见[复盘](../../../docs/issues/2026-12-20-updream-cli-文本正文与参考音频回读.md)。
+
+视频节点只写当前镜头的说话人、逐字台词、听者反应和停顿。对白驱动表演时要求无背景音乐，保留对白与动作音效。试片中原声的口型可作为剪辑参照。后期可先试分离人声、保留环境声，再贴 Fish 干声。检查漏字、串台、嘴部开合和残留人声。该分离方案尚未在 S06 验证。
+
+**CLI 0.2.0 只读查询**　`updream model get vidu-q4 --type video`。同时查 `min_tier`、`max_ref_audios`、`operation_constraints.reference_to_video.audios.max` 和具体操作对图片、视频的要求。下表为当次配置，未对新模型发起计费验证。
+
+| 档位 | 全能参考模型 | 音频段数上限（两处配置一致） |
+| --- | --- | --- |
+| origin | `vidu-q4` | 3。普通图生视频为 0 |
+| pro | `kling-v4` | 3 |
+| pro | `meggy2`、`paiwo-v7`、`sed2-5-flash`、`sed2-6-flash` | 5 |
+| pro | `happywan`、`sed2-5`、`sed2-6` | 10。首尾帧操作为 0 |
+
+两款 director 曾返回 403。`hailuo-h3`、`sed2`、`sed2-fast`、`sed2-mini`、`wan-3.0` 及其增强版的模型总表和全能参考上限不一致，不计入上表。
+
+**传参待验证**　已有项目素材先用 `asset list --type audio` 查找。需要新增素材时再通过 `asset upload` 取得音频 URL。全能参考模式选 `generate_type=ref2v`，在 `--params-json` 文件中以 `ref_images` 和 `ref_audios` 两个 URL 数组分别传图和声音。文件名、本机路径和 Fish 音色 ID 不能替代素材 URL。此次未验证 Q4 是否保留该字段。经批准生成后查 `source_params` 及节点历史，最后试听成片。
+
+[Vidu Q4 官方说明](https://go.vidu.com/zh/vidu-q4)描述了音色参考和同步生成口型，未承诺复用输入波形或逐字时码。保留指定录音时，把录音当作剪辑基准。需要精确口型时另做音频驱动对嘴验证，不能从 `supports_audio_only_ref` 推断精度。
+
 ### 第 5 步：配音与音效（Fish Audio + 固定 SFX）
 - 按 `script.md` 中的 `[...]` 语气标签在 Fish Audio（`fa` CLI `--model s3-pro-free`）导出各句音频（语速约 `1.10x–1.15x`）。
 - **转场铺垫拍铁律**（严禁连珠炮硬切）：
