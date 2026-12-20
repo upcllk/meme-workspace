@@ -6,7 +6,7 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
-[七镜 34 句复审对照](episodes/ep01/review.html)逐句试听 B 版原声、查看八张关键帧及 S06 试剪。四句候选仅供试读，未覆盖定稿。分镜、剧本和剪辑的检查分工见[项目导演技能](../.agents/skills/DIRECTING.md)。
+[七镜 34 句复审对照](episodes/ep01/review.html)逐句试听 B 版原声、查看八张关键帧及 S06 试剪。三句候选仅供试读，未覆盖定稿。分镜、剧本和剪辑的检查分工见[项目导演技能](../.agents/skills/DIRECTING.md)。
 
 [11 句语气标签试听](episodes/ep01/tags.html)按全剧编号对比 B 版原句和新录音，可[先原后新连听](episodes/ep01/audio/compare-tags/EP01_tags_11_compare.mp3)，也可[只听新配](episodes/ep01/audio/compare-tags/EP01_tags_11_new.mp3)。[录音清单](episodes/ep01/audio/compare-tags/manifest.json)保留两版文本和时长。第 5 句本轮重新合成，早期试音与 B 版全集均保留。要单独带走试听页，在本集目录运行 `python pack_voices.py --tags EP01-11句新旧配音对照.html`，需要本机原版乘客干声。
 

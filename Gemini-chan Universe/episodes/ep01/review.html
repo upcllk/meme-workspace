@@ -27,7 +27,7 @@ summary{cursor:pointer;padding:8px 0}dialog{background:#141920;color:white;borde
 <h1>这车不能坐</h1>
 <p>司机一路替人省钱，乘客眼看就要误车。最后，司机省下的五块钱被乘客拿来抵修门费。</p>
 <p><strong>先看 S05 接 S06。</strong> 大肥鱼喊停车，司机顺势把行程结束了。她想下车，门却打不开。这个动作把「停车」「提前三百米结单」「逼五星」接到了一起。</p>
-<p class="meta">7 镜 · 34 句 · 4 句文字候选，其他 30 句保留。司机 19 句，占 55.9%。时码与试听沿用 B 版 108.92 秒。候选未合成，原剧本和 11 句标签试音均未替换。</p>
+<p class="meta">7 镜 · 34 句 · 3 句文字候选，其他 31 句保留。司机 19 句，占 55.9%。时码与试听沿用 B 版 108.92 秒。候选未合成，原剧本和 11 句标签试音均未替换。</p>
 <nav><div class="jump" id="jump"></div><div class="tools"><button class="hot" id="play">▶ 从头听 B 版</button><span class="meta" id="now">原声试听</span><audio preload="metadata" controls src="audio/compare-xanbox/EP01_full_xanbox.mp3"></audio></div></nav>
 <div id="episodes"></div>
 <footer>本次复审只给出改法。B 版时长比剧本的 92 秒估算长约 17 秒。若要压到 92 秒，需要单独复剪和试听，不能直接抹掉两轮急刹、整秒静默或结尾定格。<p>复核方法　先检查因果，再看角色和道具，接着按分镜核对视线、动作、停顿与音效。所有生成安排另行确认。</p></footer>
@@ -91,8 +91,8 @@ summary{cursor:pointer;padding:8px 0}dialog{background:#141920;color:white;borde
         "g": true,
         "start": 8.92694,
         "end": 13.23714,
-        "note": "前半句容易挤掉「重关」。保住「门金贵」和「轻点」，给结尾留伏笔。",
-        "alt": "先别系。门金贵，重关。轻点儿。"
+        "note": "试读时，说完「把门再开一下」就停。等大肥鱼真把门推开一条缝，司机才慢悠悠补后半句。",
+        "alt": "哎，安全带先别系。把门再开一下。这回轻点儿关，我这门金贵着呢。"
       },
       {
         "n": 6,
@@ -224,10 +224,10 @@ summary{cursor:pointer;padding:8px 0}dialog{background:#141920;color:white;borde
     "id": "S04",
     "title": "省下的五块",
     "head": "让观众记住是谁省了钱",
-    "status": "精简一句",
+    "status": "保留原词",
     "before": "司机连续两句说省了五块，乘客才说自己赶车。此处既要立住时间压力，又要为结尾算账。",
-    "after": "先让导航箭头指向高架，车却拐进巷子。第 17 句一带而过，把「五块」留给司机邀功。大肥鱼看一眼预计到达时间，甩出「多绕八分钟」。司机把耽误时间说成占便宜。",
-    "anchor": "导航固定在前排支架。乘客指导航时，计算器放在腿上。第 18 句的「五块」和第 32 句的「那五块」要能前后接上。",
+    "after": "导航箭头还指着高架，车已经拐进巷子。司机先顺嘴算账，接着笑着邀功。大肥鱼扫一眼预计到达时间，立刻拿「多绕八分钟」反驳。",
+    "anchor": "导航固定在前排支架。乘客指导航时，计算器放在腿上。第 17 句省下的五块，到第 32 句被大肥鱼拿来抵修门钱。",
     "start": 47.8,
     "end": 63.30816,
     "time": "00:47.80–01:03.31",
@@ -250,8 +250,8 @@ summary{cursor:pointer;padding:8px 0}dialog{background:#141920;color:white;borde
         "g": true,
         "start": 51.84653,
         "end": 54.04082,
-        "note": "和下一句重复算账。改成嫌贵，下一句再报金额。",
-        "alt": "走什么高架，贵。"
+        "note": "原词和 B 版录音都保留。两次「五块」听着就像司机随口算小账，平平地说就好。",
+        "alt": null
       },
       {
         "n": 18,
@@ -259,7 +259,7 @@ summary{cursor:pointer;padding:8px 0}dialog{background:#141920;color:white;borde
         "g": true,
         "start": 54.34082,
         "end": 56.82245,
-        "note": "让「五块」成为这组对话唯一明确的金额落点。",
+        "note": "说到「我多替你着想」才笑起来，像在等大肥鱼夸她。",
         "alt": null
       },
       {
@@ -478,7 +478,7 @@ audio.addEventListener('timeupdate',()=>{
  for(const [l,btn] of buttons)btn.classList.toggle('on',audio.currentTime>=l.start&&audio.currentTime<l.end);
 });
 audio.onerror=()=>$('#now').textContent='未读取到音频，请打开离线版';
-function all(){root.classList.remove('only');$('#filter').textContent='只看 4 处改词'}
+function all(){root.classList.remove('only');$('#filter').textContent='只看 3 处改词'}
 for(const [i,s] of data.entries()){
  const jump=add($('#jump'),'a',s.id);add(jump,'span',' '+s.title);jump.title=s.title;jump.href='#'+s.id;jump.onclick=all;
  const el=add(root,'article');el.id=s.id;
@@ -512,7 +512,7 @@ for(const [i,s] of data.entries()){
   add(chunk,'small',l.note);
  }
 }
-const filter=add($('#jump'),'button','只看 4 处改词');filter.id='filter';
+const filter=add($('#jump'),'button','只看 3 处改词');filter.id='filter';
 filter.onclick=()=>{if(root.classList.contains('only'))all();else{root.classList.add('only');filter.textContent='查看全剧'}$('#S01').scrollIntoView()};
 $('dialog').onclick=()=>$('dialog').close();
 </script></html>
