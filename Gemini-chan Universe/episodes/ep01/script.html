@@ -150,7 +150,7 @@ const scenes = [
     [24,"deepseek","十八码的，早饭全晃出来了！停车！",3.13469,"033cbdecbfe112eddaebeacffb112b4eda00","[furious]","lines/24_S05_deepseek.mp3",74.25755]
    ]},
   {title:"提前 300 米赶人 + 锁门要五星",start:77.79224,
-   action:"车停在离车站三百米外的雪堆旁，中控锁“咔哒”锁死。Gemini 娘回头举评价页，笑容干净无辜。",sound:"落锁“咔哒” → 1 秒死寂（尼美舒利 纯谐音直念，禁药盒花字）",
+   action:"车停在离车站三百米外的雪堆旁，中控锁“咔哒”锁死。Gemini 娘回头举评价页，笑容干净无辜。大肥鱼边质问边按后排开门请求键，拉把手，门没开。Gemini 娘始终举着五星页。",sound:"落锁“咔哒” → 1 秒死寂（尼美舒利 纯谐音直念，禁药盒花字）",
    lines:[
     [25,"deepseek","这离车站还有三百米呢！",2.11592,"004babc6ccedaecb38fc8dd678aedca20000","[stunned, angry]","lines/25_S06_deepseek.mp3",79.59224],
     [26,"gemini","前面不好掉头，费电。走两步正好暖和。",2.92571,"01a9bcbfd9fd09abf2010ccc999edcc6f900","[sweet flat]","compare-xanbox/lines/26_S06_gemini.mp3",82.00816],
@@ -269,7 +269,7 @@ scenes.forEach((s,i)=>{
     const btn = add(body,'button','','line '+role);
     const row = {button:btn,start,end:start+length};
     rows.push(row);
-    if(index===29) add(body,'p','威胁动作待选　① 大肥鱼伸手去拉车门，Gemini 娘把手指从解锁键上挪开。② 两指捏住饭盆沿，刚提起一点，大肥鱼立刻伸手护住。二选一，整句后静一秒。','direction');
+    if(index===29) add(body,'p','门没开。司机平声说完前四字，停顿末尾急推双眼，问完静默一秒。','direction');
     btn.title = '试听 '+file;
     btn.onclick = ()=>listen('audio/'+file,'第 '+index+' 句',0,Infinity,row);
     add(btn,'span',pad(index),'index');
@@ -292,6 +292,8 @@ photo(refs,'../../assets/characters/gemini/outfits/ep01-winter-driver.png','A1 �
 photo(refs,'../../assets/characters/deepseek/outfits/ep01-winter-passenger-head.png','A2 · DeepSeek 娘 / 乘客');
 photo(refs,'assets/scene-car-winter.png','A3 · 冬日车厢');
 for(const [file,title] of [
+  ['S06_door_before_after','S06 · 复审前后对比 / 乘客反打暂用静帧'],
+  ['S06_27_28_29_door_review','S06 · 乘客按键受阻 / 复审版'],
   ['S06_hailuo_h3_ref2v_768p_5s','S06 · 五星好评 / H3'],
   ['S07_far_hailuo_h3_768p_5s','S07 · 远景尾帧 / H3'],
   ['S07_hailuo_h3_768p_5s','S07 · 旧尾帧 / H3'],

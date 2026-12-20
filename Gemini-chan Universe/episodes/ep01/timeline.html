@@ -278,7 +278,7 @@ function useManifest(m){
       if(e.index===29 || e.index===34){
         const silence = e.index===29;
         events.push({start_s:e.start_s+e.duration_s,duration_s:e.pause_after_s,kind:'pause',
-          label:silence?'死寂':'定格',value:silence?'微笑停住，推近异色瞳':'空门框与雪地，切黑'});
+          label:silence?'死寂':'定格',value:silence?'镜头停在双眼近景，闭嘴微笑':'空门框与雪地，切黑'});
       }
     }
     events.sort((a,b)=>a.start_s-b.start_s);
