@@ -2,7 +2,13 @@
 
 Gemini 娘原创 AI 短视频创作子项目。
 
-> **当前阶段**：词库瘦身、魔性词音画触发规范、五位 AI 娘人设矩阵与纯单元剧结构已定稿（**v0.5 正式基线**）；尚未进入剧本编写阶段。
+> **当前阶段**　EP01《这车不能坐（冬日省电版）》[剧本](episodes/ep01/script.md)已定稿，正在用[分镜](episodes/ep01/storyboard.md)和 v2 配音核对节奏，试拍视频片段。
+
+### EP01 本地预览
+
+双击 [timeline.html](episodes/ep01/timeline.html) 播放 110.96 秒配音，点击分镜或台词可跳转。页面使用本集 `keyframes/` 和本地的 `audio/EP01_preview_full_v2.mp3`。音频未纳入版本控制，单独克隆仓库需另备。页面内嵌了 `audio/EP01_dialogue_manifest_v2.json` 的节拍与台词快照，点“读取清单”可在本次打开期间加载更新的同版清单。
+
+[S07 远景试片](episodes/ep01/clips/S07_far_hailuo_h3_768p_5s.mp4) 单独查看。试片约 5.18 秒，整镜配音约 12.81 秒。预览页在狂奔动作开始时从首帧切到远景尾帧，动作和音效仅作文字提示。
 
 ## 目录索引
 
