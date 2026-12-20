@@ -6,6 +6,8 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
+**单文件试听**　单独复制 `voices.html` 会缺少相邻的录音。需要脱离项目目录播放时，在 `episodes/ep01/` 运行 `python pack_voices.py EP01-配音对比-离线版.html`。脚本从本地读取两版配音和旧试音，共 64 份 MP3，嵌入一个新的 HTML 文件。双击新版即可离线试听，原文件保持不变。打包时需要完整的本地音频和 v2 清单。若输出已存在，请指定新文件名。
+
 [音源与试音](episodes/ep01/voices.html)可以逐句对比司机的 19 句配音。A 是哈Gemi 原版，B 是 xan box 试听版。可直接听[逐句对比](episodes/ep01/audio/compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3)或[新版全集](episodes/ep01/audio/compare-xanbox/EP01_full_xanbox.mp3)。B 版沿用 v2 文本与气口，按 1.15 倍语速合成，乘客沿用原声。[新版时间清单](episodes/ep01/audio/compare-xanbox/manifest.json)独立保存，原版时间轴不变。[画布全文](episodes/ep01/EP01_canvas.txt)保留七镜对白，未定的动作放在末尾导演备注里。
 
 先打开[图文剧本](episodes/ep01/script.html)，可从头阅读七镜、放大关键帧、试听单句或播放全集。单句试听使用本集 `audio/lines/` 下的 34 条 MP3。定妆图、尾帧对照和视频试片在页面下方。音频和部分试片仅保存在本机。

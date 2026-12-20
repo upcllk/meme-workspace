@@ -43,7 +43,7 @@ summary{cursor:pointer;color:var(--blue)}
 <a href="https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/">Gemini（xan box）↗</a>
 <a href="https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/">猫系少女Gemini ↗</a>
 </nav>
-<div class="bar"><button id="both">▶ 连听 19 组</button><span id="now">每句先 A 后 B</span><audio controls preload="metadata" src="audio/compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3"></audio></div>
+<div class="bar"><button id="both">▶ 连听 19 组</button><span id="now" role="status">每句先 A 后 B</span><audio controls preload="metadata"></audio></div>
 <div id="versions"></div>
 <h2>司机的 19 句台词</h2>
 <p>点 A 或 B 单听一版，点「对比」依次播放两版。序号沿用全剧台词编号。</p>
@@ -56,7 +56,19 @@ summary{cursor:pointer;color:var(--blue)}
 <div id="full"></div>
 <details><summary>展开全部 34 句干声</summary><div id="lines"></div></details>
 </main>
+<script type="application/json" id="embedded">{}</script>
 <script>
+const embedded=JSON.parse(document.querySelector('#embedded').textContent);
+const urls=new Map();
+if(Object.keys(embedded).length) document.querySelector('h1').append(' · 离线版');
+function source(path){
+  if(!embedded[path]) return path;
+  if(!urls.has(path)){
+    const bytes=Uint8Array.from(atob(embedded[path]),c=>c.charCodeAt(0));
+    urls.set(path,URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})));
+  }
+  return urls.get(path);
+}
 const lines=[
 ["lines/01_S01_gemini.mp3","01　哈Gemi","报下尾号。"],
 ["lines/02_S01_deepseek.mp3","02　蓝色大肥鱼","六六七七。"],
@@ -105,15 +117,27 @@ const tests=[
 ];
 const player=document.querySelector('audio'), now=document.querySelector('#now');
 const group=document.querySelector('#tests');
-let next=-1, active;
+let next=-1, active, second=null;
+function unavailable(){
+  next=-1;
+  second=null;
+  active?.classList.remove('on');
+  now.textContent=urls.size ? '无法播放，请用系统浏览器打开离线版，或下载 MP3。'
+    : '未能读取录音。请打开单文件离线版，或把本页与 audio 文件夹放在一起。';
+}
+player.onerror=unavailable;
 function play(button){
   second=null;
   active?.classList.remove('on');
   active=button;
   active.classList.add('on');
   now.textContent=(button.closest('.pair')?.querySelector('small').textContent || '')+' '+button.textContent;
-  player.src=button.dataset.src;
-  player.play().catch(e=>{if(e.name!=='AbortError')now.textContent='请检查 '+button.dataset.src});
+  player.src=source(button.dataset.src);
+  player.play().catch(e=>{
+    if(active!==button || e.name==='AbortError') return;
+    if(e.name==='NotAllowedError') now.textContent='请点播放器的播放键继续。';
+    else unavailable();
+  });
 }
 function rows(parent,items){
   for(const [file,role,title] of items){
@@ -127,7 +151,7 @@ function rows(parent,items){
     btn.append(name,title);
     btn.onclick=()=>{next=-1;play(btn)};
     const link=document.createElement('a');
-    link.href=btn.dataset.src;
+    link.href=source(btn.dataset.src);
     link.download=file.split('/').pop();
     link.textContent='MP3 ↓';
     item.append(btn,link);
@@ -141,7 +165,7 @@ rows(document.querySelector('#versions'),[
   ['EP01_preview_full_v2.mp3','A　哈Gemi','原版全集 · 110.96 秒']
 ]);
 document.querySelector('#both').onclick=()=>document.querySelector('#versions button').click();
-let second=null;
+player.src=source(document.querySelector('#versions button').dataset.src);
 for(const [file,role,title] of lines){
   if(!file.endsWith('_gemini.mp3')) continue;
   const pair=document.createElement('div');
