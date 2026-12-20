@@ -39,7 +39,10 @@
 - **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒，耗时 `29s`）；`hailuo-h3`（`768P / 5s / firstlast` + 分秒运镜提示词）实测扣 `250` 积分（`50` 积分/秒，耗时 `5m35s`，实测解决“原地踏步”）；**实测 `hailuo-h3` `ref2v` 会静默丢弃 `ref_audios`（`source_params` 未回显且模型自行瞎编“亲，记得给个五星好评哦”），因此禁止依赖它做参考音频对口型**——统一走 **无声画面（后期静音） + Fish Audio `fa` CLI（`s3-pro-free`）批量干声 + 剪映 / HyperFrames 对轨**；网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
 
 ### 第 5 步：配音与音效（Fish Audio + 固定 SFX）
-- 按 `script.md` 中的 `[...]` 语气标签在 Fish Audio 导出各句音频（语速约 `1.15x` 冷静棒读/老哥直球切换）。
+- 按 `script.md` 中的 `[...]` 语气标签在 Fish Audio（`fa` CLI `--model s3-pro-free`）导出各句音频（语速约 `1.10x–1.15x`）。
+- **转场铺垫拍铁律**（严禁连珠炮硬切）：
+  - **动作/音效先发生 → 角色再吐槽**：每段分镜开头必须预留 **`1.0s–2.5s` 无台词建立拍**（如风声、降窗键空响、雪地打滑、**黄金脚法两轮“窜→急刹”**、落锁“咔哒”、摔门落地回响）；
+  - 同镜对话句间留 **`0.30s–0.45s`** 自然气口；核弹句（如 `尼美舒利`）后留 **`1.0s` 死寂**。
 - 复用 `assets/sfx/` 中的固定贴片：`gulumi.wav`（翻车定格 `0.5s`）、`zila.wav`（2 帧雪花电流）、`recycle-bin.wav`（删除“咚”）。
 
 ### 第 6 步：剪辑成片与交付检查
