@@ -31,7 +31,7 @@
 
 | 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（换衣不换） | Fish Audio 锁定音色（ID / 链接） | 推荐语气标签模板 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | **紫蓝渐变长发、异色瞳、猫耳/双子星元素** | **已锁定：`哈Gemi`**（[`0a42cea0...`](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/)）<br>备选：[`Gemini (xan box)`](https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/) / [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/) | `--model s3-pro-free --speed 1.15`；按剧情自由搭配 `[...]` 语气标签（冷狠句如 `尼美舒利` 优先 `[calm, flat, deadpan]` 或无标签，避免过度甜腻） |
+| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | **紫蓝渐变长发、异色瞳、猫耳/双子星元素** | **默认 B · [Gemini (xan box)](https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/)**<br>保留 A · [哈Gemi](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/)<br>备选 · [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/) | `--model s3-pro-free --speed 1.15`；按剧情自由搭配 `[...]` 语气标签（冷狠句如 `尼美舒利` 优先 `[calm, flat, deadpan]` 或无标签，避免过度甜腻） |
 | **ChatGPT 娘**（白龙娘） | `assets/characters/chatgpt/base/` + `turnarounds/` | **银白色长发、西方龙角/龙尾、高贵大姐头** | `待拍板`（候选：[`央视播音腔1`](https://fish.audio/zh-CN/m/188fedbaa43e40508a8fefdaddac66c6/) / [`董卿`](https://fish.audio/zh-CN/m/a77af925ec904f468fe386e64deb8942/)） | 前半句端水播音腔，后半句 `[forcing a smile, holding back anger]` |
 | **DeepSeek 娘**（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/` + `turnarounds/` | **深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装**；**铁饭盆出现时一般顶在头上**（允许例外） | **蓝色大肥鱼**（`大大大肥鱼`，[`fe50cdf3...`](https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/)） | `[impatient, sharp fast delivery]` / `[pause]` |
 | **Claude 娘**（克劳姬/圣女） | `assets/characters/claude/base/` + `turnarounds/` | **橙色长发、厚书本、严谨圣女/风纪委员气质** | 主推 **理智书卷克劳德**（`flower Sun`，[`09cc8c7b...`](https://fish.audio/zh-CN/m/09cc8c7be7414dddb2c501f566ae62e7/)）<br>备选：[`克劳德`](https://fish.audio/zh-CN/m/6057d32dade54aae8e1065ff76270725/) | `[hesitant, overly polite and nervous]` / `[sighing]` |
@@ -39,7 +39,8 @@
 
 ### Fish Audio 情绪与节奏速查
 - **基础情绪**：`[happy]` `[excited]` `[angry]` `[sad]` `[calm]` `[embarrassed]`
-- **副语言与停顿**：`[laughing]` `[chuckling]` `[sighing]` `[whispering]` `[soft]` `[clear throat]` `[pause]` `[long pause]`
+- Gemini 娘的长句若太赶，可在转折处试加 `[break]`。[EP01 第 5 句对照](../../episodes/ep01/audio/compare-xanbox/05_S01_compare.mp3)保持 1.15 倍语速，加两处短停顿后全句由 4.31 秒变为 4.62 秒。标签不保证停顿时长，需要精确卡点时分段拼接，单独留白。
+- **[副语言与停顿](https://docs.fish.audio/developer-guide/core-features/emotions)**：`[break]`（短停顿） `[long-break]`（长停顿） `[laughing]` `[chuckling]` `[sighing]` `[whispering]` `[soft]` `[clear throat]` `[pause]` `[long pause]`
 - **局部包裹**：`<whisper>只压低这几个字</whisper>`
 - **进阶描述**：直接写英文语气短语（如 `[through gritted teeth, keeping voice down]`），表现力远高于单个情绪词。
 

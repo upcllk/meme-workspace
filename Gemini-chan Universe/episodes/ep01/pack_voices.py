@@ -22,9 +22,10 @@ def build(output: Path) -> None:
     files.update(re.findall(r"'(S06_[\w]+\.mp3)'", template))
     files.update({"EP01_preview_full.mp3", "EP01_preview_full_v2.mp3",
                   "compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3",
-                  "compare-xanbox/EP01_full_xanbox.mp3"})
-    if len(files) != 64:
-        raise ValueError(f"预期 64 条录音，实际 {len(files)} 条，请核对页面清单")
+                  "compare-xanbox/EP01_full_xanbox.mp3",
+                  "compare-xanbox/05_S01_compare.mp3", "compare-xanbox/05_S01_break.mp3"})
+    if len(files) != 66:
+        raise ValueError(f"预期 66 条录音，实际 {len(files)} 条，请核对页面清单")
 
     recordings = {}
     for name in sorted(files):

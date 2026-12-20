@@ -36,25 +36,28 @@ summary{cursor:pointer;color:var(--blue)}
 </style>
 <main>
 <h1>EP01　哈Gemi 与 xan box</h1>
-<p>A 为哈Gemi 原版，B 为 xan box 新配。两版都保留蓝色大肥鱼的原声。点击下方名字访问公开音源。</p>
+<p>A 为哈Gemi 原版，默认使用 B 版 xan box。两版都保留蓝色大肥鱼的原声。点击下方名字访问公开音源。</p>
 <nav>
 <a href="https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/">哈Gemi ↗</a>
 <a href="https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/">蓝色大肥鱼 ↗</a>
 <a href="https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/">Gemini（xan box）↗</a>
 <a href="https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/">猫系少女Gemini ↗</a>
 </nav>
-<div class="bar"><button id="both">▶ 连听 19 组</button><span id="now" role="status">每句先 A 后 B</span><audio controls preload="metadata"></audio></div>
+<div class="bar"><button id="both">▶ 连听 19 组</button><span id="now" role="status">B · xan box 全集</span><audio controls preload="metadata"></audio></div>
 <div id="versions"></div>
+<h2>第 5 句 · 停顿试音</h2>
+<p>同为 B 版 1.15 倍语速。试音在「重关」和「摔太响了」后加了短停顿，全集保留原句。</p>
+<div id="pace"></div>
 <h2>司机的 19 句台词</h2>
 <p>点 A 或 B 单听一版，点「对比」依次播放两版。序号沿用全剧台词编号。</p>
 <div id="pairs"></div>
 <h2>「尼美舒利，你点不点？」</h2>
-<p>第一条是配音 v2 的原声，下面七条是 S06 早期试音，按文件名标注。点击任一行单听，点击 MP3 保存原文件。</p>
+<p>第一条是 A 版原声，下面七条是 S06 早期试音，按文件名标注。点击任一行单听，点击 MP3 保存原文件。</p>
 <button id="compare">▶ 连听原有 8 条</button>
 <div id="tests"></div>
-<h2>乘客接话与整集配音</h2>
+<h2>乘客接话与 A 版存档</h2>
 <div id="full"></div>
-<details><summary>展开全部 34 句干声</summary><div id="lines"></div></details>
+<details><summary>展开 A 版 34 句干声</summary><div id="lines"></div></details>
 </main>
 <script type="application/json" id="embedded">{}</script>
 <script>
@@ -106,7 +109,7 @@ const lines=[
 ["lines/34_S07_gemini.mp3","34　哈Gemi","……坏了，这下玩大了。"]
 ];
 const tests=[
- [lines[28][0],'哈Gemi','第 29 句 · 正式版'],
+ [lines[28][0],'哈Gemi','第 29 句 · A 原版'],
  ['S06_raw_haGemi.mp3','哈Gemi','原声测试 · raw'],
  ['S06_flat_haGemi.mp3','哈Gemi','平声测试 · flat'],
  ['S06_gemini_opt1_haGemi.mp3','哈Gemi','备选 1'],
@@ -160,11 +163,15 @@ function rows(parent,items){
 }
 const folder='compare-xanbox/';
 rows(document.querySelector('#versions'),[
+  [folder+'EP01_full_xanbox.mp3','B　xan box','默认全集 · 108.92 秒'],
   [folder+'EP01_AB_haGemi_then_xanbox.mp3','逐句对比','先哈Gemi，后 xan box · 119.48 秒'],
-  [folder+'EP01_full_xanbox.mp3','B　xan box','新配全集 · 108.92 秒'],
   ['EP01_preview_full_v2.mp3','A　哈Gemi','原版全集 · 110.96 秒']
 ]);
-document.querySelector('#both').onclick=()=>document.querySelector('#versions button').click();
+document.querySelector('#both').onclick=()=>document.querySelector('#versions [data-src$="EP01_AB_haGemi_then_xanbox.mp3"]').click();
+rows(document.querySelector('#pace'),[
+  [folder+'05_S01_compare.mp3','连听两遍','先原句，后试音'],
+  [folder+'05_S01_break.mp3','只听试音','加两处短停顿 · 4.62 秒']
+]);
 player.src=source(document.querySelector('#versions button').dataset.src);
 for(const [file,role,title] of lines){
   if(!file.endsWith('_gemini.mp3')) continue;

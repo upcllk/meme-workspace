@@ -9,7 +9,7 @@
 body{margin:0;background:#10141c;color:#f5f7fc;font:15px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif}
 main{max-width:1180px;margin:auto;padding:0 4vw}
 header,.bar,.transport,.scrub,footer{display:flex;align-items:center;gap:14px}
-header{padding:16px 0}
+header{padding:16px 0;flex-wrap:wrap}
 h1,h2{margin:0;font-size:clamp(18px,2vw,25px)}
 h2{font-size:19px}
 small,footer{color:var(--muted);font-size:13px}
@@ -84,7 +84,11 @@ footer{padding-bottom:6px}
 <main>
   <header>
     <span class="badge">EP01</span><h1>这车不能坐（冬日省电版）</h1>
-    <small class="push" id="source">关键帧预览　/　配音 v2</small>
+    <small class="push" id="source">关键帧预览</small>
+    <select id="edition" aria-label="配音版本">
+      <option value="v2-xanbox" selected>B · xan box</option>
+      <option value="v2">A · 哈Gemi</option>
+    </select>
     <a href="script.html" style="color:var(--ice);white-space:nowrap;font-size:14px">图文剧本</a>
   </header>
   <div class="layout">
@@ -108,15 +112,69 @@ footer{padding-bottom:6px}
       <button id="next" aria-label="下一镜" title="下一镜"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8z"/></svg></button>
       <small class="keys">空格 播放 / 暂停　　← → 微调 1 秒</small>
       <select id="rate" class="push" aria-label="播放速度"><option>0.75×</option><option selected>1.0×</option><option>1.25×</option><option>1.5×</option></select>
-      <button id="load" title="选择更新后的 EP01_dialogue_manifest_v2.json">读取清单</button>
+      <button id="load" title="选择 B 版 manifest.json 或 A 版 EP01_dialogue_manifest_v2.json">读取清单</button>
       <input hidden type="file" id="file" accept=".json">
     </div>
   </section>
   <div role="alert" id="error"></div>
   <footer>动作与音效为节拍提示，播放原始配音。<span class="push" id="note"></span></footer>
-  <audio preload="auto" src="audio/EP01_preview_full_v2.mp3"></audio>
+  <audio preload="auto" src="audio/compare-xanbox/EP01_full_xanbox.mp3"></audio>
 </main>
-<!-- 从 audio/EP01_dialogue_manifest_v2.json 提取。双击打开时直接使用快照，避免 file:// 跨文件读取限制。 -->
+<script type="application/json" id="snapshotB">
+{
+  "version": "v2-xanbox",
+  "total_duration_s": 108.92082,
+  "beats": [
+    {"type": "beat", "shot": "S01", "duration_s": 0.6, "note": "雪夜上车摔门“砰”", "start_s": 0.0},
+    {"type": "beat", "shot": "S02", "duration_s": 2.0, "note": "轻关门“咔哒”+启动+冷风呼呼", "start_s": 16.61878},
+    {"type": "beat", "shot": "S03", "duration_s": 1.5, "note": "绿烟“嘶——”+狂按降窗键“哒哒哒”", "start_s": 36.47286},
+    {"type": "beat", "shot": "S04", "duration_s": 1.5, "note": "雪地急打方向打滑“吱——”+巷子颠簸“哐当”", "start_s": 47.8},
+    {"type": "beat", "shot": "S05", "duration_s": 2.5, "note": "黄金脚法两轮：窜→急刹“吱”→再窜→急刹+铁盆“哐啷”", "start_s": 63.30816},
+    {"type": "beat", "shot": "S06", "duration_s": 1.8, "note": "刹停+中控落锁“咔哒”+远处车站空镜", "start_s": 77.79224},
+    {"type": "beat", "shot": "S07", "duration_s": 1.4, "note": "解锁“咔哒”+下车踩雪", "start_s": 96.27},
+    {"type": "beat", "shot": "S07", "duration_s": 1.2, "note": "车门整扇摔掉砸雪地“哐当”", "start_s": 99.46347},
+    {"type": "beat", "shot": "S07", "duration_s": 1.0, "note": "抱紧铁饭盆滑步狂奔雪尘", "start_s": 103.02939},
+    {"type": "beat", "shot": "S07", "duration_s": 0.8, "note": "空门框愣住+猫耳蔫掉", "start_s": 105.87061}
+  ],
+  "lines": [
+    {"index": 1, "role": "gemini", "shot": "S01", "text": "报下尾号。", "start_s": 0.6, "duration_s": 0.91429, "pause_after_s": 0.35},
+    {"index": 2, "role": "deepseek", "shot": "S01", "text": "六六七七。", "start_s": 1.86429, "duration_s": 1.82857, "pause_after_s": 0.3},
+    {"index": 3, "role": "gemini", "shot": "S01", "text": "哈哈哈，六七六七！", "start_s": 3.99286, "duration_s": 1.88082, "pause_after_s": 0.3},
+    {"index": 4, "role": "deepseek", "shot": "S01", "text": "扎啤吧你，六六七七。", "start_s": 6.17367, "duration_s": 2.40327, "pause_after_s": 0.35},
+    {"index": 5, "role": "gemini", "shot": "S01", "text": "行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。", "start_s": 8.92694, "duration_s": 4.3102, "pause_after_s": 0.4},
+    {"index": 6, "role": "deepseek", "shot": "S01", "text": "……大冷天折腾人。", "start_s": 13.63714, "duration_s": 2.48163, "pause_after_s": 0.5},
+    {"index": 7, "role": "deepseek", "shot": "S02", "text": "暖风开一下，冷死了。", "start_s": 18.61878, "duration_s": 2.0898, "pause_after_s": 0.35},
+    {"index": 8, "role": "gemini", "shot": "S02", "text": "开着呢，自然风。热风掉续航，要吹？加钱。", "start_s": 21.05857, "duration_s": 3.65714, "pause_after_s": 0.35},
+    {"index": 9, "role": "deepseek", "shot": "S02", "text": "十二块八没暖风，退我两块！", "start_s": 25.06571, "duration_s": 2.3249, "pause_after_s": 0.3},
+    {"index": 10, "role": "gemini", "shot": "S02", "text": "退不了一点。冷点清醒，省得坐过站。", "start_s": 27.69061, "duration_s": 2.84735, "pause_after_s": 0.35},
+    {"index": 11, "role": "deepseek", "shot": "S02", "text": "那你自个儿抱个暖手宝？", "start_s": 30.88796, "duration_s": 1.67184, "pause_after_s": 0.3},
+    {"index": 12, "role": "gemini", "shot": "S02", "text": "我要打方向盘呀，手冻僵了咱俩一起撞大运啊？", "start_s": 32.8598, "duration_s": 3.21306, "pause_after_s": 0.4},
+    {"index": 13, "role": "deepseek", "shot": "S03", "text": "车里啥构思味儿啊？窗户怎么打不开？", "start_s": 37.97286, "duration_s": 3.29143, "pause_after_s": 0.35},
+    {"index": 14, "role": "gemini", "shot": "S03", "text": "我锁着呢。开窗加风阻，费电。", "start_s": 41.61429, "duration_s": 2.40327, "pause_after_s": 0.3},
+    {"index": 15, "role": "gemini", "shot": "S03", "text": "忍忍，免费香薰，别人想闻还没呢。", "start_s": 44.31755, "duration_s": 3.08245, "pause_after_s": 0.4},
+    {"index": 16, "role": "deepseek", "shot": "S04", "text": "导航让走高架，你拐这儿干嘛？", "start_s": 49.3, "duration_s": 2.24653, "pause_after_s": 0.3},
+    {"index": 17, "role": "gemini", "shot": "S04", "text": "高架五块，走巷子省五块。", "start_s": 51.84653, "duration_s": 2.19429, "pause_after_s": 0.3},
+    {"index": 18, "role": "gemini", "shot": "S04", "text": "你看我多替你着想，少交五块过路费。", "start_s": 54.34082, "duration_s": 2.48163, "pause_after_s": 0.3},
+    {"index": 19, "role": "deepseek", "shot": "S04", "text": "多绕八分钟，我赶车呢！你扎啤吧？", "start_s": 57.12245, "duration_s": 2.87347, "pause_after_s": 0.3},
+    {"index": 20, "role": "gemini", "shot": "S04", "text": "急什么，多坐八分钟你就赚了呀。", "start_s": 60.29592, "duration_s": 2.61224, "pause_after_s": 0.4},
+    {"index": 21, "role": "deepseek", "shot": "S05", "text": "老牧师的，你脚抽筋了？", "start_s": 65.80816, "duration_s": 2.42939, "pause_after_s": 0.3},
+    {"index": 22, "role": "gemini", "shot": "S05", "text": "别叫，黄金脚法，省电。", "start_s": 68.53755, "duration_s": 2.42939, "pause_after_s": 0.3},
+    {"index": 23, "role": "gemini", "shot": "S05", "text": "一脚电门一脚刹，电费全省回来了。", "start_s": 71.26694, "duration_s": 2.69061, "pause_after_s": 0.3},
+    {"index": 24, "role": "deepseek", "shot": "S05", "text": "十八码的，早饭全晃出来了！停车！", "start_s": 74.25755, "duration_s": 3.13469, "pause_after_s": 0.4},
+    {"index": 25, "role": "deepseek", "shot": "S06", "text": "这离车站还有三百米呢！", "start_s": 79.59224, "duration_s": 2.11592, "pause_after_s": 0.3},
+    {"index": 26, "role": "gemini", "shot": "S06", "text": "前面不好掉头，费电。走两步正好暖和。", "start_s": 82.00816, "duration_s": 2.92571, "pause_after_s": 0.3},
+    {"index": 27, "role": "gemini", "shot": "S06", "text": "下车可以，先点五星嘛。", "start_s": 85.23388, "duration_s": 1.98531, "pause_after_s": 0.3},
+    {"index": 28, "role": "deepseek", "shot": "S06", "text": "不开暖风还扔半路，凭啥五星？", "start_s": 87.51918, "duration_s": 2.63837, "pause_after_s": 0.35},
+    {"index": 29, "role": "gemini", "shot": "S06", "text": "尼美舒利，你点不点？", "start_s": 90.50755, "duration_s": 1.38449, "pause_after_s": 1.0},
+    {"index": 30, "role": "deepseek", "shot": "S06", "text": "我超威……已老实，五星！", "start_s": 92.89204, "duration_s": 2.97796, "pause_after_s": 0.4},
+    {"index": 31, "role": "gemini", "shot": "S07", "text": "慢走哦，记得轻点——", "start_s": 97.67, "duration_s": 1.59347, "pause_after_s": 0.2},
+    {"index": 32, "role": "deepseek", "shot": "S07", "text": "修门钱从那五块里扣！", "start_s": 100.66347, "duration_s": 2.11592, "pause_after_s": 0.25},
+    {"index": 33, "role": "gemini", "shot": "S07", "text": "我造密码，别跑！", "start_s": 104.02939, "duration_s": 1.54122, "pause_after_s": 0.3},
+    {"index": 34, "role": "gemini", "shot": "S07", "text": "……坏了，这下玩大了。", "start_s": 106.67061, "duration_s": 1.7502, "pause_after_s": 0.5}
+  ]
+}
+</script>
+<!-- B 版取自 audio/compare-xanbox/manifest.json，A 版取自 audio/EP01_dialogue_manifest_v2.json。双击打开时直接使用快照，避免 file:// 跨文件读取限制。 -->
 <script type="application/json" id="snapshot">
 {
   "version": "v2",
@@ -198,12 +256,16 @@ const frames = [...ids.slice(0,6),'S07_start_v2','S07_end_far'].map((name,i)=>{
   $('#screen').prepend(img);
   return img;
 });
+const editions = {
+  'v2-xanbox': {src:'audio/compare-xanbox/EP01_full_xanbox.mp3', snapshot:JSON.parse($('#snapshotB').textContent)},
+  'v2': {src:'audio/EP01_preview_full_v2.mp3', snapshot:JSON.parse($('#snapshot').textContent)}
+};
 let shots, total, current = -1, active, frame, farAt;
 function useManifest(m){
   const valid = e => ids.includes(e.shot) && Number.isFinite(e.start_s) && e.start_s>=0 &&
     Number.isFinite(e.duration_s) && e.duration_s>0 && e.start_s+e.duration_s<=m.total_duration_s+.01;
-  if(m.version!=='v2' || !Number.isFinite(m.total_duration_s) ||
-     Math.abs(m.total_duration_s-110.96)>.1 || m.lines.length!==34 || m.beats.length!==10 ||
+  if(!Object.hasOwn(editions,m.version) || !Number.isFinite(m.total_duration_s) ||
+     Math.abs(m.total_duration_s-editions[m.version].snapshot.total_duration_s)>.1 || m.lines.length!==34 || m.beats.length!==10 ||
      !m.lines.every((e,i)=>valid(e) && e.index===i+1 && Object.hasOwn(roles,e.role) && typeof e.text==='string') ||
      !m.beats.every(e=>valid(e) && typeof e.note==='string')) throw Error();
   const timeline = ids.map((id,i)=>{
@@ -227,6 +289,15 @@ function useManifest(m){
     if((!i && s.start!==0) || s.events.some((e,j)=>!Number.isFinite(e.duration_s) || e.duration_s<=0 ||
         e.start_s<s.start || e.start_s+e.duration_s>(s.events[j+1]?.start_s ?? s.end)+.002)) throw Error();
   }
+  const edition = editions[m.version];
+  if(audio.getAttribute('src')!==edition.src){
+    audio.pause();
+    audio.src = edition.src;
+    audio.defaultPlaybackRate = audio.playbackRate = parseFloat($('#rate').value);
+  }
+  $('#edition').value = m.version;
+  $('#error').textContent = '';
+  $('#source').textContent = m===edition.snapshot ? '关键帧预览' : '已读取本地清单';
   shots = timeline;
   total = m.total_duration_s;
   farAt = shots[6].beats[2].start_s;
@@ -315,7 +386,7 @@ async function toggle(){
   try{await audio.play()} catch(err){if(err.name!=='AbortError') mediaError()}
 }
 function mediaError(){
-  $('#error').textContent = '无法播放，请检查 audio/EP01_preview_full_v2.mp3 是否在本集目录下。';
+  $('#error').textContent = '无法播放，请检查 '+audio.getAttribute('src')+' 是否在本集目录下。';
 }
 let raf;
 function tick(){
@@ -350,14 +421,13 @@ $('#file').onchange = async e=>{
   if(!file) return;
   try{
     useManifest(JSON.parse(await file.text()));
-    $('#source').textContent = '已读取本地清单　/　配音 v2';
-    $('#error').textContent = '';
   }catch{
     $('#error').textContent = '清单格式或时间与 EP01 v2 不符，继续使用原清单。';
   }
   e.target.value = '';
 };
-useManifest(JSON.parse($('#snapshot').textContent));
+$('#edition').onchange = e=>useManifest(editions[e.target.value].snapshot);
+useManifest(editions['v2-xanbox'].snapshot);
 syncPlayer();
 </script>
 </html>
