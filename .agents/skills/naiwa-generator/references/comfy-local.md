@@ -2,7 +2,7 @@
 
 ## 路由与检查
 
-本 Skill 默认使用本地开源模型，不将任务转到付费 API 或 Comfy Cloud。优先使用已连接的 `mcp__comfy_local` 工具；无工具时使用 `comfy` CLI，执行命令明确传 `--where local`。先调用 `server_info`，确认实际目标、显卡和运行状态；重型任务前检查显存及队列，不取消其他任务。
+当用户明确指定使用本地工作流时，使用本地开源模型，不将任务转到付费 API 或 Comfy Cloud。优先使用已连接的 `mcp__comfy_local` 工具；无工具时使用 `comfy` CLI，执行命令明确传 `--where local`。先调用 `server_info`，确认实际目标、显卡和运行状态；重型任务前检查显存及队列，不取消其他任务。
 
 模型盘点必须查看各目录中的实际文件。`search_models({})` 只列模型目录，不能证明有对应权重。检查 `checkpoints`、`diffusion_models`、`text_encoders`、`vae`、`unet_gguf` 等。姿态检测权重和视频模型不能代替参考图编辑模型。
 
@@ -39,6 +39,8 @@
 用户强调清晰度时可运行 [高清背景与色键对照蓝图](../comfy/blueprints/naiwa-quality-check.yaml)。它以同一参考图和种子生成带浅灰背景、洋红背景各一张，采用 4 步采样和 `megapixels: 2.36`；本机实际输出为 1600×1600。这里的节点按 `megapixels × 1024 × 1024` 计算，再按 64 像素对齐，不能按十进制直接推断宽高。任务 `0cabebb3-ee06-4a7e-a16c-cb202e9c8a7b` 的两张图已在本机成功生成，总执行约 56.8 秒；洋红版后处理获得有效 alpha、边框透明。提示词和分辨率同时改变，围巾样式也发生变化，不能将视觉差异全部归因于分辨率。带背景版没有色键处理造成的边缘色溢；高分辨率抠图版仍需检查脚边阴影和轮廓。
 
 当前 FLUX.2 Klein 使用的 VAE 解码器输出权重为 `[3, 128, 3, 3]`，只产生 RGB。提示词写透明不会增加第四通道。需要原生透明时，可评估 [Qwen-Image 2.1 官方 RGBA 工作流](https://github.com/Comfy-Org/docs/blob/main/tutorials/image/qwen/qwen-image-2-1.mdx)，并使用其专用 RGBA VAE；当前 Klein 的 VAE 和文字编码器不能直接替代。
+
+本机 Qwen 的具体模型、官方哈希、精简工作流和实测状态见 [Qwen 原生透明分支](qwen-native-alpha.md)，仅在准备或运行该分支时读取。
 
 截至 2026-10-31 的候选路线如下，均尚未在本机实测 Qwen 生图，文件体积不能当作总显存需求：
 

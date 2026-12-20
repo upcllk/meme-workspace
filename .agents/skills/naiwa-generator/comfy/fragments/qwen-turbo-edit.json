@@ -1,0 +1,257 @@
+{
+  "_fragment": {
+    "name": "qwen-turbo-edit",
+    "description": "由官方 Turbo Image Edit 模板分解；移除可选提示词增强、尺寸切换、保存和比较分支，以直接提示词驱动原生 RGBA 编辑。",
+    "terminal": false,
+    "source": "blueprints\\qwen-turbo-edit.template.json",
+    "inputs": {
+      "reference_image": {
+        "type": "IMAGE",
+        "binds": "8.images.image_1"
+      }
+    },
+    "outputs": {
+      "image": {
+        "type": "IMAGE",
+        "from": "5",
+        "port": 0
+      }
+    },
+    "params": {
+      "load_diffusion_model_unet_name": {
+        "type": "STRING",
+        "binds": "1.unet_name",
+        "default": "qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      "load_diffusion_model_weight_dtype": {
+        "type": "STRING",
+        "binds": "1.weight_dtype",
+        "default": "default"
+      },
+      "load_clip_clip_name": {
+        "type": "STRING",
+        "binds": "2.clip_name",
+        "default": "qwen3vl_8b_int8_convrot.safetensors"
+      },
+      "load_clip_type": {
+        "type": "STRING",
+        "binds": "2.type",
+        "default": "qwen_image"
+      },
+      "load_clip_device": {
+        "type": "STRING",
+        "binds": "2.device",
+        "default": "default"
+      },
+      "load_vae_vae_name": {
+        "type": "STRING",
+        "binds": "3.vae_name",
+        "default": "qwen_image_2.1_vae_bf16.safetensors"
+      },
+      "qwen_image_2_1_cache_device": {
+        "type": "STRING",
+        "binds": "7.device",
+        "default": "auto"
+      },
+      "qwen_image_2_1_cache_dtype": {
+        "type": "STRING",
+        "binds": "7.dtype",
+        "default": "default"
+      },
+      "text_encode_qwen_image_2_1_negative_prompt": {
+        "type": "STRING",
+        "binds": "8.negative_prompt",
+        "default": ""
+      },
+      "text_encode_qwen_image_2_1_resolution": {
+        "type": "INT",
+        "binds": "8.resolution",
+        "default": 0
+      },
+      "manual_sigmas_qwen_image_2_1_turbo_8_step_schedule_sigmas": {
+        "type": "STRING",
+        "binds": "15.sigmas",
+        "default": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+      },
+      "ksampler_select_euler_sampler_name": {
+        "type": "STRING",
+        "binds": "16.sampler_name",
+        "default": "euler"
+      },
+      "random_noise_noise_seed": {
+        "type": "INT",
+        "binds": "17.noise_seed",
+        "default": 891836227295375
+      },
+      "cfg_guider_cfg": {
+        "type": "INT",
+        "binds": "19.cfg",
+        "default": 1
+      },
+      "prompt": {
+        "type": "STRING",
+        "binds": "8.prompt",
+        "default": "Make the background fully transparent. Preserve the complete character, its pose and identity."
+      }
+    }
+  },
+  "1": {
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "5": {
+    "inputs": {
+      "samples": [
+        "18",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "7": {
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "QwenImage21Cache",
+    "_meta": {
+      "title": "Qwen Image 2.1 Cache"
+    }
+  },
+  "8": {
+    "inputs": {
+      "negative_prompt": "",
+      "resolution": 0,
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Make the background fully transparent. Preserve the complete character, its pose and identity.",
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "Text Encode Qwen Image 2.1"
+    }
+  },
+  "15": {
+    "inputs": {
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Manual Sigmas (Qwen-Image-2.1-Turbo 8-step schedule)"
+    }
+  },
+  "16": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSampler Select (euler)"
+    }
+  },
+  "17": {
+    "inputs": {
+      "noise_seed": 891836227295375
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Random Noise"
+    }
+  },
+  "18": {
+    "inputs": {
+      "noise": [
+        "17",
+        0
+      ],
+      "guider": [
+        "19",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "15",
+        0
+      ],
+      "latent_image": [
+        "8",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sampler Custom Advanced"
+    }
+  },
+  "19": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "8",
+        0
+      ],
+      "negative": [
+        "8",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  }
+}
