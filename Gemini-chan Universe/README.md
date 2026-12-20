@@ -7,7 +7,8 @@ Gemini 娘原创 AI 短视频创作子项目。
 ## 目录索引
 
 ### 1. 现行正式基线（`docs/bible/`）——写剧本/做分镜只看这里
-- [`docs/bible/lexicon.md`](docs/bible/lexicon.md)：全宇宙共享词库（高频主力 / 低频特定动作梗 / 音画触发规范 / 已淘汰黑名单）
+- [`docs/bible/usage-dictionary.md`](docs/bible/usage-dictionary.md)：**严格口语用法字典 v1.0**（真实谐音、词性槽位、禁区反例与三档裁定）
+- [`docs/bible/lexicon.md`](docs/bible/lexicon.md)：全宇宙共享词库总纲、音画触发规范与淘汰词黑名单
 - [`docs/bible/characters.md`](docs/bible/characters.md)：五位 AI 娘人设矩阵、现实熟人映射与防撞型边界
 - [`docs/bible/rules.md`](docs/bible/rules.md)：纯单元剧结构定位、MJ 可复用 5 条喜剧铁律、配音与剪辑 3 条铁律
 - [`docs/bible/visual-voice-cards.md`](docs/bible/visual-voice-cards.md)：五位 AI 娘视觉底图锚点、按集换装规范与配音参数卡（含 MJ 校园实测结论）

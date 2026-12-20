@@ -10,13 +10,14 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 - 需要对照 MJ 宇宙校园 / 司凤校园真实台词手感、词性槽位或节奏结构做台词去“套梗”打磨时。
 
 ## 必读真源（按优先级）
-1. `Gemini-chan Universe/docs/bible/lexicon.md`：共享词库、真实原意、正确语法槽位、魔性词音画触发规范、**淘汰词黑名单**。
-2. `Gemini-chan Universe/docs/bible/characters.md`：五位 AI 娘人设矩阵与防撞型边界。
-3. `Gemini-chan Universe/docs/bible/rules.md`：纯单元剧结构、5 条喜剧铁律、配音与剪辑 3 条铁律。
-4. `Gemini-chan Universe/docs/bible/visual-voice-cards.md`：社区原设底图锚点、Fish Audio 音色 ID 与 `[...]` 语气标签速查。
-5. 本技能参考文档：
+1. `Gemini-chan Universe/docs/bible/usage-dictionary.md`：**唯一严格口语用法字典**（真实谐音、词性槽位、真人短句、禁区反例与三档裁定；含 `扫码` 人物前缀、`范大勤`=千问、`XX去哪了` 群像收尾及 6 个短脆活阎王句式）。
+2. `Gemini-chan Universe/docs/bible/lexicon.md`：总纲、魔性词音画触发规范与完整**淘汰词黑名单**。
+3. `Gemini-chan Universe/docs/bible/characters.md`：五位 AI 娘人设矩阵与防撞型边界。
+4. `Gemini-chan Universe/docs/bible/rules.md`：纯单元剧结构、5 条喜剧铁律、配音与剪辑 3 条铁律。
+5. `Gemini-chan Universe/docs/bible/visual-voice-cards.md`：社区原设底图锚点、Fish Audio 音色 ID 与 `[...]` 语气标签速查。
+6. 本技能参考文档：
    - [`references/script-structure.md`](references/script-structure.md)：剧本组织、真实痛点嫁接、去“套梗”与节奏模板。
-   - [`references/mj-subtitles-corpus.md`](references/mj-subtitles-corpus.md)：MJ 宇宙校园原片硬字幕逐句实录语料与词性用法统计。
+   - [`references/mj-subtitles-corpus.md`](references/mj-subtitles-corpus.md)：23 集《司凤校园》《MJ宇宙校园》Whisper 真实字幕语料与词频统计。
 
 ## 硬性创作门禁
 1. **黑名单零容忍**：严禁使用 `lexicon.md` 中「已明确淘汰」的任何词。
