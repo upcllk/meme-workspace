@@ -107,6 +107,14 @@ updream node get <node_id>                      # result_url；history_count/lat
   - 都不传：只生成，不上画布，结果只在任务里。
 - `node generate <id>` 未传 `--prompt`/`--model` 时沿用节点上的值。
 
+## 连续镜头的画布连线
+
+- 用 `canvas inspect` 查源节点是否已有结果、连线方向和 `is_reference`。用 `model get <key> --type video` 核对本次操作的 `operation_constraints`。连线本身不证明下游已收到视频、已抽尾帧或会自动执行整条链。
+- **直接参考视频**　仅在所选操作允许视频输入时考虑。用 `connection add --from <上游> --to <下游>` 连线。即便能引用上段视频，也要另验收下段是否从上段末帧接起。
+- **同机位按尾帧续拍**　先在本地抽取剪出点的实际尾帧。获准上传后，用 `asset upload` 上传，建图片节点并用 `node update <图片节点> --cover-url <素材URL>` 绑定。若连原视频到图片作来源标记，用 `connection update <连线ID> --reference false` 关闭这条线的素材注入。图片连下一段视频，确认只有该首帧作为参考。整幕目标图另放，除非模型明确支持首尾帧，否则不把它作为第二个端点。
+- **逐段执行**　先查图节点结果和下游模式。CLI 0.2.0 的 `node generate` 按单节点提交，`--wait` 等当前任务。每次按确认范围执行，回读任务参数和历史，再看成片接缝。输入不符时先停下，不能自动补跑。上述连线方案需按模型实测。
+- EP01 实例见[同机位分镜与试拍对照](../../../Gemini-chan%20Universe/episodes/ep01/storyboard.md)。当次 Q4 Preview 的图生视频只收一张图，全能参考也不收视频。换模型或版本后重新查表。
+
 ## Q4 参考音频验收
 
 - 生成前用 `model get vidu-q4 --type video` 查当前操作限制。此次 Preview 的全能参考 `ref2v` 支持最多 3 段参考音频，普通图生视频上限为 0。把说话人、唯一逐字台词、停顿和动作写入提示词。原生声音、参考音色、复用原录音和逐字对口型要分别验证。
