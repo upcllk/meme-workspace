@@ -6,7 +6,7 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
-[S01 新开场试读](episodes/ep01/rewrite.html#newS01)先说摔门，再报尾号。新增两句已试配，[六句连听](episodes/ep01/audio/S01-slam/S01_preview.mp3)共 13.19 秒。下面的整幕视频和三句改词均为历史方案。
+[S01 新首帧与试读](episodes/ep01/rewrite.html#openingFrame)从[乘客站在车门外](episodes/ep01/keyframes/S01_start_v2.png)开始，先说摔门，再报尾号。新增两句已试配，[六句连听](episodes/ep01/audio/S01-slam/S01_preview.mp3)共 13.19 秒。下面的整幕视频和三句改词均为历史方案。
 
 [S01 整幕对照](episodes/ep01/rewrite.html#full)可以在同一时间点切换 [Q4 原片](episodes/ep01/clips/S01_full_vidu_q4_720p_16s.mp4)与 [Fish 换声版](episodes/ep01/clips/S01_full_vidu_q4_720p_16s_fish.mp4)。全能参考 720p、9:16、16 秒，一条实扣 640 积分。页面收录本次提示词。[司机干声](episodes/ep01/audio/compare-rewrite/S01_driver_xanbox.mp3)和[乘客干声](episodes/ep01/audio/compare-rewrite/S01_passenger_deepseek.mp3)按角色打包，供参考音色。换声时使用分句原录音。
 
