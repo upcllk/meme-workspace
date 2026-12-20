@@ -6,6 +6,8 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
+[11 句语气标签试听](episodes/ep01/tags.html)按全剧编号对比 B 版原句和新录音，可[先原后新连听](episodes/ep01/audio/compare-tags/EP01_tags_11_compare.mp3)，也可[只听新配](episodes/ep01/audio/compare-tags/EP01_tags_11_new.mp3)。[录音清单](episodes/ep01/audio/compare-tags/manifest.json)保留两版文本和时长。第 5 句本轮重新合成，早期试音与 B 版全集均保留。要单独带走试听页，在本集目录运行 `python pack_voices.py --tags EP01-11句新旧配音对照.html`，需要本机原版乘客干声。
+
 **单文件试听**　单独复制 `voices.html` 会缺少相邻的录音。需要脱离项目目录播放时，在 `episodes/ep01/` 运行 `python pack_voices.py EP01-配音对比-离线版.html`。脚本从本地读取两版配音和旧试音，共 66 份 MP3，嵌入一个新的 HTML 文件。双击新版即可离线试听，原文件保持不变。打包时需要完整的本地音频和 v2 清单。若输出已存在，请指定新文件名。
 
 [音源与试音](episodes/ep01/voices.html)可以逐句对比司机的 19 句配音。A 是哈Gemi 原版，默认使用 B 版 xan box。可直接听[逐句对比](episodes/ep01/audio/compare-xanbox/EP01_AB_haGemi_then_xanbox.mp3)或[新版全集](episodes/ep01/audio/compare-xanbox/EP01_full_xanbox.mp3)。B 版沿用 v2 文本与气口，按 1.15 倍语速合成，乘客沿用原声。[新版时间清单](episodes/ep01/audio/compare-xanbox/manifest.json)独立保存，原版时间轴不变。[第 5 句停顿对照](episodes/ep01/audio/compare-xanbox/05_S01_compare.mp3)先播 B 版原句，再播加两处 `[break]` 的试音，未替换全集。[画布全文](episodes/ep01/EP01_canvas.txt)保留 A 版时码和七镜对白，未定的动作放在末尾导演备注里。
