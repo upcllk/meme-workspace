@@ -1,6 +1,6 @@
 ---
 name: gemini-universe-writer
-description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审或打磨单集剧本与分镜。基于 v0.5 正式基线、MJ 宇宙校园真实硬字幕语料与剧本组织方法论，严守淘汰词黑名单、词性语法槽位、角色防撞型边界与 Fish Audio 语气标签规范。
+description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审或打磨单集剧本与分镜，按上下文标注 Fish Audio 配音、调整语速或生成单句试音。基于 v0.5 正式基线、MJ 宇宙校园真实硬字幕语料与剧本组织方法论，严守淘汰词黑名单、词性语法槽位、角色防撞型边界与 Fish Audio 语气标签规范。
 ---
 
 # Gemini-chan Universe 剧本创作技能
@@ -16,7 +16,8 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 4. `Gemini-chan Universe/docs/bible/rules.md`：纯单元剧结构、5 条喜剧铁律、配音与剪辑 3 条铁律。
 5. `Gemini-chan Universe/docs/bible/visual-voice-cards.md`：社区原设底图锚点、Fish Audio 音色 ID 与 `[...]` 语气标签速查。
 6. `Gemini-chan Universe/docs/bible/production-pipeline.md`：标准化 6 步制作流程（SOP：默认输出生图提示词与参考图路径，不批量烧 agy 生图额度）。
-6. 本技能参考文档：
+7. 本技能参考文档：
+   - [配音生成与语气标注](references/audio-generation.md) 供配音、试听和节奏复审时读取，含 EP01 逐句示例。
    - [`references/script-structure.md`](references/script-structure.md)：剧本组织、真实痛点嫁接、去“套梗”与节奏模板。
    - [`references/mj-subtitles-corpus.md`](references/mj-subtitles-corpus.md)：23 集《司凤校园》《MJ宇宙校园》Whisper 真实字幕语料与词频统计。
 
@@ -27,7 +28,7 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 4. **主角必须占主导话量**：Gemini 娘单集应占 **55%–65%** 以上台词量，允许在“**微笑歪理客服腔**”与“**接地气暴躁老哥直球**”之间无缝切换（不要死锁全程礼貌温柔），绝不能写成只会接话的捧哏。
 5. **魔性词禁止干念**：`咕噜米`（定格 0.5s + 歪发饰 + 音效）、`滋啦滋啦`（2 帧雪花噪点 + 电流声）、`拖进回收站`（抬手一划 + 咚 + 只甩半句“拖走咯”）。
 6. **纯单元剧，断在最荒诞一秒**：不强加跨集固定关系，结尾无圆场、无升华、无罐头笑声。
-7. **Fish Audio 语气标签与配音流**：新版使用英文半角方括号 `[...]`（按剧情自由搭配；冷狠句如 `尼美舒利` 优先 `[calm, flat, deadpan]` 或无标签，不强行全局禁用某单一词）。配音统一走 `fa` CLI（`--model s3-pro-free --speed 1.10–1.15`），**先配音量真实秒数，再出对应时长视频**；实测 Updream `hailuo-h3` `ref2v` 会静默丢弃 `ref_audios`，禁止依赖它对口型。
+7. **Fish Audio 配音**　标注、生成或复审语音时先读[配音生成与语气标注](references/audio-generation.md)。结合前后句和分镜决定句首语气，在真正转折处换声，保留适合直念的短句。先配音量真实秒数，再出对应时长视频。Updream `hailuo-h3` 的 `ref2v` 实测会静默丢弃 `ref_audios`，禁止依赖它对口型。
 8. **转场铺垫拍与气口铁律**：严禁分镜间连珠炮硬切——每段新分镜开头必须预留 **`1.0s–2.5s` 无台词动作/音效建立拍**（让观众先听到/看到事件发生，再切角色吐槽，例如“黄金脚法”先演两轮 `窜→急刹`）；同镜句间留 **`0.30s–0.45s`** 自然气口，核弹句（如 `尼美舒利`）后留 **`1.0s` 死寂**。
 9. **视频运镜与首尾帧一致性铁律**：
    - `1` 个 `5s` 视频镜最多演 `1–2` 个核心动作；多段动作拆成 `a/b` 镜。
@@ -43,6 +44,7 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 - 画布全文供通读。生成单镜只给本镜动作、说话人、逐字台词与沉默段。把“参考音色”“沿用原录音”“按原录音逐字对嘴”分开验收。台词驱动的表演可用原干声替换，切手部或听者反应遮住不同步的音节。
 
 ## 交付自检清单
+- [ ] 配音是否根据前后文区分了句首语气、句中转折和剪辑留白？试音建议和已采用的录音是否标清？
 - [ ] 全片是否由 **1 个接地气的真实生活/社会痛点** 撑起，而非拼贴段子？
 - [ ] Gemini 娘是否为绝对主控（话量 ≥ 55%，用“替你着想/让你赚了”式微笑歪理把人逼疯）？
 - [ ] 每句台词念出来是否像真人在说话（短句、4–12 字为主）？
