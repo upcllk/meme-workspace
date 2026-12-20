@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这车不能坐（冬日省电版） · EP01 图文剧本</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#98dff4;--pink:#e5b5fc;--dim:#acbaca;--rule:#323b49}
+body{margin:0;background:#10141c;color:#f7f9ff;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(1110px,92%);margin:auto;padding-bottom:70px}
+header,.toolbar,.heading,nav,.line,figure{display:flex;align-items:center;gap:16px}
+header{padding:24px 0 12px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(20px,2.5vw,30px)}
+h2{font-size:21px}
+a,button{color:var(--ice);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+button{font:inherit;background:none;border:0;padding:0}
+button:hover{filter:brightness(1.18)}
+b,time,.index{font:600 14px Consolas,monospace;color:var(--ice)}
+.muted,small,figcaption,em{color:var(--dim);font-size:14px;font-style:normal}
+.end{margin-left:auto}
+.toolbar{position:sticky;top:0;z-index:3;background:#10141cf7;border-bottom:1px solid var(--rule);padding:12px 0;flex-wrap:wrap;gap:12px}
+.primary,.listen{background:var(--ice);color:#10141c;font-weight:bold;border-radius:8px;padding:8px 15px;white-space:nowrap}
+audio{height:39px;flex:1;min-width:200px}
+nav{overflow:auto;gap:9px;padding:14px 0 2px}
+nav a{position:relative;min-width:84px;flex:1;overflow:hidden;border-radius:7px;background:#202633}
+nav img{display:block;width:100%;height:96px;object-fit:cover;object-position:center 36%}
+nav span{position:absolute;inset:auto 0 0;text-align:center;padding:24px 0 4px;background:linear-gradient(transparent,#040712ee);color:white;font-weight:bold;font-size:14px}
+nav a:hover{outline:2px solid var(--ice);outline-offset:-2px}
+article{display:grid;grid-template-columns:28% 1fr;gap:3.5%;padding:32px 0;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+figure{flex-direction:column;gap:6px}
+figure img{display:block;width:100%;border-radius:10px;cursor:zoom-in}
+figure a{display:block;width:100%}
+.heading{flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.listen{padding:5px 11px;font-size:14px;background:#263b4c;color:var(--ice)}
+.action{line-height:1.85;color:#dae3ef}
+.direction{color:#ffcd90;font-size:14px;margin:8px 0}
+.line{width:100%;text-align:left;gap:12px;padding:12px 8px;border-top:1px solid #252e3c;color:white;border-radius:5px}
+.line:hover,.line.active{background:#233447}
+.line.active{box-shadow:inset 3px 0 var(--ice)}
+.line strong{font-size:14px;width:98px;white-space:nowrap;flex:none;color:var(--pink)}
+.deepseek strong{color:var(--ice)}
+.index{color:var(--dim);width:18px;flex:none}
+.dialogue{flex:1;text-wrap:balance}
+em{display:none;font-size:12px}
+.tags em{display:block}
+.wave{display:flex;align-items:center;gap:1px;height:28px}
+.wave i{background:#89c6de;width:2px;border-radius:3px}
+.gemini .wave i{background:#d5a9eb}
+.line small{font:13px Consolas,monospace}
+.icon{width:14px;color:var(--ice)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.gallery img{height:auto;max-height:520px;object-fit:contain}
+section{scroll-margin-top:86px;padding:28px 0 8px}
+video{width:100%;border-radius:10px;background:#050607;aspect-ratio:9/16}
+#message{color:#ffb5a4}
+#message:not(:empty){width:100%}
+@media(max-width:960px){
+ .wave{display:none}.line{gap:8px}article{grid-template-columns:31% 1fr}
+ .toolbar{gap:8px;font-size:14px}.heading{gap:6px}
+}
+@media(max-width:720px){
+ header{flex-wrap:wrap;gap:7px}header .end{margin-left:0}
+ article{display:block;scroll-margin-top:125px;padding:22px 0}
+ article>figure{max-width:62%;margin:0 auto 20px}
+ .toolbar{padding:7px 0}.primary{padding:6px 10px}audio{order:4;min-width:100%}
+ .toolbar label{margin-left:auto}.gallery{grid-template-columns:1fr 1fr;gap:10px}
+ .line{display:grid;grid-template-columns:21px 1fr auto 20px;gap:4px}
+ .dialogue{grid-row:2;grid-column:2/-1}.line strong{width:auto}
+ section{scroll-margin-top:120px}nav img{height:80px}h2{font-size:18px}
+}
+</style>
+<main>
+<header><b>EP01</b><h1>这车不能坐（冬日省电版）</h1><a class="end" href="timeline.html">看同步分镜 →</a></header>
+<p class="muted">零下十度，大雪天。Gemini 娘开着一辆破旧的新能源网约车，接上了赶车的 DeepSeek 娘。</p>
+<p class="muted">剧本 v1.0 约 92 秒　·　配音 v2 共 110.96 秒　·　点击台词试听原声，点击图片放大</p>
+<div class="toolbar">
+  <button class="primary" id="all">▶ 听全集</button>
+  <span id="status">34 句配音</span>
+  <audio controls preload="metadata" src="audio/EP01_preview_full_v2.mp3"></audio>
+  <label><input type="checkbox" id="tags"> 剧本语气</label>
+  <a href="#refs">定妆图</a><a href="#videos">试片</a>
+  <span role="alert" id="message"></span>
+</div>
+<nav aria-label="跳到分镜"></nav>
+<div id="scenes"></div>
+<section id="ends">
+<h2>S07 · 尾帧对照</h2>
+<p class="muted">剧本写到乘客跑出画面。定稿尾帧保留了右上角的小背影，可以直接看出她跑了多远。</p>
+<div class="gallery"></div>
+</section>
+<section id="refs">
+<h2>定妆与车内场景</h2>
+<p class="muted">司机用「哈Gemi」，乘客用「蓝色大肥鱼」。点任意一句可以单独听两人的声音。</p>
+<div class="gallery"></div>
+</section>
+<section id="videos">
+<h2>视频试片</h2>
+<p class="muted">保留各自原音，台词和节奏可能与上方定稿不同。配音预览里的动作、拟音和片尾音效是剪辑提示，尚未混入。</p>
+<div class="gallery"></div>
+</section>
+</main>
+<script>
+'use strict';
+// script.md 的动作和语气，配音 v2 的时间与文件。每条波形为单句音频分 36 段取峰值后归一化。
+const scenes = [
+  {title:"报尾号（67梗）+ 重关车门",start:0,
+   action:"DeepSeek 娘哈白气钻进车，“砰”地甩上门。Gemini 娘没发动，缓缓回头，面无表情。",sound:"摔门“砰” → 轻关“咔哒”",
+   lines:[
+    [1,"gemini","报下尾号。",0.914,"00001eedb92fddc8975447eee94210000000","[calm flat deadpan]","lines/01_S01_gemini.mp3",0.6],
+    [2,"deepseek","六六七七。",1.829,"00359eeedbefec1235ed1234cfe943333210","[shivering]","lines/02_S01_deepseek.mp3",1.864],
+    [3,"gemini","哈哈哈，六七六七！",1.881,"0044ffce9fcb587747cca439aed938bc4000","[sudden smug chuckle]","lines/03_S01_gemini.mp3",3.993],
+    [4,"deepseek","扎啤吧你，六六七七。",2.403,"005dae825adfa941010aee5dd527923ba100","[deadpan annoyed]","lines/04_S01_deepseek.mp3",6.174],
+    [5,"gemini","行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。",4.833,"05db179e8e1afb007a7eb3dcbd809d8dee10","[flat annoyed]","lines/05_S01_gemini.mp3",8.927],
+    [6,"deepseek","……大冷天折腾人。",2.482,"01bcca7321100fc778642cc5bdc5c6766000","[sighing, muttering]","lines/06_S01_deepseek.mp3",14.16]
+   ]},
+  {title:"冬天不开暖风",start:17.142,
+   action:"DeepSeek 娘搓手摸出风口直哆嗦，掏计算器啪啪按；Gemini 娘怀里抱暖手宝笑眯眯开车。",sound:"呼呼冷风 + 计算器“哒哒哒”",
+   lines:[
+    [7,"deepseek","暖风开一下，冷死了。",2.09,"004aaa5c969cd97ea22249e9813fcda50000","[shivering, sharp]","lines/07_S02_deepseek.mp3",19.142],
+    [8,"gemini","开着呢，自然风。热风掉续航，要吹？加钱。",3.683,"0aeae508dbf8011acafdace30cbed00edec0","[straight-faced]","lines/08_S02_gemini.mp3",21.582],
+    [9,"deepseek","十二块八没暖风，退我两块！",2.325,"0143efcae9eda9cdade9117edefbaeca1000","[exasperated, fast]","lines/09_S02_deepseek.mp3",25.615],
+    [10,"gemini","退不了一点。冷点清醒，省得坐过站。",2.873,"03b9dd779ed1111ca877869a03a88dddff50","[innocent sweet smile]","lines/10_S02_gemini.mp3",28.24],
+    [11,"deepseek","那你自个儿抱个暖手宝？",1.672,"001cd99a33badcbefec9dbadd7fbcfe21000","[pointing, furious]","lines/11_S02_deepseek.mp3",31.463],
+    [12,"gemini","我要打方向盘呀，手冻僵了咱俩一起撞大运啊？",3.422,"08efbcf58ee8124887dbd4efc56ffd8ee200","[cheerful polite]","lines/12_S02_gemini.mp3",33.435]
+   ]},
+  {title:"车内毒气 + 锁窗防风阻",start:37.257,
+   action:"车内飘起诡异绿烟特效，DeepSeek 娘捂鼻狂按降窗键——纹丝不动。",sound:"按键空响“哒哒哒” + 绿烟“嘶——”",
+   lines:[
+    [13,"deepseek","车里啥构思味儿啊？窗户怎么打不开？",3.291,"036ccb4dd6ed1eeffd52203edeceddcffb10","[choking, disgusted]","lines/13_S03_deepseek.mp3",38.757],
+    [14,"gemini","我锁着呢。开窗加风阻，费电。",2.612,"0396ab8ff81102bc5b7dd9646b10bb9e9100","[calm polite]","lines/14_S03_gemini.mp3",42.398],
+    [15,"gemini","忍忍，免费香薰，别人想闻还没呢。",2.978,"05dcafca13a83b6f7a81169a7e9baeb6ff20","[proud gentle smile]","lines/15_S03_gemini.mp3",45.31]
+   ]},
+  {title:"绕路省五块",start:48.688,
+   action:"Gemini 娘猛打方向盘拐进颠簸雪巷。",sound:"雪地打滑 + 颠簸“哐当”",
+   lines:[
+    [16,"deepseek","导航让走高架，你拐这儿干嘛？",2.247,"01dc6bdd7dbde7dc51137feaeddecdbca100","[anxious, fast]","lines/16_S04_deepseek.mp3",50.188],
+    [17,"gemini","高架五块，走巷子省五块。",2.247,"01ee9fea53de8100bb5fe6997b7978eb1000","[calm flat]","lines/17_S04_gemini.mp3",52.735],
+    [18,"gemini","你看我多替你着想，少交五块过路费。",2.717,"056cdc7ce557eddd8003a69eb68dbb9bf710","[proud gentle smile]","lines/18_S04_gemini.mp3",55.282],
+    [19,"deepseek","多绕八分钟，我赶车呢！你扎啤吧？",2.873,"0adcecccdbfd15de98cddda1028de4aee400","[furious, fast]","lines/19_S04_deepseek.mp3",58.299],
+    [20,"gemini","急什么，多坐八分钟你就赚了呀。",2.691,"01567aacc3111bcdffc9dda777ffa9e82000","[sweet deadpan]","lines/20_S04_gemini.mp3",61.472]
+   ]},
+  {title:"雪地黄金脚法",start:64.563,
+   action:"结冰路上“窜→猛刹→窜→猛刹”，铁饭盆盖子差点飞出来。",sound:"冰面急刹 + 铁饭盆“哐啷”",
+   lines:[
+    [21,"deepseek","老牧师的，你脚抽筋了？",2.429,"019fecac64ecfa2211165fe8ed4decedb500","[nauseous, shouting]","lines/21_S05_deepseek.mp3",67.063],
+    [22,"gemini","别叫，黄金脚法，省电。",2.534,"03585cea11112fc4659eeeea133c51dc5000","[calm proud]","lines/22_S05_gemini.mp3",69.792],
+    [23,"gemini","一脚电门一脚刹，电费全省回来了。",2.795,"0467cbacca55c9fe2019d997cd8c8deed100","[flat teasing]","lines/23_S05_gemini.mp3",72.626],
+    [24,"deepseek","十八码的，早饭全晃出来了！停车！",3.135,"033cbdecbfe112eddaebeacffb112b4eda00","[furious]","lines/24_S05_deepseek.mp3",75.721]
+   ]},
+  {title:"提前 300 米赶人 + 锁门要五星",start:79.256,
+   action:"车停在离车站三百米外的雪堆旁，中控锁“咔哒”锁死。Gemini 娘回头举评价页，笑容干净无辜。",sound:"落锁“咔哒” → 1 秒死寂（尼美舒利 纯谐音直念，禁药盒花字）",
+   lines:[
+    [25,"deepseek","这离车站还有三百米呢！",2.116,"004babc6ccedaecb38fc8dd678aedca20000","[stunned, angry]","lines/25_S06_deepseek.mp3",81.056],
+    [26,"gemini","前面不好掉头，费电。走两步正好暖和。",3.161,"0298bdccebfe12a8d7001ccd89cceddbf500","[sweet flat]","lines/26_S06_gemini.mp3",83.472],
+    [27,"gemini","下车可以，先点五星嘛。",2.038,"001fd97b86a96780011887ba54165ed81000","[soft sweet smile]","lines/27_S06_gemini.mp3",86.933],
+    [28,"deepseek","不开暖风还扔半路，凭啥五星？",2.638,"03d8ffbeacdeed6eddea115f9efe96fe7100","[furious]","lines/28_S06_deepseek.mp3",89.271],
+    [29,"gemini","尼美舒利，你点不点？",1.515,"000589dc89bbbbdb200688ce9cbfedb20000","[even sweeter, completely flat]","lines/29_S06_gemini.mp3",92.259],
+    [30,"deepseek","我超威……已老实，五星！",2.978,"048566ed8feb211101aded9ae205cdcda000","[defeated, fast]","lines/30_S06_deepseek.mp3",94.774]
+   ]},
+  {title:"摔门跑路物理闭环",start:98.152,
+   action:"门解锁，DeepSeek 娘拎铁饭盆下车狠狠甩门——整扇车门“哐当”掉进雪地！她愣半秒甩句狠话，抱紧铁饭盆 2 倍速一溜烟窜进雪地跑没影。Gemini 娘探头破防。",sound:"门砸雪地“哐当” + 卡通滑步狂奔音效 → 猫耳蔫掉歪边，定格 0.5 秒 + gulumi.wav → 直接黑屏",
+   lines:[
+    [31,"gemini","慢走哦，记得轻点——",1.724,"002dc6dfdffdb1110489927758aedd810000","[cheerful waving]","lines/31_S07_gemini.mp3",99.552],
+    [32,"deepseek","修门钱从那五块里扣！",2.116,"0022cccbb84ceda112cccda85dd757ff3000","[cold smug smirk, backing away]","lines/32_S07_deepseek.mp3",102.676],
+    [33,"gemini","我造密码，别跑！",1.593,"0009b4dfb777efefe4119db9fefeff710000","[panicked shouting]","lines/33_S07_gemini.mp3",106.042],
+    [34,"gemini","……坏了，这下玩大了。",1.724,"00123ef8464100002996cbedcfd996510000","[blank deadpan, looking at door]","lines/34_S07_gemini.mp3",108.735]
+   ]}
+];
+const $ = selector=>document.querySelector(selector);
+const player = $('audio');
+const full = 'audio/EP01_preview_full_v2.mp3';
+const pad = n=>String(n).padStart(2,'0');
+const clock = t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))+'.'+pad(Math.round(t*100)%100);
+function add(parent,tag,text='',cls=''){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = cls;
+  parent.append(node);
+  return node;
+}
+function photo(parent,src,label){
+  const fig = add(parent,'figure');
+  const a = add(fig,'a');
+  a.href = src;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  const img = add(a,'img');
+  img.alt = label;
+  img.src = src;
+  add(fig,'figcaption',label);
+}
+const rows = [];
+let solo, stopAt=Infinity, highlighted;
+function highlight(){
+  const t = player.currentTime;
+  if(t>=stopAt){
+    stopAt = Infinity;
+    player.pause();
+  }
+  const row = player.paused ? null : solo || rows.find(r=>t>=r.start && t<r.end);
+  if(row===highlighted) return;
+  if(highlighted){
+    highlighted.button.classList.remove('active');
+    highlighted.icon.textContent = '▶';
+  }
+  highlighted = row;
+  if(row){
+    row.button.classList.add('active');
+    row.icon.textContent = 'Ⅱ';
+    const box = row.button.getBoundingClientRect();
+    if(!solo && (box.top<$('.toolbar').getBoundingClientRect().bottom || box.bottom>innerHeight))
+      row.button.scrollIntoView({block:'center'});
+  }
+}
+function listen(src,label,start=0,end=Infinity,row=null){
+  if(row && solo===row && !player.paused) return player.pause();
+  player.pause();
+  $('#message').textContent = '';
+  solo = row;
+  stopAt = end;
+  $('#status').textContent = label;
+  if(player.getAttribute('src')!==src) player.src = src;
+  player.currentTime = start;
+  player.play().catch(e=>{if(e.name!=='AbortError') unavailable()});
+}
+function unavailable(){
+  $('#message').textContent = '请检查本地音频 '+player.getAttribute('src');
+}
+player.onerror = unavailable;
+player.ontimeupdate = player.onplay = player.onpause = highlight;
+player.onended = ()=>{highlight(); $('#status').textContent = '播放结束'};
+document.addEventListener('play',event=>{
+  document.querySelectorAll('audio,video').forEach(m=>{if(m!==event.target) m.pause()});
+},true);
+$('#all').onclick = ()=>listen(full,'全剧配音');
+$('#tags').onchange = e=>document.body.classList.toggle('tags',e.target.checked);
+const shortcuts = ['报尾号','不开暖风','锁窗','绕路','黄金脚法','要五星','摔门跑路'];
+const directions = {
+  6:'推开车门，再轻轻拉上。',
+  29:'死寂 1 秒，镜头推近她清澈微笑的异色瞳。',
+  31:'“哐当”一声，整扇车门摔掉。',
+  32:'抱紧铁饭盆一溜烟狂奔，雪花四溅，跑出画面。',
+  33:'Gemini 娘从空门框探头，愣住，猫耳蔫掉。'
+};
+scenes.forEach((s,i)=>{
+  const id = 'S0'+(i+1);
+  const end = scenes[i+1]?.start ?? 110.96;
+  const src = 'keyframes/'+id+(i===6?'_start':'')+'.png';
+  const link = add($('nav'),'a');
+  link.href = '#'+id;
+  const thumb = add(link,'img');
+  thumb.alt = id;
+  thumb.src = src;
+  add(link,'span',shortcuts[i]);
+  const article = add($('#scenes'),'article');
+  article.id = id;
+  photo(article,src,id+(i===6?' 首帧':' 关键帧'));
+  const body = add(article,'div');
+  const header = add(body,'div','','heading');
+  add(header,'b',id);
+  add(header,'h2',s.title);
+  add(header,'time',clock(s.start)+' – '+clock(end),'end');
+  add(header,'button','▶ 听本镜','listen').onclick = ()=>listen(full,id+' 配音',s.start,end);
+  add(body,'p',s.action,'action');
+  add(body,'p','音效设计　'+s.sound,'direction');
+  for(const [index,role,text,length,wave,tag,file,start] of s.lines){
+    const btn = add(body,'button','','line '+role);
+    const row = {button:btn,start,end:start+length};
+    rows.push(row);
+    btn.title = '试听 '+file;
+    btn.onclick = ()=>listen('audio/'+file,'第 '+index+' 句',0,Infinity,row);
+    add(btn,'span',pad(index),'index');
+    add(btn,'strong',role==='gemini'?'Gemini 娘':'DeepSeek 娘');
+    const speech = add(btn,'span',text,'dialogue');
+    add(speech,'em',tag+(index===29?'　v2 配音未加标签':''));
+    const peaks = add(btn,'span','','wave');
+    peaks.setAttribute('aria-hidden','true');
+    for(const n of wave) add(peaks,'i').style.height = (2+parseInt(n,16)*1.6)+'px';
+    add(btn,'small',length.toFixed(2)+'s');
+    row.icon = add(btn,'span','▶','icon');
+    if(directions[index]) add(body,'p',directions[index],'direction');
+  }
+});
+const ends = $('#ends .gallery'), refs = $('#refs .gallery');
+photo(ends,'keyframes/S07_start.png','首帧 · 下车');
+photo(ends,'keyframes/S07_end_far.png','定稿 · 雪街远景');
+photo(ends,'keyframes/S07_end.png','备用 · 近景');
+photo(refs,'../../assets/characters/gemini/outfits/ep01-winter-driver.png','A1 · Gemini 娘 / 司机');
+photo(refs,'../../assets/characters/deepseek/outfits/ep01-winter-passenger-head.png','A2 · DeepSeek 娘 / 乘客');
+photo(refs,'assets/scene-car-winter.png','A3 · 冬日车厢');
+for(const [file,title] of [
+  ['S06_hailuo_h3_ref2v_768p_5s','S06 · 五星好评 / H3'],
+  ['S07_far_hailuo_h3_768p_5s','S07 · 远景尾帧 / H3'],
+  ['S07_hailuo_h3_768p_5s','S07 · 旧尾帧 / H3'],
+  ['S07_test_omni_360p_5s','S07 · Omni 测试'],
+  ['S07_local_minimax_h3_fl2va','S07 · 本地 H3 测试']
+]){
+  const fig = add($('#videos .gallery'),'figure');
+  const video = add(fig,'video');
+  video.controls = true;
+  video.preload = 'metadata';
+  video.playsInline = true;
+  video.src = 'clips/'+file+'.mp4';
+  const link = add(fig,'a',title+' ↗');
+  link.href = video.src;
+}
+</script>
+</html>
