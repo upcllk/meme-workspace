@@ -9,6 +9,16 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 <body>
 <b>EP01　/　冬日省电版</b><h1>上车报号 · 冷风加钱</h1>
 <p>司机新配用 Gemini（xan box），语速 1.15×。第 25 句借司机声线试读乘客的台词。原剧本、B 版全集和上轮标签试音均保留。</p>
+<section id="s02aV2">
+<h2>S01 → S02A　·　新版同机位连看</h2>
+<div class="scene"><div><video id="newCut" playsinline controls preload="metadata" style="width:100%;max-height:65vh;object-fit:contain;background:#080d13;border-radius:14px" src="clips/S01_S02A_v2_native_cut.mp4"></video></div>
+<div><b>报尾号 → 试冷风 → 加钱</b>
+<p><button id="newStart">▶ 从头看</button><button id="newJoin">↺ 看衔接</button><button id="newA">▶ 只看 S02A</button></p>
+<p>S01 末帧直接接试风，前后排和后窗保持一致。大肥鱼缩手后就去按计算器，比「加钱」早了几秒。两句对白接得很紧，「钱」字落在片尾。</p>
+<p><a href="#s02Frames">对照关键帧</a>　<a href="#s01v2">看旧版转场</a></p>
+<small>VIDU Q4 Preview · 720p 档 · 单图起拍 · 原生声音 · 新拍 8 秒，实扣 320 积分。S02B 尚未生成。</small>
+<details><summary>查看 S02A 新版实际提示词</summary><pre id="promptA2"></pre></details></div></div>
+</section>
 <section id="s02Frames">
 <h2>S02　·　从报完尾号到「撞大运」</h2>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center">
@@ -19,10 +29,10 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 </div>
 <p><b>A　试风 → 加钱</b>　镜头固定。大肥鱼试风缩手，听见「加钱」才去按计算器。</p>
 <p><b>B　算账 → 撞大运</b>　接新版 A 实际剪出的末帧。大肥鱼指向暖手宝，听完回答放下计算器。捂鼻留到 S03。</p>
-<small>右图是收尾设计，座椅和人物比例有轻微变化。下方保留旧机位的试剪和提示词，尚未按新图重拍。</small>
+<small>右图是收尾设计，座椅和人物比例有轻微变化。新版 A 只用左图起拍。右图留给 B 段收尾参考。</small>
 </section>
 <section id="s01v2" style="scroll-margin-top:140px">
-<h2>从报尾号到开暖风</h2>
+<h2>旧版　·　从报尾号到开暖风</h2>
 <div class="scene"><div><video id="shot14" playsinline controls preload="metadata" style="width:100%;max-height:65vh;object-fit:contain;background:#080d13;border-radius:14px" src="clips/S01_S02A_native_cut.mp4"></video></div>
 <div><b>S01 → S02A　·　22 秒原声试剪</b>
 <p><button id="watch14">▶ 从头看</button><button id="watchCut">↺ 看转场</button><button id="watch2">▶ 从试风开始</button></p>
@@ -410,6 +420,16 @@ el('close16').onclick=()=>selectTake(currentTake,8.25);
 for(const m of [takeA,a,...versions])m.addEventListener('play',()=>{for(const other of [takeA,a,...versions])if(m!==other)other.pause()});
 el('fullPrompt').textContent=['参考图 1　'+local(ref),'参考音频 1　'+local('audio/compare-rewrite/S01_driver_xanbox.mp3'),'参考音频 2　'+local('audio/compare-rewrite/S01_passenger_deepseek.mp3'),'目标保存　'+local('clips/S01_full_vidu_q4_720p_16s.mp4'),'VIDU Q4 Preview · ref2v · 720p · 9:16 · audio=true · 16s × 1','',"16 秒连贯的双人喜剧。冬日手绘二次元，雪光从画面右侧照进来。\n图 1 锁定画风、人物和第一次关门后的位置。开场右后门敞开。\n车停在雪地路边，全程没发动。车内只有这两个人。\n\n仪表台机位朝后看。画面左前是紫发猫耳司机，穿荧光黄马甲，\n腿上放粉色暖手宝。画面右后是蓝发乘客，穿藏青羽绒服，\n头顶倒扣铁饭盆，右手一直拿计算器，左手操作后门。\n保持座位、左右关系、衣服、道具和两人的声线连续。\n司机只参考音频 1 的音色，乘客只参考音频 2 的音色。\n按下方时间顺序轮流开口，参考音频只用于各自声线，不要整段连播。\n\n【画面与表演】\n\n0.00–1.65 秒\n固定双人中景。乘客从画面右侧低头钻进后排，收脚落座，\n左手拉内拉手，后门绕前缘铰链重重合上。车身轻震一下，\n头顶的盆跟着颤一下。司机猫耳一抖，先斜眼看，再回头。\n\n1.65–3.85 秒\n司机板着脸例行询问。乘客冻得缩着肩膀，哈着白气认真报数。\n司机盯着她听完，嘴角慢慢绷不住了。\n\n3.85–8.30 秒\n镜头沿原轴线缓慢推近一点，两张脸都留在画里。\n司机突然张嘴放声大笑，眼睛弯起来，肩膀跟着笑声抖两下。\n笑完故意把中间两个数字调个位置，挑眉等乘客跟着笑。\n乘客完全没笑，冷冷盯她半拍，纠正时把四个数咬清楚。\n说到最后一个字，左手刚碰到肩侧的安全带，还没扣上。\n\n8.30–11.40 秒\n司机笑容突然消失，眼神落在后门上，叫住乘客。\n乘客松开安全带，左手摸到内把手。司机说完要求后，\n乘客才扳动把手，把同一扇后门往外推开一掌宽。\n门缝透进一道雪光。她仍坐在后排，疑惑地看向司机。\n\n11.40–16.00 秒\n司机一本正经地交代理由，仿佛这扇旧门特别值钱。\n乘客这才听懂，低头看一眼破门，叹气嘟囔。\n镜头向画面右侧缓慢靠近，停在乘客侧脸、蓝袖和内拉手同框。\n乘客用左手极轻地把门带回来。门缝的光刚消失就结束。\n门和饭盆都完好，车门最后的轻扣声留给下一镜。\n\n【对白与声音】\n\n普通话。司机是清亮、说话利落的女声，乘客是稍低、偏冷的女声。\n两人从头到尾各用同一个声线。仅说引号里的字，听者闭嘴。\n数字逐个读，乘客两次说的一样，只有司机故意念错。\n\n0.00–1.65 秒 无对白。风雪、衣料、一次沉重的摔门声，风声变闷。\n1.65–2.25 秒 司机平声问：“报下尾号。”\n2.55–3.85 秒 乘客微颤：“六六七七。”\n4.15–5.65 秒 司机先放声大笑，再带着笑意清楚报数：“哈哈哈，六七六七！”\n笑声和数字前后分开，别让笑声盖住第一个“六”。\n6.00–8.00 秒 乘客没好气地纠正：“扎啤吧你，六六七七。”\n8.35–10.60 秒 司机突然认真：“哎，安全带先别系。把门再开一下。”\n10.60–11.40 秒 两人都不说话。把手轻响，风声变大。\n11.40–13.40 秒 司机慢悠悠补一句：“这回轻点儿关，我这门金贵着呢。”\n13.75–15.80 秒 乘客叹气嘟囔：“……大冷天折腾人。”\n结尾风声收小。无背景音乐、旁白、字幕或额外台词。"].join('\n');
 const shot14=el('shot14');
+const newCut=el('newCut');
+for(const media of [shot14,takeA,a,...versions]){
+ media.addEventListener('play',()=>newCut.pause());
+ newCut.addEventListener('play',()=>media.pause());
+}
+for(const [id,at] of [['newStart',0],['newJoin',11.7],['newA',14]]){
+ el(id).onclick=()=>{newCut.currentTime=at;newCut.play().catch(()=>{})};
+}
+el('promptA2').textContent=['首帧　'+local('keyframes/S02_start_v2.png'),'保存　'+local('clips/S02A_v2_vidu_q4_720p_8s.mp4'),'VIDU Q4 Preview · i2v · 9:16 · 720p · audio=true · 8s × 1','',"冬日手绘二次元喜剧，8秒，一个连续固定双人中景，一镜到底。完全延续首帧的机位、人物大小、衣服、座位和道具。镜头从仪表台朝车尾拍，画面左前紫发猫耳司机，画面右后蓝发乘客，背景是后排座椅和后窗外的雪景。全程两人同框，车门关好，铁饭盆始终倒扣在乘客头顶。不要切镜、推拉、转动或左右翻转。\n\n开头约一秒半没有对白。司机目视前方，手从腿上的粉色暖手宝挪到方向盘上，车平稳起步，后窗外雪景缓缓远去。乘客左手一直拿着计算器，空着的右手往两张前座之间的下方一探，冷风呼呼一吹，她立刻缩手耸肩，打个寒战，哈出一小口白气。风口留在画外。\n乘客冻得发抖，抬眼冲司机抱怨。司机眼睛仍看前方，一本正经地回答，像在说一件再合理不过的事。说到“要吹”稍停，嘴角一翘，干脆地吐出“加钱”两个字。乘客一听“加钱”立刻低头，右手食指落到左手的计算器上，准备算账。最后一个字说完整。\n\n原生普通话对白，蓝发乘客声线稍低偏冷，紫发司机声线明亮利落。只说以下两句，按顺序一人一句，听的人闭嘴，口型跟随各自台词。\n蓝发乘客，冷得发颤：“暖风开一下，冷死了。”\n紫发司机，平静理直气壮：“开着呢，自然风。热风掉续航，要吹？加钱。”\n只有清晰对白、衣料摩擦、空调冷风声和很轻的雪地胎噪，风声不盖住说话。无背景音乐、无字幕、无旁白、无额外台词。"].join('\n');
+
 for(const m of [takeA,a,...versions]){m.addEventListener('play',()=>shot14.pause());shot14.addEventListener('play',()=>m.pause())}
 for(const [key,at] of [['watch14',0],['watchCut',11.7],['watch2',14]]){
  el(key).onclick=()=>{shot14.currentTime=at;shot14.play().catch(()=>{})};

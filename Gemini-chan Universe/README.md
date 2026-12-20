@@ -6,9 +6,11 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
+[S01 接新版 S02A 连看](episodes/ep01/clips/S01_S02A_v2_native_cut.mp4) · [8 秒同机位原片](episodes/ep01/clips/S02A_v2_vidu_q4_720p_8s.mp4) · [看接缝和提示词](episodes/ep01/rewrite.html#s02aV2)
+
 [S02 新首尾帧并排看](episodes/ep01/rewrite.html#s02Frames) · S01 原片末帧接试风，整幕目标图收在「撞大运」。下方保留旧版试剪。
 
-[新版 S01 与 S02A 连看、实际提示词](episodes/ep01/rewrite.html#s01v2) · [22 秒原声试剪](episodes/ep01/clips/S01_S02A_native_cut.mp4) · [S01 新版原片](episodes/ep01/clips/S01_v2_vidu_q4_720p_14s.mp4) · [S02A 原片](episodes/ep01/clips/S02A_vidu_q4_ref2v_720p_8s.mp4)。S02A 拍到「加钱」，后半段尚未生成。两条实扣 560 和 320 积分。
+[旧版转场试剪与实际提示词](episodes/ep01/rewrite.html#s01v2) · [22 秒原声试剪](episodes/ep01/clips/S01_S02A_native_cut.mp4) · [S01 新版原片](episodes/ep01/clips/S01_v2_vidu_q4_720p_14s.mp4) · [S02A 原片](episodes/ep01/clips/S02A_vidu_q4_ref2v_720p_8s.mp4)。S02A 拍到「加钱」，后半段尚未生成。两条实扣 560 和 320 积分。
 
 [S01 新首帧与试读](episodes/ep01/rewrite.html#openingFrame)从[乘客站在车门外](episodes/ep01/keyframes/S01_start_v2.png)开始，先说摔门，再报尾号。新增两句已试配，[六句连听](episodes/ep01/audio/S01-slam/S01_preview.mp3)共 13.19 秒。下面的整幕视频和三句改词均为历史方案。
 
