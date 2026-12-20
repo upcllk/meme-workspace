@@ -15,8 +15,16 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 <h2 id="plan">S01　从上车到轻轻关门</h2>
 <div class="scene"><div><img id="ref" alt="S01 摔门后车内参考图"><small>图 1 · 参考摔门后的构图。开场门敞着，大肥鱼刚钻进来。</small></div><div>
 <p>点台词可从该处接着听。开头约 2.1 秒给上车、摔门和回头。这里仅有干声，音效留给视频。轻关门的「咔」放在 S02 开头，只响一次。</p><div id="cues"></div></div></div>
-<h2>准备发给 VIDU Q4 Preview 的三段提示词</h2>
-<p>仅供审阅，未上传或提交。计划用全能参考，每段各一条，9:16、720p、原生声音开启。每次只传图 1 和该段正文。上一轮 Q4 没有回显音频参考，这版先靠逐字对白驱动口型，用上面的干声控制剪辑，保留原生动作声。若换音色，单独处理原声中的对白。</p>
+<h2 id="take">S01A　上车报号 · Q4 原声试片</h2>
+<div class="scene">
+<video id="takeA" controls playsinline preload="metadata" style="width:100%;border-radius:16px;background:#080d13;max-height:65vh" src="clips/S01A_vidu_q4_720p_5s.mp4"></video>
+<div><b>720 × 1280　·　24 fps　·　5 秒档　·　实扣 200 积分</b>
+<p>仅传图 1 和提示词，未传干声。视频保留模型原声。点下方按钮可单听同段 Fish 对白。</p>
+<button id="listenA">▶ 对照 S01A 干声</button>
+<p>约 1.05 秒摔门。第一帧乘客已半身入车，能看到落座和关门。司机主要靠侧眼回应，转头较轻。</p>
+<p>约 2.30 秒司机问「报下尾号」，3.75 秒乘客答「六六七七」。两个人都读对，乘客开口时有白气，嘴形变化较小。接下一段时可在乘客收口后切到司机笑，留住回答的尾音。</p></div></div>
+<h2>VIDU Q4 Preview · 三段提示词</h2>
+<p>S01A 已试拍 1 条，S01B 和 S01C 尚未提交。全能参考，9:16、720p、原生声音开启。每次只传图 1 和该段正文。上一轮 Q4 没有回显音频参考，这版先靠逐字对白驱动口型，用上面的干声控制剪辑，保留原生动作声。若换音色，单独处理原声中的对白。</p>
 <p>下方路径给本地操作用。实际提交时 ref_images 传图 1 的项目素材 URL，prompt 只传正文。时间从每条视频的 0 秒起算，按实际开口和动作剪。</p>
 <div id="shots"></div>
 <script>
@@ -210,11 +218,15 @@ for(const [j,l] of rows.entries()){
  if(j<2)btn(p,'上轮标签版',()=>play('audio/compare-tags/lines/'+k+'_S0'+(j+1)+'_gemini.mp3',k+' 上轮标签版'));
  let d=node(p,'details','');node(d,'summary','查看实际送给 Fish Audio 的文本');node(d,'code',l.takes.map(t=>t.tts).join('\n剪辑留白 0.48 秒\n'));
 }
+const takeA=el('takeA');
+takeA.onplay=()=>a.pause();
+a.onplay=()=>takeA.pause();
+el('listenA').onclick=()=>play(scene.preview,'S01A',0,scene.segments[0].trim_s);
 const cues=[{t:0,s:'上车 · 摔门 · 回头'}];
 for(const [j,seg] of scene.segments.entries()){
  for(const q of seg.cues)cues.push({t:seg.start+q.start,s:q.speaker+'　'+q.words});
  const p=node(el('shots'),'article',''),k='S01'+seg.id;
- node(p,'h3',k+'　'+['上车报号','故意念错','开门重关'][j]+'　·　申请 '+seg.request_s+' 秒，预计用 '+seg.trim_s.toFixed(2)+' 秒');
+ node(p,'h3',k+(j===0?' 已试拍':' 待确认')+'　'+['上车报号','故意念错','开门重关'][j]+'　·　申请 '+seg.request_s+' 秒，预计用 '+seg.trim_s.toFixed(2)+' 秒');
  const full='参考图 1　'+local(ref)+'\n目标保存　'+local('clips/'+k+'_vidu_q4_720p_'+seg.request_s+'s.mp4')+'\nvidu-q4 · ref2v · 9:16 · 720p · audio=true · '+seg.request_s+'s × 1\n\n'+prompts[j];
  btn(p,'▶ 只听该段',()=>play(scene.preview,k,seg.start,seg.start+seg.trim_s));
  for(const [text,value] of [['复制提示词正文',prompts[j]],['复制含路径全文',full]]){

@@ -6,7 +6,7 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
-[三句改词试听与 S01 拍摄提案](episodes/ep01/rewrite.html)可对比第 05、12、25 句，试听 [S01 干声串联](episodes/ep01/audio/compare-rewrite/S01_B_readthrough.mp3)，查看三段视频提示词。第 25 句由 xan box 试读大肥鱼的台词。保留原角色的正式配音。[试音参数与时间表](episodes/ep01/audio/compare-rewrite/manifest.json)的镜内起止为干声估计值，视频尚未生成。
+[三句改词试听与 S01 拍摄提案](episodes/ep01/rewrite.html)可对比第 05、12、25 句，试听 [S01 干声串联](episodes/ep01/audio/compare-rewrite/S01_B_readthrough.mp3)，查看三段视频提示词。第 25 句由 xan box 试读大肥鱼的台词。保留原角色的正式配音。[试音参数与时间表](episodes/ep01/audio/compare-rewrite/manifest.json)的镜内起止为干声估计值。[S01A 原声试片](episodes/ep01/clips/S01A_vidu_q4_720p_5s.mp4)使用 VIDU Q4 Preview 全能参考，720p、9:16、5 秒，未传干声，实扣 200 积分。S01B 和 S01C 暂未生成。
 
 [七镜 34 句复审对照](episodes/ep01/review.html)逐句试听 B 版原声、查看八张关键帧及 S06 试剪。三句改词已经试配，未覆盖定稿。分镜、剧本和剪辑的检查分工见[项目导演技能](../.agents/skills/DIRECTING.md)。
 
