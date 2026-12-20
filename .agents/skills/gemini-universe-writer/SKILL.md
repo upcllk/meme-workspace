@@ -15,6 +15,7 @@ description: 为 Gemini-chan Universe 原创 AI 短视频项目编写、评审�
 3. `Gemini-chan Universe/docs/bible/characters.md`：五位 AI 娘人设矩阵与防撞型边界。
 4. `Gemini-chan Universe/docs/bible/rules.md`：纯单元剧结构、5 条喜剧铁律、配音与剪辑 3 条铁律。
 5. `Gemini-chan Universe/docs/bible/visual-voice-cards.md`：社区原设底图锚点、Fish Audio 音色 ID 与 `[...]` 语气标签速查。
+6. `Gemini-chan Universe/docs/bible/production-pipeline.md`：标准化 6 步制作流程（SOP：默认输出生图提示词与参考图路径，不批量烧 agy 生图额度）。
 6. 本技能参考文档：
    - [`references/script-structure.md`](references/script-structure.md)：剧本组织、真实痛点嫁接、去“套梗”与节奏模板。
    - [`references/mj-subtitles-corpus.md`](references/mj-subtitles-corpus.md)：23 集《司凤校园》《MJ宇宙校园》Whisper 真实字幕语料与词频统计。

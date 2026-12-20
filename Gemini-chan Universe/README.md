@@ -12,6 +12,7 @@ Gemini 娘原创 AI 短视频创作子项目。
 - [`docs/bible/characters.md`](docs/bible/characters.md)：五位 AI 娘人设矩阵、现实熟人映射与防撞型边界
 - [`docs/bible/rules.md`](docs/bible/rules.md)：纯单元剧结构定位、MJ 可复用 5 条喜剧铁律、配音与剪辑 3 条铁律
 - [`docs/bible/visual-voice-cards.md`](docs/bible/visual-voice-cards.md)：五位 AI 娘视觉底图锚点、按集换装规范与配音参数卡（含 MJ 校园实测结论）
+- [`docs/bible/production-pipeline.md`](docs/bible/production-pipeline.md)：标准化 6 步短视频制作流程（SOP v1.0）
 
 ### 2. 外部参考与调研原文（`docs/references/`）——只读溯源，不直接进正片
 - [`docs/references/mj-universe-lexicon.md`](docs/references/mj-universe-lexicon.md)：MJ 宇宙高频词全表、底层公式与 T0/T1/T2 传播分级
