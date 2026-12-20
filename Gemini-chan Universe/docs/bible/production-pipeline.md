@@ -36,7 +36,7 @@
     - 震惊/破防 → **急推近（crash zoom in）**至面部与猫耳并短暂停帧。
   - **写清主体位移终点**：明确离屏方向（左/右/远景）或最终落点，禁止只写模糊的“跑出画面”。
 - 短剧多用 **半身/大头反应特写** 扛台词，远景只留 `1–2s` 交代环境。
-- **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒），网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
+- **已验证 Updream 提示**：`sed2-mini-director` / `sed2-fast-director` 当前 API 返回 `403 MODEL_NOT_AVAILABLE`；`gemini-omni-1.1-flash`（`360p / 5s / firstlast`）实测扣 `150` 积分（`30` 积分/秒，耗时 `29s`）；`hailuo-h3`（`768P / 5s / firstlast` + 分秒运镜提示词）实测扣 `250` 积分（`50` 积分/秒，耗时 `5m35s`，实测解决“原地踏步”）；网页端 `PixVerse V6 Max`（`720p / 5s / i2v`）标价 `175` 积分。
 
 ### 第 5 步：配音与音效（Fish Audio + 固定 SFX）
 - 按 `script.md` 中的 `[...]` 语气标签在 Fish Audio 导出各句音频（语速约 `1.15x` 冷静棒读/老哥直球切换）。
