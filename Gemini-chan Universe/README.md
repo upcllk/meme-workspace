@@ -6,7 +6,9 @@ Gemini 娘原创 AI 短视频创作子项目。
 
 ### EP01 本地预览
 
-[S01 接新版 S02A 连看](episodes/ep01/clips/S01_S02A_v2_native_cut.mp4) · [8 秒同机位原片](episodes/ep01/clips/S02A_v2_vidu_q4_720p_8s.mp4) · [看接缝和提示词](episodes/ep01/rewrite.html#s02aV2)
+[S01 接 10 秒 S02A 连看](episodes/ep01/clips/S01_S02A_v3_native_cut.mp4) · [10 秒原片](episodes/ep01/clips/S02A_v3_vidu_q4_720p_10s.mp4) · [两段提示词和节奏试听](episodes/ep01/rewrite.html#s02aV3)
+
+[S01 接 8 秒 S02A 连看](episodes/ep01/clips/S01_S02A_v2_native_cut.mp4) · [8 秒同机位原片](episodes/ep01/clips/S02A_v2_vidu_q4_720p_8s.mp4) · [看接缝和提示词](episodes/ep01/rewrite.html#s02aV2)
 
 [S02 新首尾帧并排看](episodes/ep01/rewrite.html#s02Frames) · S01 原片末帧接试风，整幕目标图收在「撞大运」。下方保留旧版试剪。
 

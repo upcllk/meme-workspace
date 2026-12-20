@@ -9,8 +9,24 @@ h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{margin-top:30px}
 <body>
 <b>EP01　/　冬日省电版</b><h1>上车报号 · 冷风加钱</h1>
 <p>司机新配用 Gemini（xan box），语速 1.15×。第 25 句借司机声线试读乘客的台词。原剧本、B 版全集和上轮标签试音均保留。</p>
+<section id="s02aV3">
+<h2>同机位连看　·　S01 接 10 秒 S02A</h2>
+<div class="scene"><div><video id="longCut" playsinline controls preload="metadata" style="width:100%;max-height:68vh;object-fit:contain;background:#080d13;border-radius:14px" src="clips/S01_S02A_v3_native_cut.mp4"></video></div>
+<div><b>报尾号 → 试风 → 加钱</b>
+<p><button id="longStart">▶ 从头看</button><button id="longJoin">↺ 看衔接</button><button id="longA">▶ 只看 10 秒</button></p>
+<p>试风后大肥鱼缩手哈气。司机说完「加钱」，大肥鱼才低头伸手，片尾右手食指已到计算器上。对白后留有约两秒反应，后段从按键算账接起。</p>
+<p><a href="#s02aV2">对比 8 秒版</a>　<a href="#s02Frames">看整幕首尾帧</a></p>
+<small>VIDU Q4 Preview · 720p 档 · 单图起拍 · 原生声音 · 本次实扣 400 积分</small>
+<h3 style="margin-top:18px">听对白节奏</h3>
+<p>以下用已有干声重排，司机语速放回约 1 倍。视频保留模型原声。</p>
+<label>前段　试风到加钱 · 10 秒<audio controls preload="metadata" id="timingA" src="audio/S02A_10s_timing.mp3"></audio></label>
+<label>后段　算退款到撞大运 · 14 秒，未拍<audio controls preload="metadata" id="timingB" src="audio/S02B_14s_timing.mp3"></audio></label>
+</div></div>
+<details id="planA3"><summary>前段 · 10 秒实际提示词</summary><button id="copyA3">复制前段正文</button><pre id="textA3"></pre></details>
+<details id="planB3"><summary>后段 · 14 秒建议提示词，未提交</summary><button id="copyB3">复制后段正文</button><pre id="textB3"></pre></details>
+</section>
 <section id="s02aV2">
-<h2>S01 → S02A　·　新版同机位连看</h2>
+<h2>上版　·　S01 接 8 秒 S02A</h2>
 <div class="scene"><div><video id="newCut" playsinline controls preload="metadata" style="width:100%;max-height:65vh;object-fit:contain;background:#080d13;border-radius:14px" src="clips/S01_S02A_v2_native_cut.mp4"></video></div>
 <div><b>报尾号 → 试冷风 → 加钱</b>
 <p><button id="newStart">▶ 从头看</button><button id="newJoin">↺ 看衔接</button><button id="newA">▶ 只看 S02A</button></p>
@@ -421,6 +437,23 @@ for(const m of [takeA,a,...versions])m.addEventListener('play',()=>{for(const ot
 el('fullPrompt').textContent=['参考图 1　'+local(ref),'参考音频 1　'+local('audio/compare-rewrite/S01_driver_xanbox.mp3'),'参考音频 2　'+local('audio/compare-rewrite/S01_passenger_deepseek.mp3'),'目标保存　'+local('clips/S01_full_vidu_q4_720p_16s.mp4'),'VIDU Q4 Preview · ref2v · 720p · 9:16 · audio=true · 16s × 1','',"16 秒连贯的双人喜剧。冬日手绘二次元，雪光从画面右侧照进来。\n图 1 锁定画风、人物和第一次关门后的位置。开场右后门敞开。\n车停在雪地路边，全程没发动。车内只有这两个人。\n\n仪表台机位朝后看。画面左前是紫发猫耳司机，穿荧光黄马甲，\n腿上放粉色暖手宝。画面右后是蓝发乘客，穿藏青羽绒服，\n头顶倒扣铁饭盆，右手一直拿计算器，左手操作后门。\n保持座位、左右关系、衣服、道具和两人的声线连续。\n司机只参考音频 1 的音色，乘客只参考音频 2 的音色。\n按下方时间顺序轮流开口，参考音频只用于各自声线，不要整段连播。\n\n【画面与表演】\n\n0.00–1.65 秒\n固定双人中景。乘客从画面右侧低头钻进后排，收脚落座，\n左手拉内拉手，后门绕前缘铰链重重合上。车身轻震一下，\n头顶的盆跟着颤一下。司机猫耳一抖，先斜眼看，再回头。\n\n1.65–3.85 秒\n司机板着脸例行询问。乘客冻得缩着肩膀，哈着白气认真报数。\n司机盯着她听完，嘴角慢慢绷不住了。\n\n3.85–8.30 秒\n镜头沿原轴线缓慢推近一点，两张脸都留在画里。\n司机突然张嘴放声大笑，眼睛弯起来，肩膀跟着笑声抖两下。\n笑完故意把中间两个数字调个位置，挑眉等乘客跟着笑。\n乘客完全没笑，冷冷盯她半拍，纠正时把四个数咬清楚。\n说到最后一个字，左手刚碰到肩侧的安全带，还没扣上。\n\n8.30–11.40 秒\n司机笑容突然消失，眼神落在后门上，叫住乘客。\n乘客松开安全带，左手摸到内把手。司机说完要求后，\n乘客才扳动把手，把同一扇后门往外推开一掌宽。\n门缝透进一道雪光。她仍坐在后排，疑惑地看向司机。\n\n11.40–16.00 秒\n司机一本正经地交代理由，仿佛这扇旧门特别值钱。\n乘客这才听懂，低头看一眼破门，叹气嘟囔。\n镜头向画面右侧缓慢靠近，停在乘客侧脸、蓝袖和内拉手同框。\n乘客用左手极轻地把门带回来。门缝的光刚消失就结束。\n门和饭盆都完好，车门最后的轻扣声留给下一镜。\n\n【对白与声音】\n\n普通话。司机是清亮、说话利落的女声，乘客是稍低、偏冷的女声。\n两人从头到尾各用同一个声线。仅说引号里的字，听者闭嘴。\n数字逐个读，乘客两次说的一样，只有司机故意念错。\n\n0.00–1.65 秒 无对白。风雪、衣料、一次沉重的摔门声，风声变闷。\n1.65–2.25 秒 司机平声问：“报下尾号。”\n2.55–3.85 秒 乘客微颤：“六六七七。”\n4.15–5.65 秒 司机先放声大笑，再带着笑意清楚报数：“哈哈哈，六七六七！”\n笑声和数字前后分开，别让笑声盖住第一个“六”。\n6.00–8.00 秒 乘客没好气地纠正：“扎啤吧你，六六七七。”\n8.35–10.60 秒 司机突然认真：“哎，安全带先别系。把门再开一下。”\n10.60–11.40 秒 两人都不说话。把手轻响，风声变大。\n11.40–13.40 秒 司机慢悠悠补一句：“这回轻点儿关，我这门金贵着呢。”\n13.75–15.80 秒 乘客叹气嘟囔：“……大冷天折腾人。”\n结尾风声收小。无背景音乐、旁白、字幕或额外台词。"].join('\n');
 const shot14=el('shot14');
 const newCut=el('newCut');
+const longCut=el('longCut'),paceMedia=[longCut,el('timingA'),el('timingB')];
+for(const media of [...paceMedia,newCut,shot14,takeA,a,...versions]){
+ media.addEventListener('play',()=>{
+  for(const other of paceMedia)if(other!==media)other.pause();
+  if(paceMedia.includes(media))for(const other of [newCut,shot14,takeA,a,...versions])other.pause();
+ });
+}
+for(const [id,at] of [['longStart',0],['longJoin',11.7],['longA',14]]){
+ el(id).onclick=()=>{longCut.currentTime=at;longCut.play().catch(()=>{})};
+}
+const shotPlans=[["A3", "keyframes/S02_start_v2.png", "clips/S02A_v3_vidu_q4_720p_10s.mp4", 10, "10秒，9:16，冬日手绘二次元喜剧。沿用首帧，镜头固定在仪表台朝车尾拍。紫发猫耳司机在画面左前，蓝发乘客在右后，铁饭盆倒扣在头上，背景始终是后窗。全程双人同框，不切镜，不推拉。\n\n开头约一秒半只演动作。司机目视前方，手从腿上的粉色暖手宝移到方向盘，车平稳起步。乘客左手拿计算器，右手往前座之间的下方探一下。冷风呼地吹来，她猛地缩手，肩膀一耸，冲手指哈一口白气。风口留在画外。\n\n乘客抬眼看司机，冻得直哆嗦，正常语速抱怨：“暖风开一下，冷死了。”\n等乘客说完，司机隔半拍才接话。司机看着路，像在耐心解释一件常识：“开着呢，自然风。热风掉续航，要吹？加钱。”\n“开着呢”后略停，再一本正经地说“自然风”。问完“要吹”留半拍，嘴角一翘，平平地报出“加钱”。\n\n乘客听到“加钱”之前，右手一直缩在胸前。最后留约一秒给她反应。她先愣一下，再低头，右手食指悬在计算器按键上，停在还没按下的瞬间。\n\n普通话原声。司机声线明亮利落，乘客稍低偏冷。只读两句完整对白，各说各的，听者闭嘴。语速从容，句尾说清。保留轻微冷风、衣料声和雪地胎噪，无音乐、字幕、旁白或额外对白。"], ["B3", "keyframes/S02A_v3_last.png", "clips/S02B_v1_vidu_q4_720p_14s.mp4", 14, "14秒，9:16，冬日手绘二次元喜剧。紧接首帧，车已经在雪路上平稳行驶。镜头固定在仪表台朝后拍，紫发猫耳司机在左前，蓝发乘客在右后，后窗外雪景缓缓远去。保持同一机位、人物比例和衣着。两人始终同框。\n\n开头约一秒只听见两下计算器按键声。乘客左手托着计算器，右手食指按了两下，看一眼结果，抬头找司机算账。\n\n乘客气得讲起价来，金额咬清楚：“十二块八没暖风，退我两块！”\n司机目视前方，脱口而出：“退不了一点。冷点清醒，省得坐过站。”\n前半句回绝得干脆。停半拍，后半句像在好心提醒她。\n\n听到“省得坐过站”时，乘客的视线已经从计算器移到司机腿上的粉色暖手宝。她停下手，抬起右手指向暖手宝，难以置信地反问：“那你自个儿抱个暖手宝？”\n司机依旧看路，手握方向盘，笑眯眯地说：“我得打方向呀。手冻僵了，咱俩一起撞大运啊？”\n第一句说得特别理所当然。换口气，后半句慢一点，“撞大运”三个字说清楚，尾音自然上扬。车始终平稳行驶。\n\n最后留约一秒。乘客默默收回手，把计算器平放到腿上，斜眼盯着司机。司机若无其事地继续开车。停在两人的表情上。\n\n普通话原声。司机明亮利落，乘客稍低偏冷。按顺序只说四句完整对白，每次换人自然停半拍，听者闭嘴。保留计算器按键声、低低的冷风和胎噪，无音乐、字幕、旁白或额外对白。"]];
+for(const [idx,img,file,sec,words] of shotPlans){
+ const pre=el('text'+idx),copyBtn=el('copy'+idx);
+ pre.textContent=['首帧　'+local(img),'保存　'+local(file),'VIDU Q4 Preview · i2v · 9:16 · 720p · audio=true · '+sec+'s × 1','',words].join('\n');
+ copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(words);copyBtn.textContent='已复制'}catch{const n=pre.firstChild,r=document.createRange();r.setStart(n,n.length-words.length);r.setEnd(n,n.length);getSelection().removeAllRanges();getSelection().addRange(r);copyBtn.textContent='已选中正文，请复制'}};
+}
+
 for(const media of [shot14,takeA,a,...versions]){
  media.addEventListener('play',()=>newCut.pause());
  newCut.addEventListener('play',()=>media.pause());
