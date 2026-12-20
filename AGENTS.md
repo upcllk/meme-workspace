@@ -58,6 +58,7 @@ ln -s /path/to/pig-pet-mac pig-pet-mac
 
 - 工作区在 `docs/naiwa/`（及对应 Skill 的 `references/`）维护奶娃 / 奶蛙（Milk Frog，语音/别名常作“乃琳”）的身世起源、失传媒体考据、演化时间线、家族谱系与二创合规准则。
 - 相关生成技能（如 `.agents/skills/naiwa-generator/`）的背景认知以该档案为基准；后续新增考据、二创梗或家族角色时在此统一增补维护。
+- 工作区在 `docs/gemini_chan_universe_bible.md` 维护 Gemini 娘原创宇宙设定集（含已拍板的共享词库、五位 AI 娘人设矩阵、纯单元剧结构，以及 MJ 宇宙校园调研原文与历史演进归档）；后续增补考据、调整词库或进入剧本阶段时以此文档为唯一基线。
 
 ## Agent Skills
 
