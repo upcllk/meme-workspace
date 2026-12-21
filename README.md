@@ -14,6 +14,10 @@
 
 工作区根目录暂不维护独立的素材库；项目代码和项目素材保留在各自项目中。
 
+## 创作记录
+
+- [《一命速通天线宝宝》从灵感到双停拍定稿](docs/one-life-teletubbies.md) 记录选镜、动作卡点、原声停拍和复查方法，可供同曲剪辑参考。
+
 ## 使用
 
 用 VS Code 打开 [`workspace.code-workspace`](workspace.code-workspace)，即可在一个窗口查看工作区说明与 Pig Pet Mac 项目。进入或修改项目时，先阅读该项目自己的 `AGENTS.md`（如有），并在该项目的 Git 仓库内完成代码变更和提交。
