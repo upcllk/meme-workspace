@@ -1,3 +1,3 @@
 interface:
   display_name: "B 站作者查询与素材下载"
-  short_description: "从 BV 号查 UP 主和投稿，分析视频特点，下载视频、音频或字幕"
+  short_description: "查 B 站作者、投稿、合集和近期视频动态，分析连续播放表现，下载视频、音频或字幕"

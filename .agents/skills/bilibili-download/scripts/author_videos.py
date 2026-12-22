@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["bilibili-api-python==17.4.2", "httpx>=0.27,<1"]
 # ///
-"""从 B 站视频或 UID 查询 UP 主及一页公开投稿，只输出 JSON。"""
+"""从 B 站视频或 UID 查询作者、投稿、公开动态或合集，只输出 JSON。"""
 
 import argparse
 import asyncio
@@ -11,6 +11,8 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from bilibili_api import request_settings, user, video
+from bilibili_api.exceptions import ApiException
+from httpx import HTTPError
 
 
 def parse_source(value):
@@ -28,21 +30,118 @@ def parse_source(value):
     raise argparse.ArgumentTypeError("请输入 BV 号、视频链接、数字 UID 或空间链接")
 
 
-def video_entry(item):
-    bvid = item["bvid"]
+def timestamp(seconds):
+    return datetime.fromtimestamp(int(seconds), timezone(timedelta(hours=8))).isoformat()
+
+
+def entry(bvid, title, **fields):
+    return dict(bvid=bvid, title=title, url=f"https://www.bilibili.com/video/{bvid}/", **fields)
+
+
+def season_info(info, uid):
+    """只读详情附带的合集，独立于投稿分页。"""
+    season = info.get("ugc_season")
+    if not season:
+        return None
+    entries = {}
+    skipped = 0
+    for section in season.get("sections") or []:
+        for item in section.get("episodes") or []:
+            arc = item.get("arc") or {}
+            owner = arc.get("author") or arc.get("owner") or {}
+            bv = item.get("bvid")
+            if str(owner.get("mid")) != str(uid) or not bv or bv in entries:
+                skipped += 1
+                continue
+            try:
+                published = timestamp(arc["pubdate"])
+            except (KeyError, TypeError, ValueError, OSError, OverflowError):
+                skipped += 1
+                continue
+            entries[bv] = entry(
+                bv,
+                arc.get("title"),
+                section=section.get("title"),
+                published=published,
+                duration_seconds=arc.get("duration"),
+                views=(arc.get("stat") or {}).get("view"),
+            )
     return {
-        "bvid": bvid,
-        "title": item["title"],
-        "url": f"https://www.bilibili.com/video/{bvid}/",
-        "published": datetime.fromtimestamp(
-            item["created"], timezone(timedelta(hours=8))
-        ).isoformat(),
-        "duration": item.get("length"),
-        "views": item.get("play"),
+        "id": season.get("id"),
+        "title": season.get("title"),
+        "reported_count": season.get("ep_count"),
+        "skipped": skipped,
+        "videos": sorted(entries.values(), key=lambda x: x["published"], reverse=True),
     }
 
 
+async def recent_videos(uid, result):
+    """仅保留第一页的同作者视频动态，不把动态时间当作投稿时间。"""
+    data = await user.User(uid).get_dynamics_new()
+    entries = {}
+    for item in data["items"]:
+        if item.get("type") != "DYNAMIC_TYPE_AV":
+            continue
+        modules = item["modules"]
+        owner = modules["module_author"]
+        if str(owner.get("mid")) != str(uid):
+            continue
+        major = modules["module_dynamic"].get("major") or {}
+        archive = major.get("archive") or {}
+        bv = archive.get("bvid")
+        if not bv or bv in entries or not owner.get("pub_ts"):
+            continue
+        result.setdefault("author", owner.get("name"))
+        display = (archive.get("stat") or {}).get("play")
+        entries[bv] = entry(
+            bv,
+            archive.get("title"),
+            shared_at=timestamp(owner["pub_ts"]),
+            duration=archive.get("duration_text"),
+            views_display=display,
+            views=int(display) if str(display).isdecimal() else None,
+        )
+    result["feed"] = {
+        "has_more": data.get("has_more"),
+        "items_checked": len(data["items"]),
+        "videos": sorted(entries.values(), key=lambda x: x["shared_at"], reverse=True),
+    }
+    if not entries:
+        result["error"] = {"stage": "recent", "type": "NoVideoInFeedPage"}
+
+
+def error_info(exc, stage):
+    # 库的网络异常可能包含整个响应。仅用函数名定位步骤，不回显原始异常。
+    frames = set()
+    tb = exc.__traceback__
+    while tb:
+        frames.add(tb.tb_frame.f_code.co_name)
+        tb = tb.tb_next
+    step = stage
+    if stage == "uploads":
+        if "get_access_id" in frames:
+            step = "space_initialization"
+        elif "_prepare_request" in frames:
+            step = "request_preparation"
+        elif "_process_response" in frames:
+            step = "uploads_response"
+    status = getattr(exc, "status", None)
+    code = getattr(exc, "code", None)
+    error = {
+        "stage": stage,
+        "step": step,
+        "type": type(exc).__name__,
+        "http_status": status,
+        "code": code,
+    }
+    if status in (401, 403, 412, 429) or code in (-101, -352, -412):
+        error["stop_retry"] = True
+        error["message"] = "请求被拒绝或受限，具体触发条件未知。请停止重试，勿据此判断投稿数量。"
+    return error
+
+
 async def lookup(args, result):
+    result["scope"] = args.mode
     if isinstance(args.source, str):
         info = await video.Video(bvid=args.source).get_info()
         uid = int(info["owner"]["mid"])
@@ -51,10 +150,27 @@ async def lookup(args, result):
     else:
         uid = args.source
     result.update(uid=uid, space=f"https://space.bilibili.com/{uid}/upload/video")
-    if args.author_only:
+    if args.mode == "author":
+        return
+    if args.mode == "recent":
+        await recent_videos(uid, result)
+        return
+    if args.mode == "season":
+        season = result["season"] = season_info(info, uid)
+        if season is None:
+            result["error"] = {"stage": "season", "type": "SeasonNotIncluded"}
+        elif not season["videos"]:
+            result["error"] = {"stage": "season", "type": "NoVerifiedEpisode"}
         return
 
-    data = await user.User(uid).get_videos(pn=args.page, ps=args.page_size)
+    try:
+        data = await user.User(uid).get_videos(pn=args.page, ps=args.page_size)
+    except (ApiException, HTTPError, OSError) as exc:
+        result["error"] = error_info(exc, "uploads")
+        # 只复用已取得的详情，受限后不再发请求。成功分页时避免附带整部合集。
+        if isinstance(args.source, str):
+            result["season"] = season_info(info, uid)
+        return
     page = data["page"]
     items = data["list"]["vlist"]
     if any(int(item["mid"]) != uid for item in items):
@@ -63,36 +179,66 @@ async def lookup(args, result):
     if items and "author" not in result:
         result["author"] = items[0]["author"]
     result.update(
-        page=page["pn"], page_size=page["ps"], total=page["count"],
-        videos=[video_entry(item) for item in items],
+        page=page["pn"],
+        page_size=page["ps"],
+        total=page["count"],
+        videos=[
+            entry(
+                item["bvid"],
+                item["title"],
+                published=timestamp(item["created"]),
+                duration=item.get("length"),
+                views=item.get("play"),
+            )
+            for item in items
+        ],
     )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=parse_source, help="BV 号、视频链接、UID 或空间链接")
-    parser.add_argument("--author-only", action="store_true", help="仅从视频查作者")
-    parser.add_argument("--page", type=int, default=1, help="页码，默认 1")
-    parser.add_argument("--page-size", type=int, default=10, help="每页条数，默认 10，最多 30")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--author-only", dest="mode", action="store_const", const="author", help="仅从视频查作者"
+    )
+    modes.add_argument(
+        "--season-only",
+        dest="mode",
+        action="store_const",
+        const="season",
+        help="只读 BV 详情内的同作者合集",
+    )
+    modes.add_argument(
+        "--recent",
+        dest="mode",
+        action="store_const",
+        const="recent",
+        help="只看第一页公开动态中的视频",
+    )
+    parser.set_defaults(mode="uploads")
+    parser.add_argument("--page", type=int, help="投稿页码，默认 1")
+    parser.add_argument("--page-size", type=int, help="投稿每页条数，默认 10，最多 30")
     args = parser.parse_args()
+    if args.mode != "uploads" and (args.page is not None or args.page_size is not None):
+        parser.error("仅投稿列表支持分页")
+    if args.page is None:
+        args.page = 1
+    if args.page_size is None:
+        args.page_size = 10
     if args.page < 1 or not 1 <= args.page_size <= 30:
         parser.error("页码应为正数，每页可查 1 到 30 条")
-    if args.author_only and isinstance(args.source, int):
-        parser.error("--author-only 需要 BV 号或视频链接")
+    if args.mode in ("author", "season") and isinstance(args.source, int):
+        parser.error("查视频作者或合集需要 BV 号或视频链接")
 
     request_settings.set_timeout(15)
     request_settings.set_wbi_retry_times(1)
     result = {}
     try:
         asyncio.run(lookup(args, result))
-    except Exception as exc:
-        # 只报告阶段和错误码，避免把带凭据的请求或原始响应写入输出。
-        result["error"] = {
-            "stage": "uploads" if "uid" in result else "video",
-            "type": type(exc).__name__,
-            "http_status": getattr(exc, "status", None),
-            "code": getattr(exc, "code", None),
-        }
+    except Exception as exc:  # noqa: BLE001 — CLI 边界统一脱敏，防止异常正文泄露。
+        stage = "video" if "uid" not in result else args.mode
+        result["error"] = error_info(exc, stage)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int("error" in result)
 

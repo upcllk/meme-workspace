@@ -1,25 +1,26 @@
 ---
 name: bilibili-download
-description: 根据 Bilibili/B 站 BV 号或视频链接查 UP 主，按 UID 或空间链接列出投稿，分析作者视频特点。也用于下载普通视频、番剧、电影、音频或字幕，以及整理项目素材。
+description: 根据 Bilibili/B 站 BV 号或视频链接查 UP 主和合集，按 UID 或空间链接查投稿及近期视频动态，核对连续投稿表现。也用于下载普通视频、番剧、电影、音频或字幕，以及整理项目素材。
 ---
 
 # B 站作者查询与素材下载
 
 ## 查作者和投稿
 
-用户给出单条视频问“这个 UP 主有什么特点”时，先查该视频的作者和投稿。只要求下载单条视频时，直接走下载流程。
-
-从工作区根目录运行 [author_videos.py](scripts/author_videos.py)。`uv` 会在隔离环境中准备依赖。以下命令分别演示查作者并列出最新投稿、仅查作者、按 UID 翻页。
+从工作区根目录运行 [author_videos.py](scripts/author_videos.py)。按目标选一条命令。已知 BV 时保留原 BV 输入，投稿受限时仍能利用详情中的合集。脚本只查公开元数据，不读取浏览器登录态。只要求下载单条视频时，直接走下载流程。
 
 ```bash
 uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 'https://www.bilibili.com/video/BV1xESczXEaj/'
 uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1xESczXEaj --author-only
-uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 9453271 --page 2 --page-size 3
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 9453271 --page 1 --page-size 10
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1HYHN6rELx --season-only
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 695259875 --recent
 ```
 
-- 脚本只查公开元数据，不读取浏览器登录态，不下载媒体。通过 `/x/web-interface/view` 的 `data.owner.mid` 和 `name` 确认作者，再由 `bilibili-api-python` 调用 `/x/space/wbi/arc/search` 读取 `data.list.vlist`。已有 UID 或空间链接时可直接查投稿。
-- 默认按发布时间倒序取第 1 页 10 条。按需用 `--page` 和 `--page-size`（1–30）翻页，保持每页条数一致。结合 `total` 判断范围，跨页按 BV 号去重。只查到一页时说明取样范围。
-- 命令失败时检查退出码和 JSON 的 `error.stage`。`video` 表示视频详情查询失败，`uploads` 表示已知 UID 但未能确认投稿列表。遇到 HTTP 412、业务码 -352 或登录限制时停止重试，保留已核实的作者及空间链接。不能据此断言没有投稿，也不能把相关推荐当成该作者的投稿列表。
+- **连续投稿** 用默认模式。按发布时间倒序取第 1 页 10 条。仅顶层 `videos` 和 `total` 来自投稿列表。按需用 `--page` 和 `--page-size`（1–30）翻页，保持每页条数一致，跨页按 BV 去重。保留低播放、跨题材和新投稿，说明日期范围和排除条件。
+- **同一系列** 用 `--season-only`，只读取 BV 详情 `ugc_season`。检查 `season.reported_count`、`skipped` 和 `videos` 条数，按标题核对期号。合集可能经过筛选或跨栏目。不能把合集当成作者连续投稿。
+- **近期视频动态** 用 `--recent`，只读第一页公开动态。查看 `feed.videos`，排除转发、其他 UID 和重复 BV。`shared_at` 是动态时间。`views_display` 含“万”等缩写时 `views` 为空，勿按零计算。空页只表示未取得样本。
+- **失败处理** 检查退出码和 `error.stage`。若 `uploads` 失败，保留作者和空间链接，已有的 `season.videos` 可单独分析。`error.step` 区分空间页面初始化、请求准备和投稿响应。遇到 HTTP 412、业务码 -352、登录限制或 `stop_retry` 时停止重试，不换参数重发。说明缺失范围，不猜测具体拦截原因，不把相关推荐或动态补进投稿序列。
 - 分析风格时，结合原片和同 UID 的其他代表作。标题、简介能说明选题，镜头、节奏和声音要以实际查看的片段为据。注明哪些作品看过片段、哪些只查了资料，给出有代表性的链接或时间点。
 
 ## 下载流程
