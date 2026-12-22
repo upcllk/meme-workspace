@@ -25,3 +25,9 @@
 ```bash
 uv run --with bilibili-api-python==17.4.2 --with httpx python .agents/skills/bilibili-download/scripts/test_author_videos.py
 ```
+
+## 批量查询间隔
+
+批量查作者时将多个来源传给一个进程。脚本在相邻两项之间随机等待 3 到 6 秒，可用 `--delay` 调整。间隔按来源计算，同一个 BV 的详情与投稿查询属于一项。单独多次启动命令不会共享计时。
+
+离线测试确认 HTTP 412 或 429 会停止整批，保留已完成项和受限项的诊断信息，未查询的来源列入 `skipped`。随机等待用于降低连续请求的密度，尚无证据表明它能消除 412。

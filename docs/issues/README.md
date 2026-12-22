@@ -14,4 +14,4 @@
 - [奶蛙改图的修改边界与表情迁移](2026-10-29-naiwa-edit-boundaries.md)：记录改造范围与表情基准混淆，以及通用规则改进。
 - [Windows 上 B 站下载的浏览器登录态读取问题](2026-10-29-bilibili-windows-browser-cookies.md)：记录 Edge 读取失败与 Firefox 登录态下载验证。
 - [内置生图服务因 COS 域名私网解析失败](2026-11-07-imagegen-cos-private-dns.md)：记录生图调用被私网地址防护拦截、影响全部调用类型的证据与待确认项。
-- [B 站视频详情可查，UP 主投稿列表仍可能返回 HTTP 412](2026-12-22-bilibili-author-uploads.md) 记录请求失败步骤、受限时保留合集的方法和公开动态的取样边界。
+- [B 站视频详情可查，UP 主投稿列表仍可能返回 HTTP 412](2026-12-22-bilibili-author-uploads.md) 记录请求失败步骤、批量查询间隔、受限时保留合集的方法和公开动态的取样边界。

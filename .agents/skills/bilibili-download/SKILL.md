@@ -1,6 +1,6 @@
 ---
 name: bilibili-download
-description: 根据 Bilibili/B 站 BV 号或视频链接查 UP 主和合集，按 UID 或空间链接查投稿及近期视频动态，核对连续投稿表现。也用于下载普通视频、番剧、电影、音频或字幕，以及整理项目素材。
+description: 批量或单独查询 Bilibili/B 站 BV 号或视频链接对应的 UP 主和合集，按 UID 或空间链接查投稿及近期视频动态，核对连续投稿表现。也用于下载普通视频、番剧、电影、音频或字幕，以及整理项目素材。
 ---
 
 # B 站作者查询与素材下载
@@ -15,8 +15,11 @@ uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1xES
 uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 9453271 --page 1 --page-size 10
 uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1HYHN6rELx --season-only
 uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 695259875 --recent
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1HYHN6rELx 695259875 --delay 4 8
 ```
 
+- **批量查询** 同一模式下将多个来源传给同一条命令，避免并行启动脚本。按解析出的 BV 或 UID 去重，依次查询。相邻两项之间独立随机等待 3 到 6 秒，`--delay MIN MAX` 可指定正数秒数范围。单条查询、首项之前和末项之后不等待。另写搜索或翻页循环时也按此节奏串行查询。
+- **批量结果** 单项输入保持原 JSON 格式。多项输入逐条读 `results`，`input` 为解析后的来源。某一项失败时退出码为 1，仍保留成功结果。遇到 `stop_retry` 立即结束整批，`skipped` 列出未查询的来源，不自动补查。
 - **连续投稿** 用默认模式。按发布时间倒序取第 1 页 10 条。仅顶层 `videos` 和 `total` 来自投稿列表。按需用 `--page` 和 `--page-size`（1–30）翻页，保持每页条数一致，跨页按 BV 去重。保留低播放、跨题材和新投稿，说明日期范围和排除条件。
 - **同一系列** 用 `--season-only`，只读取 BV 详情 `ugc_season`。检查 `season.reported_count`、`skipped` 和 `videos` 条数，按标题核对期号。合集可能经过筛选或跨栏目。不能把合集当成作者连续投稿。
 - **近期视频动态** 用 `--recent`，只读第一页公开动态。查看 `feed.videos`，排除转发、其他 UID 和重复 BV。`shared_at` 是动态时间。`views_display` 含“万”等缩写时 `views` 为空，勿按零计算。空页只表示未取得样本。

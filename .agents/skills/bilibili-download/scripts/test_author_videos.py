@@ -5,9 +5,10 @@ import io
 import json
 import sys
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, call, patch
 
 import author_videos as cli
+import httpx
 from bilibili_api.exceptions import NetworkException
 
 BV = "BV1xESczXEaj"
@@ -128,6 +129,72 @@ class AuthorVideosTest(unittest.TestCase):
         self.assertEqual(result["error"]["type"], "NoVideoInFeedPage")
         self.assertNotIn("total", result)
 
+    def test_batch_waits_only_between_distinct_queries(self):
+        events = []
+
+        async def uploads(**kwargs):
+            events.append("query")
+            return {"page": {"pn": 1, "ps": 10, "count": 0}, "list": {"vlist": []}}
+
+        self.user.get_videos.side_effect = uploads
+        with (
+            patch.object(cli.random, "uniform", side_effect=[3.25, 5.75]) as draw,
+            patch.object(cli.asyncio, "sleep", side_effect=events.append),
+        ):
+            result = self.call("11", "https://space.bilibili.com/11", "22", "33")
+        self.assertEqual(events, ["query", 3.25, "query", 5.75, "query"])
+        self.assertEqual(draw.call_args_list, [call(3, 6), call(3, 6)])
+        self.assertEqual([r["input"] for r in result["results"]], [11, 22, 33])
+        self.assertEqual(result["skipped"], [])
+
+    def test_single_unchanged_and_custom_batch_range(self):
+        with (
+            patch.object(cli.random, "uniform", return_value=7.5) as draw,
+            patch.object(cli.asyncio, "sleep") as sleep,
+        ):
+            single = self.call(BV, "--author-only")
+            self.assertNotIn("results", single)
+            sleep.assert_not_called()
+            self.call(BV, "--author-only", "--delay", "7", "9", "BV1HYHN6rELx")
+            draw.assert_called_once_with(7, 9)
+            sleep.assert_awaited_once_with(7.5)
+
+    def test_batch_keeps_success_and_stops_at_412(self):
+        self.user.get_videos.side_effect = [
+            {"page": {"pn": 1, "ps": 10, "count": 0}, "list": {"vlist": []}},
+            NetworkException(412, "PRIVATE_RESPONSE"),
+        ]
+        with patch.object(cli.asyncio, "sleep") as sleep:
+            output = self.call("11", BV, "33", "44", status=1)
+        first, blocked = output["results"]
+        self.assertEqual(first["uid"], 11)
+        self.assertTrue(blocked["error"]["stop_retry"])
+        self.assertEqual(len(blocked["season"]["videos"]), 2)
+        self.assertEqual(output["skipped"], [33, 44])
+        self.assertEqual(self.user.get_videos.await_count, 2)
+        sleep.assert_awaited_once()
+
+    def test_httpx_rate_limit_stops_before_next_video(self):
+        self.video.get_info.side_effect = httpx.HTTPStatusError(
+            "PRIVATE_RESPONSE",
+            request=httpx.Request("GET", "https://example.org"),
+            response=httpx.Response(429),
+        )
+        with patch.object(cli.asyncio, "sleep") as sleep:
+            result = self.call(BV, "22", status=1)
+        self.assertEqual(result["results"][0]["error"]["http_status"], 429)
+        self.assertEqual(result["skipped"], [22])
+        sleep.assert_not_called()
+        self.user.get_videos.assert_not_called()
+
+    def test_missing_season_does_not_block_other_sources(self):
+        self.video.get_info.side_effect = [{**self.info, "ugc_season": None}, self.info]
+        with patch.object(cli.asyncio, "sleep") as sleep:
+            output = self.call("BV1HYHN6rELx", BV, "--season-only", status=1)
+        self.assertEqual(output["results"][0]["error"]["type"], "SeasonNotIncluded")
+        self.assertEqual(output["results"][1]["season"]["title"], "合集")
+        sleep.assert_awaited_once()
+
     def test_real_page_shape_and_mismatched_author(self):
         item = {
             "mid": UID,
@@ -156,6 +223,11 @@ class AuthorVideosTest(unittest.TestCase):
             (BV, "--recent", "--page", "1"),
             (BV, "--author-only", "--season-only"),
             (BV, "--page-size", "0"),
+            (BV, "11", "--season-only"),
+            (BV, "11", "--delay", "0", "1"),
+            (BV, "11", "--delay", "5", "3"),
+            (BV, "11", "--delay", "nan", "6"),
+            (BV, "11", "--delay", "3", "inf"),
         ]:
             with (
                 self.subTest(args=args),

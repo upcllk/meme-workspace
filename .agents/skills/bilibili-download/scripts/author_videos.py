@@ -7,6 +7,8 @@
 import argparse
 import asyncio
 import json
+import math
+import random
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -126,6 +128,8 @@ def error_info(exc, stage):
         elif "_process_response" in frames:
             step = "uploads_response"
     status = getattr(exc, "status", None)
+    if status is None:
+        status = getattr(getattr(exc, "response", None), "status_code", None)
     code = getattr(exc, "code", None)
     error = {
         "stage": stage,
@@ -140,15 +144,15 @@ def error_info(exc, stage):
     return error
 
 
-async def lookup(args, result):
+async def lookup(source, args, result):
     result["scope"] = args.mode
-    if isinstance(args.source, str):
-        info = await video.Video(bvid=args.source).get_info()
+    if isinstance(source, str):
+        info = await video.Video(bvid=source).get_info()
         uid = int(info["owner"]["mid"])
         result["source"] = {"bvid": info["bvid"], "title": info["title"]}
         result["author"] = info["owner"]["name"]
     else:
-        uid = args.source
+        uid = source
     result.update(uid=uid, space=f"https://space.bilibili.com/{uid}/upload/video")
     if args.mode == "author":
         return
@@ -168,7 +172,7 @@ async def lookup(args, result):
     except (ApiException, HTTPError, OSError) as exc:
         result["error"] = error_info(exc, "uploads")
         # 只复用已取得的详情，受限后不再发请求。成功分页时避免附带整部合集。
-        if isinstance(args.source, str):
+        if isinstance(source, str):
             result["season"] = season_info(info, uid)
         return
     page = data["page"]
@@ -195,9 +199,43 @@ async def lookup(args, result):
     )
 
 
+async def run_queries(args):
+    # 同一 BV 或 UID 的不同链接只查一次，保留输入顺序。
+    sources = list(dict.fromkeys(args.sources))
+    results = []
+    for source in sources:
+        if results:
+            await asyncio.sleep(random.uniform(*args.delay))
+        result = {}
+        try:
+            await lookup(source, args, result)
+        except Exception as exc:  # noqa: BLE001 — CLI 边界统一脱敏，防止异常正文泄露。
+            stage = "video" if "uid" not in result else args.mode
+            result["error"] = error_info(exc, stage)
+        if len(args.sources) == 1:
+            return result, int("error" in result)
+        results.append({"input": source, **result})
+        if result.get("error", {}).get("stop_retry"):
+            break
+    return {
+        "results": results,
+        "skipped": sources[len(results) :],
+    }, int(any("error" in item for item in results))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=parse_source, help="BV 号、视频链接、UID 或空间链接")
+    parser.add_argument(
+        "sources", type=parse_source, nargs="+", help="一个或多个 BV 号、视频链接、UID 或空间链接"
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        nargs=2,
+        metavar=("MIN", "MAX"),
+        default=(3, 6),
+        help="批量查询之间随机等待的秒数范围，默认 3 到 6 秒",
+    )
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument(
         "--author-only", dest="mode", action="store_const", const="author", help="仅从视频查作者"
@@ -219,7 +257,10 @@ def main():
     parser.set_defaults(mode="uploads")
     parser.add_argument("--page", type=int, help="投稿页码，默认 1")
     parser.add_argument("--page-size", type=int, help="投稿每页条数，默认 10，最多 30")
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()
+    low, high = args.delay
+    if not (0 < low <= high and math.isfinite(high)):
+        parser.error("等待秒数须为有限正数，且最小值不能超过最大值")
     if args.mode != "uploads" and (args.page is not None or args.page_size is not None):
         parser.error("仅投稿列表支持分页")
     if args.page is None:
@@ -228,19 +269,14 @@ def main():
         args.page_size = 10
     if args.page < 1 or not 1 <= args.page_size <= 30:
         parser.error("页码应为正数，每页可查 1 到 30 条")
-    if args.mode in ("author", "season") and isinstance(args.source, int):
+    if args.mode in ("author", "season") and any(isinstance(s, int) for s in args.sources):
         parser.error("查视频作者或合集需要 BV 号或视频链接")
 
     request_settings.set_timeout(15)
     request_settings.set_wbi_retry_times(1)
-    result = {}
-    try:
-        asyncio.run(lookup(args, result))
-    except Exception as exc:  # noqa: BLE001 — CLI 边界统一脱敏，防止异常正文泄露。
-        stage = "video" if "uid" not in result else args.mode
-        result["error"] = error_info(exc, stage)
+    result, status = asyncio.run(run_queries(args))
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int("error" in result)
+    return status
 
 
 if __name__ == "__main__":
