@@ -1,13 +1,30 @@
 ---
 name: bilibili-download
-description: 当用户提供 Bilibili/B 站 BV 号、普通视频、番剧或电影链接，并要求下载视频、音频、字幕或整理成项目素材时使用。
+description: 根据 Bilibili/B 站 BV 号或视频链接查 UP 主，按 UID 或空间链接列出投稿，分析作者视频特点。也用于下载普通视频、番剧、电影、音频或字幕，以及整理项目素材。
 ---
 
-# B 站视频、音频与字幕下载
+# B 站作者查询与素材下载
 
-使用现有的 `yt-dlp` 下载，使用 `ffmpeg` 合并音视频或做用户明确要求的简单处理。不要为单次下载另造下载器。
+## 查作者和投稿
+
+用户给出单条视频问“这个 UP 主有什么特点”时，先查该视频的作者和投稿。只要求下载单条视频时，直接走下载流程。
+
+从工作区根目录运行 [author_videos.py](scripts/author_videos.py)。`uv` 会在隔离环境中准备依赖。以下命令分别演示查作者并列出最新投稿、仅查作者、按 UID 翻页。
+
+```bash
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 'https://www.bilibili.com/video/BV1xESczXEaj/'
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py BV1xESczXEaj --author-only
+uv run --script .agents/skills/bilibili-download/scripts/author_videos.py 9453271 --page 2 --page-size 3
+```
+
+- 脚本只查公开元数据，不读取浏览器登录态，不下载媒体。通过 `/x/web-interface/view` 的 `data.owner.mid` 和 `name` 确认作者，再由 `bilibili-api-python` 调用 `/x/space/wbi/arc/search` 读取 `data.list.vlist`。已有 UID 或空间链接时可直接查投稿。
+- 默认按发布时间倒序取第 1 页 10 条。按需用 `--page` 和 `--page-size`（1–30）翻页，保持每页条数一致。结合 `total` 判断范围，跨页按 BV 号去重。只查到一页时说明取样范围。
+- 命令失败时检查退出码和 JSON 的 `error.stage`。`video` 表示视频详情查询失败，`uploads` 表示已知 UID 但未能确认投稿列表。遇到 HTTP 412、业务码 -352 或登录限制时停止重试，保留已核实的作者及空间链接。不能据此断言没有投稿，也不能把相关推荐当成该作者的投稿列表。
+- 分析风格时，结合原片和同 UID 的其他代表作。标题、简介能说明选题，镜头、节奏和声音要以实际查看的片段为据。注明哪些作品看过片段、哪些只查了资料，给出有代表性的链接或时间点。
 
 ## 下载流程
+
+使用现有的 `yt-dlp` 下载，使用 `ffmpeg` 合并音视频或做用户明确要求的简单处理。不要为单次下载另造下载器。
 
 1. 检查 `yt-dlp` 是否可用；需要合并或处理时检查 `ffmpeg`。用户未指定保存位置时，Windows 上以 `$env:USERPROFILE\Videos\bilibili` 为根目录；其他系统沿用 `~/Downloads`。下载前按下方规则确定目标目录，使用标题和视频编号命名，避免覆盖已有文件。用户指定的保存位置优先。
 2. 默认按用户要求下载单个视频，不跟随合集或播放列表。用户要最高画质时，先查询该视频实际可用格式，再选择可访问的最高视频流和音频流并合并为 MP4；不要臆测分辨率。用户已指定画质、视频或音频时，不重复询问。
