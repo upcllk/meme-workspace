@@ -17,7 +17,7 @@
 
 ## 道具和客串
 
-- **香蕉画笔** 来自 [Google 的 Nano Banana 图像模型](https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/)。把它画成能作画、又能当零食的香蕉，能解释猫为什么一边提笔一边嚼东西。
+- **香蕉画笔** 来自 [Google 的 Nano Banana 图像模型](https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/)。同人画里常把香蕉当成画笔。这首歌里换成 Gemini 用尾巴尖画门，给后面的尾巴入镜做铺垫。
 - **谷歌亲闺女** 可以把日历、地图、相册、邮箱、云盘都当成自家玩具。参考 [Jugod777《花五十定制的祝福》](https://www.bilibili.com/video/BV17BSAzmEne/?t=142) 的「安卓」拆字问答。每个道具只负责一个笑点。
 - **元素周期表** 是社区围绕氖、氩、碳等型号名玩的联想。可用「基米氖」作绰号，或让猫拿着元素表点名。[社区词条](https://zh.moegirl.org.cn/zh-hans/Gemini%E5%A8%98)
 - **大肥鱼／八股鱼、防御龙、克劳德／克牢德** 分别对应 DeepSeek、ChatGPT 和 Claude 的拟人形象或谐音外号。不同作品叫法有差异。[四人同框的二创例子](https://www.bilibili.com/video/BV1J61AzkEmF/) · [社区印象索引](https://github.com/HABAI182/ai-girls-atlas/blob/main/encyclopedia/personas/community-impressions.md)
@@ -26,11 +26,11 @@
 
 以下都是本次创作的段子，未当作原梗出处。
 
-1. 用户只问星期几，猫夸完提问者，一路讲到节气，最后把日历翻到了公元前。
-2. 拍照时把口令「茄子」改成「极其」。猫复读不停，连拍把相册塞满。
-3. 用户圈出对话框旁的小星星。合照漏掉的正是画合照的猫。
+1. Gemini 查到今天是星期一。为了严谨又查一遍，等按下发送键已到零点。你喊她「哈基米，都星期二啦」。
+2. Gemini 用尾巴尖在对话框画门，把异地的朋友们叫来合照。你刚喊完「极其帅气」，大肥鱼就甩了你一脸水，快门恰好按下。
+3. Gemini 忙着按快门、逗大家笑，照片里只露了半截紫尾巴。你打趣她派尾巴来出席，接着催她把耳朵也带进来。
 4. 相机设十秒倒计时。猫跑到怀里只用三秒，剩下七秒全拿来撒娇。
-5. 最后一轮「极其」是猫故意唱的。把同一种声音唱出口癖、故障、告白三层意思。
+5. 同一句「极其」，拍照时是互相打趣，轮到夸自己时是害羞，最后又成了故意说两次的告白。
 
 ## 另存的用词灵感
 
