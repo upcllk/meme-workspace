@@ -17,7 +17,9 @@ const castNames = r => Object.keys(r.cast).map(nameOf).join(' / ')
 const label = r => Object.entries(r.cast).map(([id,v])=>nameOf(id)+' · '+v).join(' / ')
 const scopeOrder = ['设定','衍生','镜头','试稿','资料','待整理']
 const kindOrder = ['设定板','立绘','三视图','表情','侧脸','服装','局部细节','头像','动作','动图','精灵图','贴纸','二创','名画','关键帧','实物','封面','档案','场景参考','待整理']
-const versionOrder = ['原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版']
+const versionOrder = ['通用版','原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版']
+const isNaiwaSheet = r => r.cast.naiwa==='通用版' && r.kind==='设定板'
+const kinds = r => isNaiwaSheet(r) ? ['设定板','三视图'] : [r.kind]
 const rank = (list,k) => list.includes(k) ? list.indexOf(k) : list.length
 const collator = new Intl.Collator('zh-CN',{numeric:true})
 const color = ['#e9e3ff','#dceafe','#ffebd9','#ebe9fe','#d7f5f2','#fff0c1','#f5ebd7','#e1f3eb','#fcf3d6','#e9e7fd','#f5ead5','#fbe2e6']
@@ -25,7 +27,8 @@ const allPaths = catalog.concat(typeof local === 'undefined' ? [] : local)
 const byHash = new Map()
 function searchable(r){
   const alias = Object.keys(r.cast).map(id=>roles[id]?.[1]).join(' ')
-  const tags = ({'立绘':'全身 人设','局部细节':'道具 元素 局部 放大 特写 配饰','设定板':'人设图 设定图 三视图 表情 服装 局部 放大 道具',
+  const tags = r.cast.naiwa==='通用版' ? (isNaiwaSheet(r)?'人设图 设定图 三视图 总图 角色参考 正面 侧面 背面 手部 足部':'局部 放大 特写') :
+    ({'立绘':'全身 人设','局部细节':'道具 元素 局部 放大 特写 配饰','设定板':'人设图 设定图 三视图 表情 服装 局部 放大 道具',
     '三视图':'转面 视图','侧脸':'侧面 特写','精灵图':'动作 序列','贴纸':'表情包 梗图'})[r.kind] || ''
   return [label(r),castNames(r).replaceAll(' ',''),alias,tags,r.path,r.scope,r.source,r.kind,r.title,r.alpha?'透明 通道':''].join(' ').toLowerCase()
 }
@@ -42,7 +45,8 @@ for(const group of byHash.values()) group.sort(sorted)
 const groups = [...byHash.values()]
 const covers = new Map()
 for(const id of roleIds){
-  const row = catalog.find(r=>r.cast[id] && (ai.includes(id) ? r.path.endsWith('/expressions-02.jpg') : r.kind==='立绘'))
+  const row = id==='naiwa' ? catalog.find(isNaiwaSheet) :
+    catalog.find(r=>r.cast[id] && (ai.includes(id) ? r.path.endsWith('/expressions-02.jpg') : r.kind==='立绘'))
   if(row) covers.set(id,row)
 }
 let picked = new Set()
@@ -83,7 +87,7 @@ function home(){
     <h2 class="group">奶娃家族与小猪 <span>07</span></h2>
     <div class="shelf smallCards">${cards.slice(5).join('')}</div>
     <h2 class="group">按用途查找</h2>
-    <div class="row quick">${kindOrder.slice(0,7).concat(['动作','精灵图','贴纸']).map(k=>jump('kind='+k,k,countBy(r=>r.kind===k))).join('')}
+    <div class="row quick">${kindOrder.slice(0,7).concat(['动作','精灵图','贴纸']).map(k=>jump('kind='+k,k,countBy(r=>kinds(r).includes(k)))).join('')}
     ${['镜头','试稿','资料','待整理'].map(s=>{const n=countBy(r=>r.scope===s);return n?jump('scope='+s,s,n):''}).join('')}</div>`
 }
 function navigate(){
@@ -106,7 +110,7 @@ function heading(){
   let docs=ai.includes(id)?link(links.ai,'人设与配音')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:links.lore,'角色说明'):''
   if(ai.slice(0,3).includes(id))docs+=link(links.double,'补画说明')
   if(ai.slice(0,2).includes(id))docs+=link('Gemini-chan Universe/episodes/ep01/voices.html','EP01 试音')+link('Gemini-chan Universe/episodes/rain-pool/README.md','雨夜预演')
-  if(id==='naiwa')docs+=link('naiwa-epic/assets/audio/','笑声音源')+link('naiwa-epic/SPEC.md','纪录片资料')
+  if(id==='naiwa')docs='<a class="action" href="#naiwa?version=通用版">通用版五图</a>'+link(links.general,'通用提示词')+docs+link('naiwa-epic/assets/audio/','笑声音源')+link('naiwa-epic/SPEC.md','纪录片资料')
   $('heading').innerHTML=`<div class="crumb"><a href="#home">总览</a> / <select id="role" aria-label="切换角色">${options()}</select>
      <span class="muted">${esc(role?.[1]||'')}</span></div>
      <div class="title"><div><h1>${role?.[0] || (id==='picked'?'已选素材':'全部素材')}</h1><p>${text}</p></div>
@@ -118,12 +122,12 @@ function versions(r){
 }
 function matches(r,ignore){
   return (!state.scope||ignore==='scope'||state.scope===r.scope) &&
-    (!state.kind||ignore==='kind'||state.kind===r.kind) &&
+    (!state.kind||ignore==='kind'||kinds(r).includes(state.kind)) &&
     (!state.version||ignore==='version'||versions(r).includes(state.version))
 }
 function filters(rows){
   function facet(key,title,order){
-    const present=unique(rows.filter(r=>matches(r,key)).flatMap(r=>key==='version'?versions(r):[r[key]]))
+    const present=unique(rows.filter(r=>matches(r,key)).flatMap(r=>key==='version'?versions(r):key==='kind'?kinds(r):[r[key]]))
     if(state[key]&&!present.includes(state[key])) present.push(state[key])
     present.sort((a,b)=>rank(order,a)-rank(order,b))
     if(present.length<=1&&!state[key])return ''
@@ -163,6 +167,7 @@ function render(){
   heading()
   filters(rows)
   const results=rows.filter(r=>matches(r)).sort(sorted)
+  if(state.id==='naiwa')results.sort((a,b)=>Number(b.cast.naiwa==='通用版')-Number(a.cast.naiwa==='通用版'))
   const seen=new Set()
   current=results.filter(r=>!seen.has(r.hash)&&seen.add(r.hash))
   updateTools()
@@ -200,9 +205,21 @@ function savePicked(){
   }
   updateTools()
 }
+const naiwaAreas = [
+  ['三视图',.30,.26,1.64],['捧腹大笑',.845,.28,3.5],
+  ['表情',.50,.64,1.65],['手部',.33,.88,1.55],['足部',.82,.88,2.8]
+]
 function focusArea(area){
   const box=$('canvas'),img=$('big')
   const row=current[index]
+  if(isNaiwaSheet(row)){
+    const [,x,y,scale]=naiwaAreas[area]
+    box.classList.add('zoom')
+    img.style.width=Math.min(box.clientWidth*scale,box.clientHeight*(area<2?2.9:6))+'px'
+    img.style.height='auto'
+    box.scrollTo(img.width*x-box.clientWidth/2,img.height*y-box.clientHeight/2)
+    return
+  }
   const bands={
     gemini:[.17,.4,.62,.86],deepseek:[.15,.43,.66,.88],claude:[.15,.4,.62,.88],
     chatgpt:[.18,.42,.63,.87],doubao:[.16,.43,.65,.88]
@@ -222,7 +239,8 @@ function show(i){
     <code>${esc(v.path)}</code><div class="row">
     ${link(v.path,'原图','action')}<button data-copy="${j}">复制相对路径</button>
     ${v.doc?link(v.doc,'说明'):''}</div></div>`).join('')
-  const regions=r.kind==='设定板'?`<p>放大设定板区域</p><div class="row">${['三视图','表情','服装','局部细节'].map((t,j)=>`<button data-area="${j}">${t}</button>`).join('')}</div>`:''
+  const areas=isNaiwaSheet(r)?naiwaAreas.map(a=>a[0]):['三视图','表情','服装','局部细节']
+  const regions=r.kind==='设定板'?`<p>放大设定板区域</p><div class="row">${areas.map((t,j)=>`<button data-area="${j}">${t}</button>`).join('')}</div>`:''
   $('detail').innerHTML=`<div class="stage"><div class="canvas" id="canvas"><img id="big" src="${url(r.path)}" alt="${esc(r.title)}" width="${r.w}" height="${r.h}" data-do="zoom"></div>
     <div class="ops"><button aria-label="上一张" data-do="prev">←</button>
     <span>${index+1} / ${current.length}</span><button aria-label="下一张" data-do="next">→</button>

@@ -1,3 +1,0 @@
-interface:
-  display_name: "奶娃角色生成"
-  short_description: "通过本地 ComfyUI 结合参考图生成奶娃，支持换装、微调与纯色背景抠图"

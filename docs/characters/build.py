@@ -16,7 +16,13 @@ ROOT = HERE.parents[1]
 AI = 'Gemini-chan Universe/'
 CHAR = AI + 'assets/characters/'
 EP = AI + 'episodes/'
-NAI = '.agents/skills/naiwa-generator/'
+NAI = 'docs/naiwa/references/'
+GENERAL = NAI + 'general/'
+# 即使历史导出或独立工程中仍有副本，也不再收录已淘汰的两种旧三视图。
+RETIRED_SHEETS = {
+    'ae236fa1c9aea5283d9d03392fffcb46e1b4d99cca096c7171bbd3d6fe037bd8',
+    '97665fc675b39938adc0e299c3740a281079279f2c08c21ee1a29b2838d88319',
+}
 EPIC = 'naiwa-epic/assets/'
 PIG = '.agents/skills/pig-generator/references/base/pig-base.md'
 CREDIT = CHAR + 'SOURCES_AND_CREDITS.md'
@@ -32,7 +38,7 @@ ROLES = {
     'claude': ('Claude 娘', '克劳姬 克劳德 圣女', '橙色长发、花饰与纹章书。留意原版和 Q 版披肩、腰封的差异。'),
     'chatgpt': ('ChatGPT 娘', '白龙娘 GPT娘', '银白长发、龙角与龙尾。原版的服装和道具细节收在整张设定板上。'),
     'doubao': ('豆包娘', '豆包 Seed 邻家萌妹', '官方头像、黑衣社区造型与紫发 Seed 设定分开归类。后两者均为社区参考。'),
-    'naiwa': ('奶娃', '奶蛙 奶总 乃琳 龙蛙 Milk Frog', '黄色梨形身体、浅色肚皮、绿色圆眼。三视图从左到右为正、侧、背，笑脸另见表情与动作。'),
+    'naiwa': ('奶蛙', '奶娃 奶总 乃琳 龙蛙 Milk Frog', '单张角色参考用通用设定图，多图按需补充手、足、眼、嘴。视频首帧用实际场景画面。'),
     'naidan': ('奶蛋', 'NaiDan', '蛋形轮廓。另收录社区贴纸和相关作品封面。'),
     'naishu': ('奶鼠', 'NaiShu', '圆耳鼠形。立绘、贴纸中的同一文件已合并显示。'),
     'naidou': ('奶豆', 'NaiDou', '圆润豆形。注意与黑色短发的「豆奶」区分。'),
@@ -143,13 +149,13 @@ LAUGH = {'bent': '弯腰', 'handshead': '双手抱头', 'hands-on-head': '双手
          'belly': '捧腹', 'holding-belly': '捧腹'}
 
 
-def laugh(p, skill):
+def laugh(p, original):
     key = re.sub(r'^(naiwa-|laugh-)?(face-|laugh-)?', '', p.stem)
     if key in LAUGH:
         return item('naiwa', '经典版', '表情' if 'face' in p.stem else '动作',
                     LAUGH[key] + '大笑' + (' · 面部特写' if 'face' in p.stem else ' · 全身'),
-                    '技能参考' if skill else '纪录片 · 独立图层',
-                    p.with_suffix('.md').as_posix() if skill else SPEC)
+                    '原视频 · 白底参考' if original else '纪录片 · 透明图层',
+                    p.with_suffix('.md').as_posix() if original else SPEC, REF if original else CORE)
 
 
 def epic(p):
@@ -199,29 +205,6 @@ def epic(p):
     return laugh(p, False)
 
 
-def trials(p):
-    key, folder = p.stem, p.parent.name
-    who, version, kind, label = 'naiwa', '换装版', '服装', key
-    if key.startswith('naiwa-reference'):
-        version, kind = '经典版', '三视图'
-        label = '正面与侧面' if key.endswith('side') else '正面参考'
-    elif key == 'naiwa-laugh-ref':
-        version, kind, label = '经典版', '表情', '仰头大笑'
-    elif folder in ('scarf-test', 'quality-check'):
-        version, label = '蓝围巾版', '蓝围巾 · ' + key
-    elif folder == 'sadako':
-        version, label = '恐怖片版', '电视爬出 · ' + key
-    elif folder == 'fire-laugh':
-        version, kind, label = '火焰版', '表情', '火焰狂笑'
-    elif key in ('5895baef_000', '90fb1882_000', '6772297e_000', '6772297e_001', '6772297e_002'):
-        who, label = 'reference', '白发少女 · 换装试稿 ' + key
-    elif folder == 'qwen-official-dual':
-        label = '双参考 · ' + key
-    else:
-        return
-    return item(who, version, kind, label, 'ComfyUI · ' + folder, NAI + 'references/comfy-local.md', TEST)
-
-
 def classify(p):
     path, name = p.as_posix(), p.stem
     if path.startswith(CHAR):
@@ -232,11 +215,13 @@ def classify(p):
         return epic(p)
     if path == PIG.replace('.md', '.png'):
         return item('pig', '手绘版', '立绘', '四足小猪 · 基准图', '技能参考', PIG)
-    if path.startswith(NAI + 'comfy/outputs/'):
-        return trials(p)
-    if path.startswith(NAI + 'references/'):
-        if name == 'naiwa-reference-board':
-            return item('naiwa', '经典版', '三视图', '正面 / 侧面 / 背面', '技能参考', p.with_suffix('.md').as_posix())
+    if path == GENERAL + '奶蛙通用设定图.png':
+        return item('naiwa', '通用版', '设定板', '通用设定图 · 单图首选', '三视图 · 表情 · 捧腹大笑 · 手足', GENERAL + 'README.md')
+    if path.startswith(GENERAL + '细节/'):
+        details = {'手部': '四指与捧腹', '足部': '三趾与站姿', '眼睛': '视线与开合', '嘴巴': '嘴型与大笑'}
+        if name in details:
+            return item('naiwa', '通用版', '局部细节', name + ' · ' + details[name], '通用设定 · 高清细节', GENERAL + 'README.md')
+    if path.startswith(NAI + 'expressions/'):
         return laugh(p, True)
     if path.startswith('.agents/skills/gif-transparent-background/assets/examples/'):
         return item('naiwa', '动画版', '动图', ('原始' if name == 'original' else '透明') + '动图 · ' +
@@ -250,8 +235,6 @@ def classify(p):
                  '10_model_06': '三角头', '10_model_07': '浴帘剪影', '11_model_02': '爬出电视'}
         doc = 'docs/exports/gemini-share-test/万圣节血夜屠夫奶娃角色生成.md'
         key = name.removeprefix('turn_')
-        if key == '01_user_01':
-            return item('naiwa', '经典版', '三视图', '黑底 · 正侧背', '历史对话 · 参考图', doc, REF)
         if key in names:
             return item('naiwa', '万圣节版', '二创', names[key], '历史对话 · 生成图', doc, EXTRA)
         return item('reference', '恐怖片参考', '场景参考', name, '历史对话 · 外部参考', doc, REF)
@@ -297,16 +280,6 @@ def compile_catalog():
             continue
         if not row:
             row = classify(p)
-        if not row and path.startswith('%E5%') and NAI in path:
-            # 备用工程内的相同参考按实际内容合并。
-            row = classify(Path(NAI + path.split(NAI, 1)[1]))
-        if not row:
-            row = item('pending', UNKNOWN, UNKNOWN, p.stem, '需确认角色', '', UNKNOWN)
-            print('待整理', path)
-        if not row['cast'] or set(row['cast']) - set(ROLES) - {'reference', 'pending'}:
-            raise ValueError('未知角色 ' + path)
-        if row['doc'] and not (ROOT / row['doc']).is_file():
-            raise ValueError('说明链接失效 ' + row['doc'])
         with (ROOT / p).open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
             stream.seek(0)
@@ -314,6 +287,21 @@ def compile_catalog():
                 w, h = im.size
                 alpha = 'A' in im.getbands() or 'transparency' in im.info
                 im.verify()
+        if digest in RETIRED_SHEETS:
+            ignored['已停用三视图'] += 1
+            continue
+        if not row and path.startswith('%E5%') and '/references/expressions/' in path:
+            # 独立 MV 工程的旧参考副本只在内容完全相同时沿用来源说明。
+            original = Path(NAI + 'expressions') / p.name
+            if (ROOT / original).is_file() and hashlib.sha256((ROOT / original).read_bytes()).hexdigest() == digest:
+                row = classify(original)
+        if not row:
+            row = item('pending', UNKNOWN, UNKNOWN, p.stem, '需确认角色', '', UNKNOWN)
+            print('待整理', path)
+        if not row['cast'] or set(row['cast']) - set(ROLES) - {'reference', 'pending'}:
+            raise ValueError('未知角色 ' + path)
+        if row['doc'] and not (ROOT / row['doc']).is_file():
+            raise ValueError('说明链接失效 ' + row['doc'])
         group = shared if path in tracked and row['scope'] != UNKNOWN else local
         group.append(dict(path=path, **row, hash=digest, w=w, h=h, alpha=alpha))
     return shared, local, ignored
@@ -325,7 +313,7 @@ def serialize(key, rows):
     meta = ''
     if key == 'catalog':
         meta = 'const roles = ' + encode(ROLES) + '\n'
-        meta += 'const links = ' + encode(dict(ai=BIBLE, credits=CREDIT, double=DOUBLE, lore=LORE, pig=PIG)) + '\n'
+        meta += 'const links = ' + encode(dict(ai=BIBLE, credits=CREDIT, double=DOUBLE, lore=LORE, general=GENERAL + "README.md", pig=PIG)) + '\n'
     return meta + 'const ' + key + ' = [\n' + ''.join(encode(r) + ',\n' for r in rows) + ']\n'
 
 

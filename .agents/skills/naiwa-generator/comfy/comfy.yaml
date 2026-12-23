@@ -1,8 +1,0 @@
-schema: project/1
-defaults:
-  where: local
-vars:
-  reference_image: naiwa-reference-front.png
-  prompt: "Use the reference character. Generate exactly one full-body Naiwa facing forward, wearing a small blue scarf. Keep the yellow pear-shaped body, cream belly, round green eyes with black pupils, dark hands and feet, and small curved mouth. Both eyes open. Plain flat solid magenta background, RGB 255 0 255, no shadows on the background, no gradient, no text, no additional characters. Keep the whole body and all limbs inside the image."
-  seed: 42
-  megapixels: 0.6

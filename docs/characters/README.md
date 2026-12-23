@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | AI 娘 | [人设与配音](../../Gemini-chan%20Universe/docs/bible/visual-voice-cards.md)、[来源与许可](../../Gemini-chan%20Universe/assets/characters/SOURCES_AND_CREDITS.md)、[双版说明](../../Gemini-chan%20Universe/assets/characters/双版素材/README.md) | Gemini、DeepSeek、Claude 标明设定板拆分图和 AI 补画。ChatGPT 的局部见整板。豆包官方头像、黑衣版和 Seed 版分开。 |
 | 单集 | [EP01](../../Gemini-chan%20Universe/episodes/ep01/storyboard.md)、[EP02](../../Gemini-chan%20Universe/episodes/ep02/keyframes/ep02-chibi.md)、[明明不顺路](../../Gemini-chan%20Universe/episodes/rain-pool/README.md) | 同框图按出镜角色关联，EP02 的 Q 版大肥鱼与正比 Gemini 各记自己的造型。 |
-| 奶娃家族 | [知识库](../naiwa/README.md)、[技能基准](../../.agents/skills/naiwa-generator/references/base/naiwa-reference-board.md)、[纪录片说明](../../naiwa-epic/SPEC.md) | 奶娃、奶蛋、奶鼠、奶豆、豆奶、奶狗各有立绘入口。表情、精灵图、贴纸和名画分开。 |
+| 奶蛙家族 | [知识库](../naiwa/README.md)、[通用设定与提示词](../naiwa/references/general/README.md)、[纪录片说明](../../naiwa-epic/SPEC.md) | [通用版](index.html#naiwa?version=通用版)含一张设定总图和手、足、眼、嘴四张细节图。单参考位用总图。笑脸和动作优先用透明版，白底原帧归入「资料」。 |
 | 小猪 | [基准图说明](../../.agents/skills/pig-generator/references/base/pig-base.md) | 现有四足手绘基准图。 |
 
 「设定」用于查找造型基准。「衍生」包括二创、动图、精灵图和社区贴纸。「镜头」保留单集画面。「试稿」包括本机生成测试。「资料」收录作品封面、历史截图和外部参考。未能确认独立身份的人物只随资料或试稿收录。封面按作品标题关联，社区贴纸名称为检索描述，部分家族成员按外观推定。授权、署名和推定细节请核对原说明。
