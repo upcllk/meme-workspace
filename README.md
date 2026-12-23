@@ -16,6 +16,8 @@
 
 ## 知识库与角色设定
 
+- [**打开角色档案**](docs/characters/index.html) · [使用与更新说明](docs/characters/README.md)　统一检索五位 AI 娘、奶娃家族和小猪的设定、版本、表情、局部细节及镜头参考。可离线对照原图、添加备注并导出清单，素材留在各自项目中。
+
 - [`docs/naiwa/`](docs/naiwa/)：奶娃 / 奶蛙（Milk Frog，语音/别名常作“乃琳”）知识库档案，沉淀身世起源、失传媒体考据、演化时间线、家族谱系与二创规范。支持随时查阅与持续增补。
 - [`Gemini-chan Universe/`](Gemini-chan%20Universe/README.md)：Gemini 娘原创 AI 短视频创作子项目（根仓库跟踪），内含 v0.5 正式基线（词库、五位 AI 娘人设矩阵、纯单元剧规则）、MJ 宇宙调研参考、历史演进日志、单集模板与共享素材目录。
 
