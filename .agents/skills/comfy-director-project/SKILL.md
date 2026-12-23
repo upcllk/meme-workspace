@@ -1,6 +1,6 @@
 ---
 name: comfy-director-project
-description: Use when asked to make a narrative video — an ad, brand film, short, trailer, music video, or any multi-shot clip that tells a story (not a single shot or loop). Also use when a video was rejected for "no story", "doesn't flow", "feels like a montage", or characters that change between shots.
+description: Use for narrative videos, story flow, character continuity, and Blender motion references for ComfyUI or Tela H3, including individual shots. 用于多镜头叙事、角色连续性和 Blender 动作参考的制作与复核。
 ---
 
 > 在 Gemini 娘项目中按[导演技能分工](../DIRECTING.md)使用本模块。创作约束、时长、配音和生成授权沿用项目约定。
@@ -67,6 +67,23 @@ Pick per shot, in rough order of strength:
 
 If a shot can't hold continuity, **rewrite the screenplay** so it doesn't
 need that shot — don't ship the break.
+
+## Blender 动作参考（含单镜头）
+
+**优先用黑底白线的轮廓视频，灰模视频备用。** 彩色简模留作有声预演和机位核对。深度图仅在专项对照时使用。用户明确指定参考形式时按其要求执行。
+
+1. **对齐动作和配音。** 在 Blender 里确认机位、人物比例、道具遮挡、动作起止和停顿。用同一镜头的连续渲染帧制作参考，保持原帧率、帧数、画幅和时间起点。
+2. **先提轮廓。** 从原始渲染帧提边，保留眼口、手指和道具边界。检查动作最快的几帧，避免线条闪烁、断裂或背景过密。下面以 24 fps、从第 747 帧开始的 90 帧为例，按实际镜头替换参数和文件名。
+
+   ```powershell
+   ffmpeg -n -framerate 24 -start_number 747 -i "frames/Retort%04d.png" -vf "format=gray,gblur=sigma=0.9,edgedetect=low=0.055:high=0.14:mode=wires" -frames:v 90 -c:v libx264 -crf 14 -pix_fmt yuv420p -an -movflags +faststart "Retort-edge.mp4"
+   ```
+
+3. **接入 Tela H3。** 用 `LoadVideo` 把无声轮廓视频接到 `MieTelaRef2VAReferences.reference_video`。角色和画风沿用已确认的二维参考图，配音单独接 `source_audio`。沿用该镜头的首尾帧设置，核对模型实际读入的帧数和动作时序。
+4. **核对一采和二采。** 看开头、动作转折、停顿和结尾，检查人物画风、口型、手与道具接触以及背景亮度。若一采已混入简模或线稿，先检查参考视频，别指望二采自动修复。
+5. **必要时换灰模。** 若轮廓丢失前后遮挡、动作幅度或表情细节，用同一机位和动画在 Blender Workbench 选单一中灰色材质，保留明暗和接触阴影，重新渲染。已获授权的对照测试固定种子、提示词、配音、首尾帧和采样参数，只换参考视频和输出前缀。仍有画风漂移时，可单独测试同画风尾帧并检查动作是否受限。
+
+参考[第三幕同种子对照](../../../docs/issues/2026-12-23-tela-h3-动作参考简模串入成片.md)。该顺序是项目默认选择，每个镜头仍按实际表演和连续性验收。
 
 ## Audio
 
