@@ -1,1 +1,32 @@
-{}
+{
+  "Gemini-chan Universe/episodes/rain-pool/act2/input/Phone.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 亮出拼车路线",
+    "source": "明明不顺路 · 第二幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act2/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act2/input/Reply.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 贵六块啊",
+    "source": "明明不顺路 · 第二幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act2/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act2/input/Rest.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 回到车窗边",
+    "source": "明明不顺路 · 第二幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act2/README.md",
+    "scope": "镜头"
+  }
+}
