@@ -1,0 +1,107 @@
+{
+  "Ask": {
+    "spans": [
+      [
+        544,
+        617
+      ]
+    ],
+    "speech": [
+      9
+    ],
+    "seed": 932751,
+    "source": [
+      "../act2-motion/shots/Lower.mp4",
+      55
+    ],
+    "prompt": "A single uninterrupted anime shot in the back of a taxi at night. Follow <Video 1> for motion and timing only. Preserve the detailed hand-painted 2D art, the same adult blue-haired maid passenger from <Picture 1>, identical fine facial features, blue eyes, navy and white maid dress, star hair ribbon and lace headband, rain and bokeh. She has been staring left at the rain with her cheek on her right palm. A thought strikes her. Eyes dart right, she opens her mouth on the supplied Mandarin dialogue at 0.17s, lifts her head and smoothly lowers her empty hand into her lap. She straightens and turns her head toward screen right looking for someone on the empty rear bench. Curious, slightly suspicious eyebrows, finishing “跟我拼车那人呢？” by 2.38 s then closes her lips. Gentle delayed hair follow-through, amber lights pass on the wet glass. No phone, no second person, no cuts or subtitles."
+  },
+  "Driver": {
+    "spans": [
+      [
+        604,
+        676
+      ],
+      [
+        714,
+        749
+      ]
+    ],
+    "speech": [
+      10,
+      12
+    ],
+    "seed": 932752,
+    "source": [
+      "../act2/shots/Driver.mp4",
+      151
+    ],
+    "prompt": "Continuous hand-drawn cinematic Japanese anime, fixed dashboard camera. <Picture 1> defines the exact adult driver, lavender hair with cat ears, pink and gold eyes, star clip and yellow reflective vest, both hands on the black wheel. Rainy night, headlight reflections streak softly. Follow the driver's face, hand motion and timing from <Video 1> only. No other people visible. At 0.21 s she answers casually “上了啊。你上车那会儿，人家都等你半天了。” in sync with supplied Mandarin dialogue, glancing in the rearview mirror then back at the road. From 3.0 s she pauses with lips closed. The hand on screen RIGHT lifts off the wheel while the other hand stays on it. She bends her index finger inward and unmistakably points at HERSELF just below her chin, holds the gesture with a tiny smug smile, saying “我啊” at 3.67 s. Hold the pointing pose. No camera cut or text."
+  },
+  "Seat": {
+    "spans": [
+      [
+        667,
+        723
+      ]
+    ],
+    "speech": [
+      11
+    ],
+    "seed": 932753,
+    "prompt": "One continuous painterly anime shot inside a rainy taxi, exactly the composition and Japanese animation art of <Picture 1>. Follow the seated woman's head and torso motion only from <Video 1>. Keep the dark EMPTY front passenger headrest in the left foreground and the EMPTY rear bench on the right. Only one person, the same adult blue-haired maid in back. She looks to screen right down at the empty seat beside her. Eyes move first, then she turns her head left and leans forward and sideways around the headrest, craning her neck to check the empty front seat, hair sliding over her shoulder. Hands low. Brow furrows. At 1.46s she asks “哪儿呢？” in sync with supplied audio. A puzzled look toward the driver off screen right. Static camera. Rainy streetlights moving behind, no other person, no text, no phone."
+  },
+  "Retort": {
+    "spans": [
+      [
+        746,
+        836
+      ]
+    ],
+    "speech": [
+      13
+    ],
+    "seed": 932754,
+    "source": [
+      "shots/Ask.mp4",
+      59
+    ],
+    "prompt": "Single continuous close reaction shot of the adult blue-haired maid passenger <Picture 1> in the back of the same rainy taxi at night. Keep the exact detailed 2D anime style, dress, hair accessories and her face. Follow the acting beats in <Video 1>. She stares at the driver off screen right dumbfounded, recoils slightly, blinks hard once, freezes for a silent beat. At 0.875 s she suddenly pitches forward in disbelief, eyes wide, eyebrows drawing down, shouting “老牧师的，你一司机拼什么车啊？！” with the exact supplied Mandarin timing. Strong syllable accents with two small head thrusts, jaw opens wide on the last vowel, then closes. Hair swings with the recoil, shoulders settle. Hands below frame. Rain streaks outside. No phone, no other people, no scene cut, no titles."
+  },
+  "Home": {
+    "spans": [
+      [
+        834,
+        924
+      ]
+    ],
+    "speech": [
+      14
+    ],
+    "seed": 932755,
+    "source": [
+      "../act2/shots/Driver.mp4",
+      96
+    ],
+    "prompt": "One uninterrupted shot of the same adult cat-eared driver as <Picture 1>. Preserve her pink and gold eyes, lavender hair, star clip, yellow reflective vest and seat belt, fine hand-painted 2D anime style. Take the driver's motion and acting from <Video 1> only. Both hands rest on the wheel. With an utterly matter-of-fact face and a tiny shrug she answers “我下班也得回家啊。” A short sideways glance toward the mirror, one brow lifts, head tilts a little on the rhetorical “给你送城东去，我再打个车回来啊？” then eyes back on the road. Follow supplied Mandarin speech from 0.17 seconds until 3.5 seconds, then lips closed. Shifting red brake light reflections on the wet rear window. Fixed dashboard camera, no other characters or lettering, no cuts."
+  },
+  "RetortV2": {
+    "spans": [
+      [
+        746,
+        836
+      ]
+    ],
+    "speech": [
+      13
+    ],
+    "seed": 932754,
+    "source": [
+      "shots/Ask.mp4",
+      59
+    ],
+    "prompt": "Single continuous close reaction shot of the adult blue-haired maid passenger <Picture 1> in the back of the same rainy taxi at night. Keep the exact detailed 2D anime style, dress, hair accessories and her face. Follow the acting beats in <Video 1>. She stares at the driver off screen right dumbfounded, recoils slightly, blinks hard once, freezes for a silent beat. At 0.875 s she suddenly pitches forward in disbelief, eyes wide, eyebrows drawing down, shouting “老牧师的，你一司机拼什么车啊？！” with the exact supplied Mandarin timing. Strong syllable accents with two small head thrusts, jaw opens wide on the last vowel, then closes. Hair swings with the recoil, shoulders settle. Hands below frame. Rain streaks outside. No phone, no other people, no scene cut, no titles.",
+    "reuse": "Retort",
+    "last": "Angry.png"
+  }
+}

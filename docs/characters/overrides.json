@@ -28,5 +28,65 @@
     "source": "明明不顺路 · 第二幕",
     "doc": "Gemini-chan Universe/episodes/rain-pool/act2/README.md",
     "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Ask.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 托腮起疑",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Driver.png": {
+    "cast": {
+      "gemini": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 反光马甲司机回答",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Seat.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 空着的副驾",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Retort.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 转头质问",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Home.png": {
+    "cast": {
+      "gemini": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 司机下班回家",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/episodes/rain-pool/act3/input/Angry.png": {
+    "cast": {
+      "deepseek": "雨夜版"
+    },
+    "kind": "关键帧",
+    "title": "雨夜 · 质问收势",
+    "source": "明明不顺路 · 第三幕",
+    "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
+    "scope": "镜头"
   }
 }

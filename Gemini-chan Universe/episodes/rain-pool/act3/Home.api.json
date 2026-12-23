@@ -1,0 +1,346 @@
+{
+  "1": {
+    "class_type": "EmptyMiniMaxH3LatentAV",
+    "inputs": {
+      "width": 864,
+      "height": 480,
+      "length": [
+        "20",
+        1
+      ]
+    }
+  },
+  "2": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "One uninterrupted shot of the same adult cat-eared driver as <Picture 1>. Preserve her pink and gold eyes, lavender hair, star clip, yellow reflective vest and seat belt, fine hand-painted 2D anime style. Take the driver's motion and acting from <Video 1> only. Both hands rest on the wheel. With an utterly matter-of-fact face and a tiny shrug she answers “我下班也得回家啊。” A short sideways glance toward the mirror, one brow lifts, head tilts a little on the rhetorical “给你送城东去，我再打个车回来啊？” then eyes back on the road. Follow supplied Mandarin speech from 0.17 seconds until 3.5 seconds, then lips closed. Shifting red brake light reflections on the wet rear window. Fixed dashboard camera, no other characters or lettering, no cuts."
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "Home.png"
+    }
+  },
+  "4": {
+    "class_type": "MieTelaRef2VAReferences",
+    "inputs": {
+      "reference_images.ref_image_0": [
+        "24",
+        0
+      ],
+      "source_audio": [
+        "58",
+        0
+      ],
+      "lock_first_frame": [
+        "3",
+        0
+      ],
+      "reference_video": [
+        "60",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "MieTelaRuntimeSettingsV2",
+    "inputs": {
+      "vram_budget": "12gb",
+      "attention_mode": "default",
+      "vae_tileshare": false,
+      "residency_policy": "Release After Run",
+      "preload_codecs": "off",
+      "ram_budget": "auto",
+      "gpu_limit": "default",
+      "refiner_residency": "auto"
+    }
+  },
+  "6": {
+    "class_type": "MieTelaWindowSettings",
+    "inputs": {
+      "force_single_pass": false,
+      "window_blend": "auto",
+      "window_frames": 0,
+      "window_overlap": 0,
+      "warmup_steps": 0,
+      "carry_frames": 0,
+      "window_rope": "local",
+      "options": [
+        "5",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "MieTelaPreviewSettings",
+    "inputs": {
+      "live_preview": false,
+      "preview_interval": 1,
+      "preview_size": 256,
+      "preview_frames": 1,
+      "preview_fps": 12,
+      "preview_decoder": "Latent2RGB",
+      "options": [
+        "6",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "MieTelaAddLoRA",
+    "inputs": {
+      "lora": "MiniMax-H3\\minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength": 1.0,
+      "apply_mode": "fold"
+    }
+  },
+  "9": {
+    "class_type": "MieTelaH3Models",
+    "inputs": {
+      "checkpoint": "MiniMax-H3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "text_encoder": "MiniMax-H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "video_vae": "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors",
+      "audio_vae": "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors",
+      "lora_stack": [
+        "8",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "MieTelaRef2VASamplerV2",
+    "inputs": {
+      "start_from": "empty latent",
+      "seed": 932755,
+      "steps": 8,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "video_shift": 6.0,
+      "audio_shift": 3.0,
+      "model": [
+        "9",
+        0
+      ],
+      "prompt": [
+        "2",
+        0
+      ],
+      "samples": [
+        "1",
+        0
+      ],
+      "references": [
+        "4",
+        0
+      ],
+      "options": [
+        "7",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "LatentUpscaleModelLoader",
+    "inputs": {
+      "model_name": "minimax_h3_latent_upscaler_3d_conv_v1\\minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "MiniMaxH3LatentUpscaleWithModel",
+    "inputs": {
+      "width": 1248,
+      "height": 704,
+      "model": [
+        "11",
+        0
+      ],
+      "samples": [
+        "10",
+        3
+      ]
+    }
+  },
+  "13": {
+    "class_type": "MieTelaAddLoRA",
+    "inputs": {
+      "lora": "MiniMax-H3\\minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength": 1.0,
+      "apply_mode": "fold"
+    }
+  },
+  "14": {
+    "class_type": "MieTelaH3Models",
+    "inputs": {
+      "checkpoint": "MiniMax-H3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "text_encoder": "MiniMax-H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "video_vae": "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors",
+      "audio_vae": "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors",
+      "lora_stack": [
+        "13",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "MieTelaFL2VASamplerV2",
+    "inputs": {
+      "start_from": "input latent",
+      "seed": 932755,
+      "steps": 8,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "denoise": 0.25,
+      "video_shift": 6.0,
+      "audio_shift": 3.0,
+      "model": [
+        "14",
+        0
+      ],
+      "prompt": [
+        "2",
+        0
+      ],
+      "samples": [
+        "12",
+        0
+      ],
+      "options": [
+        "7",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "15",
+        2
+      ],
+      "audio": [
+        "10",
+        1
+      ]
+    }
+  },
+  "17": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "filename_prefix": "Tela-H3/RainPool/Act3/Home/02-fine-D025",
+      "format": "mp4",
+      "format.codec": "h264",
+      "codec": "auto",
+      "video": [
+        "16",
+        0
+      ]
+    }
+  },
+  "19": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 3.75
+    }
+  },
+  "20": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "19",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 0.42,
+      "scale_method": "area",
+      "input": [
+        "3",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "10",
+        2
+      ],
+      "audio": [
+        "10",
+        1
+      ]
+    }
+  },
+  "26": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "filename_prefix": "Tela-H3/RainPool/Act3/Home/01-preview",
+      "format": "mp4",
+      "format.codec": "h264",
+      "codec": "auto",
+      "video": [
+        "25",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "10",
+        3
+      ]
+    }
+  },
+  "30": {
+    "class_type": "SaveLatent",
+    "inputs": {
+      "samples": [
+        "29",
+        0
+      ],
+      "filename_prefix": "Tela-H3/RainPool/Act3/Home/cache/S1-video"
+    }
+  },
+  "31": {
+    "class_type": "SaveLatent",
+    "inputs": {
+      "samples": [
+        "29",
+        1
+      ],
+      "filename_prefix": "Tela-H3/RainPool/Act3/Home/cache/S1-audio"
+    }
+  },
+  "58": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "Home.wav"
+    }
+  },
+  "60": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "Home.mp4"
+    }
+  }
+}
