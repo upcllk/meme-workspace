@@ -33,6 +33,7 @@
   - **模型存储分工**：
     - 主模型目录：`E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/models/`（含 `diffusion_models/`, `checkpoints/`, `loras/` 等）。
     - 外部挂载目录：`E:/AI/ComfyUI/`（Desktop 前端程序安装包与 `extra_model_paths.yaml` 挂载的外部大模型）。
+- **独立启动 ComfyUI**：复用 Desktop 共享模型时，按 `%APPDATA%/Comfy Desktop/installations.json` 中的安装目录匹配实例 ID，通过 `--extra-model-paths-config` 加载 `%APPDATA%/Comfy Desktop/instance-model-paths/<实例ID>.yaml`。不写死实例 ID，不修改生成的 YAML。提交 Tela H3 双采样前，先从目标端口的 `/object_info` 核对两份加速 LoRA 和 3D 放大权重，列表为空时先查路径。详见[启动与核验步骤](docs/issues/2026-12-23-comfyui-独立后端加载-desktop-共享模型.md)。
 - **国内镜像与直连规范**：
   - Hugging Face 模型下载必须通过 `HF_ENDPOINT=https://hf-mirror.com` 并设置 `NO_PROXY=*`，清除所有代理环境变量，避免 TUN 拦截造成假死。
   - pip 依赖安装默认使用阿里云镜像 `-i https://mirrors.aliyun.com/pypi/simple/`。
