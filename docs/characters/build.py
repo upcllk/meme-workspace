@@ -65,6 +65,9 @@ def item(who, version, kind, title, source, doc, scope=CORE):
 def ai_art(p):
     name = p.stem
     folder, version = p.parts[-3:-1]
+    if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
+        return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
+                    '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
     if '/双版素材/' in p.as_posix():
         who = folder.removesuffix('娘').lower()
         match = re.fullmatch(r'([A-E]\d+)_([^_]+)_(.+)', name)
