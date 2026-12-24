@@ -84,7 +84,17 @@
       "claude": "Q版"
     },
     "kind": "设定板",
-    "title": "三视图、表情与服饰 · 花饰长裙",
+    "title": "三视图、表情与服饰 · 花饰长裙 · 修长版",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/Claude娘-Q版人设图-v2.png": {
+    "cast": {
+      "claude": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 花饰长裙 · 圆脸版",
     "source": "AI 补画",
     "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
     "scope": "设定"
