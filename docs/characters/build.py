@@ -65,6 +65,9 @@ def item(who, version, kind, title, source, doc, scope=CORE):
 def ai_art(p):
     name = p.stem
     folder, version = p.parts[-3:-1]
+    if p.as_posix() == CHAR + 'gemini/outfits/naiwa/奶蛙-Gemini星裙.png':
+        return item('naiwa', 'Gemini 星裙版', '立绘', '奶蛙穿 Gemini 星裙 · 正面',
+                    'Gemini 娘服饰 · AI 生成', (p.parent / 'README.md').as_posix(), EXTRA)
     if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
         return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
                     '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
