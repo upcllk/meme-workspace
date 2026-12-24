@@ -1,4 +1,34 @@
 {
+  "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-crayon.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "插画",
+    "title": "脑内幻想小剧场 · 抱膝坐在马桶盖上 · 蜡笔手绘版",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-v2.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "插画",
+    "title": "脑内幻想小剧场 · 抱膝坐在马桶盖上 · 设定图手绘版 v2",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream.md",
+    "scope": "镜头"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "插画",
+    "title": "脑内幻想小剧场 · 抱膝坐在马桶盖上 · 极简彩铅版 v1",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream.md",
+    "scope": "镜头"
+  },
   "Gemini-chan Universe/assets/characters/gemini/scenes/living-room-loaf.png": {
     "cast": {
       "gemini": "Q版"
