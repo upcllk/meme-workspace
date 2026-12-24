@@ -1,0 +1,24 @@
+{
+  "id": "08D-Kimi-寄给明天的我",
+  "pair": "Kimi",
+  "title": "寄给明天的我",
+  "chapter": "深夜加班",
+  "scene": "午夜蓝的月面小站，窗外地球与星河。Kimi 在一只带铜把的月牙形黄铜邮筒旁温柔侧头，手持银笛。Gemini 满脸狡黠把一个小巧粉色双铃闹钟往投信口里塞，金星小贴纸封住铃铛。近景，冷月光与柔暖邮筒灯光对照。",
+  "dialogue": [
+    [
+      "Kimi",
+      "要寄到明天早上吗？"
+    ],
+    [
+      "Gemini",
+      "寄下周一，走最慢的。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Kimi，银色卷发、月牙发饰、深蓝银白音符裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n午夜蓝的月面小站，窗外地球与星河。Kimi 在一只带铜把的月牙形黄铜邮筒旁温柔侧头，手持银笛。Gemini 满脸狡黠把一个小巧粉色双铃闹钟往投信口里塞，金星小贴纸封住铃铛。近景，冷月光与柔暖邮筒灯光对照。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png"
+  ],
+  "output": "../../输出/Kimi/08D-Kimi-寄给明天的我.png"
+}

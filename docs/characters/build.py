@@ -79,12 +79,17 @@ def ai_art(p):
         return item('gemini chatgpt', 'Q版', '场景参考', '前辈的下午茶 · 列车坐姿底图',
                     '四季小剧场 · 动作参考', seasons + 'README.md', REF)
     dayoff = CHAR + 'gemini/stories/dayoff-01/'
+    jobs = CHAR + 'gemini/stories/jobs-01/'
     story = p.as_posix().startswith(seasons + '输出/')
     outing = p.as_posix().startswith(dayoff + '输出/')
-    if story or outing or p.parent.as_posix() == CHAR + 'gemini/stickers/swap-01/输出':
+    working = p.as_posix().startswith(jobs + '输出/')
+    if story or outing or working or p.parent.as_posix() == CHAR + 'gemini/stickers/swap-01/输出':
         code, partner, title = name.split('-', 2)
         other = 'chatgpt' if partner == 'GPT' else partner.lower()
         cast = 'gemini ' + other if other in AI_IDS else 'gemini'
+        if working:
+            return item(cast, 'Q版', '二创', f'{code} · Gemini × {partner} · {title}',
+                        '试工第一天 · AI 生成', jobs + 'README.md', EXTRA)
         if outing:
             return item(cast, 'Q版', '二创', f'{code} · Gemini × {partner} · {title}',
                         '今天不上班 · AI 生成', dayoff + 'README.md', EXTRA)
