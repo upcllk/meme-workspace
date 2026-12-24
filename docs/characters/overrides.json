@@ -1,4 +1,14 @@
 {
+  "Gemini-chan Universe/assets/characters/gemini/scenes/living-room-loaf.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "插画",
+    "title": "客厅梳尾前 · 跪卧",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/scenes/living-room-loaf.md",
+    "scope": "镜头"
+  },
   "Gemini-chan Universe/assets/characters/Q版人设图/Gemini娘-Q版人设图.png": {
     "cast": {
       "gemini": "Q版"
