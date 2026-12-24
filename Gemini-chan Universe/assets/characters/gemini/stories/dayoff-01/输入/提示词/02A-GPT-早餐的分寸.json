@@ -1,0 +1,24 @@
+{
+  "id": "02A-GPT-早餐的分寸",
+  "pair": "GPT",
+  "title": "早餐的分寸",
+  "chapter": "早安，别催",
+  "scene": "晨雾里的露台早餐桌，木桌上叠满松饼。白龙 GPT 端庄坐着，膝盖自然靠拢向一边斜，双手各持一个漂亮小银壶，糖浆垂下两条细线。Gemini 一脸坏笑把两只盘子叠在自己面前同时接住。",
+  "dialogue": [
+    [
+      "GPT",
+      "两份糖浆，一滴不差。"
+    ],
+    [
+      "Gemini",
+      "正好，我这儿有两盘。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 GPT，白发白龙角，小白龙翅、白鳞龙尾，珍珠白盘花礼裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n晨雾里的露台早餐桌，木桌上叠满松饼。白龙 GPT 端庄坐着，膝盖自然靠拢向一边斜，双手各持一个漂亮小银壶，糖浆垂下两条细线。Gemini 一脸坏笑把两只盘子叠在自己面前同时接住。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png"
+  ],
+  "output": "../../输出/GPT/02A-GPT-早餐的分寸.png"
+}

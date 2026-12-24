@@ -1,0 +1,24 @@
+{
+  "id": "08B-Kimi-海螺打来的电话",
+  "pair": "Kimi",
+  "title": "海螺打来的电话",
+  "chapter": "午后出走",
+  "scene": "正午热带浅海的玻璃底小船上，阳光透水形成波纹，玻璃下是珊瑚和小丑鱼。Kimi 在右侧举着一只大粉海螺，开口朝着 Gemini 左侧猫耳。Gemini 认真用手捂住另一边猫耳侧耳听，小寄居蟹从螺口探出一对眼睛。",
+  "dialogue": [
+    [
+      "Kimi",
+      "你听到海了吗？"
+    ],
+    [
+      "Gemini",
+      "它让我把房子放下。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Kimi，银色卷发、月牙发饰、深蓝银白音符裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n正午热带浅海的玻璃底小船上，阳光透水形成波纹，玻璃下是珊瑚和小丑鱼。Kimi 在右侧举着一只大粉海螺，开口朝着 Gemini 左侧猫耳。Gemini 认真用手捂住另一边猫耳侧耳听，小寄居蟹从螺口探出一对眼睛。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png"
+  ],
+  "output": "../../输出/Kimi/08B-Kimi-海螺打来的电话.png"
+}

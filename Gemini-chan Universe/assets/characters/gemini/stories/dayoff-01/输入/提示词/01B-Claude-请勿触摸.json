@@ -1,0 +1,24 @@
+{
+  "id": "01B-Claude-请勿触摸",
+  "pair": "Claude",
+  "title": "请勿触摸",
+  "chapter": "午后出走",
+  "scene": "午后自然博物馆的白色大理石厅里，巨型恐龙化石的弧形尾骨悬空。Gemini 双手乖乖背好，偷偷用自己紫色尾尖跟化石尾尖对比长度，Claude 受惊伸出双手去接她的尾巴。仰拍，玻璃屋顶洒下金色灰尘。",
+  "dialogue": [
+    [
+      "Claude",
+      "说好只用眼睛看。"
+    ],
+    [
+      "Gemini",
+      "你跟它说，它有自己的想法。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Claude，橙红长卷发，橙花与黑发结，橙白色刺绣蓬裙和黑色腰封，不拿牌子。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n午后自然博物馆的白色大理石厅里，巨型恐龙化石的弧形尾骨悬空。Gemini 双手乖乖背好，偷偷用自己紫色尾尖跟化石尾尖对比长度，Claude 受惊伸出双手去接她的尾巴。仰拍，玻璃屋顶洒下金色灰尘。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png"
+  ],
+  "output": "../../输出/Claude/01B-Claude-请勿触摸.png"
+}
