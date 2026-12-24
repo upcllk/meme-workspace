@@ -68,6 +68,9 @@ def ai_art(p):
     if p.as_posix() == CHAR + 'gemini/outfits/naiwa/奶蛙-Gemini星裙.png':
         return item('naiwa', 'Gemini 星裙版', '立绘', '奶蛙穿 Gemini 星裙 · 正面',
                     'Gemini 娘服饰 · AI 生成', (p.parent / 'README.md').as_posix(), EXTRA)
+    if p.parent.as_posix() == CHAR + 'gemini/outfits/naiwa/捧腹大笑':
+        return item('naiwa', 'Gemini 星裙版', '贴纸', '捧腹大笑 · ' + name,
+                    'Gemini 娘服饰 · AI 生成', (p.parent / 'README.md').as_posix(), EXTRA)
     if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
         return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
                     '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
