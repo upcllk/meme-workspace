@@ -108,6 +108,18 @@ def ai_art(p):
 def episode(p):
     part = p.relative_to(EP).parts
     name = p.stem
+    if part[0] == 'jiqi-cat':
+        doc = EP + 'jiqi-cat/README.md'
+        if part[1] == '输出' and re.fullmatch(r'\d{2}-.+', name):
+            number, title = name.split('-', 1)
+            guests = {'10': ' deepseek chatgpt', '11': ' claude',
+                      '14': ' deepseek chatgpt claude', '35': ' deepseek'}
+            return item('gemini' + guests.get(number, ''), 'Q版', '贴纸', number + ' · ' + title,
+                        '极其猫的随波逐流 · AI 生成', doc, EXTRA)
+        if part[1] == '输入' and name.startswith('chibi_'):
+            return item('claude', 'Q版', '贴纸', name, 'Claude大小姐的日记本 · 画风参考', doc, REF)
+        if name == 'Gemini-脸型':
+            return item('gemini', 'Q版', '局部细节', '脸型与表情 · 用户参考', '极其猫的随波逐流', doc, REF)
     if part[:2] == ('ep01', 'keyframes'):
         shot = name[:3]
         titles = dict(S01='上车', S02='车内对话', S03='后排捂鼻', S04='颠簸', S05='急刹',

@@ -1,0 +1,19 @@
+{
+  "id": "15-倒数假期",
+  "lines": [
+    24,
+    25
+  ],
+  "lyrics": [
+    "你总爱掰着手指 算着还有几天假",
+    "嘴上说着躺平 心里却在打鼓"
+  ],
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../Gemini-脸型.png",
+    "../../输出/02-从宇宙讲起.png"
+  ],
+  "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她低头认真掰自己的小手指数假期，眉毛八字形，嘴角紧张，大眼睛微微上瞟，一只小红鼓在身边自己咚咚响，鼓槌弹起来，浅蓝汗珠。",
+  "output": "../../输出/15-倒数假期.png"
+}
