@@ -1,0 +1,25 @@
+{
+  "id": "06B-DeepSeek-这顿谁请",
+  "pair": "DeepSeek",
+  "step": "互动",
+  "dialogue": [
+    [
+      "DeepSeek",
+      "一人一半。"
+    ],
+    [
+      "Gemini",
+      "行，你出钱，我出盆。"
+    ]
+  ],
+  "pose": "两人坐在一起。左边 Gemini 把刚才的银色小饭盆从头上拿下来，双手捧着空饭盆往右边递，笑得眼睛都弯了，猫尾巴却在背后偷偷卷着一枚金币。右边蓝发 DeepSeek 眯起眼睛，抱住自己的小钱包，伸手准确指向偷偷藏钱的紫尾巴。只画一只铁盆，不重复。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../closet-01/输出/07-DeepSeek-一颗也不亏.png",
+    "../../../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Draw ONE single square transparent die-cut reaction sticker showing TWO DISTINCT adult AI mascots as super cute 2.5-head chibi girls interacting after switching outfits. Both are fully dressed. One moment only. Reference 1 already shows the correct LEFT character and exact left outfit, and the exquisite tiny pixel-art style to match for both. Reference 2 provides ONLY the RIGHT character's face, hair, eye color and species features, DISCARD her clothes. Reference 3 provides ONLY the RIGHT character's purple Gemini star dress, DISCARD the face, ears and hair in 3. Please follow these assignments literally. No further swapping. One Gemini on the LEFT only and her different friend on the RIGHT only. Strictly two characters, no clones. Both about the same short size and cute round faces, small limbs, fully visible heads to shoes. Position them close, facing inward, eyelines and hands connect them around one shared action. Their feet and skirts form separate clear silhouettes. \nLEFT is always Gemini with periwinkle-to-lavender violet curls, small side buns, purple cat ears, curved ahoge, one fluffy purple cat tail, prismatic four-point star clip at viewer right, pink eye on viewer left and golden eye on viewer right. No glasses. The left girl wears ONLY the costume shown in image 1. \nRIGHT girl always wears the complete Gemini outfit from reference 3: deep royal purple and white star dress with faceted four-point star on bodice, closed waist with gold waist chain, starry violet bell sleeves with gold piping and white frilled cuffs, flared purple skirt over white petticoat, white ankle ruffles and purple Mary Jane shoes. She keeps her own hair, eyes and ears from 2. No purple cat ears on the right girl.\n左边 Gemini 的造型按图一，穿DeepSeek的服装：深海军蓝女仆连衣裙，镶金裙边，印小蓝鲸的白色围裙，白色袖口、海军蓝鞋，头上两耳之间顶一个倒扣的小铁饭盆。\n右边是DeepSeek，辨认特征：深海蓝发渐变成浅蓝的长卷发、海蓝眼、白色女仆发箍、两侧蓝色鲸鳍耳带小蝴蝶结，单根深蓝鲸鱼尾带分叉尾鳍，只属于右边的蓝发女孩。 必须穿图三紫色星裙。两位发色、头饰和眼睛不可混在一起。只取各自角色造型，下述新动作替换所有参考图中的动作。只画下文提到的道具。\n两人坐在一起。左边 Gemini 把刚才的银色小饭盆从头上拿下来，双手捧着空饭盆往右边递，笑得眼睛都弯了，猫尾巴却在背后偷偷卷着一枚金币。右边蓝发 DeepSeek 眯起眼睛，抱住自己的小钱包，伸手准确指向偷偷藏钱的紫尾巴。只画一只铁盆，不重复。\nMatch reference 1's high-resolution Japanese pixel-art sprite finish exactly, clean plum stepped linework, clustered pixel highlights, soft cel shading, twinkling eyes, expressive blush. Square canvas with clear space around both heads, accessories, tails and feet. Crisp unified white sticker keyline wrapping the pair together; transparent alpha background. No text, words, speech balloons, subtitles, split panels, collages or scenery. Do not draw any extra views from the model sheets.",
+  "output": "../../输出/06B-DeepSeek-这顿谁请.png"
+}

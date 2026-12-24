@@ -74,6 +74,12 @@ def ai_art(p):
     if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
         return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
                     '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
+    if p.parent.as_posix() == CHAR + 'gemini/stickers/swap-01/输出':
+        code, partner, title = name.split('-', 2)
+        other = 'chatgpt' if partner == 'GPT' else partner.lower()
+        cast = 'gemini ' + other if other in AI_IDS else 'gemini'
+        return item(cast, 'Q版', '贴纸', f'{code} · Gemini × {partner} · {title}',
+                    '双向换装 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
     closet = CHAR + 'gemini/stickers/closet-01/'
     if p.as_posix().startswith(closet):
         doc = closet + 'README.md'

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "01A-Claude-袖子超长了",
+    "pair": "Claude",
+    "step": "反应",
+    "dialogue": [
+      [
+        "Claude",
+        "这袖子……是不是超出规定长度了？"
+      ],
+      [
+        "Gemini",
+        "规定又没写猫有多高。"
+      ]
+    ],
+    "output": "输出/01A-Claude-袖子超长了.png",
+    "input": "输入/提示词/01A-Claude-袖子超长了.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "84c4937c018c35dc2b3743a914eefc1996253f4554edf4e3195c7fd6deedfa66",
+    "references": [
+      "../closet-01/输出/02-Claude-礼貌暂停.png",
+      "../../../Q版人设图/Claude娘-Q版人设图-v2.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "01B-Claude-暂停验收",
+    "pair": "Claude",
+    "step": "互动",
+    "dialogue": [
+      [
+        "Claude",
+        "我量一下，马上就好。"
+      ],
+      [
+        "Gemini",
+        "暂停！改衣服得算加班。"
+      ]
+    ],
+    "output": "输出/01B-Claude-暂停验收.png",
+    "input": "输入/提示词/01B-Claude-暂停验收.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "d8c6c1eac0fbc2669d82fe558a0f1df6f95c31b53c16d71dbe7947753b01b34c",
+    "references": [
+      "../closet-01/输出/02-Claude-礼貌暂停.png",
+      "../../../Q版人设图/Claude娘-Q版人设图-v2.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "02A-GPT-前辈的仪态",
+    "pair": "GPT",
+    "step": "反应",
+    "dialogue": [
+      [
+        "GPT",
+        "这种场合，首先要保持优雅。"
+      ],
+      [
+        "Gemini",
+        "那你尾巴怎么勾住袖子了？"
+      ]
+    ],
+    "output": "输出/02A-GPT-前辈的仪态.png",
+    "input": "输入/提示词/02A-GPT-前辈的仪态.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "dce459bd235d85cd10d37830f1e060afacff03899a33e1b5927dd59711cd5b71",
+    "references": [
+      "../closet-01/输出/03-GPT-有事问云.png",
+      "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "02B-GPT-云端代班",
+    "pair": "GPT",
+    "step": "互动",
+    "dialogue": [
+      [
+        "GPT",
+        "说好一人端一杯呢？"
+      ],
+      [
+        "Gemini",
+        "我这杯已经上云了。"
+      ]
+    ],
+    "output": "输出/02B-GPT-云端代班.png",
+    "input": "输入/提示词/02B-GPT-云端代班.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "299f368140139ce08189b282f04b0a9d3c96269e15420f9951b6e852ef770ee8",
+    "references": [
+      "../closet-01/输出/03-GPT-有事问云.png",
+      "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "03A-Grok-威风借我靠靠",
+    "pair": "Grok",
+    "step": "反应",
+    "dialogue": [
+      [
+        "Grok",
+        "这可是我的专属武器！"
+      ],
+      [
+        "Gemini",
+        "嗯，靠着挺舒服。"
+      ]
+    ],
+    "output": "输出/03A-Grok-威风借我靠靠.png",
+    "input": "输入/提示词/03A-Grok-威风借我靠靠.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "799eed1a40e997f57c1c459d6cac62f775c2df9b57303bdea890631519e58f71",
+    "references": [
+      "../closet-01/输出/04-Grok-斧头太重了.png",
+      "../closet-01/输入/服装/grok.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "03B-Grok-代班小魔王",
+    "pair": "Grok",
+    "step": "互动",
+    "dialogue": [
+      [
+        "Grok",
+        "那今天换我来吓人！"
+      ],
+      [
+        "Gemini",
+        "你先把它哄好。"
+      ]
+    ],
+    "output": "输出/03B-Grok-代班小魔王.png",
+    "input": "输入/提示词/03B-Grok-代班小魔王.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "ba5f178b974f68985ce8efb860a16327a6a357247e477a29b24bf6ee46c1fef0",
+    "references": [
+      "../closet-01/输出/04-Grok-斧头太重了.png",
+      "../closet-01/输入/服装/grok.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "04A-MiniMax-尾巴抢镜",
+    "pair": "MiniMax",
+    "step": "反应",
+    "dialogue": [
+      [
+        "MiniMax",
+        "我换好了，镜头呢？"
+      ],
+      [
+        "Gemini",
+        "稍等，尾巴老师还没说完。"
+      ]
+    ],
+    "output": "输出/04A-MiniMax-尾巴抢镜.png",
+    "input": "输入/提示词/04A-MiniMax-尾巴抢镜.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "74e5b4e6b71f3eebf3f346856b0218636643e16c093a4fa5922ab0aa54c27aca",
+    "references": [
+      "../closet-01/输出/05-MiniMax-采访一下尾巴.png",
+      "../closet-01/输入/服装/minimax.jpg",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "04B-MiniMax-独家爆料",
+    "pair": "MiniMax",
+    "step": "互动",
+    "dialogue": [
+      [
+        "MiniMax",
+        "请问你今天为什么迟到？"
+      ],
+      [
+        "Gemini",
+        "这段能掐掉吗？"
+      ]
+    ],
+    "output": "输出/04B-MiniMax-独家爆料.png",
+    "input": "输入/提示词/04B-MiniMax-独家爆料.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "eed3b1dd659e62acd0e26436ad75b1b20e0ab6f03cbfe47419ef7b490268de3b",
+    "references": [
+      "../closet-01/输出/05-MiniMax-采访一下尾巴.png",
+      "../closet-01/输入/服装/minimax.jpg",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "05A-GLM-知识传输中",
+    "pair": "GLM",
+    "step": "反应",
+    "dialogue": [
+      [
+        "GLM",
+        "你平时都这么看书吗？"
+      ],
+      [
+        "Gemini",
+        "静音，正在往脑子里传。"
+      ]
+    ],
+    "output": "输出/05A-GLM-知识传输中.png",
+    "input": "输入/提示词/05A-GLM-知识传输中.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "34ddbcd806e2f417beed15a7b1cde846da50b1e53125ba2457e4b3362bbc1f2c",
+    "references": [
+      "../closet-01/输出/06-GLM-充电式阅读.png",
+      "../closet-01/输入/服装/glm.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "05B-GLM-当场抽查",
+    "pair": "GLM",
+    "step": "互动",
+    "dialogue": [
+      [
+        "GLM",
+        "刚才那一页讲了什么？"
+      ],
+      [
+        "Gemini",
+        "书挺厚的。"
+      ]
+    ],
+    "output": "输出/05B-GLM-当场抽查.png",
+    "input": "输入/提示词/05B-GLM-当场抽查.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "9104be8b2419c080f260b5a8748fd7b8c17f03fbc0f401a088261744e6eba0be",
+    "references": [
+      "../closet-01/输出/06-GLM-充电式阅读.png",
+      "../closet-01/输入/服装/glm.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "06A-DeepSeek-算盘响了",
+    "pair": "DeepSeek",
+    "step": "反应",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "这腰链按克卖，值不少。"
+      ],
+      [
+        "Gemini",
+        "我借你穿，没借你卖！"
+      ]
+    ],
+    "output": "输出/06A-DeepSeek-算盘响了.png",
+    "input": "输入/提示词/06A-DeepSeek-算盘响了.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "f422732e621e13e9b23ed7789135fbecb1f46b4ecdfc9fea80018d0287243eeb",
+    "references": [
+      "../closet-01/输出/07-DeepSeek-一颗也不亏.png",
+      "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "06B-DeepSeek-这顿谁请",
+    "pair": "DeepSeek",
+    "step": "互动",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "一人一半。"
+      ],
+      [
+        "Gemini",
+        "行，你出钱，我出盆。"
+      ]
+    ],
+    "output": "输出/06B-DeepSeek-这顿谁请.png",
+    "input": "输入/提示词/06B-DeepSeek-这顿谁请.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "c1660d55901c8547112ace432718d29a481b850d4e1c7ba984c687301a4be632",
+    "references": [
+      "../closet-01/输出/07-DeepSeek-一颗也不亏.png",
+      "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "07A-Qwen-扇子借我",
+    "pair": "Qwen",
+    "step": "反应",
+    "dialogue": [
+      [
+        "Qwen",
+        "我来教你用扇子遮面。"
+      ],
+      [
+        "Gemini",
+        "正好，空调费省了。"
+      ]
+    ],
+    "output": "输出/07A-Qwen-扇子借我.png",
+    "input": "输入/提示词/07A-Qwen-扇子借我.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "ce34d3f19fef13e37c20dbe84354fe5364478ff9dd55791917b90b96a998aef2",
+    "references": [
+      "../closet-01/输出/08-Qwen-扇风不用电.png",
+      "../closet-01/输入/服装/qwen.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "07B-Qwen-风向反了",
+    "pair": "Qwen",
+    "step": "互动",
+    "dialogue": [
+      [
+        "Qwen",
+        "等等，我的帽子！"
+      ],
+      [
+        "Gemini",
+        "这扇子还有强风挡？"
+      ]
+    ],
+    "output": "输出/07B-Qwen-风向反了.png",
+    "input": "输入/提示词/07B-Qwen-风向反了.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "8e352903f6ecf399b73babe889add1e4ae7eda0c0a67619e077f48b2a4a234d5",
+    "references": [
+      "../closet-01/输出/08-Qwen-扇风不用电.png",
+      "../closet-01/输入/服装/qwen.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "08A-Kimi-免费的小夜灯",
+    "pair": "Kimi",
+    "step": "反应",
+    "dialogue": [
+      [
+        "Kimi",
+        "棱镜是拿来看月光的。"
+      ],
+      [
+        "Gemini",
+        "我就照一下夜宵。"
+      ]
+    ],
+    "output": "输出/08A-Kimi-免费的小夜灯.png",
+    "input": "输入/提示词/08A-Kimi-免费的小夜灯.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "b8478fa514cffba3e6ccc91b99ccaf27ad8856eab8906d33286f0e0b6a77d469",
+    "references": [
+      "../closet-01/输出/09-Kimi-白嫖一束光.png",
+      "../closet-01/输入/服装/kimi.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  },
+  {
+    "id": "08B-Kimi-月光分你一半",
+    "pair": "Kimi",
+    "step": "互动",
+    "dialogue": [
+      [
+        "Kimi",
+        "只剩一块了。"
+      ],
+      [
+        "Gemini",
+        "那就一人半条鱼。"
+      ]
+    ],
+    "output": "输出/08B-Kimi-月光分你一半.png",
+    "input": "输入/提示词/08B-Kimi-月光分你一半.json",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "b6693b53b24edc65abaaf13612c49e0bb61d8ce41544df3cd8a4a9e503320864",
+    "references": [
+      "../closet-01/输出/09-Kimi-白嫖一束光.png",
+      "../closet-01/输入/服装/kimi.png",
+      "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+    ]
+  }
+]

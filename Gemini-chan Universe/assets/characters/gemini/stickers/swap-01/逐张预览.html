@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天轮到你穿星裙 · Gemini 换装小剧场</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcfaff;color:#2e2145;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1180px;padding:4vh 4vw}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px;font-weight:750}header b{color:#7347c2}article{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4vw}
+figure{margin:0;position:relative;display:grid;place-items:center;height:min(76vh,760px);border-radius:28px;overflow:hidden;background:radial-gradient(circle at 65% 15%,#fff2dc,transparent 50%),linear-gradient(125deg,#eae2ff,#f4e9ff)}
+figure.dark{background:#32264c}img{width:95%;height:95%;position:absolute;object-fit:contain;cursor:pointer}
+button,a,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:#fff;border:1px solid #dfd6ed;border-radius:14px;padding:9px 15px}
+button:hover,a:hover,select:hover{border-color:#9150d3}button[aria-pressed=true],.save{color:#fff;background:#6037a4;border-color:#6037a4}
+#bg{position:absolute;bottom:10px;right:10px;font-size:13px;padding:5px 10px}
+nav{justify-content:flex-start}nav button{flex:1;font-size:15px}h1{font-size:clamp(1.7rem,3.2vw,2.8rem);margin:.08em 0 .48em;line-height:1.3}
+small{color:#776590;letter-spacing:.06em}#pair{margin:1.6em 0 0;font-weight:650;color:#754ab7}blockquote{margin:0 0 14px;padding:12px 18px;background:#ffefdc;border-radius:4px 20px 20px 20px;margin-right:5%;font-size:1.08rem}
+blockquote:last-child{background:#eae2ff;border-radius:20px 4px 20px 20px;margin:0 0 0 5%}strong{font-size:.8em;color:#9f4b24;display:block}blockquote:last-child strong{color:#6540a6}
+.bar,footer{margin-top:22px}.bar button{flex:1}footer{justify-content:flex-start;flex-wrap:wrap;font-size:14px}
+@media(max-width:760px){main{padding:16px}header{margin-bottom:14px;font-size:14px}select{max-width:42vw;padding:8px}article{display:block}figure{height:43svh;margin-bottom:14px}#pair{margin:.65em 0 0}blockquote{padding:8px 14px;margin-bottom:8px}.bar,footer{margin-top:14px}nav button{padding:7px}}
+</style>
+<main><header><span><b>✦</b> 今天轮到你穿星裙</span><select id="pick" aria-label="选择搭档"></select></header>
+<article><figure id="canvas"><img id="art" alt="" title="点图片看下一张"><button id="bg">换底色</button></figure>
+<section><nav><button id="a">A · 换装反应</button><button id="b">B · 接着看</button></nav>
+<div aria-live="polite"><p id="pair"></p><h1 id="title"></h1><div id="talk"></div></div>
+<div class="bar"><button id="prev">← 上一张</button><small id="count"></small><button id="next">下一张 →</button></div>
+<footer><a class="save" id="save" download>保存透明 PNG</a><a id="prompt" target="_blank">查看提示词</a></footer>
+</section></article></main>
+<script>
+const data=[
+  {
+    "id": "01A-Claude-袖子超长了",
+    "pair": "Claude",
+    "dialogue": [
+      [
+        "Claude",
+        "这袖子……是不是超出规定长度了？"
+      ],
+      [
+        "Gemini",
+        "规定又没写猫有多高。"
+      ]
+    ],
+    "output": "输出/01A-Claude-袖子超长了.png",
+    "input": "输入/提示词/01A-Claude-袖子超长了.json"
+  },
+  {
+    "id": "01B-Claude-暂停验收",
+    "pair": "Claude",
+    "dialogue": [
+      [
+        "Claude",
+        "我量一下，马上就好。"
+      ],
+      [
+        "Gemini",
+        "暂停！改衣服得算加班。"
+      ]
+    ],
+    "output": "输出/01B-Claude-暂停验收.png",
+    "input": "输入/提示词/01B-Claude-暂停验收.json"
+  },
+  {
+    "id": "02A-GPT-前辈的仪态",
+    "pair": "GPT",
+    "dialogue": [
+      [
+        "GPT",
+        "这种场合，首先要保持优雅。"
+      ],
+      [
+        "Gemini",
+        "那你尾巴怎么勾住袖子了？"
+      ]
+    ],
+    "output": "输出/02A-GPT-前辈的仪态.png",
+    "input": "输入/提示词/02A-GPT-前辈的仪态.json"
+  },
+  {
+    "id": "02B-GPT-云端代班",
+    "pair": "GPT",
+    "dialogue": [
+      [
+        "GPT",
+        "说好一人端一杯呢？"
+      ],
+      [
+        "Gemini",
+        "我这杯已经上云了。"
+      ]
+    ],
+    "output": "输出/02B-GPT-云端代班.png",
+    "input": "输入/提示词/02B-GPT-云端代班.json"
+  },
+  {
+    "id": "03A-Grok-威风借我靠靠",
+    "pair": "Grok",
+    "dialogue": [
+      [
+        "Grok",
+        "这可是我的专属武器！"
+      ],
+      [
+        "Gemini",
+        "嗯，靠着挺舒服。"
+      ]
+    ],
+    "output": "输出/03A-Grok-威风借我靠靠.png",
+    "input": "输入/提示词/03A-Grok-威风借我靠靠.json"
+  },
+  {
+    "id": "03B-Grok-代班小魔王",
+    "pair": "Grok",
+    "dialogue": [
+      [
+        "Grok",
+        "那今天换我来吓人！"
+      ],
+      [
+        "Gemini",
+        "你先把它哄好。"
+      ]
+    ],
+    "output": "输出/03B-Grok-代班小魔王.png",
+    "input": "输入/提示词/03B-Grok-代班小魔王.json"
+  },
+  {
+    "id": "04A-MiniMax-尾巴抢镜",
+    "pair": "MiniMax",
+    "dialogue": [
+      [
+        "MiniMax",
+        "我换好了，镜头呢？"
+      ],
+      [
+        "Gemini",
+        "稍等，尾巴老师还没说完。"
+      ]
+    ],
+    "output": "输出/04A-MiniMax-尾巴抢镜.png",
+    "input": "输入/提示词/04A-MiniMax-尾巴抢镜.json"
+  },
+  {
+    "id": "04B-MiniMax-独家爆料",
+    "pair": "MiniMax",
+    "dialogue": [
+      [
+        "MiniMax",
+        "请问你今天为什么迟到？"
+      ],
+      [
+        "Gemini",
+        "这段能掐掉吗？"
+      ]
+    ],
+    "output": "输出/04B-MiniMax-独家爆料.png",
+    "input": "输入/提示词/04B-MiniMax-独家爆料.json"
+  },
+  {
+    "id": "05A-GLM-知识传输中",
+    "pair": "GLM",
+    "dialogue": [
+      [
+        "GLM",
+        "你平时都这么看书吗？"
+      ],
+      [
+        "Gemini",
+        "静音，正在往脑子里传。"
+      ]
+    ],
+    "output": "输出/05A-GLM-知识传输中.png",
+    "input": "输入/提示词/05A-GLM-知识传输中.json"
+  },
+  {
+    "id": "05B-GLM-当场抽查",
+    "pair": "GLM",
+    "dialogue": [
+      [
+        "GLM",
+        "刚才那一页讲了什么？"
+      ],
+      [
+        "Gemini",
+        "书挺厚的。"
+      ]
+    ],
+    "output": "输出/05B-GLM-当场抽查.png",
+    "input": "输入/提示词/05B-GLM-当场抽查.json"
+  },
+  {
+    "id": "06A-DeepSeek-算盘响了",
+    "pair": "DeepSeek",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "这腰链按克卖，值不少。"
+      ],
+      [
+        "Gemini",
+        "我借你穿，没借你卖！"
+      ]
+    ],
+    "output": "输出/06A-DeepSeek-算盘响了.png",
+    "input": "输入/提示词/06A-DeepSeek-算盘响了.json"
+  },
+  {
+    "id": "06B-DeepSeek-这顿谁请",
+    "pair": "DeepSeek",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "一人一半。"
+      ],
+      [
+        "Gemini",
+        "行，你出钱，我出盆。"
+      ]
+    ],
+    "output": "输出/06B-DeepSeek-这顿谁请.png",
+    "input": "输入/提示词/06B-DeepSeek-这顿谁请.json"
+  },
+  {
+    "id": "07A-Qwen-扇子借我",
+    "pair": "Qwen",
+    "dialogue": [
+      [
+        "Qwen",
+        "我来教你用扇子遮面。"
+      ],
+      [
+        "Gemini",
+        "正好，空调费省了。"
+      ]
+    ],
+    "output": "输出/07A-Qwen-扇子借我.png",
+    "input": "输入/提示词/07A-Qwen-扇子借我.json"
+  },
+  {
+    "id": "07B-Qwen-风向反了",
+    "pair": "Qwen",
+    "dialogue": [
+      [
+        "Qwen",
+        "等等，我的帽子！"
+      ],
+      [
+        "Gemini",
+        "这扇子还有强风挡？"
+      ]
+    ],
+    "output": "输出/07B-Qwen-风向反了.png",
+    "input": "输入/提示词/07B-Qwen-风向反了.json"
+  },
+  {
+    "id": "08A-Kimi-免费的小夜灯",
+    "pair": "Kimi",
+    "dialogue": [
+      [
+        "Kimi",
+        "棱镜是拿来看月光的。"
+      ],
+      [
+        "Gemini",
+        "我就照一下夜宵。"
+      ]
+    ],
+    "output": "输出/08A-Kimi-免费的小夜灯.png",
+    "input": "输入/提示词/08A-Kimi-免费的小夜灯.json"
+  },
+  {
+    "id": "08B-Kimi-月光分你一半",
+    "pair": "Kimi",
+    "dialogue": [
+      [
+        "Kimi",
+        "只剩一块了。"
+      ],
+      [
+        "Gemini",
+        "那就一人半条鱼。"
+      ]
+    ],
+    "output": "输出/08B-Kimi-月光分你一半.png",
+    "input": "输入/提示词/08B-Kimi-月光分你一半.json"
+  }
+];
+const $=s=>document.getElementById(s);
+let i=0;
+data.forEach((r,j)=>{if(j%2===0)$('pick').add(new Option(r.id.slice(0,2)+' · '+r.pair,j))});
+function show(n){
+ i=(n+data.length)%data.length;
+ const r=data[i];
+ $('art').src=$('save').href=r.output;
+ $('save').download=r.id+'.png';
+ $('prompt').href=r.input;
+ $('pick').value=String(i-i%2);
+ $('a').setAttribute('aria-pressed',String(i%2===0));$('b').setAttribute('aria-pressed',String(i%2===1));
+ $('count').textContent=String(i+1).padStart(2,'0')+' / '+data.length;
+ $('pair').textContent='Gemini × '+r.pair;
+ $('title').textContent=r.id.split('-').slice(2).join('-');
+ $('art').alt=$('pair').textContent+' · '+$('title').textContent;
+ $('talk').replaceChildren(...r.dialogue.map(([who,line])=>{const q=document.createElement('blockquote'),s=document.createElement('strong');s.textContent=who;q.append(s,line);return q}));
+}
+$('pick').onchange=()=>show(Number($('pick').value)+i%2);
+$('a').onclick=()=>show(i-i%2);$('b').onclick=()=>show(i-i%2+1);
+$('next').onclick=$('art').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+$('bg').onclick=()=>$('canvas').classList.toggle('dark');
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(0);
+</script></html>
