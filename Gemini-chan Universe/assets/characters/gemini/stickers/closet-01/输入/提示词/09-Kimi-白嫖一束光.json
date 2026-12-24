@@ -1,0 +1,18 @@
+{
+  "id": "09-Kimi-白嫖一束光",
+  "key": "kimi",
+  "usage": "灯就不开了，月光又不收钱。",
+  "persona": "就地取光 · 免费小夜灯",
+  "costume": "图三午夜蓝银白长裙、月牙与星屑纹样短披肩、白色灯笼袖、黑蓝小领结、白色褶边发带、裙边银色细线和高音谱号装饰、银色小长笛挂在腰侧、深色玛丽珍鞋。耳旁月牙饰物保留。",
+  "pose": "她盘腿坐在一枚小小的月牙软垫上，把参考三同款透明三角玻璃棱镜捏在一只手里举到眼边偷看，月光折射出一小束彩虹，照亮另一只手中小小的鱼形零食。她半眯眼露出很会省钱的得意猫笑。图三的银色长笛清楚斜放在膝上，沿裙摆有少许星光，头上是猫耳和小月牙发卡。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+    "../../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+    "../服装/kimi.png"
+  ],
+  "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三午夜蓝银白长裙、月牙与星屑纹样短披肩、白色灯笼袖、黑蓝小领结、白色褶边发带、裙边银色细线和高音谱号装饰、银色小长笛挂在腰侧、深色玛丽珍鞋。耳旁月牙饰物保留。\n她盘腿坐在一枚小小的月牙软垫上，把参考三同款透明三角玻璃棱镜捏在一只手里举到眼边偷看，月光折射出一小束彩虹，照亮另一只手中小小的鱼形零食。她半眯眼露出很会省钱的得意猫笑。图三的银色长笛清楚斜放在膝上，沿裙摆有少许星光，头上是猫耳和小月牙发卡。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。",
+  "output": "../../输出/09-Kimi-白嫖一束光.png",
+  "prop": "三棱镜与银色长笛"
+}

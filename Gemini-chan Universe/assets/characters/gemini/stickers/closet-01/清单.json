@@ -1,0 +1,407 @@
+[
+  {
+    "id": "01-Gemini-下班魔法",
+    "output": "输出/01-Gemini-下班魔法.png",
+    "input": "输入/提示词/01-Gemini-下班魔法.json",
+    "prop": "四芒星教鞭与日历",
+    "usage": "我宣布，今天到此为止。",
+    "ref": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "9a34c2bd7e255704e0f3d0a980fd44e41e40902abd13c4308f0b9804ca1a2e26",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+        "sha256": "0869c5ca8decddf3c61b50d9c3141264124976d63cf179d23cc4170cb5cb6eb1"
+      }
+    ]
+  },
+  {
+    "id": "01-Gemini-试衣间开张",
+    "output": "备选/01-Gemini-试衣间开张.png",
+    "input": "输入/提示词/01-Gemini-试衣间开张.json",
+    "prop": "金色衣架与金币",
+    "usage": "今天换八套，算八份工钱吗？",
+    "ref": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "7b7609ab0c05bc7b6faccffa70d5d65f87ae082cfe136aaa103c925af9b87e77",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+        "sha256": "0869c5ca8decddf3c61b50d9c3141264124976d63cf179d23cc4170cb5cb6eb1"
+      }
+    ]
+  },
+  {
+    "id": "02-Claude-合规摸鱼",
+    "output": "备选/02-Claude-合规摸鱼.png",
+    "input": "输入/提示词/02-Claude-合规摸鱼.json",
+    "prop": "深棕色烫金橙花纹章书",
+    "usage": "书翻开了，眼睛先合上了。",
+    "ref": "输入/服装/claude.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "ce3607ba9ce75622657dfe24eef2cefa944b5bb60f3ef826c6f5b22b394e519b",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/claude.png",
+        "sha256": "780835e87f07602cf06ad589f122bb8e34339a23122753a37725a6957084fcf2"
+      },
+      {
+        "path": "../../../双版素材/Claude娘/Q版/D02_元素_纹章书.png",
+        "sha256": "15d9cabcd8288bfc54a876b26b5f942bc560a290b7a478bd22907dbf6a9e32cb"
+      }
+    ]
+  },
+  {
+    "id": "02-Claude-礼貌暂停",
+    "output": "输出/02-Claude-礼貌暂停.png",
+    "input": "输入/提示词/02-Claude-礼貌暂停.json",
+    "prop": "红白暂停牌",
+    "usage": "那个……加班可以先暂停一下吗？",
+    "ref": "../../../双版素材/Claude娘/Q版/A01_三视图_正面.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "ad5dbb6297c70700d8dbc2f3127084e15a4f842d5247f14bc9450cd298685a43",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../双版素材/Claude娘/Q版/A01_三视图_正面.png",
+        "sha256": "8b492d09d1d087dea2d5152735af8aead674c264d56e58fa5d670e5342f0b3e0"
+      }
+    ]
+  },
+  {
+    "id": "03-GPT-一碗水端平",
+    "output": "备选/03-GPT-一碗水端平.png",
+    "input": "输入/提示词/03-GPT-一碗水端平.json",
+    "prop": "两杯清水与小云团",
+    "usage": "两边我都理解，手快酸了。",
+    "ref": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "821734e997178c45508e25b027d3e910aa5e3eec1c6f8593cf6c619238e2f160",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+        "sha256": "90606f78f5c8ee76c3547c0df2999ba145cdb50bef25e7fc6a8a6c3ecc4ee4d5"
+      }
+    ]
+  },
+  {
+    "id": "03-GPT-有事问云",
+    "output": "输出/03-GPT-有事问云.png",
+    "input": "输入/提示词/03-GPT-有事问云.json",
+    "prop": "白龙小翼与蓝白云团",
+    "usage": "你的问题很重要，先问它。",
+    "ref": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "c6c25eb67efa6390ff547dc7f0344649774254924a593b48e427f55a3a8b9b97",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+        "sha256": "90606f78f5c8ee76c3547c0df2999ba145cdb50bef25e7fc6a8a6c3ecc4ee4d5"
+      }
+    ]
+  },
+  {
+    "id": "04-Grok-今晚我最凶",
+    "output": "备选/04-Grok-今晚我最凶.png",
+    "input": "输入/提示词/04-Grok-今晚我最凶.json",
+    "prop": "黑金小斧挂件与小蝙蝠",
+    "usage": "嗷呜！有被吓到一点点吗？",
+    "ref": "输入/服装/grok.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "8cd9b7271836572811b187369a6ffc6f3965f317fe1abcb178c2ffe983490f55",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/grok.png",
+        "sha256": "2f311320ca878e084ae031b65fbb697d3eb296f4091050a71c33797b78f30235"
+      }
+    ]
+  },
+  {
+    "id": "04-Grok-使出吃奶的劲",
+    "output": "备选/04-Grok-使出吃奶的劲.png",
+    "input": "输入/提示词/04-Grok-使出吃奶的劲.json",
+    "prop": "黑金 X 形双刃长柄战斧",
+    "usage": "我抬得动！地板不肯撒手！",
+    "ref": "输入/服装/grok.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "af71d6d3ea3691b2c3673fd6d6c1faea474257463a1f268e2eb6c8727d926bbb",
+    "references": [
+      {
+        "path": "输出/04-Grok-斧头太重了.png",
+        "sha256": "86f28b8b720feca4fba0989f065057d7d28ec0f671d3ad8cc1310228c09eebb9"
+      },
+      {
+        "path": "输入/服装/grok.png",
+        "sha256": "2f311320ca878e084ae031b65fbb697d3eb296f4091050a71c33797b78f30235"
+      }
+    ]
+  },
+  {
+    "id": "04-Grok-斧头太重了",
+    "output": "输出/04-Grok-斧头太重了.png",
+    "input": "输入/提示词/04-Grok-斧头太重了.json",
+    "prop": "黑金 X 形双刃长柄战斧",
+    "usage": "征服世界之前，先歇五分钟。",
+    "ref": "输入/服装/grok.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "86f28b8b720feca4fba0989f065057d7d28ec0f671d3ad8cc1310228c09eebb9",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/grok.png",
+        "sha256": "2f311320ca878e084ae031b65fbb697d3eb296f4091050a71c33797b78f30235"
+      }
+    ]
+  },
+  {
+    "id": "05-MiniMax-采访一下尾巴",
+    "output": "输出/05-MiniMax-采访一下尾巴.png",
+    "input": "输入/提示词/05-MiniMax-采访一下尾巴.json",
+    "prop": "橙色海螺和录音笔",
+    "usage": "采访不到人，采访自己也算交稿。",
+    "ref": "输入/服装/minimax.jpg",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "db522d426bb3572837beed141d8bc4f81b0073d9f49258eeb199f2b02f310b14",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/minimax.jpg",
+        "sha256": "04febfc86453a5668d20cf2f2bc8ec5e80c5baeb4260df52f705a7926f9001a5"
+      }
+    ]
+  },
+  {
+    "id": "06-GLM-充电式阅读",
+    "output": "输出/06-GLM-充电式阅读.png",
+    "input": "输入/提示词/06-GLM-充电式阅读.json",
+    "prop": "黑色 Z 徽书",
+    "usage": "知识正在往脑子里渗。",
+    "ref": "输入/服装/glm.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "9f61ac493a91756979689ccb68f90c353a9135a55d3b754ad273446cb51fa1c2",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/glm.png",
+        "sha256": "9088698d394f6a358be564300bb29d793c90ed328e91b51af56c453d0db3fea9"
+      }
+    ]
+  },
+  {
+    "id": "07-DeepSeek-一颗也不亏",
+    "output": "输出/07-DeepSeek-一颗也不亏.png",
+    "input": "输入/提示词/07-DeepSeek-一颗也不亏.json",
+    "prop": "鲸鱼围裙、铁饭盆与小算盘",
+    "usage": "算一下，这顿谁请我？",
+    "ref": "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "d36916ab71cdfdb8e4e863f6160921556795303fa5b0384d5b673458dcaa6ad6",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+        "sha256": "3dfe24f7847634713e937359d4e01250a301ea013ea41362535fe221697a61a5"
+      }
+    ]
+  },
+  {
+    "id": "08-Qwen-扇风不用电",
+    "output": "输出/08-Qwen-扇风不用电.png",
+    "input": "输入/提示词/08-Qwen-扇风不用电.json",
+    "prop": "蓝白折扇与金链小手袋",
+    "usage": "空调关了，我有这个。",
+    "ref": "输入/服装/qwen.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "0b75abacc63c74f3f06a7d897db4f866c5c544a2edc819573eef26264c89569b",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/qwen.png",
+        "sha256": "4f59aee4d8d4fa341a40b68f33d9593708f7eecfcb19c96ad8aa44d9bb844cb9"
+      }
+    ]
+  },
+  {
+    "id": "09-Kimi-白嫖一束光",
+    "output": "输出/09-Kimi-白嫖一束光.png",
+    "input": "输入/提示词/09-Kimi-白嫖一束光.json",
+    "prop": "三棱镜与银色长笛",
+    "usage": "灯就不开了，月光又不收钱。",
+    "ref": "输入/服装/kimi.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "2f05b781afebec94e12e34a151b6ff9a2ed0c2acdfdaa0be5232e4f90c8da41b",
+    "references": [
+      {
+        "path": "../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+        "sha256": "8113da07e9e47a5e447d14235efff1c67c622a6315a908302332de355fe5c18f"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      },
+      {
+        "path": "输入/服装/kimi.png",
+        "sha256": "bc9d61f6365e97e679dda15c59b9c8d78193b19ef379f6e1efaaad743b6f84f3"
+      }
+    ]
+  },
+  {
+    "id": "Claude娘-Q版正面-纹章书",
+    "output": "Claude比例修订/Claude娘-Q版正面-纹章书.png",
+    "input": "Claude比例修订/Claude娘-Q版正面-纹章书.json",
+    "prop": "橙花纹章书 · 约 2.5 头身",
+    "usage": "橙发 Claude 本人，单独保留原版和修订版。",
+    "ref": "输入/服装/claude.png",
+    "size": [
+      1145,
+      1374
+    ],
+    "sha256": "b746df4f79d7151421af5d4b74aae062bdedff2e9e8e209d99b6c8c6436ad0ce",
+    "references": [
+      {
+        "path": "输入/服装/claude.png",
+        "sha256": "780835e87f07602cf06ad589f122bb8e34339a23122753a37725a6957084fcf2"
+      },
+      {
+        "path": "../../../双版素材/Claude娘/Q版/D02_元素_纹章书.png",
+        "sha256": "15d9cabcd8288bfc54a876b26b5f942bc560a290b7a478bd22907dbf6a9e32cb"
+      },
+      {
+        "path": "../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+        "sha256": "cda53718b38bf15225692e4914fa2759963cf64318d9ff9cfc1e8d66cc4a87ad"
+      }
+    ]
+  }
+]

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 娘 · 借来的衣服，自己的班</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf9ff;color:#241b44;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{margin:auto;max-width:1160px;padding:4vh 5vw}
+header,nav,.spread{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header{font-weight:700;padding-bottom:20px}header span:first-letter{color:#8c4bc6}small{color:#746b89;letter-spacing:.08em}
+article{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:4vw}figure{margin:0;position:relative;display:grid;place-items:center;height:min(74vh,720px);border-radius:30px;overflow:hidden;background:#eee8ff}
+img{position:absolute;width:92%;height:92%;object-fit:contain;cursor:pointer}h1{font-size:clamp(25px,3.1vw,42px);margin:14px 0 0;line-height:1.3}p{font-size:19px;margin:10px 0 26px;color:#65577c}aside{min-width:0}
+button,a,select{border:1px solid #e0d8f2;background:white;border-radius:12px;color:inherit;font:inherit;cursor:pointer;padding:9px 16px;text-decoration:none}
+a:hover,button:hover{border-color:#815cd5}select{width:100%;margin:12px 0 18px}
+nav>*{flex:1;font-weight:600}#save{display:block;background:#6138bc;color:white;text-align:center;font-weight:600}summary{cursor:pointer;color:#694da3}details{font-size:14px;margin-top:20px}pre{white-space:pre-wrap;font:14px/1.65 system-ui;max-height:280px;overflow:auto}footer{font-size:13px;color:#716581;margin-top:20px}#source{display:inline-block;padding:0;background:none;border:none;color:#7246b3}
+@media(max-width:730px){article{display:block}figure{height:46vh}main{padding:14px 5vw}h1{margin-top:5px}p{margin:6px 0 12px}header{padding-bottom:12px;font-size:14px}aside{padding-top:15px}details{margin-top:10px}select{margin:10px 0}}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#tabs button{font-size:14px;padding:7px 12px}button[aria-pressed=true]{background:#392357;color:#fff}#ref{margin:14px 0 0;width:100%;color:#603e91}#gear{font-size:14px;font-weight:600;color:#7548a9;margin:10px 0}#outfit{color:#634597}#tag{border-radius:20px;color:#68459e;font-weight:600}figure small{position:absolute;bottom:6px;left:10px;border-radius:20px;padding:4px 12px;background:#fffe;color:#392357}h1{font-size:clamp(24px,2.8vw,38px)}select{margin-top:6px}p{margin:10px 0 16px}
+</style>
+<main><header><span>✦　Gemini 娘的换装间</span><button id="bg">切换底色</button></header>
+<article><figure><img id="art" alt="" title="点击查看下一张"><small id="tag"></small></figure>
+<aside><div class="spread"><strong id="outfit"></strong><b id="num"></b></div><h1></h1>
+<div id="gear"></div><p></p><div id="tabs"><button>九套主选</button><button>动作备选</button><button>橙发 Claude</button></div>
+<nav><button id="prev">← 上一张</button><button id="next">下一张 →</button></nav><select aria-label="选择图片"></select>
+<a id="save" download>保存透明 PNG</a>
+<button id="ref">查看服装参考</button>
+<details><summary>查看生成提示词</summary><pre></pre><a id="source" target="_blank">打开输入记录 ↗</a></details>
+</aside></article><footer>左右键翻页 · 每张贴纸单独保存 · 配文只在预览页显示</footer></main>
+<script>
+const groups=[
+  [
+    {
+      "id": "01-Gemini-下班魔法",
+      "output": "输出/01-Gemini-下班魔法.png",
+      "input": "输入/提示词/01-Gemini-下班魔法.json",
+      "prop": "四芒星教鞭与日历",
+      "usage": "我宣布，今天到此为止。",
+      "ref": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。\n动作俏皮有气势，职业假笑，粉金眼半眯，露出一颗虎牙。一只手将参考二的四芒星教鞭高举起来，另一手拎着参考二的翻页小台历。她正拿教鞭变魔法，日历页飞走一片，变成一只傍晚六点整的小圆钟，尾巴已经卷好一只小公文包准备跑路。不要眼镜。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "02-Claude-礼貌暂停",
+      "output": "输出/02-Claude-礼貌暂停.png",
+      "input": "输入/提示词/02-Claude-礼貌暂停.json",
+      "prop": "红白暂停牌",
+      "usage": "那个……加班可以先暂停一下吗？",
+      "ref": "../../../双版素材/Claude娘/Q版/A01_三视图_正面.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions, detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. No telescope, teacher glasses, pointer, calendar, starscape or pose from reference 2. Only the third image's outfit, not an overlay on the purple outfit.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n严格穿图三的奶油白及踝长裙、橙色刺绣与橙色内衬、黑金宽腰封、黑色蝴蝶结和向日葵胸花、白色系带靴，短肩披上有橙色太阳纹。裙摆一左一右保留橙花和黑缎带。\n像礼仪课的小淑女交叉脚尖屈膝行礼，一只手拎起一丁点裙摆，另一手在脸旁举起一块迷你圆形红边白底暂停牌，牌心只有两条红色平行竖杠。眉毛为难地弯成八字，脸颊泛红，努力微笑，耳朵耷拉，脸旁一颗小汗珠。\n全图只出现一位穿着图三衣服的 Gemini 娘。服装配色、裙摆、袖型、鞋子来自图三，保留图二的猫耳、发型、星夹与像素质感。禁止拼图。"
+    },
+    {
+      "id": "03-GPT-有事问云",
+      "output": "输出/03-GPT-有事问云.png",
+      "input": "输入/提示词/03-GPT-有事问云.json",
+      "prop": "白龙小翼与蓝白云团",
+      "usage": "你的问题很重要，先问它。",
+      "ref": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三的珍珠白高领长礼裙、银色盘花结、银链流苏腰饰、淡薰衣草白长荷叶边飘袖和不对称拖尾、白色盘花鞋。白色小龙翼仅作为背后的小型服装饰件，不画龙角龙尾，不换发色。\n她站着一手叉腰，半闭眼睛、歪着头露出很有把握的猫嘴坏笑，另一只手把图三标志性的蓝白小云团托到观众面前让它替自己答题。小云团带两只蓝色眼睛，被突然点名吓得掉了一滴大汗，周围两道橙色震惊线。Gemini 的猫尾巴却已经卷起一杯有吸管的冰奶茶，偷偷送到嘴边。只要一杯奶茶，不画玻璃水杯。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "04-Grok-斧头太重了",
+      "output": "输出/04-Grok-斧头太重了.png",
+      "input": "输入/提示词/04-Grok-斧头太重了.json",
+      "prop": "黑金 X 形双刃长柄战斧",
+      "usage": "征服世界之前，先歇五分钟。",
+      "ref": "输入/服装/grok.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三黑金哥特式蓬裙，酒红色高立领和深红内衬、金色斜环腰链和黑色蝴蝶结、白色蕾丝边黑喇叭长袖、黑色小皮鞋。两耳之间歪戴小小的黑金月牙冠，两侧小黑蝙蝠结。\n重点画出参考三同款真正的大型黑金双刃长柄战斧，斧头绝不能缩成挂件、法杖或者徽章。长柄竖立在画面左边，底端着地，整体至少和人物从鞋底到猫耳一样高。清晰完整的大斧刃占画面左上三分之一，左右镜像黑色月牙双斧刃、镂空、粗金色镶边，中心黑金 X 形骨架和尖顶完全对应图三。Gemini 在右边，累得把两只小手环抱在长柄中部，脸颊软软贴着杆子，眼皮耷拉，嘴巴微张露出一颗小虎牙，耳朵瘫下，头边一朵白色叹气云。她完全把战斧当作下班路上的扶手。斧刃高于头部，脸和衣服无遮挡。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "05-MiniMax-采访一下尾巴",
+      "output": "输出/05-MiniMax-采访一下尾巴.png",
+      "input": "输入/提示词/05-MiniMax-采访一下尾巴.json",
+      "prop": "橙色海螺和录音笔",
+      "usage": "采访不到人，采访自己也算交稿。",
+      "ref": "输入/服装/minimax.jpg",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n按图三记者装，奶油白报童帽配珊瑚红蝴蝶结、小白衬衫、内衬粉色的浅米色长风衣、棕色格纹及膝裙、红白运动鞋。胸前记者证用波形图标代替文字。带一只装着小场记板的米色斜挎记者包。\n小记者兴奋地向前俯身，一只手把橘色大海螺当作麦克风，凑近自己从旁边翘起来的紫色猫尾巴尖，另一只手把迷你黑色录音笔举在胸前，毛茸茸的灰色防风罩。她看着自己的尾巴，一脸耍小聪明的得意坏笑，眨起粉眼，嘴角笑开，一脚向后翘起。尾巴尖上有几道小小的惊讶射线。画面只出现一个角色，不需要相框或其他人物。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "06-GLM-充电式阅读",
+      "output": "输出/06-GLM-充电式阅读.png",
+      "input": "输入/提示词/06-GLM-充电式阅读.json",
+      "prop": "黑色 Z 徽书",
+      "usage": "知识正在往脑子里渗。",
+      "ref": "输入/服装/glm.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n参考三的黑白学院风连衣裙、白色高领长袖衬衫、黑色尖角腰封和外裙片、白百褶长裙与银边、蓝色菱形宝石吊链、黑色蝴蝶结、白色黑头系带短靴。头上细白蕾丝发带，保留黑色书封上的一枚方形银色 Z 形徽记。\nGemini 把参考三的黑色方形银边精装书打开倒扣在两只猫耳中间的头顶，像小帐篷，黑书封皮朝观众能看到清晰的银色方框 Z 徽记。保留外露的紫色猫耳、星夹和卷发。她端正地盘腿坐在正方形软垫上，闭着眼睛一本正经，双手在膝盖上各自拇指食指捏圈假装冥想，嘴角露出憋不住的坏笑，三颗小小的蓝色发光像素方块从书页间漏出来。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "07-DeepSeek-一颗也不亏",
+      "output": "输出/07-DeepSeek-一颗也不亏.png",
+      "input": "输入/提示词/07-DeepSeek-一颗也不亏.json",
+      "prop": "鲸鱼围裙、铁饭盆与小算盘",
+      "usage": "算一下，这顿谁请我？",
+      "ref": "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三深海军蓝及膝女仆裙，金色浪纹裙边、长袖白荷叶边袖口、海军蓝领结、双排金扣腰封、白色围裙下角的小蓝鲸图案和深蓝玛丽珍鞋。头顶白色蕾丝发带。\n一只不锈钢铁饭盆像小帽子一样倒扣在两耳之间，留出白色女仆发带。Gemini 一手按着红棕色小木算盘放在裙侧腰边，另一手很自然地向观众摊开讨零花钱，笑眯眯、理直气壮，露出一颗虎牙。她的尾巴正偷偷把一枚金色硬币卷到身后，藏钱的小心思清晰可见。围裙上的小蓝鲸完整。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "08-Qwen-扇风不用电",
+      "output": "输出/08-Qwen-扇风不用电.png",
+      "input": "输入/提示词/08-Qwen-扇风不用电.json",
+      "prop": "蓝白折扇与金链小手袋",
+      "usage": "空调关了，我有这个。",
+      "ref": "输入/服装/qwen.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三白色立领盘扣中式裙、宝蓝长褶裙片、金色云纹、深靛色宽袖披帛和浅蓝流苏、蓝色侧腰蝴蝶结、蓝色小鞋。耳边另有一枚迷你蓝色圆帽。\nGemini 没骨头一样舒服地斜坐在一只小竹凳上，一只手支着腮帮子，另一手拿着图三蓝白渐变花枝折扇拼命朝自己扇风，扇面完整展开朝向观众，扇边两道淡蓝弧形风线，风把她的刘海和呆毛吹起来。耳朵放松，眼睛闭起，舒服得嘴角上扬。图三的白色金链流苏小手袋勾在卷起来的紫猫尾巴尖上。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "09-Kimi-白嫖一束光",
+      "output": "输出/09-Kimi-白嫖一束光.png",
+      "input": "输入/提示词/09-Kimi-白嫖一束光.json",
+      "prop": "三棱镜与银色长笛",
+      "usage": "灯就不开了，月光又不收钱。",
+      "ref": "输入/服装/kimi.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三午夜蓝银白长裙、月牙与星屑纹样短披肩、白色灯笼袖、黑蓝小领结、白色褶边发带、裙边银色细线和高音谱号装饰、银色小长笛挂在腰侧、深色玛丽珍鞋。耳旁月牙饰物保留。\n她盘腿坐在一枚小小的月牙软垫上，把参考三同款透明三角玻璃棱镜捏在一只手里举到眼边偷看，月光折射出一小束彩虹，照亮另一只手中小小的鱼形零食。她半眯眼露出很会省钱的得意猫笑。图三的银色长笛清楚斜放在膝上，沿裙摆有少许星光，头上是猫耳和小月牙发卡。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    }
+  ],
+  [
+    {
+      "id": "01-Gemini-试衣间开张",
+      "output": "备选/01-Gemini-试衣间开张.png",
+      "input": "输入/提示词/01-Gemini-试衣间开张.json",
+      "prop": "金色衣架与金币",
+      "usage": "今天换八套，算八份工钱吗？",
+      "ref": "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions, detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. No telescope, teacher glasses, pointer, calendar, starscape or pose from reference 2. Only the third image's outfit, not an overlay on the purple outfit.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。\n她眨起金眼，露出一颗小虎牙，满脸得意，像时装秀小主持人。一手高高举着一只小小的空金色三角衣架，衣架顶端有粉色蝴蝶结，另一手掌心向上摊着一颗亮闪闪的金币，勾起一侧小腿，裙摆旋开，尾巴也弯成衣架钩的形状。两个小星光点缀。\n全图只出现一位穿着图三衣服的 Gemini 娘。服装配色、裙摆、袖型、鞋子来自图三，保留图二的猫耳、发型、星夹与像素质感。禁止拼图。"
+    },
+    {
+      "id": "02-Claude-合规摸鱼",
+      "output": "备选/02-Claude-合规摸鱼.png",
+      "input": "输入/提示词/02-Claude-合规摸鱼.json",
+      "prop": "深棕色烫金橙花纹章书",
+      "usage": "书翻开了，眼睛先合上了。",
+      "ref": "输入/服装/claude.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n严格穿图三的奶油白及踝长裙、橙色刺绣与橙色内衬、黑金宽腰封、黑色蝴蝶结和向日葵胸花、白色系带靴，短肩披上有橙色太阳纹。裙摆一左一右保留橙花和黑缎带。\n第4张是必画的道具特写。小猫 Gemini 站着偷懒，双脚微微内八，尾巴慵懒地卷起。她双手把一本大大的深棕色厚皮书翻开竖在胸前挡住嘴巴，只在书上方露出小鼻尖和眯成两条笑弧、装睡偷笑的眼睛，额前浮着一颗瞌睡泡。书的封面朝观众，精确复刻图四金色双框、四角烫金花纹和橙色多瓣太阳花浮雕，封面要大而清楚。切勿画手牌。奶油白蓬裙缩短成小团子轮廓，要和图二同样娇小可爱，尤其避免图三修长的年龄感。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。"
+    },
+    {
+      "id": "03-GPT-一碗水端平",
+      "output": "备选/03-GPT-一碗水端平.png",
+      "input": "输入/提示词/03-GPT-一碗水端平.json",
+      "prop": "两杯清水与小云团",
+      "usage": "两边我都理解，手快酸了。",
+      "ref": "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions, detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. No telescope, teacher glasses, pointer, calendar, starscape or pose from reference 2. Only the third image's outfit, not an overlay on the purple outfit.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三的珍珠白高领长礼裙、银色盘花结、银链流苏腰饰、淡薰衣草白长荷叶边飘袖和不对称拖尾、白色盘花鞋。白色小龙翼仅作为背后的小型服装饰件，不画龙角龙尾，不换发色。\n正面优雅端立，两条小胳膊分别向两边平伸，双手掌心各托着一只透明小玻璃杯，里面的蓝色清水一样高。一侧杯口飞溅两滴水。下巴微抬保持营业微笑，眼睛紧张地斜瞟快要洒水的那杯，额边一滴汗。图三里的蓝白小云团在一只杯子上方紧张看着她。\n全图只出现一位穿着图三衣服的 Gemini 娘。服装配色、裙摆、袖型、鞋子来自图三，保留图二的猫耳、发型、星夹与像素质感。禁止拼图。"
+    },
+    {
+      "id": "04-Grok-今晚我最凶",
+      "output": "备选/04-Grok-今晚我最凶.png",
+      "input": "输入/提示词/04-Grok-今晚我最凶.json",
+      "prop": "黑金小斧挂件与小蝙蝠",
+      "usage": "嗷呜！有被吓到一点点吗？",
+      "ref": "输入/服装/grok.png",
+      "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions, detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. No telescope, teacher glasses, pointer, calendar, starscape or pose from reference 2. Only the third image's outfit, not an overlay on the purple outfit.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三黑金哥特式蓬裙，酒红色高立领和深红内衬、金色斜环腰链和黑色蝴蝶结、白色蕾丝边黑喇叭长袖、黑色小皮鞋。两耳之间歪戴小小的黑金月牙冠，两侧小黑蝙蝠结。\n身体往前微倾，像万圣节恶作剧那样，两小手举到脸旁作出张牙舞爪的猫爪姿势，咧嘴笑着露出两枚尖尖小虎牙，一只粉眼眨起，另一只金眼亮晶晶，一脚踮起。旁边一只被她吓得倒飞的圆胖小蝙蝠。把参考的黑金双刃斧缩成一枚小挂件挂在腰侧。\n全图只出现一位穿着图三衣服的 Gemini 娘。服装配色、裙摆、袖型、鞋子来自图三，保留图二的猫耳、发型、星夹与像素质感。禁止拼图。"
+    },
+    {
+      "id": "04-Grok-使出吃奶的劲",
+      "output": "备选/04-Grok-使出吃奶的劲.png",
+      "input": "输入/提示词/04-Grok-使出吃奶的劲.json",
+      "prop": "黑金 X 形双刃长柄战斧",
+      "usage": "我抬得动！地板不肯撒手！",
+      "ref": "输入/服装/grok.png",
+      "prompt": "请重画图一这张独立的 Q 版 Gemini 娘穿 Grok 黑金裙装贴纸，保留同一个可爱的角色、原来比例、原来的服装和黑金 X 形双刃长柄巨斧。图二只参考斧头构造和服饰，不取它的发色和身材。唯一的剧情变化：她不再靠着竖直的斧柄犯困，而是在拼尽全力用两只手把地面上沉得离谱的巨斧抬起来。要让人第一眼就看出她使出了吃奶的力气，偏偏只抬起来两毫米！\nRedraw pose completely. Weightlifting comedy, full body slight three-quarter front view. The very heavy enormous black double axe head with golden X cutout is DOWN at the BOTTOM LEFT of the frame, just barely lifted from the ground, filling the lower left third; two tiny dust puffs directly underneath. The long rigid black-and-gold shaft goes DIAGONALLY from that low axe head up towards the RIGHT past her waist, nearly horizontal like a heavy barbell. No upright staff. Gemini stands on the RIGHT side leaning backwards away from the blade, BOTH little hands visibly wrapped around this SAME shaft IN FRONT OF HER BELLY, separated by a full hand-width along it. One hand is low close to the axe head and one is higher beside her right hip. Clearly visible clenched knuckles and curled fingers, both arms tense, shoulders hunched, knees bent in a wide stance, tiny shoes firmly braced apart, body pulled forward by the weight while trying to lean back as a counterweight. No extra hands or handles. Short vibrating motion lines by both fists and by the blade. The enormous weight should feel barely movable.\n双眼用力挤成 ><，眉头向下拧紧，腮帮子憋得通红鼓鼓的，咬紧一小排白牙，额角甩出两颗蓝色大汗珠，双耳飞机耳，尾巴绷得笔直向后翘，手臂和膝边几笔颤抖线。让人看了心疼又想笑。保持图一紫色渐变卷发、星钻发夹、黑金月牙小皇冠、黑裙与酒红内衬、蕾丝喇叭袖、小蝙蝠结、黑鞋。2.5头身，精致像素阶梯线条和赛璐璐高光，完整白色模切描边。保持斧头全貌和双脚在画内，四边有透明留白。1:1 square canvas, true transparent alpha background, one character and one axe, no text, no frame, no scenery, no ground plane."
+    }
+  ],
+  [
+    {
+      "id": "Claude娘-Q版正面-纹章书",
+      "output": "Claude比例修订/Claude娘-Q版正面-纹章书.png",
+      "input": "Claude比例修订/Claude娘-Q版正面-纹章书.json",
+      "prop": "橙花纹章书 · 约 2.5 头身",
+      "usage": "橙发 Claude 本人，单独保留原版和修订版。",
+      "ref": "输入/服装/claude.png",
+      "prompt": "Re-draw only Claude from reference 1 as a much shorter, rounder, cuter full body 2.5-head chibi. This is a revised front-facing character illustration of the original ORANGE-haired Claude herself. Match the clean, smooth high quality cel shaded illustration style, colors and precise clothing in image 1. Keep the orange long wavy hair with curled ends, both warm amber eyes, orange flower, black ribbon with cream streamers at the viewer's right, high frill collar, orange flower brooch, cream capelet embroidered orange suns, ivory puffed sleeves with lace cuffs, black and gold high waist belt, amber sash, symmetrical black bow and orange flower ornaments, flared embroidered cream and black skirt that comes to her ankles, cream lace up boots with brown laces. Her outfit should be miniature like a doll's, torso very short, short bell skirt, legs barely peeking from hem. Rounded soft cheeks, huge shining amber eyes lower on the face, soft pink blush, little happy smiling mouth, gentle brows. Tiny hands. Stand straight with feet together, looking straight at us. She holds the closed brown gold-embossed orange flower book of reference 2 with both hands slightly to one side of her waist, cover facing out, no writing. Keep her costume readable.\nReference 3 is ONLY a chibi scale guide. Exactly 2.5 heads from crown to shoe soles: head height 40%, neck to belt 17%, belt to lower hem 30%, boots 13%. Completely ignore the purple character's ears, hair, clothes, props, pixel border and palette. Claude is human with no animal ears, horns, tail or ahoge. No tall proportions, no long face. One clean full-body front view, no cropping, no die cut line, no extra characters, no text, no background, transparent alpha with comfortable margins. Portrait canvas."
+    }
+  ]
+];
+const $=x=>document.querySelector(x),sel=$('select'),tabs=[...document.querySelectorAll('#tabs button')]
+let i=0,g=0,theme=0,ref=false
+function paint(){
+ const r=groups[g][i]
+ $('#art').src=ref?r.ref:r.output
+ $('#art').alt=r.id
+ $('#tag').textContent=ref?'服装参考':tabs[g].textContent
+ $('#ref').textContent=ref?'返回成图':'查看服装参考'
+}
+function show(n){
+ const items=groups[g];i=(n+items.length)%items.length;sel.value=i;ref=false
+ const r=items[i];location.hash=(g+1)+'-'+(i+1)
+ $('#num').textContent=(i+1)+' / '+items.length
+ $('#outfit').textContent=g===2?'Claude 娘 · 比例修订':r.id.split('-')[1]+' 服装'
+ $('h1').textContent=g===2?'橙花与纹章书':r.id.split('-').slice(2).join(' ')
+ $('#gear').textContent=r.prop
+ $('p').textContent=r.usage
+ $('pre').textContent=r.prompt
+ $('#source').href=r.input
+ $('#save').href=r.output
+ $('#save').download=r.id+'.png'
+ paint()
+}
+function pick(k,n=0){
+ g=groups[k]?k:0
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(j===g)))
+ sel.length=0;groups[g].forEach(({id},j)=>sel.add(new Option(id.replaceAll('-','　'),j)))
+ show(n)
+}
+tabs.forEach((t,j)=>t.onclick=()=>pick(j))
+$('#ref').onclick=()=>{ref=!ref;paint()}
+$('#art').onclick=$('#next').onclick=()=>show(i+1)
+$('#prev').onclick=()=>show(i-1)
+sel.onchange=()=>show(+sel.value)
+$('#bg').onclick=()=>{$('figure').style.background=['#eee8ff','#292639','#ffffff','#d8f8ea'][++theme%4]}
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)}
+const [a,b]=location.hash.slice(1).split('-').map(Number)
+pick((a||1)-1,(b||1)-1)
+</script></html>

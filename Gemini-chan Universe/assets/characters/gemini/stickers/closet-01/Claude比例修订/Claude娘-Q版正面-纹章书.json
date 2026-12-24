@@ -1,0 +1,13 @@
+{
+  "id": "Claude娘-Q版正面-纹章书",
+  "key": "claude-original",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../输入/服装/claude.png",
+    "../../../../双版素材/Claude娘/Q版/D02_元素_纹章书.png",
+    "../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png"
+  ],
+  "output": "Claude娘-Q版正面-纹章书.png",
+  "prompt": "Re-draw only Claude from reference 1 as a much shorter, rounder, cuter full body 2.5-head chibi. This is a revised front-facing character illustration of the original ORANGE-haired Claude herself. Match the clean, smooth high quality cel shaded illustration style, colors and precise clothing in image 1. Keep the orange long wavy hair with curled ends, both warm amber eyes, orange flower, black ribbon with cream streamers at the viewer's right, high frill collar, orange flower brooch, cream capelet embroidered orange suns, ivory puffed sleeves with lace cuffs, black and gold high waist belt, amber sash, symmetrical black bow and orange flower ornaments, flared embroidered cream and black skirt that comes to her ankles, cream lace up boots with brown laces. Her outfit should be miniature like a doll's, torso very short, short bell skirt, legs barely peeking from hem. Rounded soft cheeks, huge shining amber eyes lower on the face, soft pink blush, little happy smiling mouth, gentle brows. Tiny hands. Stand straight with feet together, looking straight at us. She holds the closed brown gold-embossed orange flower book of reference 2 with both hands slightly to one side of her waist, cover facing out, no writing. Keep her costume readable.\nReference 3 is ONLY a chibi scale guide. Exactly 2.5 heads from crown to shoe soles: head height 40%, neck to belt 17%, belt to lower hem 30%, boots 13%. Completely ignore the purple character's ears, hair, clothes, props, pixel border and palette. Claude is human with no animal ears, horns, tail or ahoge. No tall proportions, no long face. One clean full-body front view, no cropping, no die cut line, no extra characters, no text, no background, transparent alpha with comfortable margins. Portrait canvas."
+}

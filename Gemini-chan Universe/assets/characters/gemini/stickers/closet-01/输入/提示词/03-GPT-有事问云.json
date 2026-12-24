@@ -1,0 +1,18 @@
+{
+  "id": "03-GPT-有事问云",
+  "key": "gpt",
+  "usage": "你的问题很重要，先问它。",
+  "persona": "礼貌甩锅 · 交给云朵代班",
+  "costume": "图三的珍珠白高领长礼裙、银色盘花结、银链流苏腰饰、淡薰衣草白长荷叶边飘袖和不对称拖尾、白色盘花鞋。白色小龙翼仅作为背后的小型服装饰件，不画龙角龙尾，不换发色。",
+  "pose": "她站着一手叉腰，半闭眼睛、歪着头露出很有把握的猫嘴坏笑，另一只手把图三标志性的蓝白小云团托到观众面前让它替自己答题。小云团带两只蓝色眼睛，被突然点名吓得掉了一滴大汗，周围两道橙色震惊线。Gemini 的猫尾巴却已经卷起一杯有吸管的冰奶茶，偷偷送到嘴边。只要一杯奶茶，不画玻璃水杯。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+    "../../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+    "../../../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ],
+  "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n图三的珍珠白高领长礼裙、银色盘花结、银链流苏腰饰、淡薰衣草白长荷叶边飘袖和不对称拖尾、白色盘花鞋。白色小龙翼仅作为背后的小型服装饰件，不画龙角龙尾，不换发色。\n她站着一手叉腰，半闭眼睛、歪着头露出很有把握的猫嘴坏笑，另一只手把图三标志性的蓝白小云团托到观众面前让它替自己答题。小云团带两只蓝色眼睛，被突然点名吓得掉了一滴大汗，周围两道橙色震惊线。Gemini 的猫尾巴却已经卷起一杯有吸管的冰奶茶，偷偷送到嘴边。只要一杯奶茶，不画玻璃水杯。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。",
+  "output": "../../输出/03-GPT-有事问云.png",
+  "prop": "白龙小翼与蓝白云团"
+}

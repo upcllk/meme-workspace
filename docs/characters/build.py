@@ -74,6 +74,19 @@ def ai_art(p):
     if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
         return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
                     '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
+    closet = CHAR + 'gemini/stickers/closet-01/'
+    if p.as_posix().startswith(closet):
+        doc = closet + 'README.md'
+        if version in ('输出', '备选'):
+            return item('gemini', 'Q版', '贴纸', name.replace('-', ' · '),
+                        '换装间 · ' + ('主选' if version == '输出' else version), doc, EXTRA)
+        if version == 'Claude比例修订':
+            return item('claude', 'Q版', '立绘', '橙花与纹章书 · 正面', '比例修订 · AI 生成', doc, EXTRA)
+        if version == '服装':
+            if name == 'claude':
+                return item('claude', 'Q版', '立绘', '换装前的服装参考', '用户参考图', doc, REF)
+            return item('reference', ORIGINAL if name == 'minimax' else 'Q版', '服装',
+                        name + ' · 换装参考', 'ZipZipPipe · ai-girls', doc, REF)
     if '/双版素材/' in p.as_posix():
         who = folder.removesuffix('娘').lower()
         match = re.fullmatch(r'([A-E]\d+)_([^_]+)_(.+)', name)
