@@ -1,0 +1,29 @@
+{
+  "id": "408B-Kimi-把极光打包",
+  "pair": "Kimi",
+  "title": "把极光打包",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "setting": "积雪覆盖的山顶天文台露台，穹顶与铜制望远镜，蓝绿极光和群星照亮雪地，远处小木屋暖窗。两人加短绒披领，各自原装清晰可辨。",
+  "pose": "平视半身特写，Kimi 把一颗温暖发光的小星灯放进罐子，Gemini 双手捧住星灯，二人额头靠近，笑眼里是金色与青绿色反光，背后柔焦极光。",
+  "dialogue": [
+    [
+      "Kimi",
+      "这回能带走了。"
+    ],
+    [
+      "Gemini",
+      "嗯，走吧，一起回家。"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../stickers/closet-01/输入/服装/kimi.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 Kimi：银白蓬松长卷发、紫眼、白发带、深蓝蝴蝶结与月牙音符发夹；自己的深蓝月夜披肩、白灯笼袖、深蓝音乐谱纹外裙白褶裙、银色小长笛。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：积雪覆盖的山顶天文台露台，穹顶与铜制望远镜，蓝绿极光和群星照亮雪地，远处小木屋暖窗。两人加短绒披领，双向换装清晰可辨。\n画面只画这个瞬间：平视半身特写，Kimi 把一颗温暖发光的小星灯放进罐子，Gemini 双手捧住星灯，二人额头靠近，笑眼里是金色与青绿色反光，背后柔焦极光。",
+  "output": "../../输出/冬夜有光/408B-Kimi-把极光打包.png",
+  "note": "原始生成提示词末段沿用了早期场景中的换装字样。按前段两人各穿原装的明确要求，已目视核对成图。"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "101A-Claude-借春天一页",
+  "pair": "Claude",
+  "title": "借春天一页",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "setting": "老图书馆的拱窗阅读角。春雨顺玻璃滑落，窗外粉樱，绿罩台灯，蜂蜜色木桌，橙花封面的厚书。",
+  "pose": "斜俯视。左边 Gemini 拈着一朵被雨打落的樱花准备夹进打开的大书，右边橙发 Claude 一手轻按住书页，另一只空手伸向花朵，忧心忡忡地想阻止她。",
+  "dialogue": [
+    [
+      "Claude",
+      "馆藏书不能夹花呀。"
+    ],
+    [
+      "Gemini",
+      "那你替它找个家。"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 Claude：长卷橙红发、橙花黑蝴蝶结、琥珀眼，自己的橙花胸针、奶油白短披肩、黑金腰封、橙黑拼片米色刺绣蓬裙、米白系带靴。绝不拿牌子。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：老图书馆的拱窗阅读角。春雨顺玻璃滑落，窗外粉樱，绿罩台灯，蜂蜜色木桌，橙花封面的厚书。\n画面只画这个瞬间：斜俯视。左边 Gemini 拈着一朵被雨打落的樱花准备夹进打开的大书，右边橙发 Claude 一手轻按住书页，另一只空手伸向花朵，忧心忡忡地想阻止她。",
+  "output": "../../输出/春日溜号/101A-Claude-借春天一页.png"
+}

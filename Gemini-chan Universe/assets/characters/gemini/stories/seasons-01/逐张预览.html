@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陪你去看四季 · Gemini 娘与八位搭档</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;background:var(--bg,#faf6ef);color:#2a253c;transition:background .4s}main{max-width:1470px;margin:auto;padding:clamp(15px,3vw,48px)}button,select,a{appearance:none;cursor:pointer;font:inherit;text-decoration:none;color:inherit;border:1px solid #39244b24;border-radius:12px;background:#ffffffa6;padding:9px 14px}button:hover,a:hover,select:hover{border-color:var(--tone)}button[aria-pressed=true],.download{background:var(--tone);color:white;border-color:var(--tone)}header,nav,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px}header b{font-family:Georgia,"STSong",serif;font-size:clamp(1.2rem,2.2vw,1.8rem);letter-spacing:.08em}header b span,.kicker,.count{color:var(--tone)}nav{gap:6px}nav button{font-size:14px;border-radius:30px;padding:7px 17px}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:clamp(20px,3vw,52px);align-items:center}
+figure{margin:0;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 16px 52px #33203f19;background:#241a34;aspect-ratio:1.5}img{display:block;width:100%;height:100%;position:absolute;object-fit:contain;cursor:pointer}
+.kicker{font-size:13px;letter-spacing:.09em;font-weight:bold}.row{gap:6px}.tools{margin-top:22px;flex-wrap:wrap;justify-content:start;font-size:14px}.tools a{padding:7px 10px}
+select{font-size:14px;background:#ffffffb0;padding:7px 12px}h1{font-family:Georgia,"STSong",serif;line-height:1.3;font-size:clamp(1.6rem,2.65vw,2.5rem);margin:.45em 0 .68em}blockquote{font-size:clamp(1rem,1.27vw,1.26rem);padding:13px 17px;margin:0 6% 12px 0;border-radius:4px 18px 18px 18px;background:#fffdf8;box-shadow:0 3px 15px #4f36300a}blockquote+blockquote{background:#ece6ff;border-radius:18px 4px 18px 18px;margin:0 0 20px 6%}strong{font-size:.76em;color:var(--tone);display:block}blockquote+blockquote strong{color:#674399}.step button{flex:1;font-size:15px;padding:8px 3px}
+footer{margin-top:22px;font-size:14px}footer span{font-size:13px;opacity:.68}#line{flex:1;display:flex;gap:4px}#line button{padding:8px 0;border:0;flex:1;background:none}#line button:after{content:"";height:5px;border-radius:4px;display:block;background:#38263a26}#line button[aria-pressed=true]:after,#line button:hover:after{background:var(--tone)}#line button:nth-child(even){margin-right:5px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #3c8fce}#error{position:absolute;color:white}
+@media(max-width:890px){article{display:block}header{flex-wrap:wrap;gap:12px;margin-bottom:13px}nav{flex:1;min-width:min(100%,370px)}nav button{flex:1;white-space:nowrap;font-size:13px;padding:7px 4px}figure{margin-bottom:18px;border-radius:14px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools,.row:first-child,#talk,h1{grid-column:1/-1}h1{margin:0}blockquote{padding:8px 14px;margin-bottom:8px}blockquote+blockquote{margin-bottom:4px}.tools{margin:0;justify-content:start}.step{grid-column:1/-1}footer span{display:none}footer{margin-top:16px}#line{gap:2px}}
+@media(max-width:560px){aside{display:block}h1{margin:9px 0}blockquote+blockquote{margin-bottom:14px}.tools{margin-top:10px;justify-content:start}footer button{padding:8px}#line button:nth-child(even){margin-right:2px}}
+</style></head>
+<body><main>
+<header><b><span>✦</span> 陪你去看四季</b><nav id="seasons" aria-label="选择季节"></nav></header>
+<article>
+<figure><img id="art" alt="" title="点一下看下一张"><span id="error" hidden>请将完整素材包解压后打开</span></figure>
+<aside>
+<div class="row"><label><select id="pick" aria-label="切换搭档"></select> ▾</label><div class="kicker" id="counter"></div></div>
+<h1 id="title"></h1><div id="talk" aria-live="polite"></div>
+<div class="row step"><button id="a">上篇</button><button id="b">下篇</button></div>
+<div class="tools"><a id="save" class="download" download>保存原图</a><a id="input" target="_blank">提示词</a><a id="gref" target="_blank">Gemini 原设</a><a id="ref" target="_blank">搭档原设</a></div>
+</aside></article>
+<footer><button id="prev">← 上一张</button><div id="line" aria-label="本季故事"></div><span id="count" class="count"></span><button id="next">下一张 →</button></footer>
+</main>
+<script>
+const data=[
+ {
+  "id": "101A-Claude-借春天一页",
+  "pair": "Claude",
+  "title": "借春天一页",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "Claude",
+    "馆藏书不能夹花呀。"
+   ],
+   [
+    "Gemini",
+    "那你替它找个家。"
+   ]
+  ],
+  "output": "输出/春日溜号/101A-Claude-借春天一页.png",
+  "input": "输入/提示词/101A-Claude-借春天一页.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "101B-Claude-借春天一页",
+  "pair": "Claude",
+  "title": "借春天一页",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "Claude",
+    "我把它夹在这里了。"
+   ],
+   [
+    "Gemini",
+    "行，春天也能续借了。"
+   ]
+  ],
+  "output": "输出/春日溜号/101B-Claude-借春天一页.png",
+  "input": "输入/提示词/101B-Claude-借春天一页.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "102A-GPT-两边都端平",
+  "pair": "GPT",
+  "title": "两边都端平",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "GPT",
+    "不能偏心，每只分一半。"
+   ],
+   [
+    "Gemini",
+    "那我这只呢？"
+   ]
+  ],
+  "output": "输出/春日溜号/102A-GPT-两边都端平.png",
+  "input": "输入/提示词/102A-GPT-两边都端平.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "102B-GPT-两边都端平",
+  "pair": "GPT",
+  "title": "两边都端平",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "GPT",
+    "它俩怎么都选你？"
+   ],
+   [
+    "Gemini",
+    "可能喜欢实干派。"
+   ]
+  ],
+  "output": "输出/春日溜号/102B-GPT-两边都端平.png",
+  "input": "输入/提示词/102B-GPT-两边都端平.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "103A-Grok-大魔王的花环",
+  "pair": "Grok",
+  "title": "大魔王的花环",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "Grok",
+    "给我的武器加点威严。"
+   ],
+   [
+    "Gemini",
+    "包在我身上。"
+   ]
+  ],
+  "output": "输出/春日溜号/103A-Grok-大魔王的花环.png",
+  "input": "输入/提示词/103A-Grok-大魔王的花环.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "103B-Grok-大魔王的花环",
+  "pair": "Grok",
+  "title": "大魔王的花环",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "Grok",
+    "谁家魔王戴这个！"
+   ],
+   [
+    "Gemini",
+    "你看，连蝙蝠都服了。"
+   ]
+  ],
+  "output": "输出/春日溜号/103B-Grok-大魔王的花环.png",
+  "input": "输入/提示词/103B-Grok-大魔王的花环.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "104A-MiniMax-风把新闻吹跑了",
+  "pair": "MiniMax",
+  "title": "风把新闻吹跑了",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "MiniMax",
+    "快，追一下稿子！"
+   ],
+   [
+    "Gemini",
+    "今天风挺有想法。"
+   ]
+  ],
+  "output": "输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png",
+  "input": "输入/提示词/104A-MiniMax-风把新闻吹跑了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "104B-MiniMax-风把新闻吹跑了",
+  "pair": "MiniMax",
+  "title": "风把新闻吹跑了",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "MiniMax",
+    "稿子追回来了吗？"
+   ],
+   [
+    "Gemini",
+    "嗯，还带了段独家录音。"
+   ]
+  ],
+  "output": "输出/春日溜号/104B-MiniMax-风把新闻吹跑了.png",
+  "input": "输入/提示词/104B-MiniMax-风把新闻吹跑了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "105A-GLM-春困也算实验",
+  "pair": "GLM",
+  "title": "春困也算实验",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "GLM",
+    "轻轻碰一下，它就会合上。"
+   ],
+   [
+    "Gemini",
+    "这么好用？"
+   ]
+  ],
+  "output": "输出/春日溜号/105A-GLM-春困也算实验.png",
+  "input": "输入/提示词/105A-GLM-春困也算实验.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "105B-GLM-春困也算实验",
+  "pair": "GLM",
+  "title": "春困也算实验",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "GLM",
+    "你又没长叶子。"
+   ],
+   [
+    "Gemini",
+    "学得快，没办法。"
+   ]
+  ],
+  "output": "输出/春日溜号/105B-GLM-春困也算实验.png",
+  "input": "输入/提示词/105B-GLM-春困也算实验.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "106A-DeepSeek-雨水不另收费",
+  "pair": "DeepSeek",
+  "title": "雨水不另收费",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "你接雨水干吗？"
+   ],
+   [
+    "Gemini",
+    "洗鞋啊，省水费。"
+   ]
+  ],
+  "output": "输出/春日溜号/106A-DeepSeek-雨水不另收费.png",
+  "input": "输入/提示词/106A-DeepSeek-雨水不另收费.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "106B-DeepSeek-雨水不另收费",
+  "pair": "DeepSeek",
+  "title": "雨水不另收费",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "又多洗了一只。"
+   ],
+   [
+    "Gemini",
+    "账挂它名下。"
+   ]
+  ],
+  "output": "输出/春日溜号/106B-DeepSeek-雨水不另收费.png",
+  "input": "输入/提示词/106B-DeepSeek-雨水不另收费.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "107A-Qwen-纸鸢捞猫",
+  "pair": "Qwen",
+  "title": "纸鸢捞猫",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "Qwen",
+    "这条鱼可不能吃。"
+   ],
+   [
+    "Gemini",
+    "我就看看它新不新鲜。"
+   ]
+  ],
+  "output": "输出/春日溜号/107A-Qwen-纸鸢捞猫.png",
+  "input": "输入/提示词/107A-Qwen-纸鸢捞猫.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "107B-Qwen-纸鸢捞猫",
+  "pair": "Qwen",
+  "title": "纸鸢捞猫",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "Qwen",
+    "到底是谁钓谁呀？"
+   ],
+   [
+    "Gemini",
+    "我自愿上钩的。"
+   ]
+  ],
+  "output": "输出/春日溜号/107B-Qwen-纸鸢捞猫.png",
+  "input": "输入/提示词/107B-Qwen-纸鸢捞猫.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "108A-Kimi-月亮的倒影",
+  "pair": "Kimi",
+  "title": "月亮的倒影",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "A",
+  "dialogue": [
+   [
+    "Kimi",
+    "月亮掉下来了。"
+   ],
+   [
+    "Gemini",
+    "等着，我捞上来。"
+   ]
+  ],
+  "output": "输出/春日溜号/108A-Kimi-月亮的倒影.png",
+  "input": "输入/提示词/108A-Kimi-月亮的倒影.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "108B-Kimi-月亮的倒影",
+  "pair": "Kimi",
+  "title": "月亮的倒影",
+  "theme": "春日溜号",
+  "episode": 1,
+  "step": "B",
+  "dialogue": [
+   [
+    "Kimi",
+    "怎么碎成这么多了？"
+   ],
+   [
+    "Gemini",
+    "正好，一人一把。"
+   ]
+  ],
+  "output": "输出/春日溜号/108B-Kimi-月亮的倒影.png",
+  "input": "输入/提示词/108B-Kimi-月亮的倒影.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "201A-Claude-请给布丁排队",
+  "pair": "Claude",
+  "title": "请给布丁排队",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "Claude",
+    "得先商量好怎么分。"
+   ],
+   [
+    "Gemini",
+    "那我先帮你稳住它。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/201A-Claude-请给布丁排队.png",
+  "input": "输入/提示词/201A-Claude-请给布丁排队.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "201B-Claude-请给布丁排队",
+  "pair": "Claude",
+  "title": "请给布丁排队",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "Claude",
+    "你怎么先把樱桃摘了？"
+   ],
+   [
+    "Gemini",
+    "最红的那口，给你留的。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/201B-Claude-请给布丁排队.png",
+  "input": "输入/提示词/201B-Claude-请给布丁排队.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "202A-GPT-体面落水",
+  "pair": "GPT",
+  "title": "体面落水",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "GPT",
+    "这种喷泉通常是定时的。"
+   ],
+   [
+    "Gemini",
+    "还有手动挡呢。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/202A-GPT-体面落水.png",
+  "input": "输入/提示词/202A-GPT-体面落水.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "202B-GPT-体面落水",
+  "pair": "GPT",
+  "title": "体面落水",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "GPT",
+    "我这个造型还得体吗？"
+   ],
+   [
+    "Gemini",
+    "前辈，加冕快乐。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/202B-GPT-体面落水.png",
+  "input": "输入/提示词/202B-GPT-体面落水.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "203A-Grok-海边最后一铲",
+  "pair": "Grok",
+  "title": "海边最后一铲",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "Grok",
+    "护城河要挖得够深！"
+   ],
+   [
+    "Gemini",
+    "我接了活水。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/203A-Grok-海边最后一铲.png",
+  "input": "输入/提示词/203A-Grok-海边最后一铲.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "203B-Grok-海边最后一铲",
+  "pair": "Grok",
+  "title": "海边最后一铲",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "Grok",
+    "城呢？！"
+   ],
+   [
+    "Gemini",
+    "入住率挺好，已经招到租客了。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/203B-Grok-海边最后一铲.png",
+  "input": "输入/提示词/203B-Grok-海边最后一铲.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "204A-MiniMax-暴雨现场直播",
+  "pair": "MiniMax",
+  "title": "暴雨现场直播",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "MiniMax",
+    "目前雨势趋于稳定。"
+   ],
+   [
+    "Gemini",
+    "你先别说，车来了。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/204A-MiniMax-暴雨现场直播.png",
+  "input": "输入/提示词/204A-MiniMax-暴雨现场直播.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "204B-MiniMax-暴雨现场直播",
+  "pair": "MiniMax",
+  "title": "暴雨现场直播",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "MiniMax",
+    "收音没事吧？"
+   ],
+   [
+    "Gemini",
+    "收了半条河。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/204B-MiniMax-暴雨现场直播.png",
+  "input": "输入/提示词/204B-MiniMax-暴雨现场直播.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "205A-GLM-一勺彩虹",
+  "pair": "GLM",
+  "title": "一勺彩虹",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "GLM",
+    "每种颜色三滴，记住了？"
+   ],
+   [
+    "Gemini",
+    "三种一起滴，快点。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/205A-GLM-一勺彩虹.png",
+  "input": "输入/提示词/205A-GLM-一勺彩虹.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "205B-GLM-一勺彩虹",
+  "pair": "GLM",
+  "title": "一勺彩虹",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "GLM",
+    "怎么吃成一个颜色了？"
+   ],
+   [
+    "Gemini",
+    "这才叫统一标准。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/205B-GLM-一勺彩虹.png",
+  "input": "输入/提示词/205B-GLM-一勺彩虹.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "206A-DeepSeek-西瓜保鲜费",
+  "pair": "DeepSeek",
+  "title": "西瓜保鲜费",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "省一下午冰箱电费。"
+   ],
+   [
+    "Gemini",
+    "放心，我看着呢。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/206A-DeepSeek-西瓜保鲜费.png",
+  "input": "输入/提示词/206A-DeepSeek-西瓜保鲜费.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "206B-DeepSeek-西瓜保鲜费",
+  "pair": "DeepSeek",
+  "title": "西瓜保鲜费",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "运费谁出！"
+   ],
+   [
+    "Gemini",
+    "别慌，快递拦截了！"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/206B-DeepSeek-西瓜保鲜费.png",
+  "input": "输入/提示词/206B-DeepSeek-西瓜保鲜费.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "207A-Qwen-荷叶借把伞",
+  "pair": "Qwen",
+  "title": "荷叶借把伞",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "Qwen",
+    "靠近点，这边淋不到。"
+   ],
+   [
+    "Gemini",
+    "好，省一把伞钱。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/207A-Qwen-荷叶借把伞.png",
+  "input": "输入/提示词/207A-Qwen-荷叶借把伞.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "207B-Qwen-荷叶借把伞",
+  "pair": "Qwen",
+  "title": "荷叶借把伞",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "Qwen",
+    "别动，鼻子上有颗珍珠。"
+   ],
+   [
+    "Gemini",
+    "这伞漏得还挺值钱。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/207B-Qwen-荷叶借把伞.png",
+  "input": "输入/提示词/207B-Qwen-荷叶借把伞.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "208A-Kimi-萤火虫收工了",
+  "pair": "Kimi",
+  "title": "萤火虫收工了",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "dialogue": [
+   [
+    "Kimi",
+    "轻一点，别吓跑它们。"
+   ],
+   [
+    "Gemini",
+    "帮我照一会儿，马上好。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/208A-Kimi-萤火虫收工了.png",
+  "input": "输入/提示词/208A-Kimi-萤火虫收工了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "208B-Kimi-萤火虫收工了",
+  "pair": "Kimi",
+  "title": "萤火虫收工了",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "dialogue": [
+   [
+    "Kimi",
+    "它们给你画了个头像。"
+   ],
+   [
+    "Gemini",
+    "行，今晚给它们放假。"
+   ]
+  ],
+  "output": "输出/盛夏奇遇/208B-Kimi-萤火虫收工了.png",
+  "input": "输入/提示词/208B-Kimi-萤火虫收工了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "301A-Claude-落叶也要归档",
+  "pair": "Claude",
+  "title": "落叶也要归档",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "Claude",
+    "这封信没写地址。"
+   ],
+   [
+    "Gemini",
+    "写秋天收。"
+   ]
+  ],
+  "output": "输出/秋天的借口/301A-Claude-落叶也要归档.png",
+  "input": "输入/提示词/301A-Claude-落叶也要归档.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "301B-Claude-落叶也要归档",
+  "pair": "Claude",
+  "title": "落叶也要归档",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "Claude",
+    "它们怎么自己走了！"
+   ],
+   [
+    "Gemini",
+    "免邮还包上门取件。"
+   ]
+  ],
+  "output": "输出/秋天的借口/301B-Claude-落叶也要归档.png",
+  "input": "输入/提示词/301B-Claude-落叶也要归档.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "302A-GPT-前辈的下午茶",
+  "pair": "GPT",
+  "title": "前辈的下午茶",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "GPT",
+    "你看，两杯一滴不差。"
+   ],
+   [
+    "Gemini",
+    "前辈，前面有个弯。"
+   ]
+  ],
+  "output": "输出/秋天的借口/302A-GPT-前辈的下午茶.png",
+  "input": "输入/提示词/302A-GPT-前辈的下午茶.json",
+  "references": [
+   "输入/动作/302A-坐姿参考.png"
+  ]
+ },
+ {
+  "id": "302B-GPT-前辈的下午茶",
+  "pair": "GPT",
+  "title": "前辈的下午茶",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "GPT",
+    "我这杯一滴没洒。你那盘呢？"
+   ],
+   [
+    "Gemini",
+    "我先替你固定住了。"
+   ]
+  ],
+  "output": "输出/秋天的借口/302B-GPT-前辈的下午茶.png",
+  "input": "输入/提示词/302B-GPT-前辈的下午茶.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "303A-Grok-南瓜里有东西",
+  "pair": "Grok",
+  "title": "南瓜里有东西",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "Grok",
+    "准备好被吓一跳了吗？"
+   ],
+   [
+    "Gemini",
+    "你先看看里面。"
+   ]
+  ],
+  "output": "输出/秋天的借口/303A-Grok-南瓜里有东西.png",
+  "input": "输入/提示词/303A-Grok-南瓜里有东西.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "303B-Grok-南瓜里有东西",
+  "pair": "Grok",
+  "title": "南瓜里有东西",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "Grok",
+    "说好吓她的！"
+   ],
+   [
+    "Gemini",
+    "它挑了个好吓的。"
+   ]
+  ],
+  "output": "输出/秋天的借口/303B-Grok-南瓜里有东西.png",
+  "input": "输入/提示词/303B-Grok-南瓜里有东西.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "304A-MiniMax-热乎的一手消息",
+  "pair": "MiniMax",
+  "title": "热乎的一手消息",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "MiniMax",
+    "听说马上有大新闻。"
+   ],
+   [
+    "Gemini",
+    "嘘，主角要开口了。"
+   ]
+  ],
+  "output": "输出/秋天的借口/304A-MiniMax-热乎的一手消息.png",
+  "input": "输入/提示词/304A-MiniMax-热乎的一手消息.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "304B-MiniMax-热乎的一手消息",
+  "pair": "MiniMax",
+  "title": "热乎的一手消息",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "MiniMax",
+    "你刚刚录到了吗？"
+   ],
+   [
+    "Gemini",
+    "录到了，趁热吃吧。"
+   ]
+  ],
+  "output": "输出/秋天的借口/304B-MiniMax-热乎的一手消息.png",
+  "input": "输入/提示词/304B-MiniMax-热乎的一手消息.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "305A-GLM-猫爪的标准答案",
+  "pair": "GLM",
+  "title": "猫爪的标准答案",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "GLM",
+    "线条要跟着手走。"
+   ],
+   [
+    "Gemini",
+    "尾巴也算吧？"
+   ]
+  ],
+  "output": "输出/秋天的借口/305A-GLM-猫爪的标准答案.png",
+  "input": "输入/提示词/305A-GLM-猫爪的标准答案.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "305B-GLM-猫爪的标准答案",
+  "pair": "GLM",
+  "title": "猫爪的标准答案",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "GLM",
+    "你这画的是什么？"
+   ],
+   [
+    "Gemini",
+    "风。刚才还在这儿。"
+   ]
+  ],
+  "output": "输出/秋天的借口/305B-GLM-猫爪的标准答案.png",
+  "input": "输入/提示词/305B-GLM-猫爪的标准答案.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "306A-DeepSeek-买一送一",
+  "pair": "DeepSeek",
+  "title": "买一送一",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "咱们只买一个。"
+   ],
+   [
+    "Gemini",
+    "那树自己送的呢？"
+   ]
+  ],
+  "output": "输出/秋天的借口/306A-DeepSeek-买一送一.png",
+  "input": "输入/提示词/306A-DeepSeek-买一送一.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "306B-DeepSeek-买一送一",
+  "pair": "DeepSeek",
+  "title": "买一送一",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "这得算赠品。"
+   ],
+   [
+    "Gemini",
+    "下回送点软的。"
+   ]
+  ],
+  "output": "输出/秋天的借口/306B-DeepSeek-买一送一.png",
+  "input": "输入/提示词/306B-DeepSeek-买一送一.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "307A-Qwen-桂花落满袖",
+  "pair": "Qwen",
+  "title": "桂花落满袖",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "Qwen",
+    "接一点就够做香囊了。"
+   ],
+   [
+    "Gemini",
+    "我要个大份的。"
+   ]
+  ],
+  "output": "输出/秋天的借口/307A-Qwen-桂花落满袖.png",
+  "input": "输入/提示词/307A-Qwen-桂花落满袖.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "307B-Qwen-桂花落满袖",
+  "pair": "Qwen",
+  "title": "桂花落满袖",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "Qwen",
+    "哪里最香？"
+   ],
+   [
+    "Gemini",
+    "我现在闻不到了。"
+   ]
+  ],
+  "output": "输出/秋天的借口/307B-Qwen-桂花落满袖.png",
+  "input": "输入/提示词/307B-Qwen-桂花落满袖.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "308A-Kimi-云海音乐会",
+  "pair": "Kimi",
+  "title": "云海音乐会",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "dialogue": [
+   [
+    "Kimi",
+    "这么高，台下会有人吗？"
+   ],
+   [
+    "Gemini",
+    "等我给你请。"
+   ]
+  ],
+  "output": "输出/秋天的借口/308A-Kimi-云海音乐会.png",
+  "input": "输入/提示词/308A-Kimi-云海音乐会.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "308B-Kimi-云海音乐会",
+  "pair": "Kimi",
+  "title": "云海音乐会",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "dialogue": [
+   [
+    "Kimi",
+    "观众怎么长得都像你？"
+   ],
+   [
+    "Gemini",
+    "全是我家亲戚，票卖完了。"
+   ]
+  ],
+  "output": "输出/秋天的借口/308B-Kimi-云海音乐会.png",
+  "input": "输入/提示词/308B-Kimi-云海音乐会.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "401A-Claude-雪人的借书证",
+  "pair": "Claude",
+  "title": "雪人的借书证",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "Claude",
+    "它还没有借书证呢。"
+   ],
+   [
+    "Gemini",
+    "那就咱俩读给它听。"
+   ]
+  ],
+  "output": "输出/冬夜有光/401A-Claude-雪人的借书证.png",
+  "input": "输入/提示词/401A-Claude-雪人的借书证.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "401B-Claude-雪人的借书证",
+  "pair": "Claude",
+  "title": "雪人的借书证",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "Claude",
+    "它好像听懂了。"
+   ],
+   [
+    "Gemini",
+    "那续集咱明天还来。"
+   ]
+  ],
+  "output": "输出/冬夜有光/401B-Claude-雪人的借书证.png",
+  "input": "输入/提示词/401B-Claude-雪人的借书证.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ]
+ },
+ {
+  "id": "402A-GPT-两杯云朵",
+  "pair": "GPT",
+  "title": "两杯云朵",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "GPT",
+    "一人一朵，不多不少。"
+   ],
+   [
+    "Gemini",
+    "我再送你一朵。"
+   ]
+  ],
+  "output": "输出/冬夜有光/402A-GPT-两杯云朵.png",
+  "input": "输入/提示词/402A-GPT-两杯云朵.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "402B-GPT-两杯云朵",
+  "pair": "GPT",
+  "title": "两杯云朵",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "GPT",
+    "前辈脸上有什么？"
+   ],
+   [
+    "Gemini",
+    "资历，又长了一圈。"
+   ]
+  ],
+  "output": "输出/冬夜有光/402B-GPT-两杯云朵.png",
+  "input": "输入/提示词/402B-GPT-两杯云朵.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png"
+  ]
+ },
+ {
+  "id": "403A-Grok-谁才是雪橇犬",
+  "pair": "Grok",
+  "title": "谁才是雪橇犬",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "Grok",
+    "你不是说包接送吗？"
+   ],
+   [
+    "Gemini",
+    "我包坐，你包拉。"
+   ]
+  ],
+  "output": "输出/冬夜有光/403A-Grok-谁才是雪橇犬.png",
+  "input": "输入/提示词/403A-Grok-谁才是雪橇犬.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "403B-Grok-谁才是雪橇犬",
+  "pair": "Grok",
+  "title": "谁才是雪橇犬",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "Grok",
+    "咱俩是不是有点过分？"
+   ],
+   [
+    "Gemini",
+    "换它坐，咱俩拉。"
+   ]
+  ],
+  "output": "输出/冬夜有光/403B-Grok-谁才是雪橇犬.png",
+  "input": "输入/提示词/403B-Grok-谁才是雪橇犬.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/grok.png"
+  ]
+ },
+ {
+  "id": "404A-MiniMax-追踪神秘脚印",
+  "pair": "MiniMax",
+  "title": "追踪神秘脚印",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "MiniMax",
+    "嫌疑人就在附近。"
+   ],
+   [
+    "Gemini",
+    "我闻到了，像条鱼。"
+   ]
+  ],
+  "output": "输出/冬夜有光/404A-MiniMax-追踪神秘脚印.png",
+  "input": "输入/提示词/404A-MiniMax-追踪神秘脚印.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "404B-MiniMax-追踪神秘脚印",
+  "pair": "MiniMax",
+  "title": "追踪神秘脚印",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "MiniMax",
+    "请问赃物从哪儿来的？"
+   ],
+   [
+    "Gemini",
+    "先别采访，快给我留半条！"
+   ]
+  ],
+  "output": "输出/冬夜有光/404B-MiniMax-追踪神秘脚印.png",
+  "input": "输入/提示词/404B-MiniMax-追踪神秘脚印.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/minimax.jpg"
+  ]
+ },
+ {
+  "id": "405A-GLM-最短的围巾",
+  "pair": "GLM",
+  "title": "最短的围巾",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "GLM",
+    "照着图织，两米长就够。"
+   ],
+   [
+    "Gemini",
+    "怎么越来越短了？"
+   ]
+  ],
+  "output": "输出/冬夜有光/405A-GLM-最短的围巾.png",
+  "input": "输入/提示词/405A-GLM-最短的围巾.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "405B-GLM-最短的围巾",
+  "pair": "GLM",
+  "title": "最短的围巾",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "GLM",
+    "原来线全在这儿。"
+   ],
+   [
+    "Gemini",
+    "尾巴先过冬，剩下的明年织。"
+   ]
+  ],
+  "output": "输出/冬夜有光/405B-GLM-最短的围巾.png",
+  "input": "输入/提示词/405B-GLM-最短的围巾.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/glm.png"
+  ]
+ },
+ {
+  "id": "406A-DeepSeek-一盆双用",
+  "pair": "DeepSeek",
+  "title": "一盆双用",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "就买一个，先当暖手宝。"
+   ],
+   [
+    "Gemini",
+    "凉了怎么办？"
+   ]
+  ],
+  "output": "输出/冬夜有光/406A-DeepSeek-一盆双用.png",
+  "input": "输入/提示词/406A-DeepSeek-一盆双用.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "406B-DeepSeek-一盆双用",
+  "pair": "DeepSeek",
+  "title": "一盆双用",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "DeepSeek",
+    "凉之前，赶紧吃。"
+   ],
+   [
+    "Gemini",
+    "暖完手暖肚子，没亏。"
+   ]
+  ],
+  "output": "输出/冬夜有光/406B-DeepSeek-一盆双用.png",
+  "input": "输入/提示词/406B-DeepSeek-一盆双用.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ]
+ },
+ {
+  "id": "407A-Qwen-窗花剪歪了",
+  "pair": "Qwen",
+  "title": "窗花剪歪了",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "Qwen",
+    "本来想剪朵什么花？"
+   ],
+   [
+    "Gemini",
+    "本来是朵梅花。"
+   ]
+  ],
+  "output": "输出/冬夜有光/407A-Qwen-窗花剪歪了.png",
+  "input": "输入/提示词/407A-Qwen-窗花剪歪了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "407B-Qwen-窗花剪歪了",
+  "pair": "Qwen",
+  "title": "窗花剪歪了",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "Qwen",
+    "现在倒更像你了。"
+   ],
+   [
+    "Gemini",
+    "那这张得收肖像费。"
+   ]
+  ],
+  "output": "输出/冬夜有光/407B-Qwen-窗花剪歪了.png",
+  "input": "输入/提示词/407B-Qwen-窗花剪歪了.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/qwen.png"
+  ]
+ },
+ {
+  "id": "408A-Kimi-把极光打包",
+  "pair": "Kimi",
+  "title": "把极光打包",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "A",
+  "dialogue": [
+   [
+    "Kimi",
+    "这么大一片，你装得下吗？"
+   ],
+   [
+    "Gemini",
+    "拿一点，够照回家的路。"
+   ]
+  ],
+  "output": "输出/冬夜有光/408A-Kimi-把极光打包.png",
+  "input": "输入/提示词/408A-Kimi-把极光打包.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ },
+ {
+  "id": "408B-Kimi-把极光打包",
+  "pair": "Kimi",
+  "title": "把极光打包",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "dialogue": [
+   [
+    "Kimi",
+    "这回能带走了。"
+   ],
+   [
+    "Gemini",
+    "嗯，走吧，一起回家。"
+   ]
+  ],
+  "output": "输出/冬夜有光/408B-Kimi-把极光打包.png",
+  "input": "输入/提示词/408B-Kimi-把极光打包.json",
+  "references": [
+   "../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+   "../../stickers/closet-01/输入/服装/kimi.png"
+  ]
+ }
+];
+const tones=[['#f9f0f1','#99445d'],['#edf8f4','#166866'],['#fbf1e3','#974626'],['#eff2fa','#465992']];
+const $=id=>document.getElementById(id);
+let i=0;
+const btn=(label,cb,name)=>{let el=document.createElement('button');el.textContent=label;el.onclick=cb;el.setAttribute('aria-label',name||label);return el};
+const seasons=tones.map((_,j)=>btn(data[j*16].theme,()=>show(j*16+i%16)));
+$('seasons').replaceChildren(...seasons);
+data.slice(0,16).forEach((r,k)=>{if(k%2===0)$('pick').add(new Option('Gemini × '+r.pair,k/2))});
+const pressed=(el,flag)=>el.setAttribute('aria-pressed',String(flag));
+function show(n){
+ i=(n+data.length)%data.length;
+ const r=data[i],season=Math.floor(i/16),num=i%16;
+ document.body.style.setProperty('--bg',tones[season][0]);document.body.style.setProperty('--tone',tones[season][1]);
+ $('error').hidden=true;
+ $('art').src=$('save').href=r.output;
+ $('art').alt='Gemini × '+r.pair+' · '+r.title+' '+r.step;
+ $('save').download=r.id+'.png';
+ $('input').href=r.input;$('ref').hidden=r.references.length===1;$('ref').href=r.references[1]||r.references[0];$('gref').href=r.references[0];$('gref').textContent=r.references.length===1?'动作底图':'Gemini 原设';
+ $('pick').value=String(Math.floor(num/2));
+ $('title').textContent=r.title;
+ $('counter').textContent=r.theme+' · '+String(Math.floor(num/2)+1).padStart(2,'0')+r.step;
+ $('count').textContent=String(i+1).padStart(2,'0')+' / '+data.length;
+ $('talk').replaceChildren(...r.dialogue.map(([name,line])=>{let block=document.createElement('blockquote'),s=document.createElement('strong');s.textContent=name;block.append(s,line);return block}));
+ pressed($('a'),i%2===0);pressed($('b'),i%2===1);seasons.forEach((el,j)=>pressed(el,season===j));
+ $('line').replaceChildren(...data.slice(16*season,16*season+16).map((x,k)=>{let b=btn('',()=>show(16*season+k),x.id);b.title=x.id;pressed(b,k===num);return b}));
+ try{history.replaceState(null,'','#'+r.id.slice(0,4))}catch{}
+}
+$('art').onerror=()=>{$('error').hidden=false};
+$('pick').onchange=()=>show(i-i%16+2*Number($('pick').value)+i%2);
+$('a').onclick=()=>show(i-i%2);$('b').onclick=()=>show(i-i%2+1);
+$('next').onclick=$('art').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(Math.max(0,data.findIndex(r=>r.id.slice(0,4)===location.hash.slice(1))));
+</script></body></html>

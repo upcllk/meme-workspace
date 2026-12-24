@@ -1,0 +1,28 @@
+{
+  "id": "205B-GLM-一勺彩虹",
+  "pair": "GLM",
+  "title": "一勺彩虹",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "setting": "有木百叶窗的海边冰室，午后艳阳，玻璃风铃，青色碎冰机，木桌上两只玻璃碗和红黄蓝三瓶果汁。",
+  "pose": "侧逆光，桌上出现一座颜色绚丽的彩虹刨冰，两把小勺已挖出缺口。GLM 和 Gemini 对视大笑，两人嘴边都染上一圈蓝色糖浆。",
+  "dialogue": [
+    [
+      "GLM",
+      "怎么吃成一个颜色了？"
+    ],
+    [
+      "Gemini",
+      "这才叫统一标准。"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../stickers/closet-01/输入/服装/glm.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 GLM：齐刘海黑长直发、灰紫眼、白蕾丝发箍与黑色小方 Z 徽结；自己的黑白学院裙，白褶边、黑蝴蝶领结、蓝宝石吊链。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：有木百叶窗的海边冰室，午后艳阳，玻璃风铃，青色碎冰机，木桌上两只玻璃碗和红黄蓝三瓶果汁。\n画面只画这个瞬间：侧逆光，桌上出现一座颜色绚丽的彩虹刨冰，两把小勺已挖出缺口。GLM 和 Gemini 对视大笑，两人嘴边都染上一圈蓝色糖浆。",
+  "output": "../../输出/盛夏奇遇/205B-GLM-一勺彩虹.png"
+}
