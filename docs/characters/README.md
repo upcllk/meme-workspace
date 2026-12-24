@@ -12,6 +12,8 @@
 
 ## 收录范围
 
+[五位 AI 娘的 Q 版人设图](../../Gemini-chan%20Universe/assets/characters/Q版人设图/README.md)收录正侧背三视图、四种表情、服装和局部细节。Gemini 另有新版正面立绘，豆包采用黑衣版。
+
 | 系列 | 角色与资料 | 归类方式 |
 | --- | --- | --- |
 | AI 娘 | [人设与配音](../../Gemini-chan%20Universe/docs/bible/visual-voice-cards.md)、[来源与许可](../../Gemini-chan%20Universe/assets/characters/SOURCES_AND_CREDITS.md)、[双版说明](../../Gemini-chan%20Universe/assets/characters/双版素材/README.md) | Gemini、DeepSeek、Claude 标明设定板拆分图和 AI 补画。ChatGPT 的局部见整板。豆包官方头像、黑衣版和 Seed 版分开。 |

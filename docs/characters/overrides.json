@@ -1,4 +1,64 @@
 {
+  "Gemini-chan Universe/assets/characters/Q版人设图/Gemini娘-Q版人设图.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 新版",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/Gemini娘-Q版正面-v2.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "立绘",
+    "title": "全身正面 · 自然站姿 v2",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/DeepSeek娘-Q版人设图.png": {
+    "cast": {
+      "deepseek": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 鲸鱼女仆",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/Claude娘-Q版人设图.png": {
+    "cast": {
+      "claude": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 花饰长裙",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/ChatGPT娘-Q版人设图.png": {
+    "cast": {
+      "chatgpt": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 白龙娘",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
+  "Gemini-chan Universe/assets/characters/Q版人设图/豆包娘-Q版人设图.png": {
+    "cast": {
+      "doubao": "Q版"
+    },
+    "kind": "设定板",
+    "title": "三视图、表情与服饰 · 黑衣版",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/Q版人设图/README.md",
+    "scope": "设定"
+  },
   "Gemini-chan Universe/episodes/rain-pool/act2/input/Phone.png": {
     "cast": {
       "deepseek": "雨夜版"

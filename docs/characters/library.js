@@ -19,7 +19,9 @@ const scopeOrder = ['设定','衍生','镜头','试稿','资料','待整理']
 const kindOrder = ['设定板','立绘','三视图','表情','侧脸','服装','局部细节','头像','动作','动图','精灵图','贴纸','二创','名画','关键帧','实物','封面','档案','场景参考','待整理']
 const versionOrder = ['通用版','原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版']
 const isNaiwaSheet = r => r.cast.naiwa==='通用版' && r.kind==='设定板'
-const kinds = r => isNaiwaSheet(r) ? ['设定板','三视图'] : [r.kind]
+const isChibiSheet = r => r.kind==='设定板' && r.path.includes('/Q版人设图/')
+const kinds = r => isChibiSheet(r) ? ['设定板','三视图','表情','服装','局部细节'] :
+  isNaiwaSheet(r) ? ['设定板','三视图'] : [r.kind]
 const rank = (list,k) => list.includes(k) ? list.indexOf(k) : list.length
 const collator = new Intl.Collator('zh-CN',{numeric:true})
 const color = ['#e9e3ff','#dceafe','#ffebd9','#ebe9fe','#d7f5f2','#fff0c1','#f5ebd7','#e1f3eb','#fcf3d6','#e9e7fd','#f5ead5','#fbe2e6']
@@ -212,6 +214,15 @@ const naiwaAreas = [
 function focusArea(area){
   const box=$('canvas'),img=$('big')
   const row=current[index]
+  if(isChibiSheet(row)){
+    // 横版左侧为转面，右侧从上到下依次为表情、服装、局部。
+    const [x,y,w,h]=[[.35,.5,.70,1],[.845,.265,.31,.53],[.845,.63,.31,.33],[.845,.87,.31,.28]][area]
+    box.classList.add('zoom')
+    img.style.width=Math.min(box.clientWidth/w,box.clientHeight*row.w/row.h/h)+'px'
+    img.style.height='auto'
+    box.scrollTo(img.width*x-box.clientWidth/2,img.height*y-box.clientHeight/2)
+    return
+  }
   if(isNaiwaSheet(row)){
     const [,x,y,scale]=naiwaAreas[area]
     box.classList.add('zoom')
