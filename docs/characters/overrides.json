@@ -1,4 +1,14 @@
 {
+  "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-crayon-costume.png": {
+    "cast": {
+      "gemini": "Q版"
+    },
+    "kind": "插画",
+    "title": "脑内幻想小剧场 · 抱膝坐在马桶盖上 · 蜡笔服饰修订版",
+    "source": "AI 补画",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream.md",
+    "scope": "镜头"
+  },
   "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-crayon.png": {
     "cast": {
       "gemini": "Q版"
