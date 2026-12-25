@@ -28,17 +28,17 @@
 
 ## 处理与规避方式
 
+- **已验证替代方案**：新增 `.agents/skills/douyin-download/scripts/download_douyin.py`，改为直连公开移动端分享页 `https://www.iesdouyin.com/share/video/<aweme_id>/` 解析 `window._ROUTER_DATA`，再通过 `https://aweme.snssdk.com/aweme/v1/play/?video_id=<uri>&ratio=1080p&line=0` 自动下载无水印 1080p MP4（零 Cookie、零登录、纯标准库）。
 - 不绕过抖音反爬或签名校验，也不导出或保存浏览器 Cookie。
-- 实际使用时，若遇到 403：
-  1. 可先在浏览器内直接打开目标视频确认是否可正常播放及是否属于私密/受限作品；
-  2. 需要保存素材时，可使用用户本机浏览器自行保存或在用户授权的浏览器会话中检查可用视频源；
-  3. 后续可关注 `yt-dlp` 上游对 `DouyinIE` 的修复版本。
+- 后续仍可关注 `yt-dlp` 上游对 `DouyinIE` 的修复版本。
 
 ## 验证结果
 
 - `parse_douyin_url.py` 规范化：通过。
 - `yt-dlp --cookies-from-browser edge`（默认及 `--impersonate chrome`）：均停在 `HTTP Error 403: Forbidden`，未能完成下载。
+- `download_douyin.py` 实测下载同一条视频 `7708327490587165866`：**成功**（`play_1080p`，`1072×1920` H.264 30fps + AAC 44.1kHz，`11.97s`，`5,585,610` 字节，经 `ffprobe` 校验可读）。
 
 ## 遗留事项
 
-- 待确认该条视频在 Edge 中是否可正常访问、以及 `yt-dlp` 后续版本是否修复 `DouyinIE` 的 403 问题。
+- 仅覆盖单条公开视频；私密/受限视频或图文笔记仍不支持。
+- 后续若 `iesdouyin.com` 分享页结构变更，需同步调整 `_ROUTER_DATA` 解析逻辑。

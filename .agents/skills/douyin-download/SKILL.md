@@ -5,16 +5,33 @@ description: 解析抖音/Douyin 分享口令、v.douyin.com 短链、modal_id �
 
 # 抖音视频解析与素材下载
 
-## 与 `bilibili-download` 的核心差异
+## 推荐方案：全自动零 Cookie 下载
 
-`yt-dlp` 内置了 `Douyin` 提取器，但有两处关键限制：
+优先使用本 Skill 自带的 [download_douyin.py](scripts/download_douyin.py)（纯 Python 标准库、`uv run --script` 直接运行，**无需 Cookie、无需登录、无需第三方依赖**）。
 
-1. **只匹配标准网页视频 URL**：仅接受 `https://www.douyin.com/video/<aweme_id>`，不直接识别 App 分享口令、`v.douyin.com` 短链、`iesdouyin.com/share/video/<id>`、`modal_id=<id>` 参数链接和纯数字 ID。
-2. **通常需要新鲜 Cookie**：提取器调用 `https://www.douyin.com/aweme/v1/web/aweme/detail/?aweme_id=<id>`。当未携带包含 `s_v_web_id` 的新鲜 Cookie 时，可能直接报错 `Fresh cookies (not necessarily logged in) are needed`。该 Cookie 不一定要求已登录账号，但必须来自用户本机已访问过抖音且明确指定的浏览器。
+原理：
+1. 自动调用 [parse_douyin_url.py](scripts/parse_douyin_url.py) 将分享口令、`v.douyin.com` 短链、`modal_id` 链接、标准视频链接或纯数字 ID 规范化为 `aweme_id`。
+2. 直连公开移动端分享页 `https://www.iesdouyin.com/share/video/<aweme_id>/`，读取页面内嵌的 `window._ROUTER_DATA` 元数据（作者、发布日期、文案、`video_uri`、分辨率、时长）。
+3. 优先通过 `https://aweme.snssdk.com/aweme/v1/play/?video_id=<uri>&ratio=1080p&line=0` 下载无水印 1080p MP4（失败依次回退 `720p` 及分享页地址）。
 
-因此本 Skill 采用「先用脚本规范化链接 → 再交给 `yt-dlp` 下载」的流程。
+```bash
+# 全自动下载单条视频（支持口令 / 短链 / modal_id / 网页链接 / 纯 ID）
+uv run --script .agents/skills/douyin-download/scripts/download_douyin.py '<分享口令或链接>'
 
-## 第一步：解析与规范化链接
+# 仅查看元数据，不下载
+uv run --script .agents/skills/douyin-download/scripts/download_douyin.py '<分享口令或链接>' --metadata-only
+
+# 指定输出根目录或画质（1080p / 720p / default）
+uv run --script .agents/skills/douyin-download/scripts/download_douyin.py '<分享口令或链接>' --output-dir ~/Downloads/douyin --quality 1080p
+```
+
+默认保存路径（自动按作者和发布日期归档，已存在则跳过不覆盖，除非传 `--overwrite`）：
+- macOS / Linux：`~/Downloads/douyin/<作者昵称>/<发布日期>/<标题 [视频ID]>/<标题 [视频ID]>.mp4`
+- Windows：`%USERPROFILE%\Videos\douyin\<作者昵称>\<发布日期>\<标题 [视频ID]>\<标题 [视频ID]>.mp4`
+
+需要提取独立音轨时，下载后用 `ffmpeg -i <输入> -map 0:a:0 -vn -c:a copy <输出>` 无损复制。
+
+## 仅解析链接（不下载）
 
 从工作区根目录运行 [parse_douyin_url.py](scripts/parse_douyin_url.py)。支持直接粘贴整段抖音分享口令、短链、网页链接或纯数字 ID。脚本只做本地正则提取和短链重定向解析（直连、不读取代理环境变量、不读取 Cookie）。
 
@@ -28,9 +45,18 @@ uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '<链
 
 - **离线解析**：仅提取已知长链/ID 而不想发任何网络请求时，加 `--no-resolve`。
 - **结果字段**：单项输入返回单个 JSON 对象；多项输入返回 `{ "results": [...], "duplicates_skipped": [...] }`。
-  - `type: "video"`：可直接把 `canonical_url` 交给 `yt-dlp`。
-  - `type: "note"`：抖音图文笔记，当前 `yt-dlp` `Douyin` 提取器不支持下载图文笔记；直接向用户说明，不要强行重试。
+  - `type: "video"`：可交给 `download_douyin.py` 或 `yt-dlp`。
+  - `type: "note"`：抖音图文笔记，暂不支持作为视频下载；直接向用户说明，不要强行重试。
   - 遇到短链重定向失败、验证码页或风控拦截时，脚本会记录 `error` 并退出码为 1，不自动重试或绕过。
+
+## 备选方案：`yt-dlp` 与已知限制
+
+`yt-dlp` 内置了 `Douyin` 提取器，但有两处限制：
+
+1. **只匹配标准网页视频 URL**：仅接受 `https://www.douyin.com/video/<aweme_id>`，不直接识别 App 分享口令、`v.douyin.com` 短链、`iesdouyin.com/share/video/<id>`、`modal_id=<id>` 参数链接和纯数字 ID。
+2. **已知实测 403 问题**：`yt-dlp 2026.10.21` 请求 `https://www.douyin.com/aweme/v1/web/aweme/detail/` 时未附带前端签名校验，即使成功读取本机 Edge Cookie（以及开启 `--impersonate chrome`），仍可能返回 `HTTP Error 403: Forbidden`（并统一报错 `Fresh cookies (not necessarily logged in) are needed`）。详见 `docs/issues/2026-12-25-yt-dlp-douyin-edge-cookies-403.md`。
+
+因此常规下载优先走 `download_douyin.py`；仅在需要对比或排查时再尝试 `yt-dlp`。
 
 ## 直连下载与代理规避规范
 
