@@ -278,6 +278,9 @@ def mj_art(p):
         return item('thanos', ver, '关键帧', 'ASMR · ' + name, 'MJ 宇宙 · 深夜 ASMR', doc, EXTRA)
     if sub == '广播体操':
         return item('thanos', '蓝白校服', '关键帧', '广播体操 · ' + name, 'MJ 宇宙 · 广播体操', doc, EXTRA)
+    if sub == '芭蕾舞':
+        ver = '天鹅湖白裙' if 'GrandJete' in name else '终局铠甲·芭蕾'
+        return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', doc, EXTRA)
     return item('thanos', '通用版', '资料', name, 'MJ 宇宙 · 灭霸', doc, REF)
 
 
