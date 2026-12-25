@@ -48,6 +48,7 @@ const groups = [...byHash.values()]
 const covers = new Map()
 for(const id of roleIds){
   const row = id==='naiwa' ? catalog.find(isNaiwaSheet) :
+    id==='thanos' ? catalog.find(r=>r.cast.thanos && r.path.includes('终局铠甲-四视图设定图.png')) :
     catalog.find(r=>r.cast[id] && (ai.includes(id) ? r.path.endsWith('/expressions-02.jpg') : r.kind==='立绘'))
   if(row) covers.set(id,row)
 }
@@ -87,7 +88,9 @@ function home(){
     <h2 class="group">AI 娘 <span>05</span></h2>
     <div class="shelf">${cards.slice(0,5).join('')}</div>
     <h2 class="group">奶娃家族与小猪 <span>07</span></h2>
-    <div class="shelf smallCards">${cards.slice(5).join('')}</div>
+    <div class="shelf smallCards">${cards.slice(5,12).join('')}</div>
+    <h2 class="group">MJ 宇宙 <span>${String(cards.slice(12).length).padStart(2,'0')}</span></h2>
+    <div class="shelf smallCards">${cards.slice(12).join('')}</div>
     <h2 class="group">按用途查找</h2>
     <div class="row quick">${kindOrder.slice(0,7).concat(['动作','精灵图','贴纸']).map(k=>jump('kind='+k,k,countBy(r=>kinds(r).includes(k)))).join('')}
     ${['镜头','试稿','资料','待整理'].map(s=>{const n=countBy(r=>r.scope===s);return n?jump('scope='+s,s,n):''}).join('')}</div>`
