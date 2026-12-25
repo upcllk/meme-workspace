@@ -29,8 +29,11 @@
 - **和全员**：天然的氛围组与破冰王，最容易把一本正经的气氛带成热闹的日常茶话会。
 
 ## 本目录设定版本
-- `original/`：官方头像、社区黑衣版全身图与三视图、Seed 版三视图与设定板。
+- `original/`：官方头像、社区黑衣版全身图与三视图。
 - `chibi/`：由黑衣版转绘的 2D Q 版整板（四头身）。
 
+## 版本区分提醒
+- **豆包娘与 Seedance 娘（紫发 Seed 娘）已拆分为两个独立角色**，后者见 [`../seedance/README.md`](../seedance/README.md)（她的设定板里甚至把豆包小玩偶当成随身挂件）。
+
 ## 来源与署名
-- 豆包黑衣版来自社区生成参考，官方头像及原形象商标归相应权利人所有；紫发 Seed 版底图拆分自 `lmy414/ai-chan-sheets`。详情见 [`Gemini-chan Universe/assets/characters/SOURCES_AND_CREDITS.md`](../../Gemini-chan%20Universe/assets/characters/SOURCES_AND_CREDITS.md)。
+- 豆包黑衣版来自社区生成参考，官方头像及原形象商标归相应权利人所有。详情见 [`Gemini-chan Universe/assets/characters/SOURCES_AND_CREDITS.md`](../../Gemini-chan%20Universe/assets/characters/SOURCES_AND_CREDITS.md)。

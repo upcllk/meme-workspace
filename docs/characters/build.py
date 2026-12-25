@@ -38,7 +38,8 @@ ROLES = {
     'deepseek': ('DeepSeek 娘', '大肥鱼 蓝色大肥鱼 鲸鱼娘', '蓝白女仆装、鲸鳍耳和鲸尾。冬装有铁盆手提、头顶两种状态。'),
     'claude': ('Claude 娘', '克劳姬 克劳德 圣女', '橙色长发、花饰与纹章书。留意原版和 Q 版披肩、腰封的差异。'),
     'chatgpt': ('ChatGPT 娘', '白龙娘 GPT娘', '银白长发、龙角与龙尾。原版的服装和道具细节收在整张设定板上。'),
-    'doubao': ('豆包娘', '豆包 Seed 邻家萌妹', '官方头像、黑衣社区造型与紫发 Seed 设定分开归类。后两者均为社区参考。'),
+    'doubao': ('豆包娘', '豆包 邻家萌妹', '官方头像与黑衣社区造型。与紫发 Seedance 娘分开建档。'),
+    'seedance': ('Seedance 娘', 'Seed 娘 豆包Seed', '紫蓝渐变侧马尾、SEED 工牌、录音笔与手绘平板，随身带豆包小玩偶。'),
     'naiwa': ('奶蛙', '奶娃 奶总 乃琳 龙蛙 Milk Frog', '单张角色参考用通用设定图，多图按需补充手、足、眼、嘴。视频首帧用实际场景画面。'),
     'naidan': ('奶蛋', 'NaiDan', '蛋形轮廓。另收录社区贴纸和相关作品封面。'),
     'naishu': ('奶鼠', 'NaiShu', '圆耳鼠形。立绘、贴纸中的同一文件已合并显示。'),
@@ -47,7 +48,7 @@ ROLES = {
     'naigou': ('奶狗', 'NaiGou', '垂耳、四足，张嘴大笑的犬形家族成员。'),
     'pig': ('小猪', 'Pig 猪猪', '四足、黑色豆豆眼、粉色猪鼻与卷尾。基准图为二维手绘。'),
 }
-AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao']
+AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao', 'seedance']
 FAMILY = ['naiwa', 'naidan', 'naishu', 'naidou', 'dounai', 'naigou']
 with (HERE / 'stickers.tsv').open(encoding='utf8') as f:
     STICKERS = {r['file']: (r['character'], r['title']) for r in csv.DictReader(f, delimiter='\t')}
@@ -284,7 +285,7 @@ def root_char_art(p):
             'expressions-02': ('表情', '八种表情 · 合集'),
             'turnaround-01': ('三视图', '正面 / 侧面 / 背面')}
     if name in spec:
-        return item(who, 'Seed 版' if who == 'doubao' else ORIGINAL, *spec[name],
+        return item(who, 'Seed 版' if who == 'seedance' else ORIGINAL, *spec[name],
                     'lmy414 · 社区设定', CREDIT)
     if name.startswith('adult-'):
         return item(who, ORIGINAL, '立绘', '全身立绘', 'ZipZipPipe · Pixiv', CREDIT)
