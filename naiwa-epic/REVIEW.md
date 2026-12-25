@@ -1,0 +1,21 @@
+# 审片与质量核验记录 v9（导演剪辑精修版 `166.85s`）
+
+- **最终成品**：`out/naiwa-epic-full.mp4`
+- **编码与时长实测**（`ffprobe`）：`1920x1080` · `H.264` (`h264`) · `30 fps` (`30/1`) · `5006` 帧 · `166.866667s` · `AAC` (`aac`) · `52,961,265` 字节（约 `50.5 MB` · `2,539,093 bps`）。
+- **自动化体检（`npx --yes hyperframes@0.9.52 check --json`）**：
+  - `ok: True`（渲染阶段 `Lint: 0 error(s), 5 warning(s)`）
+  - `runtime`: `0 errors`
+  - `layout`: `0 errors`（另含 2 条 `layout_info`：`compositions/scene-paintings-study.html` 的 `#pimg-0-2` 与 `#pimg-1-1`）
+  - `contrast`: `0 errors`
+  - `audio`: `0 errors`
+  - `craft`: `21 warnings`（非阻断提示）
+- **声音客观测量（`npx --yes hyperframes@0.9.52 audio out/naiwa-epic-full.mp4 --json`）**：
+  - 注：由信号工具测算，未人工耳听。
+  - `lufsIntegrated`: `-12.2 LUFS`，`lufsShortTermMax`: `-10.4 LUFS`
+  - `samplePeakDb`: `-1.4 dB`，`truePeakDb`: `-1.3 dB`
+  - `clipping.count`: `0`（`firstAt: null`，全片零削波；`warnings: []`）
+- **v9 成片抽帧逐帧目检记录**：
+  - 已直接从最终 `out/naiwa-epic-full.mp4` 抽取并逐帧查看 `108.5s`、`116.8s`、`118.2s`、`119.1s`、`120.8s`、`122.3s`、`124.2s` 画面：
+    - `108.5s`（`S14B` 第 1–2 轮过渡）与 `116.8s`（`S14B` 第 7 轮收束）：6 位 UP 卡片顶部 `BV` 号、中间封面与底部《作品名》及播放量严格四同步，两段式 3D 翻牌无半透重影与文字溢出。
+    - `118.2s`（`S15` 第 1 轮开场全亮）：《拿破仑翻越圣伯纳山》《神奈川冲浪里》《呐喊》《星月夜》4 幅油画同屏全亮呈现，近 `1:1` 画框安全避让底部双语字幕。
+    - `119.1s / 120.8s / 122.3s / 124.2s`（`S15` 第 2–5 轮级联翻牌）：卡 `1 → 2 → 3 → 4` 顺次触发 `rotationY` 3D 翻转（可见单面翻折过程干净无叠影），中途展标清晰切换为《雅俗共赏 · 殿堂艺术走进百万流水席》，至 `124.2s` 稳健收束第 5 轮 20 幅油画样本（《雨伞》《茶座与街角沙龙》《圣殿金箔圣像》《宫娥与镜框》）。

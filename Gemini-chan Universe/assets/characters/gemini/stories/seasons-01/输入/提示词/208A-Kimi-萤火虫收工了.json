@@ -1,0 +1,28 @@
+{
+  "id": "208A-Kimi-萤火虫收工了",
+  "pair": "Kimi",
+  "title": "萤火虫收工了",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "A",
+  "setting": "盛夏夜晚的森林露营地，帐篷透出柔黄灯光，深蓝星空，小河和苔藓石，空气中飘着金色萤火虫，木箱上有一盏熄灭的提灯。",
+  "pose": "低机位，Kimi 轻轻吹银色长笛，Gemini 双掌虚拢，眼里倒映着向她靠近的几只萤火虫，神情很期待。",
+  "dialogue": [
+    [
+      "Kimi",
+      "轻一点，别吓跑它们。"
+    ],
+    [
+      "Gemini",
+      "帮我照一会儿，马上好。"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../stickers/closet-01/输入/服装/kimi.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 Kimi：银白蓬松长卷发、紫眼、白发带、深蓝蝴蝶结与月牙音符发夹；自己的深蓝月夜披肩、白灯笼袖、深蓝音乐谱纹外裙白褶裙、银色小长笛。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：盛夏夜晚的森林露营地，帐篷透出柔黄灯光，深蓝星空，小河和苔藓石，空气中飘着金色萤火虫，木箱上有一盏熄灭的提灯。\n画面只画这个瞬间：低机位，Kimi 轻轻吹银色长笛，Gemini 双掌虚拢，眼里倒映着向她靠近的几只萤火虫，神情很期待。",
+  "output": "../../输出/盛夏奇遇/208A-Kimi-萤火虫收工了.png"
+}

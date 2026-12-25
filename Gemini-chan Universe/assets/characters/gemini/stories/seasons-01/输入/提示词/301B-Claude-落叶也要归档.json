@@ -1,0 +1,28 @@
+{
+  "id": "301B-Claude-落叶也要归档",
+  "pair": "Claude",
+  "title": "落叶也要归档",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "B",
+  "setting": "黄昏的老邮局内，橙光从高窗斜射，深木色信格、黄铜台秤、桌上一叠牛皮纸信封和红色火漆。窗外枫林有风。",
+  "pose": "一阵风吹进敞开的木窗，红黄叶子呼啦啦飞过两人头顶，Gemini 与 Claude 扑向半空去接，Claude 一手仍握着小印章，Gemini 咬住一片红枫叶。",
+  "dialogue": [
+    [
+      "Claude",
+      "它们怎么自己走了！"
+    ],
+    [
+      "Gemini",
+      "免邮还包上门取件。"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../../Q版人设图/Claude娘-Q版人设图-v2.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 Claude：长卷橙红发、橙花黑蝴蝶结、琥珀眼，自己的橙花胸针、奶油白短披肩、黑金腰封、橙黑拼片米色刺绣蓬裙、米白系带靴。绝不拿牌子。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：黄昏的老邮局内，橙光从高窗斜射，深木色信格、黄铜台秤、桌上一叠牛皮纸信封和红色火漆。窗外枫林有风。\n画面只画这个瞬间：一阵风吹进敞开的木窗，红黄叶子呼啦啦飞过两人头顶，Gemini 与 Claude 扑向半空去接，Claude 一手仍握着小印章，Gemini 咬住一片红枫叶。",
+  "output": "../../输出/秋天的借口/301B-Claude-落叶也要归档.png"
+}

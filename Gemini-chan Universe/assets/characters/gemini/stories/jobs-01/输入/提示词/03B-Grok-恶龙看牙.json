@@ -1,0 +1,24 @@
+{
+  "id": "03B-Grok-恶龙看牙",
+  "pair": "Grok",
+  "title": "恶龙看牙",
+  "chapter": "午间忙场",
+  "scene": "午后奇幻宠物诊所，青绿色墙面，阳光照在小诊疗椅上。Grok 拿小牙镜给软萌绿胖幼龙检查牙齿，幼龙张嘴喷出一小朵火苗，Gemini 眼疾手快用长竹签把一颗棉花糖伸到火苗上方，开心坏笑。三者脸部清晰可见。",
+  "dialogue": [
+    [
+      "Grok",
+      "它一紧张就喷火！"
+    ],
+    [
+      "Gemini",
+      "再问问它刷没刷牙。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Grok，金色双马尾蓝眼睛，蝙蝠发饰与小王冠，黑金哥特裙，去掉旧图的白花环。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n午后奇幻宠物诊所，青绿色墙面，阳光照在小诊疗椅上。Grok 拿小牙镜给软萌绿胖幼龙检查牙齿，幼龙张嘴喷出一小朵火苗，Gemini 眼疾手快用长竹签把一颗棉花糖伸到火苗上方，开心坏笑。三者脸部清晰可见。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png"
+  ],
+  "output": "../../输出/Grok/03B-Grok-恶龙看牙.png"
+}

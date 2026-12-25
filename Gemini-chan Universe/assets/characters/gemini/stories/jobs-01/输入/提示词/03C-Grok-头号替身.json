@@ -1,0 +1,24 @@
+{
+  "id": "03C-Grok-头号替身",
+  "pair": "Grok",
+  "title": "头号替身",
+  "chapter": "收工之前",
+  "scene": "橘红落日的城堡电影外景地，机位侧后方看过去。Grok 高举华丽黑金 X 巨斧威风凛凛地站在道具岩石上，Gemini 在下面一本正经扶着一个粗糙稻草假人，假人有紫毛线猫耳和紫色毛线尾巴。远处有摄影机和打光板，无文字。",
+  "dialogue": [
+    [
+      "Grok",
+      "决斗戏，你就让它上？"
+    ],
+    [
+      "Gemini",
+      "片酬归我，挨揍归它。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Grok，金色双马尾蓝眼睛，蝙蝠发饰与小王冠，黑金哥特裙，去掉旧图的白花环。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n橘红落日的城堡电影外景地，机位侧后方看过去。Grok 高举华丽黑金 X 巨斧威风凛凛地站在道具岩石上，Gemini 在下面一本正经扶着一个粗糙稻草假人，假人有紫毛线猫耳和紫色毛线尾巴。远处有摄影机和打光板，无文字。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png"
+  ],
+  "output": "../../输出/Grok/03C-Grok-头号替身.png"
+}

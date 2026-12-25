@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 娘 · 角色素材图册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f9;color:#28283d;font:15px/1.55 "Microsoft YaHei",sans-serif}main,footer{width:min(1180px,92%);margin:36px auto}header,nav,.bar,article,dialog div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.bar,dialog div{justify-content:space-between}h1{font-size:30px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:25px 0 12px}a{color:var(--ink)}nav{margin:20px 0}button,a{font:inherit;cursor:pointer;text-decoration:none}button{background:white;color:inherit;border:1px solid #dedce5;padding:8px 16px;border-radius:10px}button:hover,a:hover{color:var(--ink);border-color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}#roles{gap:8px;display:flex;flex-wrap:wrap}small,footer,.bar{font-size:13px;color:#636477}.bar{border-top:1px solid #dfdfe6;padding-top:18px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr))}.grid.A{grid-template-columns:repeat(3,1fr)}.grid.B{grid-template-columns:repeat(4,1fr)}.grid.E{grid-template-columns:repeat(2,1fr)}.grid.F{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}article{background:#fff;padding:10px;border-radius:14px;box-shadow:0 2px 7px #2423360b;justify-content:space-between;min-width:0;gap:6px}article button{display:block;border:1px solid transparent;border-radius:7px;padding:2px;width:100%}article img{display:block;width:100%;height:184px;object-fit:contain}.A img{height:min(39vw,400px)}.B img{height:min(27vw,258px)}.E img{height:min(45vw,340px)}.cut{background:repeating-conic-gradient(#f2f1f7 0 25%,#fff 0 50%) 0 0/18px 18px}article a{padding:3px 6px;font-size:13px}article span{padding-left:4px;font-size:14px}dialog{border:none;background:white;border-radius:15px;max-width:94vw;max-height:95vh;color:inherit}dialog img{display:block;max-width:85vw;max-height:74vh;object-fit:contain;margin:0 auto 12px}dialog::backdrop{background:#151327bf}footer{border-top:1px solid #dddce2;padding:18px 0}#count{font-size:13px;margin-right:6px}#note{color:#67506b;font-size:13px;margin-top:14px}button:focus-visible,a:focus-visible{outline:3px solid var(--ink)}
+@media(max-width:740px){.grid,.grid.B,.grid.F{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}article{padding:5px}article img,.B img{height:36vw}.grid.A{gap:5px}button{padding:7px 10px}h1{font-size:24px}.bar{gap:6px}main{margin:20px auto}article span{font-size:13px}.A img{height:46vw}}
+</style>
+<main>
+<header><h1>AI 娘 · 角色素材图册</h1><div><span id="count"></span><a href="README.md">来源与署名 ↗</a></div></header>
+<nav><div id="roles"></div></nav>
+<div class="bar"><div id="versions"></div><span>点击放大　·　方向键换图　·　右键可另存</span></div>
+<div id="note"></div><div id="sheets"></div>
+</main>
+<footer>角色设计　ZipZipPipe（胖次狐）／ 上善无形　 ·　设定图　lmy414　 ·　CC BY-NC-SA 4.0　 ·　<a href="补画提示词.md">补画提示词</a></footer>
+<dialog id="light"><img id="large" alt=""><div><button id="prev" aria-label="上一张">←</button><span id="caption"></span><a id="save">原图 ↗</a><button id="next" aria-label="下一张">→</button><button id="close">关闭</button></div></dialog>
+<script>
+const all=[["Claude娘/原版/A01_三视图_正面.png","A","正面"],["Claude娘/原版/A02_三视图_左侧.png","A","左侧"],["Claude娘/原版/A03_三视图_背面.png","A","背面"],["Claude娘/原版/B01_表情_自然微笑.png","B","自然微笑"],["Claude娘/原版/B02_表情_平静.png","B","平静"],["Claude娘/原版/B03_表情_惊讶.png","B","惊讶"],["Claude娘/原版/B04_表情_害羞.png","B","害羞"],["Claude娘/原版/B05_表情_鼓腮.png","B","鼓腮"],["Claude娘/原版/B06_表情_闭眼轻笑.png","B","闭眼轻笑"],["Claude娘/原版/B07_表情_认真.png","B","认真"],["Claude娘/原版/B08_表情_委屈.png","B","委屈"],["Claude娘/原版/C01_服装_高领荷叶边衬衫.png","C","高领荷叶边衬衫"],["Claude娘/原版/C02_服装_披肩短斗篷.png","C","披肩短斗篷"],["Claude娘/原版/C03_服装_黑色束腰与金链腰饰.png","C","黑色束腰与金链腰饰"],["Claude娘/原版/C04_服装_三片式长裙与褶边衬裙.png","C","三片式长裙与褶边衬裙"],["Claude娘/原版/D01_道具_头顶花饰与蝴蝶结.png","D","头顶花饰与蝴蝶结"],["Claude娘/原版/D02_道具_裙侧蝴蝶结与吊链.png","D","裙侧蝴蝶结与吊链"],["Claude娘/原版/D03_道具_金色流苏耳坠.png","D","金色流苏耳坠"],["Claude娘/原版/D04_道具_黑色领结与花形胸针.png","D","黑色领结与花形胸针"],["Claude娘/原版/D05_道具_米白系带短靴.png","D","米白系带短靴"],["Claude娘/原版/D06_道具_皮面纹章书.png","D","皮面纹章书"],["Claude娘/原版/D07_道具_发丝与发型形态.png","D","发丝与发型形态"],["Claude娘/原版/E01_侧脸_朝画面左.png","E","朝画面左"],["Claude娘/原版/E02_侧脸_朝画面右.png","E","朝画面右"],["Claude娘/Q版/A01_三视图_正面.png","A","正面"],["Claude娘/Q版/A02_三视图_左侧.png","A","左侧"],["Claude娘/Q版/A03_三视图_背面.png","A","背面"],["Claude娘/Q版/B01_表情_礼貌微笑.png","B","礼貌微笑"],["Claude娘/Q版/B02_表情_平静.png","B","平静"],["Claude娘/Q版/B03_表情_惊讶.png","B","惊讶"],["Claude娘/Q版/B04_表情_紧张冒汗.png","B","紧张冒汗"],["Claude娘/Q版/B05_表情_鼓腮.png","B","鼓腮"],["Claude娘/Q版/B06_表情_闭眼轻笑.png","B","闭眼轻笑"],["Claude娘/Q版/B07_表情_严肃.png","B","严肃"],["Claude娘/Q版/B08_表情_慌张落泪.png","B","慌张落泪"],["Claude娘/Q版/D01_元素_橙花流苏发饰.png","D","橙花流苏发饰"],["Claude娘/Q版/D02_元素_纹章书.png","D","纹章书"],["Claude娘/Q版/D03_元素_花形领结.png","D","花形领结"],["Claude娘/Q版/D04_元素_短披肩.png","D","短披肩"],["Claude娘/Q版/D05_元素_流苏腰封.png","D","流苏腰封"],["Claude娘/Q版/D06_元素_系带短靴.png","D","系带短靴"],["Claude娘/Q版/E01_侧脸_朝画面左.png","E","朝画面左"],["Claude娘/Q版/E02_侧脸_朝画面右.png","E","朝画面右"],["DeepSeek娘/原版/A01_三视图_正面.png","A","正面"],["DeepSeek娘/原版/A02_三视图_左侧.png","A","左侧"],["DeepSeek娘/原版/A03_三视图_背面.png","A","背面"],["DeepSeek娘/原版/B01_表情_自然微笑.png","B","自然微笑"],["DeepSeek娘/原版/B02_表情_平静.png","B","平静"],["DeepSeek娘/原版/B03_表情_惊讶.png","B","惊讶"],["DeepSeek娘/原版/B04_表情_害羞.png","B","害羞"],["DeepSeek娘/原版/B05_表情_鼓腮.png","B","鼓腮"],["DeepSeek娘/原版/B06_表情_闭眼轻笑.png","B","闭眼轻笑"],["DeepSeek娘/原版/B07_表情_认真.png","B","认真"],["DeepSeek娘/原版/B08_表情_委屈.png","B","委屈"],["DeepSeek娘/原版/C01_服装_围裙.png","C","围裙"],["DeepSeek娘/原版/C02_服装_女仆装.png","C","女仆装"],["DeepSeek娘/原版/C03_服装_头饰.png","C","头饰"],["DeepSeek娘/原版/C04_服装_袖饰.png","C","袖饰"],["DeepSeek娘/原版/D01_道具_鲸鱼鳍耳.png","D","鲸鱼鳍耳"],["DeepSeek娘/原版/D02_道具_鲸鱼尾.png","D","鲸鱼尾"],["DeepSeek娘/原版/D03_道具_玛丽珍鞋.png","D","玛丽珍鞋"],["DeepSeek娘/原版/D04_道具_颈饰.png","D","颈饰"],["DeepSeek娘/原版/D05_道具_围裙鲸鱼刺绣.png","D","围裙鲸鱼刺绣"],["DeepSeek娘/原版/D06_道具_发丝与呆毛.png","D","发丝与呆毛"],["DeepSeek娘/原版/D07_道具_裙摆纹样.png","D","裙摆纹样"],["DeepSeek娘/原版/E01_侧脸_朝画面左.png","E","朝画面左"],["DeepSeek娘/原版/E02_侧脸_朝画面右.png","E","朝画面右"],["DeepSeek娘/Q版/A01_三视图_正面.png","A","正面"],["DeepSeek娘/Q版/A02_三视图_左侧.png","A","左侧"],["DeepSeek娘/Q版/A03_三视图_背面.png","A","背面"],["DeepSeek娘/Q版/B01_表情_得意.png","B","得意"],["DeepSeek娘/Q版/B02_表情_平静.png","B","平静"],["DeepSeek娘/Q版/B03_表情_震惊.png","B","震惊"],["DeepSeek娘/Q版/B04_表情_怀疑.png","B","怀疑"],["DeepSeek娘/Q版/B05_表情_鼓腮.png","B","鼓腮"],["DeepSeek娘/Q版/B06_表情_闭眼大笑.png","B","闭眼大笑"],["DeepSeek娘/Q版/B07_表情_认真.png","B","认真"],["DeepSeek娘/Q版/B08_表情_心疼落泪.png","B","心疼落泪"],["DeepSeek娘/Q版/D01_元素_发带与呆毛.png","D","发带与呆毛"],["DeepSeek娘/Q版/D02_元素_鲸鳍耳.png","D","鲸鳍耳"],["DeepSeek娘/Q版/D03_元素_宝石领结.png","D","宝石领结"],["DeepSeek娘/Q版/D04_元素_鲸纹围裙.png","D","鲸纹围裙"],["DeepSeek娘/Q版/D05_元素_鲸尾.png","D","鲸尾"],["DeepSeek娘/Q版/D06_元素_玛丽珍鞋.png","D","玛丽珍鞋"],["DeepSeek娘/Q版/E01_侧脸_朝画面左.png","E","朝画面左"],["DeepSeek娘/Q版/E02_侧脸_朝画面右.png","E","朝画面右"],["Gemini娘/原版/A01_三视图_正面.png","A","正面"],["Gemini娘/原版/A02_三视图_左侧.png","A","左侧"],["Gemini娘/原版/A03_三视图_背面.png","A","背面"],["Gemini娘/原版/B01_表情_自然微笑.png","B","自然微笑"],["Gemini娘/原版/B02_表情_平静.png","B","平静"],["Gemini娘/原版/B03_表情_惊讶.png","B","惊讶"],["Gemini娘/原版/B04_表情_害羞.png","B","害羞"],["Gemini娘/原版/B05_表情_鼓腮.png","B","鼓腮"],["Gemini娘/原版/B06_表情_闭眼轻笑.png","B","闭眼轻笑"],["Gemini娘/原版/B07_表情_认真.png","B","认真"],["Gemini娘/原版/B08_表情_委屈.png","B","委屈"],["Gemini娘/原版/C01_服装_露脐上衣.png","C","露脐上衣"],["Gemini娘/原版/C02_服装_宽袖外披.png","C","宽袖外披"],["Gemini娘/原版/C03_服装_短裤与衬裙.png","C","短裤与衬裙"],["Gemini娘/原版/C04_服装_厚底鞋与长袜.png","C","厚底鞋与长袜"],["Gemini娘/原版/D01_道具_四角星徽记.png","D","四角星徽记"],["Gemini娘/原版/D02_道具_猫耳.png","D","猫耳"],["Gemini娘/原版/D03_道具_猫尾.png","D","猫尾"],["Gemini娘/原版/D04_道具_发饰星饰.png","D","发饰星饰"],["Gemini娘/原版/D05_道具_金色腰链.png","D","金色腰链"],["Gemini娘/原版/D06_道具_大腿腿环.png","D","大腿腿环"],["Gemini娘/原版/D07_道具_发丝与呆毛.png","D","发丝与呆毛"],["Gemini娘/原版/E01_侧脸_朝画面左.png","E","朝画面左"],["Gemini娘/原版/E02_侧脸_朝画面右.png","E","朝画面右"],["Gemini娘/Q版/A01_三视图_正面.png","A","正面"],["Gemini娘/Q版/A02_三视图_左侧.png","A","左侧"],["Gemini娘/Q版/A03_三视图_背面.png","A","背面"],["Gemini娘/Q版/B01_表情_灿烂笑.png","B","灿烂笑"],["Gemini娘/Q版/B02_表情_冷脸.png","B","冷脸"],["Gemini娘/Q版/B03_表情_惊讶.png","B","惊讶"],["Gemini娘/Q版/B04_表情_坏笑.png","B","坏笑"],["Gemini娘/Q版/B05_表情_鼓腮.png","B","鼓腮"],["Gemini娘/Q版/B06_表情_闭眼笑.png","B","闭眼笑"],["Gemini娘/Q版/B07_表情_暴躁喊叫.png","B","暴躁喊叫"],["Gemini娘/Q版/B08_表情_委屈.png","B","委屈"],["Gemini娘/Q版/D01_元素_四芒星发夹.png","D","四芒星发夹"],["Gemini娘/Q版/D02_元素_猫耳.png","D","猫耳"],["Gemini娘/Q版/D03_元素_猫尾.png","D","猫尾"],["Gemini娘/Q版/D04_元素_星纹飘袖.png","D","星纹飘袖"],["Gemini娘/Q版/D05_元素_腰链与蝴蝶结.png","D","腰链与蝴蝶结"],["Gemini娘/Q版/D06_元素_厚底鞋与袜套.png","D","厚底鞋与袜套"],["Gemini娘/Q版/E01_侧脸_朝画面左.png","E","朝画面左"],["Gemini娘/Q版/E02_侧脸_朝画面右.png","E","朝画面右"]]
+const roles=['Claude娘','DeepSeek娘','Gemini娘'], versions=['原版','Q版']
+const $=id=>document.getElementById(id)
+let who=2,version=1,selected=0,images=[]
+const titles={A:'全身三视图',B:'表情差分',C:'服装',D:'道具与配件',E:'左右侧脸',F:'原设参考与整图'}
+function tabs(target,labels,index,choose){
+  const root=$(target)
+  root.replaceChildren()
+  labels.forEach((label,i)=>{
+    const b=document.createElement('button')
+    b.textContent=label
+    b.setAttribute('aria-pressed',i===index)
+    b.onclick=()=>{choose(i);render()}
+    root.append(b)
+  })
+}
+function openOriginal(link,entry){
+  link.href=entry[0]
+  link.target='_blank'
+  link.rel='noopener'
+}
+function render(){
+  document.body.style.setProperty('--ink',['#a5441a','#255b94','#6543af'][who])
+  tabs('roles',roles,who,i=>who=i)
+  tabs('versions',versions,version,i=>version=i)
+  const data=all.filter(e=>e[0].startsWith(roles[who]+'/'+versions[version]+'/'))
+  $('count').textContent=data.length+' 张 / 共 '+all.length+' 张'
+  $('note').textContent=version?'依据《大 AI 和小 AI 们》各角色截帧补画。配件的方格底代表透明区域。':(who===2?'上游全身侧视图的瞳色偏红。连续镜头请以侧脸特写为准，星形发夹与金瞳在同侧。':'三视图、表情与服饰取自社区设定板，左右侧脸为本次补画。')
+  $('sheets').replaceChildren()
+  images=[]
+  for(const cat of 'AEBCDF'){
+    const items=data.filter(e=>e[1]===cat)
+    if(!items.length)continue
+    const section=document.createElement('section')
+    const h=document.createElement('h2')
+    h.textContent=cat==='D'&&version?'透明元素':titles[cat]
+    const grid=document.createElement('div')
+    grid.className='grid '+cat
+    for(const entry of items){
+      const ix=images.push(entry)-1
+      const card=document.createElement('article')
+      const button=document.createElement('button')
+      const img=new Image()
+      img.alt=entry[2]
+      img.src=entry[0]
+      if(version&&(cat==='D'||entry[2]==='透明元素'))img.className='cut'
+      button.append(img)
+      button.onclick=()=>show(ix)
+      const label=document.createElement('span')
+      label.textContent=entry[2]
+      const link=document.createElement('a')
+      link.textContent='原图 ↗'
+      openOriginal(link,entry)
+      card.append(button,label,link)
+      grid.append(card)
+    }
+    section.append(h,grid)
+    $('sheets').append(section)
+  }
+}
+function show(i){
+  selected=(i+images.length)%images.length
+  const e=images[selected]
+  $('large').src=e[0]
+  $('large').className=version&&(e[1]==='D'||e[2]==='透明元素')?'cut':''
+  $('large').alt=e[2]
+  $('caption').textContent=e[2]+'　'+(selected+1)+' / '+images.length
+
+  openOriginal($('save'),e)
+  if(!$('light').open)$('light').showModal()
+}
+$('close').onclick=()=>$('light').close()
+$('prev').onclick=()=>show(selected-1)
+$('next').onclick=()=>show(selected+1)
+$('light').onkeydown=e=>{if(e.key==='ArrowRight')show(selected+1);if(e.key==='ArrowLeft')show(selected-1)}
+render()
+</script></html>

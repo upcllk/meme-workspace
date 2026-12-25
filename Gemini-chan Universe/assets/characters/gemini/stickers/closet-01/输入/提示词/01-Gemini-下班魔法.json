@@ -1,0 +1,18 @@
+{
+  "id": "01-Gemini-下班魔法",
+  "key": "gemini",
+  "usage": "我宣布，今天到此为止。",
+  "persona": "打工猫 · 提前打卡",
+  "costume": "原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。",
+  "pose": "动作俏皮有气势，职业假笑，粉金眼半眯，露出一颗虎牙。一只手将参考二的四芒星教鞭高举起来，另一手拎着参考二的翻页小台历。她正拿教鞭变魔法，日历页飞走一片，变成一只傍晚六点整的小圆钟，尾巴已经卷好一只小公文包准备跑路。不要眼镜。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+    "../../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。\n动作俏皮有气势，职业假笑，粉金眼半眯，露出一颗虎牙。一只手将参考二的四芒星教鞭高举起来，另一手拎着参考二的翻页小台历。她正拿教鞭变魔法，日历页飞走一片，变成一只傍晚六点整的小圆钟，尾巴已经卷好一只小公文包准备跑路。不要眼镜。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。",
+  "output": "../../输出/01-Gemini-下班魔法.png",
+  "prop": "四芒星教鞭与日历"
+}

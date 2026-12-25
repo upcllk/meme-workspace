@@ -25,6 +25,20 @@
 - 仅记录已观察到的事实和有依据的结论，明确假设、证据缺口与待确认项。普通问答或未完成调查不伪装成已结案问题。
 - 每个有价值的问题在任务完成时自动整理沉淀并随本次改动提交；无需等用户提醒。若没有新增、可复用的问题结论，不创建空记录。
 
+## ComfyUI 本机开发与模型环境
+
+- 本机安装了 ComfyUI Desktop，核心运行时与模型环境规范如下：
+  - **核心主程序根目录**：`E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI`
+  - **合法 Python 解释器**：必须使用内置虚拟环境 `E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/Scripts/python.exe`（包含 PyTorch 2.x 与 CUDA），严禁调用外层仅用于引导的 `standalone-env/`。
+  - **模型存储分工**：
+    - 主模型目录：`E:/Comfy-Desktop/ComfyUI-Installs/ComfyUI/ComfyUI/models/`（含 `diffusion_models/`, `checkpoints/`, `loras/` 等）。
+    - 外部挂载目录：`E:/AI/ComfyUI/`（Desktop 前端程序安装包与 `extra_model_paths.yaml` 挂载的外部大模型）。
+- **独立启动 ComfyUI**：复用 Desktop 共享模型时，按 `%APPDATA%/Comfy Desktop/installations.json` 中的安装目录匹配实例 ID，通过 `--extra-model-paths-config` 加载 `%APPDATA%/Comfy Desktop/instance-model-paths/<实例ID>.yaml`。不写死实例 ID，不修改生成的 YAML。提交 Tela H3 双采样前，先从目标端口的 `/object_info` 核对两份加速 LoRA 和 3D 放大权重，列表为空时先查路径。详见[启动与核验步骤](docs/issues/2026-12-23-comfyui-独立后端加载-desktop-共享模型.md)。
+- **国内镜像与直连规范**：
+  - Hugging Face 模型下载必须通过 `HF_ENDPOINT=https://hf-mirror.com` 并设置 `NO_PROXY=*`，清除所有代理环境变量，避免 TUN 拦截造成假死。
+  - pip 依赖安装默认使用阿里云镜像 `-i https://mirrors.aliyun.com/pypi/simple/`。
+- **模型下载优先使用专用技能**：遇到模型下载与依赖部署任务时，统一调用 `.agents/skills/comfy-model-downloader/` 技能。
+
 ## 软链接初始化
 
 本机默认链接为：
@@ -40,6 +54,12 @@ ln -s /path/to/pig-pet-mac pig-pet-mac
 ```
 
 创建前确认同名路径不存在，避免覆盖真实文件或目录。链接建立后核验目标可访问，并用 `git -C pig-pet-mac rev-parse --show-toplevel` 确认其独立仓库根目录。
+
+## 角色设定与知识库沉淀
+
+- 生成或选用角色素材前，先查[角色档案](docs/characters/index.html)核对版本与视图。新增、修改、移动或删除素材后，按[更新说明](docs/characters/README.md)重建并校验索引。
+- 奶娃 / 奶蛙（Milk Frog，语音识别常误作“乃琳”）的设定、考据和家族资料统一维护在[奶蛙档案](docs/naiwa/README.md)。视频模型只有一个角色参考位时，使用[通用设定图](docs/naiwa/references/general/奶蛙通用设定图.png)。多参考位按需补充手、足、眼、嘴细节。首帧使用实际场景画面。
+- 工作区在 [`Gemini-chan Universe/`](Gemini-chan%20Universe/README.md) 维护 Gemini 娘原创 AI 短视频子项目（现行基线位于 `docs/bible/`，MJ 宇宙调研参考位于 `docs/references/`，演进记录位于 `docs/archive/`）；进入或修改该子项目前先阅读 `Gemini-chan Universe/AGENTS.md`。原 `docs/gemini_chan_universe_bible.md` 仅保留迁移索引。
 
 ## Agent Skills
 

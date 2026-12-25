@@ -1,0 +1,24 @@
+{
+  "id": "01A-Claude-缺了一只耳朵",
+  "pair": "Claude",
+  "title": "缺了一只耳朵",
+  "chapter": "早安，别催",
+  "scene": "晨光面包房，透过热气看烤盘上一排猫脸奶油面包。Claude 用小尺很认真地比对两只面包耳朵，Gemini 鼓着腮帮，嘴角粘着面包渣，手里那只面包少了一个耳朵。斜俯视，焦糖色。",
+  "dialogue": [
+    [
+      "Claude",
+      "这一批怎么缺了只耳朵？"
+    ],
+    [
+      "Gemini",
+      "抽检。挺脆。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Claude，橙红长卷发，橙花与黑发结，橙白色刺绣蓬裙和黑色腰封，不拿牌子。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n晨光面包房，透过热气看烤盘上一排猫脸奶油面包。Claude 用小尺很认真地比对两只面包耳朵，Gemini 鼓着腮帮，嘴角粘着面包渣，手里那只面包少了一个耳朵。斜俯视，焦糖色。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png"
+  ],
+  "output": "../../输出/Claude/01A-Claude-缺了一只耳朵.png"
+}

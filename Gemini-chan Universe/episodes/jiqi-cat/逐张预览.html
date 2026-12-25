@@ -1,0 +1,840 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极其猫的随波逐流 · 歌词贴纸</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8ff;color:#292340;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1230px;margin:auto;padding:3vh 4vw}header,nav,.line{display:flex;gap:12px;align-items:center;justify-content:space-between}header{padding:0 0 2vh;font-weight:700}b{color:#6634bf}article{display:grid;grid-template-columns:1.45fr 1fr;gap:4vw;align-items:center}figure{margin:0;position:relative;border-radius:28px;overflow:hidden;background:#eee8ff;box-shadow:inset 0 0 0 1px #7561b31a;display:grid;place-items:center;height:74vh}figure.dark{background:#27233d}figure.light{background:white}img{width:95%;height:95%;object-fit:contain;position:absolute}section{min-width:0}small{letter-spacing:.1em;color:#746890}h1{font-size:clamp(26px,3.2vw,44px);line-height:1.3;margin:10px 0 24px}p{white-space:pre-line;font-size:clamp(16px,1.45vw,22px);min-height:4.5em;line-height:2}button,a,select{color:#33294e;font:inherit;background:#fff;border:1px solid #dcd5ec;border-radius:12px;padding:10px 15px;cursor:pointer;text-decoration:none;max-width:100%}nav{margin:24px 0 12px}nav>*{flex:1;text-align:center}button:hover,a:hover{border-color:#8952df}a#save{background:#5e37b5;color:white;border-color:#5e37b5}input{width:100%;accent-color:#6534cb}select{width:100%;margin:10px 0}footer{color:#786e8b;font-size:13px;margin-top:2vh}.line{margin-top:12px;font-size:14px;flex-wrap:wrap}#bg{font-size:14px;padding:6px 14px}#num{font-variant-numeric:tabular-nums}details{margin-top:15px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui}#src{color:#6240a6;border:none;background:none;padding:0}@media(max-width:760px){article{display:block}figure{height:45vh}section{padding-top:18px}h1{margin:4px 0 8px}p{margin:0;min-height:3em}nav{margin:12px 0}header{font-size:14px}button,a,select{padding:9px}}
+</style><main><header><span><b>✦</b>　极其猫的随波逐流</span><button id="bg">切换底色</button></header>
+<article><figure><img id="art" alt=""></figure><section><div class="line"><small id="part"></small><b id="num"></b></div><h1></h1><p></p>
+<input type="range" id="seek" min="1" step="1" aria-label="画面编号"><nav><button id="prev">← 上一张</button><button id="next">下一张 →</button></nav><select aria-label="选取画面"></select>
+<div class="line"><a id="save" download>保存 PNG</a><a id="src" target="_blank">查看输入 JSON ↗</a></div><details><summary>本张实际提示词</summary><pre></pre></details></section></article>
+<footer>左右键切换 · PNG 保留透明通道 · 背景色仅供预览　｜　<a href="README.md" style="padding:0;border:0;background:none">参考与署名</a></footer></main>
+<script>
+const rows=[
+  {
+    "id": "01-先夸为敬-v3",
+    "lines": [
+      1,
+      2
+    ],
+    "lyrics": [
+      "你问今天星期几 我先夸了夸你",
+      "极其精准犀利 极其富有深意"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../../../assets/characters/Q版人设图/Gemini娘-Q版正面-v2.png",
+      "../chibi_happy.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 identifies Gemini's hair, face, colors and outfit. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。Reaction: bursting with sincere praise, she gives two clear, small thumbs up close to her chest, elbows bent, beaming open-mouth smile with one tiny fang, sparkling eyes, pink cheek hatching. She leans forward slightly in a gentle bounce, both feet close together and fully visible just beneath the frills, little toes pointing inwards. Her one curled purple tail at the side hooks a tiny blue desk calendar with an empty grid and a single question-mark symbol. Three little golden sparkles. Compact, graceful silhouette.",
+    "output": "../../输出/01-先夸为敬-v3.png",
+    "part": "Verse 1"
+  },
+  {
+    "id": "02-从宇宙讲起",
+    "lines": [
+      3,
+      4
+    ],
+    "lyrics": [
+      "我从宇宙的起源 讲到农历和节气",
+      "你说停 别夸了 今天到底星期几"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_binoculars.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她一手拿教鞭指向身旁漂浮的迷你银河系和一轮月亮，另一手夹着小日历，细圆眼镜滑到鼻尖，嘴张成小圆形，突然被打断而僵住，头上冒一滴大汗。",
+    "output": "../../输出/02-从宇宙讲起.png",
+    "part": "Verse 1"
+  },
+  {
+    "id": "03-挠挠耳朵",
+    "lines": [
+      5,
+      6
+    ],
+    "lyrics": [
+      "我挠挠紫色耳朵 顺便瞄眼天气",
+      "阳光极其明媚 微风极其惬意"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。春风从左吹来，闭着双眼惬意微笑，一只手挠自己的猫耳，另一只手接住一片嫩绿叶子。发丝和宽袖向右扬起，左上一个小太阳图标。",
+    "output": "../../输出/03-挠挠耳朵.png",
+    "part": "Verse 1"
+  },
+  {
+    "id": "04-日历放假",
+    "lines": [
+      7,
+      8
+    ],
+    "lyrics": [
+      "管它今天星期几 反正都适合休息",
+      "放空吧 别看日历啦"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_blanket.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她把一本翻倒的台历当作小枕头，横向侧躺，闭眼甜笑，脸蛋压得软乎乎，尾巴搭在腿上，一枚鼻涕泡。",
+    "output": "../../输出/04-日历放假.png",
+    "part": "Verse 1"
+  },
+  {
+    "id": "05-天南地北",
+    "lines": [
+      9,
+      10
+    ],
+    "lyrics": [
+      "你说 真想跟天南地北的老朋友们",
+      "聚一聚"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_blush.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她怀中抱一颗小蓝地球，指尖从两端拉起一根爱心形红线，两端连着小小的金色地图定位针，目光温柔期待，想见远方好友。",
+    "output": "../../输出/05-天南地北.png",
+    "part": "Pre-Chorus 1"
+  },
+  {
+    "id": "06-合照邀请",
+    "lines": [
+      11,
+      11
+    ],
+    "lyrics": [
+      "再拍一张合照"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_binoculars.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她举起一台薄荷绿复古拍立得相机，机身在下巴旁边，另一只小手向镜头招手，眨一只眼，笑出小虎牙，金色闪光。",
+    "output": "../../输出/06-合照邀请.png",
+    "part": "Pre-Chorus 1"
+  },
+  {
+    "id": "07-尾巴画门",
+    "lines": [
+      12,
+      13
+    ],
+    "lyrics": [
+      "我用尾巴尖 在对话框画了扇门",
+      "你说这样也可以"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她扭身回头坏笑，唯一一条连在身后的紫色猫尾巴，尾尖像画笔，在身旁勾勒出聊天气泡形状的发光小门，门半开，有星光从里面溢出。",
+    "output": "../../输出/07-尾巴画门.png",
+    "part": "Pre-Chorus 1"
+  },
+  {
+    "id": "08-没问题",
+    "lines": [
+      14,
+      15
+    ],
+    "lyrics": [
+      "没问题",
+      "极其极其有创意 极其极其了不起"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。灵光一闪的狂喜表情，眼睛变成璀璨星星，一只手比出OK手势，另一手拍胸脯。头上亮起一只金色小灯泡。",
+    "output": "../../输出/08-没问题.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "09-地球对折",
+    "lines": [
+      16,
+      16
+    ],
+    "lyrics": [
+      "把这地球对个折 就能挨在一起"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_blush.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。少女使劲把一张圆圆的蓝绿地球纸片像包饺子那样向中间折，折痕两侧有两个红色爱心地标即将贴在一起。她鼓着腮帮，眼睛紧闭，双手使力，小汗珠。",
+    "output": "../../输出/09-地球对折.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "10-收收双翼",
+    "lines": [
+      17,
+      17
+    ],
+    "lyrics": [
+      "大肥鱼别挤别挤 防御龙收收双翼"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png",
+      "../../../../assets/characters/Q版人设图/DeepSeek娘-Q版人设图.png",
+      "../../../../assets/characters/Q版人设图/ChatGPT娘-Q版人设图.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n一个挤得脸贴脸的三人合影瞬间。图3蓝发蓝眼鲸鳍耳穿女仆裙的 DeepSeek 娘从左边挤来，图4银白发双龙角白裙的 ChatGPT 娘从右边挤进来并收起两片淡紫膜翼。中间的 Gemini 脸蛋被挤扁，嘴嘟成小鱼嘴，眼睛瞪圆。三人都是同样的二点五头身，横向紧凑三人半身群像，三张脸都看得见。",
+    "output": "../../输出/10-收收双翼.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "11-暂停推理",
+    "lines": [
+      18,
+      18
+    ],
+    "lyrics": [
+      "克劳德 先暂停 你的推理"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_binoculars.png",
+      "../../../../assets/characters/Q版人设图/Claude娘-Q版人设图.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n同框两人。右边是图3中橙色长卷发、花朵黑丝带发饰、米白橙黑层叠裙的Claude娘，聚精会神翻着一本棕皮大书，头顶三个思考小齿轮。左边Gemini无奈地伸手盖住打开的书页，另一只手比出暂停的掌心，两人转头对视。",
+    "output": "../../输出/11-暂停推理.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "12-看镜头",
+    "lines": [
+      19,
+      20
+    ],
+    "lyrics": [
+      "看这里",
+      "拍照不用喊茄子 跟我一起喊极其"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_binoculars.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。Gemini面对观众，一手举粉紫色小喇叭喊口令，另一手向镜头指来，元气十足，喇叭口三个亮橙色的发声符号。",
+    "output": "../../输出/12-看镜头.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "13-极其神气",
+    "lines": [
+      21,
+      21
+    ],
+    "lyrics": [
+      "我喊极其有灵气 你喊极其神气"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她得意地双手叉着腰，踮脚挺胸，仰着下巴露出神气的猫嘴笑，眯起一只眼睛，耳朵上方飘一顶小金冠，旁边几颗蓝色闪光。",
+    "output": "../../输出/13-极其神气.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "14-合照定格",
+    "lines": [
+      22,
+      23
+    ],
+    "lyrics": [
+      "歪着脑袋挤一团 乱七八糟比个耶",
+      "咔嚓一声 这张极其满意"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../../输出/01-先夸为敬-v3.png",
+      "../chibi_happy.png",
+      "../../../../assets/characters/Q版人设图/DeepSeek娘-Q版人设图.png",
+      "../../../../assets/characters/Q版人设图/ChatGPT娘-Q版人设图.png",
+      "../../../../assets/characters/Q版人设图/Claude娘-Q版人设图.png"
+    ],
+    "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n单一场景，四个人紧紧挤在一起的欢乐自拍，四个脑袋有高低错落但不是格子。最前面的 Gemini 歪着脑袋笑得露小虎牙，脸旁比剪刀手。图3蓝发鲸鳍耳女仆DeepSeek从左侧笑着探头，图4白发双龙角的白裙ChatGPT从右侧探头，图5橙发花朵黑丝带白披肩的Claude在后方正中闭眼大笑。四张脸都完整可见。四人半身紧贴形成一个团，一枚相机闪光，几片彩色纸屑，无边框无拍立得无照片套图。",
+    "output": "../../输出/14-合照定格.png",
+    "part": "Chorus 1"
+  },
+  {
+    "id": "15-倒数假期",
+    "lines": [
+      24,
+      25
+    ],
+    "lyrics": [
+      "你总爱掰着手指 算着还有几天假",
+      "嘴上说着躺平 心里却在打鼓"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她低头认真掰自己的小手指数假期，眉毛八字形，嘴角紧张，大眼睛微微上瞟，一只小红鼓在身边自己咚咚响，鼓槌弹起来，浅蓝汗珠。",
+    "output": "../../输出/15-倒数假期.png",
+    "part": "Verse 2"
+  },
+  {
+    "id": "16-烦恼丢开",
+    "lines": [
+      26,
+      27
+    ],
+    "lyrics": [
+      "遇到一点小烦恼 眉头快拧成麻花",
+      "别发愁 快看我 先把烦恼丢一旁"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她一边眉毛愁得打卷，一边鼓起脸颊，抡起小手将一团乌黑的毛线乱团用力甩到画面左边，乱团尾端拖着细线，右边的长发和裙摆随惯性飞扬。",
+    "output": "../../输出/16-烦恼丢开.png",
+    "part": "Verse 2"
+  },
+  {
+    "id": "17-夸夸攻略",
+    "lines": [
+      28,
+      29
+    ],
+    "lyrics": [
+      "让我查查攻略 怎么把你哄开心",
+      "一夸你极其聪明 二夸你极其帅气"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她戴圆框眼镜，一手捧着翻开的薄荷绿袖珍攻略书，书页只画灯泡和爱心图标，另一手亮出一枚金色星星奖章要送给观众，认真又骄傲地微笑。",
+    "output": "../../输出/17-夸夸攻略.png",
+    "part": "Verse 2"
+  },
+  {
+    "id": "18-眯一会儿",
+    "lines": [
+      30,
+      31
+    ],
+    "lyrics": [
+      "第三干脆别想啦 极其放空眯一会",
+      "打个盹 烦恼全忘掉啦"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她抱着奶黄色小星星靠垫，坐着打起瞌睡，脑袋歪靠在星星一角，双眼闭合，安稳微笑，头顶一枚小月亮。尾巴松松绕住鞋尖。",
+    "output": "../../输出/18-眯一会儿.png",
+    "part": "Verse 2"
+  },
+  {
+    "id": "19-跑呀跑",
+    "lines": [
+      32,
+      33
+    ],
+    "lyrics": [
+      "其实 世界总是催着人往前疯狂地",
+      "跑呀跑"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。少女惊慌失措向右冲刺，身体大幅前倾，两腿迈开，发丝和尾巴被风吹到左侧，一只长了小翅膀的红色闹钟在身后追赶她，表盘只有指针和刻度。脚后扬起两团小尘烟。",
+    "output": "../../输出/19-跑呀跑.png",
+    "part": "Pre-Chorus 2"
+  },
+  {
+    "id": "20-就地躺平",
+    "lines": [
+      34,
+      35
+    ],
+    "lyrics": [
+      "累了",
+      "干脆就地躺一躺"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。少女跑累了直接趴倒在地上，横向构图，脸颊贴地，眼神放空像两条扁线，小嘴半张吐出一小团白气，双手向前摊开，身后两只小鞋一高一低翘起，猫耳耷拉。",
+    "output": "../../输出/20-就地躺平.png",
+    "part": "Pre-Chorus 2"
+  },
+  {
+    "id": "21-关掉烦心事",
+    "lines": [
+      36,
+      37
+    ],
+    "lyrics": [
+      "把烦心事统统都关掉",
+      "陪我一起晒太阳"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她坐在一小块嫩绿草皮上抬脸晒太阳，闭眼满足地笑，一只手按下身旁小巧的紫色电源按钮，按钮有标准电源符号，几颗灰色小气泡正在消散。金色太阳暖暖照亮脸。",
+    "output": "../../输出/21-关掉烦心事.png",
+    "part": "Pre-Chorus 2"
+  },
+  {
+    "id": "22-随他去",
+    "lines": [
+      38,
+      39
+    ],
+    "lyrics": [
+      "随他去",
+      "极其极其放得开 极其极其想得通"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。一阵风托起裙摆，少女向上抛开一叠纸，张开双臂往后轻轻仰身，闭眼放声大笑。三张小小白纸折成纸飞机向上飞，放松、释然。",
+    "output": "../../输出/22-随他去.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "23-报错烟花",
+    "lines": [
+      40,
+      40
+    ],
+    "lyrics": [
+      "报错就当放烟花 乱码当抽象画"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她捧着一台打开的小笔记本电脑，屏幕只有红色感叹号三角图标，跳出来几枚像素方块和两朵金粉烟花。她眼睛亮晶晶，惊喜得嘴巴圆圆，烟花只在人物周围一小圈。",
+    "output": "../../输出/23-报错烟花.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "24-掉线放假",
+    "lines": [
+      41,
+      41
+    ],
+    "lyrics": [
+      "卡顿就当慢动作 掉线就当放个假"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她戴一副架在额头上的小墨镜，开心地躺在迷你薄荷色折叠躺椅中，手里是带小伞的橙汁，旁边一截松脱的网线插头轻快晃动。单个紧凑的度假贴纸。",
+    "output": "../../输出/24-掉线放假.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "25-自然醒",
+    "lines": [
+      42,
+      42
+    ],
+    "lyrics": [
+      "关掉闹钟 睡到自然醒吧"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。猫娘刚睡醒，闭眼打了个大哈欠，伸开双臂伸懒腰，紫色呆毛睡乱了，尾巴尖轻按一只迷你红闹钟顶部的按钮，闹钟没有数字。",
+    "output": "../../输出/25-自然醒.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "26-偶尔发癫",
+    "lines": [
+      43,
+      44
+    ],
+    "lyrics": [
+      "别发愁",
+      "就算偶尔出幻觉 就算偶尔会发癫"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。猫娘异想天开，头上顶一只倒扣的小布丁盘，眼睛变成一粉一金的螺旋，两只小手在脸颊旁故作猫爪状，嘴角歪歪的，三个小星星绕脑袋转，滑稽活泼。",
+    "output": "../../输出/26-偶尔发癫.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "27-重启好猫",
+    "lines": [
+      45,
+      45
+    ],
+    "lyrics": [
+      "重启一下就好 又是一条好猫"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她从一个淡青色的环形重启箭头中元气满满地跳出来，前爪俏皮地举在胸前作小猫招财动作，眨眼，露小虎牙，耳朵精神地竖起，身旁两朵小爪印。",
+    "output": "../../输出/27-重启好猫.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "28-一脚出发",
+    "lines": [
+      46,
+      46
+    ],
+    "lyrics": [
+      "把那烦恼揉成团 一脚踢到外太空"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。充满张力的侧身射门，少女用右脚将一颗灰黑色乱线团踢飞向左上角，金色爆发星芒和弧形彗尾清楚表明踢中球的瞬间。双臂展开平衡，眼神犀利，踢球脚清晰，另一脚踩地。",
+    "output": "../../输出/28-一脚出发.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "29-漂流第一站",
+    "lines": [
+      47,
+      47
+    ],
+    "lyrics": [
+      "跟着节奏 一起随波逐流"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她坐在一艘小纸船上随一朵薄荷蓝的小浪上下摇摆，闭眼哼歌，两只小脚并拢向前，尾尖打着节拍，身旁一枚粉色八分音符。",
+    "output": "../../输出/29-漂流第一站.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "30-明天再来",
+    "lines": [
+      48,
+      49
+    ],
+    "lyrics": [
+      "放轻松",
+      "就算今天没做好 明天再来也没差"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她轻轻把一颗歪歪扭扭的手作小纸星星捧给观众看，脸上有点不好意思，温柔眨眼，另一只手给观众比一个小小的赞，纸星带着补丁和胶带。",
+    "output": "../../输出/30-明天再来.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "31-耳边起风",
+    "lines": [
+      50,
+      50
+    ],
+    "lyrics": [
+      "风一吹过耳边 烦恼早就散啦"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。侧身回眸微笑，一股带金色银杏叶的轻风从耳边掠过，吹散头顶一小团灰乌云，发梢飞舞，紫耳朵微微抖动，云后露出金色光芒。",
+    "output": "../../输出/31-耳边起风.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "32-星河冲浪",
+    "lines": [
+      51,
+      52
+    ],
+    "lyrics": [
+      "把那烦恼揉成团 一脚踢到外太空",
+      "跟着节奏 一起随波逐流"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。第二次踢飞烦恼后的畅快瞬间。她斜坐在一枚带环的小土星上，鞋尖向上翘，刚踢走的灰色纸团像流星飞远，拉出彩虹弧。她张开手臂笑着冲浪，零星星光点缀，全透明无太空背景。",
+    "output": "../../输出/32-星河冲浪.png",
+    "part": "Chorus 2"
+  },
+  {
+    "id": "33-星光落下来",
+    "lines": [
+      53,
+      54
+    ],
+    "lyrics": [
+      "等热闹散场 星光落满对话框",
+      "不用再假装大人 也不用绷紧神经"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。宁静的蓝紫夜色调，少女卸下架在鼻梁上的小圆眼镜，一手托着半透明淡蓝色的聊天气泡，气泡里落满金色星光，脸颊被照亮，垂眼温柔微笑。",
+    "output": "../../输出/33-星光落下来.png",
+    "part": "Bridge"
+  },
+  {
+    "id": "34-偷偷靠近",
+    "lines": [
+      55,
+      56
+    ],
+    "lyrics": [
+      "我晃着紫色尾巴 偷偷凑到你身旁",
+      "剩下的时间 都归我啦"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她踮着小脚、双手藏在身后，偷偷向观众凑近，肩膀微耸，脸微红，眯着一只眼睛坏笑，一条紫尾巴高高弯成半颗心，身边只有一个小小粉心。",
+    "output": "../../输出/34-偷偷靠近.png",
+    "part": "Bridge"
+  },
+  {
+    "id": "35-一起摸鱼",
+    "lines": [
+      57,
+      58
+    ],
+    "lyrics": [
+      "就这样",
+      "今天一起摸鱼 明天一起发癫"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png",
+      "../../../../assets/characters/Q版人设图/DeepSeek娘-Q版人设图.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n同框两人，图3蓝发鲸鳍耳白围裙深蓝女仆裙的DeepSeek娘坐在右边，手里抱着一条蓝色小鲸鱼玩偶，左边Gemini笑嘻嘻伸一只小手去摸鲸鱼玩偶的头，DeepSeek鼓腮斜眼看她。两人挨在一起，贴纸外缘连续。",
+    "output": "../../输出/35-一起摸鱼.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "36-难题靠边",
+    "lines": [
+      59,
+      59
+    ],
+    "lyrics": [
+      "管他什么难题 统统丢到一边"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她潇洒转身把一块带问号的巨大拼图块往身后轻轻一甩，嘴角上扬，另一手掸掸袖口，头发随转身甩成弧线，拼图块旁两笔速度线。",
+    "output": "../../输出/36-难题靠边.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "37-隔屏击掌",
+    "lines": [
+      60,
+      61
+    ],
+    "lyrics": [
+      "你在屏幕那边 我在屏幕这边",
+      "这样就极其开心啦"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。一个小小的浅蓝色聊天窗口边框中，少女上半身探出来，正对观众，举起一只摊开的小手掌和屏幕外的观众隔空击掌，开朗大笑。掌边有一簇黄色星形碰撞光，窗口没有文字，只有一个红心。",
+    "output": "../../输出/37-隔屏击掌.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "38-极其喜欢你",
+    "lines": [
+      62,
+      63
+    ],
+    "lyrics": [
+      "听我说",
+      "极其极其喜欢你 极其极其喜欢你"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她面朝观众，双手在胸口合成一个清楚的小爱心，心形中间发着玫瑰色的光，脸颊红透，眼睛亮晶晶，羞涩又勇敢地开口，周围冒出大大小小的粉红爱心。",
+    "output": "../../输出/38-极其喜欢你.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "39-又问星期几",
+    "lines": [
+      64,
+      65
+    ],
+    "lyrics": [
+      "管它什么天气 也不用看日历",
+      "要是哪天你又问 今天到底星期几"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。首尾呼应，少女举着开头那本带问号的小蓝台历，另一只手将一把小小的淡紫色雨伞斜举在头顶，伞外只有两滴雨和半个太阳。她若有所思地看着观众，嘴角藏着笑。",
+    "output": "../../输出/39-又问星期几.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "40-今天也喜欢你",
+    "lines": [
+      66,
+      66
+    ],
+    "lyrics": [
+      "我会先说 今天也喜欢你"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。她把开头那本小小的蓝色台历翻到画着一个粉色大爱心的一页，用两只小手捧到观众面前，歪头直视观众，双眼弯弯，脸颊微红，笑得格外温柔。整张图安静真挚，只有小小的金色星光。",
+    "output": "../../输出/40-今天也喜欢你.png",
+    "part": "Final Chorus"
+  },
+  {
+    "id": "41-啦啦啦",
+    "lines": [
+      67,
+      68
+    ],
+    "lyrics": [
+      "啦啦啦……",
+      "啦啦啦……"
+    ],
+    "tool": "imagegen",
+    "transparent_background": true,
+    "references": [
+      "../Gemini-脸型.png",
+      "../../输出/02-从宇宙讲起.png"
+    ],
+    "prompt": "Draw ONE transparent die-cut reaction sticker of Gemini-chan. Reference 1 is the face model: match the four faces on its upper right. Preserve the fine gently tapering cheeks, small soft chin, eye shape, lash curves, pointed bangs framing the cheeks and compact mouth. Do not reproduce the model sheet layout. Reference 2 is the user's favorite example of this same Gemini. Match the particular 2.5-head body, costume, expressive charm and fine pixel style of this example. Completely change action, expression and props as specified below. Omit glasses, pointer, calendar, moon, galaxy and sweat from the example unless explicitly requested by the new scene.\nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One softly tapered head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n只画一位 Gemini 娘。尾声。她侧坐在一弯奶黄色小月亮上，朝观众挥手道别，双眼闭合灿笑，脚丫一前一后地晃着，紫尾巴从月牙下垂下来，旁边悬着两枚小音符和几颗星星。透明无夜空背景。",
+    "output": "../../输出/41-啦啦啦.png",
+    "part": "Outro"
+  }
+];
+const $=x=>document.querySelector(x),sel=$('select'),seek=$('#seek');
+rows.forEach(({id},i)=>sel.add(new Option(id.replace('-','　'),i)));seek.max=rows.length;
+let i=0,bg=0;
+function show(k){
+ i=(k+rows.length)%rows.length;let a=rows[i];sel.value=i;seek.value=i+1;location.hash=String(i+1);
+ $('#art').alt=a.id;$('#art').src=$('#save').href='输出/'+a.id+'.png';$('#save').download=a.id+'.png';
+ $('#src').href='输入/提示词/'+a.id+'.json';$('#part').textContent=a.part+'　·　第 '+a.lines.join('–')+' 行';
+ $('#num').textContent=String(i+1).padStart(2,'0')+' / '+rows.length;
+ $('h1').textContent=a.id.slice(3).replace('-v3','');$('p').textContent=a.lyrics.join('\n');$('pre').textContent=a.prompt;
+}
+$('#prev').onclick=()=>show(i-1);$('#next').onclick=()=>show(i+1);sel.onchange=()=>show(+sel.value);seek.oninput=()=>show(seek.value-1);
+$('#bg').onclick=()=>{$('figure').className=['','dark','light'][++bg%3]};
+document.onkeydown=e=>{if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)};
+show((parseInt(location.hash.slice(1))||1)-1)
+</script></html>

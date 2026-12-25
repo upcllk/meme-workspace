@@ -1,0 +1,27 @@
+{
+  "id": "302A-GPT-前辈的下午茶",
+  "pair": "GPT",
+  "title": "前辈的下午茶",
+  "theme": "秋天的借口",
+  "episode": 3,
+  "step": "A",
+  "setting": "秋季观景列车的复古包间，酒红绒座椅，大车窗外橙红山谷与高架桥飞驰。木桌上白瓷描金茶具和一盘糖霜点心。",
+  "pose": "保持底图两人的动作、腿长和姿态，白发 GPT 双手端茶，双膝靠在一起，白鞋斜向画面左方。Gemini 前倾托盘指向弯道。衣服和鞋各自换回原设。",
+  "dialogue": [
+    [
+      "GPT",
+      "你看，两杯一滴不差。"
+    ],
+    [
+      "Gemini",
+      "前辈，前面有个弯。"
+    ]
+  ],
+  "references": [
+    "../动作/302A-坐姿参考.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Perform a costume-only edit on this single train illustration. Treat the supplied image as the immutable base for the entire composition, faces, expressions, lighting, bodies, legs and props. EXCHANGE ONLY the girls' two dresses with their sleeves, matching dress jewelry, socks and shoes. Preserve EVERYTHING ELSE. The characters keep their exact hair, heads, faces, their own head ornaments, tails and their exact positions, silhouettes and anatomy. Do not change, lengthen or cross their legs. Keep poses, fingers, foot placement and framing absolutely locked. Keep both cups at the same height in the same hands, the pastries, rectangular table, lace runner, gold teapot, red seats, mountain peaks, waterfall, distant locomotive and sweeping curve of the bridge exactly where they are.\nLEFT: The purple haired catgirl Gemini on the left who is leaning FORWARD with the dessert plate and pointing must now be wearing the purple star costume currently on the RIGHT: saturated violet-purple starry dress, four-point iridescent star on her bodice, white ruffled trim and layered petticoat, purple flared detached sleeves edged in gold with stars, dangling gold chain and star gems at waist, short white ruffled ankle cuffs and purple gold-star platform Mary Janes. Preserve the left girl's original pointing gesture, angry little eyebrows and tiny sweat drop.\nRIGHT: The silver-haired dragon girl GPT on the right holding two teacups now wears the LEFT girl's WHITE elegant airy layered high-low ruffle dress, silver interwoven rosette clasps, pearl chain, white draped sleeves and pearl white shoes with rosettes. Preserve both knees and BOTH legs exactly as in the source drawing: small knees nestled side by side with both short legs slanting together toward the bottom left and both shoes close together along the bottom frame. Keep her white dragon tail, silver hair clip, wings, horns and half-lidded smile.\n严格按原画局部换回衣装和鞋袜。左紫发猫娘穿紫星裙，右白发龙娘穿纯白盘花礼裙。不要改变人物原有的坐姿，尤其右侧两条小腿保持原图的倾斜角度和长度，膝盖与鞋尖的位置不动，不能改成大幅翘腿。不要改动桌布、茶具或背景。无文字。",
+  "output": "../../输出/秋天的借口/302A-GPT-前辈的下午茶.png"
+}

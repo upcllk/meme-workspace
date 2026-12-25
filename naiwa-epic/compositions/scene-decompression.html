@@ -1,0 +1,147 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .release-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 48%, rgba(243, 186, 100, 0.2) 0%, rgba(16, 20, 34, 0.94) 72%, #05070e 100%);
+    }
+    .matrix-stage {
+      position: absolute;
+      inset: 140px 88px 210px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .banner-tags {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+    .neon-pill {
+      padding: 10px 28px;
+      border: 1.5px solid #ffd38c;
+      background: rgba(243, 186, 100, 0.14);
+      color: #ffd996;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .life-grid-24 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 12px;
+      min-height: 0;
+    }
+    .life-card {
+      border: 1px solid rgba(213, 169, 101, 0.45);
+      border-radius: 10px;
+      background: rgba(13, 16, 26, 0.95);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    }
+    .life-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-decompression" data-width="1920" data-height="1080">
+    <div id="s07-stage" class="stage-box">
+      <div class="release-bg" data-layout-ignore data-layout-allow-overflow></div>
+
+      <div class="matrix-stage">
+        <div id="s07-pills" class="banner-tags">
+          <div class="neon-pill"># 考公考研破防专用</div>
+          <div class="neon-pill"># 零攻击性情绪卸载</div>
+          <div class="neon-pill"># 发疯无需体面</div>
+        </div>
+
+        <div id="s07-grid" class="life-grid-24"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const items = [
+          "assets/images/stickers/m02_gym.png",
+          "assets/images/stickers/m41_brick.png",
+          "assets/images/stickers/m46_pole.png",
+          "assets/images/stickers/m48_floor.png",
+          "assets/images/stickers/m49_desk.png",
+          "assets/images/stickers/m54_idphoto.png",
+          "assets/images/stickers/m58_toilet.png",
+          "assets/images/stickers/m60_subway.png",
+          "assets/images/stickers/m63_duck.png",
+          "assets/images/stickers/m64_chin.png",
+          "assets/images/stickers/m01_punch.png",
+          "assets/images/stickers/m06_curtain.png",
+          "assets/images/stickers/m14_run.png",
+          "assets/images/stickers/m19_road.png",
+          "assets/images/stickers/m44_sad.png",
+          "assets/images/stickers/m51_pray.png",
+          "assets/images/stickers/v5a_n008_dot-naiwa-0040.png",
+          "assets/images/stickers/v5a_n019_dot-naiwa-0242.png",
+          "assets/images/stickers/v5a_n026_dot-naiwa-0277.png",
+          "assets/images/stickers/v5b_b027_dot-naiwa-0996.png",
+          "assets/images/stickers/v5b_b038_dot-naiwa-1098.png",
+          "assets/images/stickers/v5b_b041_dot-naiwa-1111.png",
+          "assets/images/stickers/v5b_b065_dot-naiwa-1293.png",
+          "assets/images/stickers/v5b_b070_dot-naiwa-1345.png",
+        ];
+
+        const grid = document.getElementById("s07-grid");
+        const els = items.map((src, idx) => {
+          const card = document.createElement("div");
+          card.className = "life-card";
+          card.id = "l-" + idx;
+          card.setAttribute("data-layout-ignore", "");
+          card.setAttribute("data-layout-allow-overflow", "");
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "Naiwa Decompression " + (idx + 1);
+          card.appendChild(img);
+          grid.appendChild(card);
+          return card;
+        });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s07-pills", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.08);
+        els.forEach((el, idx) => {
+          tl.fromTo(
+            el,
+            { opacity: 0, y: 18, scale: 0.86 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
+            0.16 + idx * 0.12
+          );
+        });
+        window.__timelines["scene-decompression"] = tl;
+      })();
+    </script>
+  </div>
+</template>

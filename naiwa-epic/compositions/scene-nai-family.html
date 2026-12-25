@@ -1,0 +1,509 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .cosmos-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 74% 58% at 50% 44%, rgba(213, 169, 101, 0.14) 0%, rgba(16, 20, 34, 0.92) 60%, #05070e 100%);
+    }
+
+    /* S14A (0 - 8.38s -> 98.53 - 106.91s): 6-Member Nai Family Pantheon + Pool Evidence */
+    .pane-a {
+      position: absolute;
+      inset: 140px 88px 212px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .family-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .fam-card {
+      flex: 1;
+      height: 356px;
+      border: 1px solid rgba(213, 169, 101, 0.44);
+      background: linear-gradient(180deg, rgba(22, 26, 40, 0.92) 0%, rgba(10, 12, 18, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 12px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8);
+    }
+    .fam-img-box {
+      width: 210px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fam-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .fam-zh { font-size: 30px; font-weight: 700; color: #ffd996; }
+    .fam-en {
+      font-family: "EB Garamond", serif;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      color: rgba(244, 239, 230, 0.66);
+    }
+
+    .war-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      padding: 20px 28px;
+      border: 1px solid rgba(255, 211, 140, 0.56);
+      background: rgba(12, 15, 24, 0.92);
+    }
+    .pool-thumb {
+      width: 140px;
+      height: 230px;
+      border: 1.5px solid #d5a965;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pool-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .war-copy { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .war-tag {
+      font-family: "EB Garamond", serif;
+      font-size: 17px;
+      letter-spacing: 0.2em;
+      color: #ffd38c;
+    }
+    .war-quote { font-size: 34px; font-weight: 700; color: #f4efe6; line-height: 1.32; }
+    .war-sub { font-size: 23px; color: rgba(244, 239, 230, 0.78); }
+    .crawl-box { width: 200px; height: 200px; overflow: hidden; flex-shrink: 0; }
+    .crawl-img { height: 200px; width: auto; display: block; }
+
+    /* S14B (8.38 - 18.97s -> 106.91 - 117.50s): Climax-Synced 6-UP Bilibili Creator Showcase */
+    .pane-b {
+      position: absolute;
+      inset: 136px 84px 244px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      opacity: 0;
+    }
+    .relay-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(213, 169, 101, 0.42);
+      padding-bottom: 10px;
+    }
+    .relay-title { font-size: 38px; font-weight: 700; color: #ffd996; }
+    .relay-meta { font-family: "EB Garamond", serif; font-size: 20px; letter-spacing: 0.18em; color: rgba(244, 239, 230, 0.75); }
+    .creator-grid-6 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      min-height: 0;
+    }
+    .up-card {
+      border: 1.5px solid rgba(213, 169, 101, 0.54);
+      background: rgba(11, 14, 22, 0.96);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+    .up-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .up-ava {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #ffd38c;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .up-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .up-name { font-size: 26px; font-weight: 700; color: #f4efe6; line-height: 1.1; }
+    .up-bv { font-family: "EB Garamond", serif; font-size: 16px; color: #ffd38c; letter-spacing: 0.08em; }
+    .up-cover-box {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 211, 140, 0.35);
+    }
+    .up-cover-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .up-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swap-box {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .swap-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .up-bv-box { height: 22px; }
+    .up-work-box { height: 28px; flex: 1; min-width: 0; }
+    .up-stat-box { height: 28px; width: 138px; flex-shrink: 0; }
+    .up-stat-box .swap-item { text-align: right; }
+    .up-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .up-work { color: #ffd996; font-weight: 700; }
+    .up-stat { color: #ff9f7f; font-weight: 700; font-family: "EB Garamond", serif; }
+  </style>
+
+  <div id="root" data-composition-id="scene-nai-family" data-width="1920" data-height="1080">
+    <div id="s14-stage" class="stage-box">
+      <div class="cosmos-bg" data-layout-ignore data-layout-allow-overflow></div>
+
+      <!-- S14A (0 - 8.38s): 6-Member Nai Family + First Nai War Comment -->
+      <div id="s14a-exit" class="pane-a">
+        <div class="family-grid">
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-front.png" alt="Naiwa" /></div>
+            <div><div class="fam-zh">奶蛙 · 始祖</div><div class="fam-en">NAIWA</div></div>
+          </div>
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-naidan.png" alt="Naidan" /></div>
+            <div><div class="fam-zh">奶蛋</div><div class="fam-en">NAIDAN</div></div>
+          </div>
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-naishu.png" alt="Naishu" /></div>
+            <div><div class="fam-zh">奶鼠</div><div class="fam-en">NAISHU</div></div>
+          </div>
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-naidou.png" alt="Naidou" /></div>
+            <div><div class="fam-zh">奶豆</div><div class="fam-en">NAIDOU</div></div>
+          </div>
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-dounai.png" alt="Dounai" /></div>
+            <div><div class="fam-zh">豆奶</div><div class="fam-en">DOUNAI</div></div>
+          </div>
+          <div class="fam-card">
+            <div class="fam-img-box"><img src="assets/images/naiwa-naigou.png" alt="Naigou" /></div>
+            <div><div class="fam-zh">奶狗</div><div class="fam-en">NAIGOU</div></div>
+          </div>
+        </div>
+
+        <div class="war-strip">
+          <div class="pool-thumb"><img src="assets/images/keyframes/kf_naishu_pool.png" alt="Naishu Wish Pool" /></div>
+          <div class="war-copy">
+            <div class="war-tag">XINGYE WISH POOL ARCHIVE × BV1t4uh6tENG</div>
+            <div class="war-quote">“不回调奶蛙，就开启第一次奶界大战！”</div>
+            <div class="war-sub">许愿池的奶鼠与衍生族谱接踵而来，一只废稿独自长出六脉同宗的赛博宇宙。</div>
+          </div>
+          <div class="crawl-box">
+            <img id="sp-crawl" class="crawl-img" src="assets/sprites/sprite-crawl.png" alt="Crawling Naiwa" data-layout-ignore data-layout-allow-overflow />
+          </div>
+        </div>
+      </div>
+
+      <!-- S14B (8.38 - 18.97s -> 106.91 - 117.50s): Climax Beat-Synced Creator Showcase -->
+      <div id="s14b-enter" class="pane-b">
+        <div class="relay-header">
+          <div class="relay-title">B站专精二创大神接力 · 静态表情包拍成百万系列剧</div>
+          <div class="relay-meta">DEDICATED NAI-VERSE CREATORS · CHORUS DROP</div>
+        </div>
+
+        <div id="creator-grid" class="creator-grid-6"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const upData = [
+          {
+            id: "up1",
+            name: "奶史_",
+            avatar: "assets/images/avatars/BV1t4uh6tENG_avatar.jpg",
+            tag: "19部奶家族",
+            rounds: [
+              { bv: "BV1gaao68EaU", work: "《奶家人躲猫猫·废弃医院》", stat: "570万+ 播放" },
+              { bv: "BV1rQpg6oEPZ", work: "《奶家人躲猫猫·深山城堡》", stat: "442万+ 播放" },
+              { bv: "BV1YPnb6REPn", work: "《奶家人躲猫猫·南瓜庄园》", stat: "231万+ 播放" },
+              { bv: "BV1WXgV66EjY", work: "《选择奶鼠还是奶蛋？》", stat: "254万+ 播放" },
+              { bv: "BV1De4q6ZE8y", work: "《奶家人躲猫猫·老旧剧院》", stat: "88.7万+ 播放" },
+              { bv: "BV1t4uh6tENG", work: "《选择奶蛙还是豆奶？》", stat: "51.2万+ 播放" },
+              { bv: "BV1ncbC6YEHv", work: "《选择奶蛙还是奶瓶？》", stat: "227万+ 播放" },
+              { bv: "BV1aN8n6sEGP", work: "《选择奶蛋还是奶蛙？》", stat: "211万+ 播放" },
+              { bv: "BV1WGGN6XE2U", work: "《选择奶蛙还是奶蛋？》", stat: "163万+ 播放" },
+              { bv: "BV1JcKH6CEeH", work: "《奶龟和奶兔赛跑》", stat: "160万+ 播放" },
+            ],
+          },
+          {
+            id: "up2",
+            name: "暖气杀手aaaa",
+            avatar: "assets/images/avatars/BV1GmYT6FEzd_avatar.jpg",
+            tag: "10部奶系",
+            rounds: [
+              { bv: "BV11qJ96LEKx", work: "《奶家杯逃生者模式-工厂》", stat: "128万+ 播放" },
+              { bv: "BV15p8g6AEfp", work: "《选择奶蛙还是牛来?》", stat: "173万+ 播放" },
+              { bv: "BV1Sda26AEkD", work: "《奶家杯吃鸡模式·艾伦格》", stat: "79.0万+ 播放" },
+              { bv: "BV1Kw4q6DEvC", work: "《奶家杯捣蛋鬼·海上游轮》", stat: "69.3万+ 播放" },
+              { bv: "BV1GmYT6FEzd", work: "《植物大战奶龙 1-5集》", stat: "7.7万+ 播放" },
+              { bv: "BV1fyba6YE9r", work: "《选择魅奶菇还是咖奶蛋?》", stat: "88.4万+ 播放" },
+              { bv: "BV1YcRsBcEdh", work: "《奶植大战奶尸》", stat: "444万+ 播放" },
+              { bv: "BV1EhdhBZEg8", work: "《奶龙大战僵尸》", stat: "256万+ 播放" },
+              { bv: "BV1CQQuBFEuR", work: "《植物大战奶龙》", stat: "227万+ 播放" },
+              { bv: "BV1GSAGzEEEz", work: "《周处除三害：奶龙》", stat: "180万+ 播放" },
+            ],
+          },
+          {
+            id: "up3",
+            name: "铃溪AIGC",
+            avatar: "assets/images/avatars/BV1U7bN6TEMc_avatar.jpg",
+            tag: "系列连载",
+            rounds: [
+              { bv: "BV1RFYz6HELP", work: "《奶蛙：一百分的家》第2集", stat: "262万+ 播放" },
+              { bv: "BV1iVnq6DEAo", work: "《一百分的家》系列合集", stat: "228万+ 播放" },
+              { bv: "BV1U7bN6TEMc", work: "《奶蛙：一百分的家》第1集", stat: "43.3万+ 播放" },
+              { bv: "BV15La864Euk", work: "《奶蛙：一百分的家》第3集", stat: "12.8万+ 播放" },
+              { bv: "BV1qxaS6nEea", work: "《奶蛙：一百分的家》第4集", stat: "6.7万+ 播放" },
+              { bv: "BV1LnnE6PE8e", work: "《奶蛙：一百分的家》第5集", stat: "3.9万+ 播放" },
+              { bv: "BV1eThQ6EEFi", work: "《叫醒我的人》", stat: "11.1万+ 播放" },
+              { bv: "BV1iVnq6DEAo", work: "《一百分的家》完整合集", stat: "228万+ 播放" },
+              { bv: "BV1RFYz6HELP", work: "《一百分的家·第2集》", stat: "262万+ 播放" },
+              { bv: "BV1U7bN6TEMc", work: "《一百分的家·第1集》", stat: "43.3万+ 播放" },
+            ],
+          },
+          {
+            id: "up4",
+            name: "格里奶斯",
+            avatar: "assets/images/avatars/BV1ev8z62EU4_avatar.jpg",
+            tag: "衍生剧场",
+            rounds: [
+              { bv: "BV1ev8z62EU4", work: "《奶龙大战僵尸最终版》", stat: "193万+ 播放" },
+              { bv: "BV1PCXwBjEyf", work: "《比奶之刻更残酷的景象》", stat: "194万+ 播放" },
+              { bv: "BV1Cbo8BPEqa", work: "《宏观奶龙》", stat: "156万+ 播放" },
+              { bv: "BV1eAX2BHECc", work: "《奶龙大合体！》", stat: "54.0万+ 播放" },
+              { bv: "BV1T67e6REMa", work: "《奶风传奇(三)守护天使》", stat: "36.2万+ 播放" },
+              { bv: "BV1ZsRrBUEp3", work: "《奶龙的情绪处理机制》", stat: "28.0万+ 播放" },
+              { bv: "BV1NM9cBLEYn", work: "《最后的大合体！》", stat: "102万+ 播放" },
+              { bv: "BV14C5L6FEW3", work: "《奶喷菇大战蒋石》", stat: "84.8万+ 播放" },
+              { bv: "BV1padvBCE3i", work: "《微观奶龙》", stat: "72.6万+ 播放" },
+              { bv: "BV1XFVL6vEDS", work: "《现代最唐vs史上最唐》", stat: "57.4万+ 播放" },
+            ],
+          },
+          {
+            id: "up5",
+            name: "泽央zeyang",
+            avatar: "assets/images/avatars/BV13yJR68EXH_avatar.jpg",
+            tag: "油画宇宙",
+            rounds: [
+              { bv: "BV1a4nr6tEkT", work: "《维特鲁威蛙》", stat: "300万+ 播放" },
+              { bv: "BV1wm7a6GEFr", work: "《创造奶龙》", stat: "281万+ 播放" },
+              { bv: "BV1okTq69EQe", work: "《奶龙帝国成立》", stat: "225万+ 播放" },
+              { bv: "BV1Hqnc6bEAh", work: "《讲解太阳系仪的奶蛙》", stat: "197万+ 播放" },
+              { bv: "BV13yJR68EXH", work: "《奶蛙学院：思想的广场》", stat: "180万+ 播放" },
+              { bv: "BV1mKbk6gECZ", work: "《奶龙十字军东征》", stat: "64.3万+ 播放" },
+              { bv: "BV1jfjA6EEY1", work: "《奶破龙的加冕典礼》", stat: "391万+ 播放" },
+              { bv: "BV1Xb7p6YEHJ", work: "《奶破龙翻越阿尔卑斯山》", stat: "160万+ 播放" },
+              { bv: "BV1nGjt6dEV8", work: "《最唐的晚餐》", stat: "245万+ 播放" },
+              { bv: "BV1s6j26JEF3", work: "《自由引导奶龙》", stat: "192万+ 播放" },
+            ],
+          },
+          {
+            id: "up6",
+            name: "肥鸡煲",
+            avatar: "assets/images/avatars/BV1B8hw6JEsn_avatar.jpg",
+            tag: "奶蛙剧场",
+            rounds: [
+              { bv: "BV1B8hw6JEsn", work: "《奶蛙和朋友玩的怎样啊》", stat: "27.0万+ 播放" },
+              { bv: "BV1oQ4M69EKj", work: "《奶蛙的生日(第三集)》", stat: "11.4万+ 播放" },
+              { bv: "BV1yNtn6qE57", work: "《只有两个馒头(第一集)》", stat: "17.8万+ 播放" },
+              { bv: "BV16t4F6MEp3", work: "《奶蛙的生日(第二集)》", stat: "2.3万+ 播放" },
+              { bv: "BV1TVpX69EQZ", work: "《我家的包子，吃了不烧心》", stat: "19.5万+ 播放" },
+              { bv: "BV1N9YA6zEvw", work: "《儿食剩骨，正餐奉母！》", stat: "14.0万+ 播放" },
+              { bv: "BV1UNWC6wEMK", work: "《东西或许半价，爱却不是》", stat: "160万+ 播放" },
+              { bv: "BV1epJY6NEVw", work: "《沙县爱情》", stat: "53.6万+ 播放" },
+              { bv: "BV1bY346REbA", work: "《偷吃流泪的小小自己！》", stat: "84.0万+ 播放" },
+              { bv: "BV1TY8M6mEoJ", work: "《一百万包野生狗奶！》", stat: "1.6万+ 播放" },
+            ],
+          },
+        ];
+
+        const gridEl = document.getElementById("creator-grid");
+        upData.forEach((up) => {
+          const card = document.createElement("div");
+          card.id = up.id;
+          card.className = "up-card";
+
+          const top = document.createElement("div");
+          top.className = "up-top";
+
+          const ava = document.createElement("div");
+          ava.className = "up-ava";
+          const avaImg = document.createElement("img");
+          avaImg.src = up.avatar;
+          avaImg.alt = up.name;
+          ava.appendChild(avaImg);
+
+          const meta = document.createElement("div");
+          meta.className = "up-meta";
+          const nameEl = document.createElement("div");
+          nameEl.className = "up-name";
+          nameEl.textContent = up.name;
+
+          const bvBox = document.createElement("div");
+          bvBox.className = "up-bv swap-box up-bv-box";
+
+          const coverBox = document.createElement("div");
+          coverBox.className = "up-cover-box";
+
+          const foot = document.createElement("div");
+          foot.className = "up-foot";
+          const workBox = document.createElement("div");
+          workBox.className = "up-work swap-box up-work-box";
+          const statBox = document.createElement("div");
+          statBox.className = "up-stat swap-box up-stat-box";
+
+          up.rounds.forEach((rd, rIdx) => {
+            const initOp = rIdx === 0 ? "1" : "0";
+            const initVis = rIdx === 0 ? "visible" : "hidden";
+
+            const bvItem = document.createElement("span");
+            bvItem.id = `${up.id}-bv-${rIdx}`;
+            bvItem.className = "swap-item";
+            bvItem.style.opacity = initOp;
+            bvItem.style.visibility = initVis;
+            bvItem.textContent = `${rd.bv} · ${up.tag}`;
+            bvBox.appendChild(bvItem);
+
+            const coverImg = document.createElement("img");
+            coverImg.id = `${up.id}-cov-${rIdx}`;
+            coverImg.src = `assets/images/covers/${rd.bv}_cover.jpg`;
+            coverImg.alt = rd.work;
+            coverImg.style.opacity = initOp;
+            coverImg.style.visibility = initVis;
+            coverImg.style.zIndex = String(rIdx + 1);
+            coverImg.style.backfaceVisibility = "hidden";
+            coverBox.appendChild(coverImg);
+
+            const workItem = document.createElement("span");
+            workItem.id = `${up.id}-wk-${rIdx}`;
+            workItem.className = "swap-item";
+            workItem.style.opacity = initOp;
+            workItem.style.visibility = initVis;
+            workItem.textContent = rd.work;
+            workBox.appendChild(workItem);
+
+            const statItem = document.createElement("span");
+            statItem.id = `${up.id}-st-${rIdx}`;
+            statItem.className = "swap-item";
+            statItem.style.opacity = initOp;
+            statItem.style.visibility = initVis;
+            statItem.textContent = rd.stat;
+            statBox.appendChild(statItem);
+          });
+
+          meta.appendChild(nameEl);
+          meta.appendChild(bvBox);
+          top.appendChild(ava);
+          top.appendChild(meta);
+          foot.appendChild(workBox);
+          foot.appendChild(statBox);
+          card.appendChild(top);
+          card.appendChild(coverBox);
+          card.appendChild(foot);
+          gridEl.appendChild(card);
+        });
+
+        const tl = gsap.timeline({ paused: true });
+
+        // S14A (0 - 8.38s -> 98.53 - 106.91s)
+        tl.fromTo(".fam-card", { y: 18, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.52, ease: "back.out(1.4)" }, 0.15);
+        tl.fromTo("#sp-crawl", { x: 0 }, { x: -1400, duration: 1.2, ease: "steps(7)", repeat: 6 }, 0.2);
+        tl.fromTo("#s14a-exit", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.02);
+
+        // S14B (8.38s = 106.91s): Fast 0.10s UP entrance + 6 relaxed 3D card-flip waves (7 rounds = 42 distinct works)
+        tl.fromTo("#s14b-enter", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 8.38);
+        const hits = [8.38, 8.48, 8.58, 8.68, 8.78, 8.88];
+        upData.forEach((up, idx) => {
+          tl.fromTo(`#${up.id}`, { opacity: 0, scale: 0.88, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(1.5)" }, hits[idx]);
+        });
+
+        // 6 well-paced flip waves (rIdx = 1..6) every 1.50s, with true opaque 2-phase 3D card flip
+        const waveStarts = [9.65, 11.15, 12.65, 14.15, 15.65, 17.15];
+        waveStarts.forEach((t0, wIdx) => {
+          const prevIdx = wIdx;
+          const nextIdx = wIdx + 1;
+          upData.forEach((up, idx) => {
+            const t = t0 + idx * 0.14;
+            tl.fromTo(
+              `#${up.id}-cov-${prevIdx}`,
+              { transformPerspective: 900, rotationY: 0 },
+              { transformPerspective: 900, rotationY: 90, duration: 0.13, ease: "power2.in" },
+              t
+            );
+            tl.set(`#${up.id}-cov-${prevIdx}`, { autoAlpha: 0 }, t + 0.13);
+            tl.set(`#${up.id}-cov-${nextIdx}`, { autoAlpha: 1 }, t + 0.13);
+            tl.fromTo(
+              `#${up.id}-cov-${nextIdx}`,
+              { transformPerspective: 900, rotationY: -90 },
+              { transformPerspective: 900, rotationY: 0, duration: 0.16, ease: "power2.out" },
+              t + 0.13
+            );
+            tl.to([`#${up.id}-bv-${prevIdx}`, `#${up.id}-wk-${prevIdx}`, `#${up.id}-st-${prevIdx}`], { autoAlpha: 0, duration: 0.06, ease: "none" }, t + 0.06);
+            tl.fromTo(
+              [`#${up.id}-bv-${nextIdx}`, `#${up.id}-wk-${nextIdx}`, `#${up.id}-st-${nextIdx}`],
+              { autoAlpha: 0, y: 4 },
+              { autoAlpha: 1, y: 0, duration: 0.18, ease: "power2.out" },
+              t + 0.13
+            );
+          });
+        });
+
+        window.__timelines["scene-nai-family"] = tl;
+      })();
+    </script>
+  </div>
+</template>

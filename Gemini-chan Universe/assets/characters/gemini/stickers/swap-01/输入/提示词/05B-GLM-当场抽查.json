@@ -1,0 +1,25 @@
+{
+  "id": "05B-GLM-当场抽查",
+  "pair": "GLM",
+  "step": "互动",
+  "dialogue": [
+    [
+      "GLM",
+      "刚才那一页讲了什么？"
+    ],
+    [
+      "Gemini",
+      "书挺厚的。"
+    ]
+  ],
+  "pose": "右边黑发 GLM 认真地把刚才的黑色 Z 徽书打开摊在两人之间，食指点向书页，耐心地看着对方，画几行极简短线代替字。左边 Gemini 后背挺直，猫耳耷拉，双眼变成一粉一金的豆豆眼，头顶一个小小的紫色环形加载符号，尾巴僵直。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../closet-01/输出/06-GLM-充电式阅读.png",
+    "../../../closet-01/输入/服装/glm.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Draw ONE single square transparent die-cut reaction sticker showing TWO DISTINCT adult AI mascots as super cute 2.5-head chibi girls interacting after switching outfits. Both are fully dressed. One moment only. Reference 1 already shows the correct LEFT character and exact left outfit, and the exquisite tiny pixel-art style to match for both. Reference 2 provides ONLY the RIGHT character's face, hair, eye color and species features, DISCARD her clothes. Reference 3 provides ONLY the RIGHT character's purple Gemini star dress, DISCARD the face, ears and hair in 3. Please follow these assignments literally. No further swapping. One Gemini on the LEFT only and her different friend on the RIGHT only. Strictly two characters, no clones. Both about the same short size and cute round faces, small limbs, fully visible heads to shoes. Position them close, facing inward, eyelines and hands connect them around one shared action. Their feet and skirts form separate clear silhouettes. \nLEFT is always Gemini with periwinkle-to-lavender violet curls, small side buns, purple cat ears, curved ahoge, one fluffy purple cat tail, prismatic four-point star clip at viewer right, pink eye on viewer left and golden eye on viewer right. No glasses. The left girl wears ONLY the costume shown in image 1. \nRIGHT girl always wears the complete Gemini outfit from reference 3: deep royal purple and white star dress with faceted four-point star on bodice, closed waist with gold waist chain, starry violet bell sleeves with gold piping and white frilled cuffs, flared purple skirt over white petticoat, white ankle ruffles and purple Mary Jane shoes. She keeps her own hair, eyes and ears from 2. No purple cat ears on the right girl.\n左边 Gemini 的造型按图一，穿GLM的服装：黑白学院长裙、尖角外裙、白褶内裙、黑蝴蝶领结、蓝宝石细吊链和白色系带短靴。黑书封面单独一个银色 Z 形徽记。\n右边是GLM，辨认特征：顺滑黑色长直发，发尾深蓝，平齐刘海，灰紫眼，白色蕾丝发箍与黑色小方形 Z 徽发结，清秀文静的人类女孩。 必须穿图三紫色星裙。两位发色、头饰和眼睛不可混在一起。只取各自角色造型，下述新动作替换所有参考图中的动作。只画下文提到的道具。\n右边黑发 GLM 认真地把刚才的黑色 Z 徽书打开摊在两人之间，食指点向书页，耐心地看着对方，画几行极简短线代替字。左边 Gemini 后背挺直，猫耳耷拉，双眼变成一粉一金的豆豆眼，头顶一个小小的紫色环形加载符号，尾巴僵直。\nMatch reference 1's high-resolution Japanese pixel-art sprite finish exactly, clean plum stepped linework, clustered pixel highlights, soft cel shading, twinkling eyes, expressive blush. Square canvas with clear space around both heads, accessories, tails and feet. Crisp unified white sticker keyline wrapping the pair together; transparent alpha background. No text, words, speech balloons, subtitles, split panels, collages or scenery. Do not draw any extra views from the model sheets.",
+  "output": "../../输出/05B-GLM-当场抽查.png"
+}

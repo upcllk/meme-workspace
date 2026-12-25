@@ -1,0 +1,328 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .bridge-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 660px at 50% 48%, rgba(255, 204, 122, 0.14) 0%, rgba(12, 16, 28, 0.92) 70%, #05070e 100%);
+    }
+    .aurora-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle 820px at 50% 46%, rgba(255, 214, 134, 0.3) 0%, rgba(164, 108, 36, 0.16) 48%, #05070e 88%);
+    }
+
+    /* S12 (0 - 7.2s -> 83.0 - 90.2s): Rainy Window + Crisp Cropped Horizontal Clue Cards */
+    .rain-plate {
+      position: absolute;
+      inset: 140px 92px 210px 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 46px;
+    }
+    .rain-frame {
+      position: relative;
+      width: 650px;
+      height: 590px;
+      border: 2px solid rgba(213, 169, 101, 0.65);
+      padding: 12px;
+      background: #090a10;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.88);
+      flex-shrink: 0;
+    }
+    .rain-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0e18;
+    }
+    .rain-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rain-sheen {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        106deg,
+        rgba(200, 224, 255, 0) 0px,
+        rgba(200, 224, 255, 0) 26px,
+        rgba(200, 224, 255, 0.08) 27px,
+        rgba(200, 224, 255, 0) 29px
+      );
+      opacity: 0.55;
+    }
+    .rain-badge {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 12px 18px;
+      background: rgba(6, 8, 15, 0.86);
+      border-left: 3px solid #ffd996;
+      font-size: 22px;
+      color: #f4efe6;
+      z-index: 2;
+    }
+    .rain-copy {
+      flex: 1;
+      height: 590px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+    .rain-title {
+      font-size: 46px;
+      font-weight: 700;
+      color: #f4efe6;
+      line-height: 1.24;
+      flex-shrink: 0;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.72);
+    }
+    .rain-title em {
+      font-style: normal;
+      color: #ffd996;
+    }
+    .clue-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+    .clue-row {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 12px 20px;
+      border: 1.5px solid rgba(213, 169, 101, 0.5);
+      border-radius: 12px;
+      background: rgba(12, 16, 28, 0.94);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+    }
+    .clue-crop {
+      width: 310px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 211, 140, 0.38);
+      background: #14120c;
+    }
+    .clue-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clue-ava {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #ffd38c;
+      margin: 0 99px;
+    }
+    .clue-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clue-info { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .clue-step { font-size: 16px; letter-spacing: 0.16em; color: #ffd38c; font-family: "EB Garamond", serif; }
+    .clue-title { font-size: 27px; font-weight: 700; color: #fff8eb; }
+    .clue-sub { font-size: 19px; color: rgba(244, 239, 230, 0.78); line-height: 1.36; }
+
+    /* S13A (7.2 - 9.30s -> 90.2 - 92.30s): Build-up Beats 2024.10.02 */
+    .monument-wrap {
+      position: absolute;
+      inset: 140px 96px 212px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    .monument-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      opacity: 0;
+    }
+    .giant-date {
+      font-family: "Playfair Display", serif;
+      font-size: 162px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffd996;
+      text-shadow: 0 0 72px rgba(243, 186, 100, 0.78), 0 8px 34px rgba(0, 0, 0, 0.9);
+      line-height: 1;
+    }
+    .crown-row { display: flex; align-items: center; gap: 32px; }
+    .mother-seal {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2.5px solid #ffd38c;
+      overflow: hidden;
+      box-shadow: 0 0 42px rgba(243, 186, 100, 0.45);
+      flex-shrink: 0;
+    }
+    .mother-seal img { width: 100%; height: 100%; object-fit: cover; }
+    .crown-title { font-size: 46px; font-weight: 700; color: #f4efe6; }
+    .crown-en {
+      font-family: "EB Garamond", serif;
+      font-size: 22px;
+      letter-spacing: 0.2em;
+      color: #ffd38c;
+      margin-top: 4px;
+    }
+
+    /* S13B (9.30 - 15.53s -> 92.30 - 98.53s): Exact Main Chorus Explosion! */
+    .creation-pane {
+      position: absolute;
+      inset: 136px 96px 210px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .creation-frame {
+      width: 1180px;
+      height: 626px;
+      border: 2px solid rgba(255, 211, 140, 0.85);
+      padding: 12px;
+      background: #0b0c12;
+      box-shadow: 0 0 110px rgba(243, 186, 100, 0.42), 0 36px 90px rgba(0, 0, 0, 0.9);
+    }
+    .creation-inner { width: 100%; height: 100%; overflow: hidden; }
+    .creation-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .creation-banner {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd996;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-root-reunion" data-width="1920" data-height="1080">
+    <div id="s1213-stage" class="stage-box">
+      <div class="bridge-bg" data-layout-ignore data-layout-allow-overflow></div>
+      <div id="aurora-glow" class="aurora-bg" data-layout-ignore data-layout-allow-overflow></div>
+
+      <!-- S12 (0 - 7.2s): Cinematic Rainy Window + Crisp Cropped Clue Cards -->
+      <div id="s12-exit" class="rain-plate">
+        <div class="rain-frame">
+          <div class="rain-stage" data-layout-ignore>
+            <img id="rain-img" src="assets/images/meme-rain-window.jpg" alt="Rainy Window Reunion" data-layout-ignore data-layout-allow-overflow />
+            <div id="rain-sheen" class="rain-sheen" data-layout-ignore data-layout-allow-overflow></div>
+            <div class="rain-badge" data-layout-ignore>窗内正版被温柔捧在手心 · 窗外畸变孤影淋雨凝望</div>
+          </div>
+        </div>
+        <div class="rain-copy">
+          <div class="rain-title">顺着三块残片接力拼图<br />一路追寻<em>创造它的“母亲”</em></div>
+          <div class="clue-rows">
+            <div id="mem-1" class="clue-row">
+              <div class="clue-crop"><img src="assets/images/keyframes/xingye_top_id.png" alt="Xingye Top ID" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 01 · XINGYE ARCHIVE</div>
+                <div class="clue-title">锁定原始智能体 ID: zNCvQDKfXy</div>
+                <div class="clue-sub">星野主页清晰记录初代画稿与作者署名</div>
+              </div>
+            </div>
+            <div id="mem-2" class="clue-row">
+              <div class="clue-crop"><img src="assets/images/keyframes/xingye_time_strip.png" alt="Origin Timestamp" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 02 · ORIGIN TIMESTAMP</div>
+                <div class="clue-title">诞生实锤：2024-10-02 23:23</div>
+                <div class="clue-sub">48.4 万星光值的冷门对话保留了最初火种</div>
+              </div>
+            </div>
+            <div id="mem-3" class="clue-row">
+              <div class="clue-ava"><img src="assets/images/gangshou-avatar.png" alt="Creator Mother" /></div>
+              <div class="clue-info">
+                <div class="clue-step" data-layout-ignore>CLUE 03 · THE CREATOR</div>
+                <div class="clue-title">认出创立者“纲手[百豪]”</div>
+                <div class="clue-sub">她的春日野穹头像，就此成为二创宇宙里的“母亲”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S13A (7.2 - 9.30s -> Build-up Beats 90.25/90.78/91.30/91.81) -->
+      <div id="s13a-exit" class="monument-wrap">
+        <div id="s13a-enter" class="monument-inner">
+          <div class="giant-date">2024 → 2026</div>
+          <div class="crown-row">
+            <div class="mother-seal">
+              <img src="assets/images/gangshou-avatar.png" alt="Gangshou Baihao" />
+            </div>
+            <div>
+              <div class="crown-title">2024 初生原档 × 2026 全网重逢</div>
+              <div class="crown-en" data-layout-ignore>ORIGIN OCT 2024 · REUNITED BY COMMUNITY IN AUG 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S13B (9.30 - 15.53s -> Exact Chorus Hit at 92.30s!) -->
+      <div id="s13b-enter" class="creation-pane">
+        <div class="creation-frame">
+          <div class="creation-inner">
+            <img id="creation-img" src="assets/images/meme-creation-of-naiwa.jpg" alt="Creation of Naiwa" />
+          </div>
+        </div>
+        <div class="creation-banner">《创造奶蛙》· 属于全网网友的荒诞文艺复兴正式加冕</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // S12 (0 - 7.2s): Continuous rainy-window push-in + drifting rain + 4 archival plates emerging cleanly
+        tl.fromTo("#rain-img", { scale: 1.09, x: -12 }, { scale: 1.0, x: 0, duration: 6.8, ease: "none" }, 0);
+        tl.fromTo("#rain-sheen", { y: -24, x: 10 }, { y: 24, x: -10, duration: 6.8, ease: "none" }, 0);
+        ["#mem-1", "#mem-2", "#mem-3"].forEach((sel, idx) => {
+          tl.fromTo(sel, { opacity: 0, x: 24, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.35 + idx * 1.75);
+        });
+        tl.fromTo("#s12-exit", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.8);
+
+        // S13A (7.2 - 9.30s -> hits 90.25 / 90.78 / 91.30 / 91.81 build beats)
+        tl.fromTo("#s13a-enter", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1.0, duration: 0.5, ease: "power4.out" }, 7.25);
+        tl.to("#s13a-enter", { scale: 1.04, duration: 0.22, ease: "power2.out" }, 7.78);
+        tl.to("#s13a-enter", { scale: 1.08, duration: 0.22, ease: "power2.out" }, 8.30);
+        tl.to("#s13a-enter", { scale: 1.13, duration: 0.22, ease: "power2.out" }, 8.81);
+        tl.set("#s13a-exit", { opacity: 0 }, 9.26);
+
+        // S13B (9.30s = EXACT 92.30s Chorus Explosion!)
+        tl.fromTo("#aurora-glow", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power4.out" }, 9.30);
+        tl.fromTo("#s13b-enter", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 9.30);
+        tl.fromTo("#creation-img", { scale: 1.09 }, { scale: 1.0, duration: 6.2, ease: "none" }, 9.30);
+
+        window.__timelines["scene-root-reunion"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,28 @@
+{
+  "id": "404B-MiniMax-追踪神秘脚印",
+  "pair": "MiniMax",
+  "title": "追踪神秘脚印",
+  "theme": "冬夜有光",
+  "episode": 4,
+  "step": "B",
+  "setting": "清晨大雪刚停，城郊小屋院落，红色信箱、蓝色矮栅栏、圆润雪堆，太阳从树后升起。雪地出现一圈小小的爪印。",
+  "pose": "近景，一只戴红领巾的胖橘猫从信箱后露头，嘴里叼着鱼形饼干。Gemini 翻开自己空空的零食袋，MiniMax 把话筒递到小猫嘴边。",
+  "dialogue": [
+    [
+      "MiniMax",
+      "请问赃物从哪儿来的？"
+    ],
+    [
+      "Gemini",
+      "先别采访，快给我留半条！"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../stickers/closet-01/输入/服装/minimax.jpg"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 MiniMax：珊瑚橙粉短发、红橙眼、奶白色粉檐记者帽，穿自己的奶白粉边记者风衣、记者证、棕格褶裙、斜挎采访包、粉白运动鞋。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：清晨大雪刚停，城郊小屋院落，红色信箱、蓝色矮栅栏、圆润雪堆，太阳从树后升起。雪地出现一圈小小的爪印。\n画面只画这个瞬间：近景，一只戴红领巾的胖橘猫从信箱后露头，嘴里叼着鱼形饼干。Gemini 翻开自己空空的零食袋，MiniMax 把话筒递到小猫嘴边。",
+  "output": "../../输出/冬夜有光/404B-MiniMax-追踪神秘脚印.png"
+}

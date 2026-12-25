@@ -1,0 +1,461 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .deep-navy {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 54% at 50% 44%, rgba(56, 70, 115, 0.26) 0%, rgba(16, 20, 36, 0.92) 60%, #05070e 100%);
+    }
+    .beat-pane {
+      position: absolute;
+      inset: 140px 88px 212px 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .beat-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    /* Real UP Avatar Badge */
+    .up-badge {
+      padding: 24px 30px;
+      border: 1px solid rgba(213, 169, 101, 0.48);
+      background: rgba(11, 13, 22, 0.94);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .up-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2.5px solid #ffd38c;
+      background: #0b0c12;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(243, 186, 100, 0.28);
+    }
+    .up-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .det-meta { font-family: "EB Garamond", serif; font-size: 16px; letter-spacing: 0.18em; color: rgba(243, 186, 100, 0.9); }
+    .det-name { font-size: 36px; font-weight: 700; color: #f4efe6; margin-top: 2px; }
+    .det-desc { font-size: 24px; color: rgba(244, 239, 230, 0.78); margin-top: 4px; }
+
+    /* Beat S08 (0 - 8.5s) */
+    .s08-left { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+    .case-banner {
+      padding: 28px 34px;
+      border-left: 4px solid #ff5f46;
+      background: rgba(255, 95, 70, 0.08);
+      font-size: 32px;
+      color: #f4efe6;
+      line-height: 1.45;
+    }
+    .think-panel {
+      width: 460px;
+      height: 460px;
+      border: 1px solid rgba(213, 169, 101, 0.42);
+      background: rgba(10, 12, 20, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-shrink: 0;
+      padding: 20px;
+    }
+    .cover-preview {
+      width: 100%;
+      height: 230px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(213, 169, 101, 0.35);
+    }
+    .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .think-box { width: 168px; height: 168px; overflow: hidden; }
+    .think-img { height: 168px; width: auto; display: block; }
+
+    /* Beat S09 (8.5 - 17.0s): Real Evidence Frames */
+    .s09-pane { opacity: 0; }
+    .screens-trio {
+      display: flex;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+    .ev-phone {
+      width: 242px;
+      height: 520px;
+      border: 2px solid rgba(243, 186, 100, 0.65);
+      border-radius: 14px;
+      padding: 6px;
+      background: #0b0d14;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .ev-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .s09-right { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+    .avatar-pair { display: flex; gap: -14px; align-items: center; }
+    .hot-comment {
+      padding: 22px 28px;
+      border: 1px solid #ffd38c;
+      background: rgba(243, 186, 100, 0.12);
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffd996;
+      line-height: 1.4;
+    }
+
+    /* Beat S10 (17.0 - 23.5s): Fear Mother + Abandoned-Child Lore Fanart & Real Hot Comments */
+    .s10-pane { opacity: 0; align-items: stretch; }
+    .fear-frame {
+      width: 670px;
+      height: 100%;
+      border: 2px solid rgba(213, 169, 101, 0.7);
+      padding: 12px;
+      background: #0a0c14;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
+    }
+    .fear-img-box { flex: 1; min-height: 0; overflow: hidden; border: 1px solid rgba(255, 211, 140, 0.28); }
+    .fear-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fear-cap {
+      padding: 12px 16px;
+      background: rgba(18, 22, 34, 0.95);
+      border-left: 3px solid #f5b961;
+      font-size: 24px;
+      color: #f4efe6;
+      line-height: 1.42;
+      flex-shrink: 0;
+    }
+    .poem-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .poem-card {
+      width: 100%;
+      padding: 15px 22px;
+      border-left: 4px solid #f5b961;
+      background: linear-gradient(90deg, rgba(243, 186, 100, 0.14), rgba(14, 17, 28, 0.94));
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff8eb;
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+    .fanart-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      height: 214px;
+      flex-shrink: 0;
+    }
+    .fan-card {
+      position: relative;
+      border: 1.5px solid rgba(213, 169, 101, 0.5);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0c0f19;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    }
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fan-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 12px 8px 12px;
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 14, 0.94) 60%);
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffd996;
+    }
+    .comments-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cmt-card {
+      padding: 11px 16px;
+      border: 1px solid rgba(213, 169, 101, 0.36);
+      border-left: 3px solid rgba(255, 198, 110, 0.85);
+      border-radius: 8px;
+      background: rgba(13, 17, 29, 0.93);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmt-meta {
+      font-size: 15px;
+      color: rgba(255, 211, 140, 0.88);
+      display: flex;
+      justify-content: space-between;
+      font-family: "EB Garamond", serif;
+    }
+    .cmt-txt { font-size: 22px; color: #f4efe6; line-height: 1.34; }
+
+    /* Beat S11 (23.5 - 30.0s): Verified Trace Creators + Creator Notice */
+    .s11-pane { opacity: 0; flex-direction: column; justify-content: center; gap: 26px; }
+    .s11-top { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .s11-card {
+      border: 1px solid rgba(213, 169, 101, 0.48);
+      background: rgba(11, 13, 22, 0.94);
+      padding: 20px 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+    .s11-cover {
+      width: 250px;
+      height: 150px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(213, 169, 101, 0.4);
+      flex-shrink: 0;
+    }
+    .s11-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .notice-box {
+      width: 100%;
+      padding: 24px 34px;
+      border: 1px solid rgba(255, 105, 80, 0.55);
+      background: rgba(20, 12, 16, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .sora-small {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid #d5a965;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sora-small img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+
+  <div id="root" data-composition-id="scene-lost-media" data-width="1920" data-height="1080">
+    <div id="s0811-stage" class="stage-box">
+      <div class="deep-navy" data-layout-ignore data-layout-allow-overflow></div>
+
+      <!-- S08 (0 - 8.5s): Kanxiansui Investigation Opens -->
+      <div id="s08-exit" class="beat-pane">
+        <div class="s08-left">
+          <div class="up-badge">
+            <div class="up-avatar">
+              <img src="assets/images/avatars/BV1er3x68EZT_avatar.jpg" alt="看仙碎 Avatar" />
+            </div>
+            <div>
+              <div class="det-meta">FORENSIC PART I · 2026.07.30 · BV1er3x68EZT (59.4万播)</div>
+              <div class="det-name">看仙碎 · 八分半深度考据</div>
+              <div class="det-desc">排查全网传闻与二创时间线 · 失传媒体正式立案</div>
+            </div>
+          </div>
+
+          <div class="case-banner">
+            档案状态：<span style="color:#ff846e;font-weight:700;">SOURCE UNVERIFIED（源头缺失）</span><br />
+            “表情包在全网疯传两年，最初出处却一度查无此蛙。”
+          </div>
+        </div>
+
+        <div class="think-panel">
+          <div class="cover-preview">
+            <img src="assets/images/covers/BV1er3x68EZT_cover.jpg" alt="Kanxiansui Cover" />
+          </div>
+          <div class="think-box">
+            <img id="sp-think" class="think-img" src="assets/sprites/sprite-pixel-think.png" alt="Thinking Naiwa" data-layout-ignore data-layout-allow-overflow />
+          </div>
+        </div>
+      </div>
+
+      <!-- S09 (8.5 - 17.0s): Evidence Locked zNCvQDKfXy -->
+      <div id="s09-exit" class="beat-pane">
+        <div id="s09-enter" class="beat-inner s09-pane">
+          <div class="screens-trio">
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_xingye_id.png" alt="ID zNCvQDKfXy" /></div>
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_xingye_chat.png" alt="Intro Prompt" /></div>
+            <div class="ev-phone"><img src="assets/images/keyframes/kf_naishu_pool.png" alt="48w Starlight" /></div>
+          </div>
+
+          <div class="s09-right">
+            <div class="up-badge">
+              <div class="up-avatar">
+                <img src="assets/images/avatars/BV1ndMk65EwM_avatar.jpg" alt="看仙碎 Avatar" />
+              </div>
+              <div>
+                <div class="det-meta">CASE SOLVED · 2026.08.05 · BV1ndMk65EwM (141.5万播)</div>
+                <div class="det-name">看仙碎 × 溯源网友 确认原档</div>
+                <div class="det-desc">星野 ID: zNCvQDKfXy · 创建于 2024-10-02 23:23</div>
+              </div>
+            </div>
+
+            <div class="hot-comment">
+              B站 7,468 赞高赞热评：<br />
+              “没想到世界上第一只奶蛙居然在星野！”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S10 (17.0 - 23.5s): Fear Mother + Abandoned-Child Lore Fanart & Real Hot Comments -->
+      <div id="s10-exit" class="beat-pane">
+        <div id="s10-enter" class="beat-inner s10-pane">
+          <div class="fear-frame">
+            <div class="fear-img-box">
+              <img src="assets/images/meme-fear-mother.jpg" alt="Do Even You Fear Me Mother" />
+            </div>
+            <div class="fear-cap">
+              <span style="color:#ffd996;font-weight:700;">经典名台词</span>：“连你也对我感到畏惧吗，母亲？”<br />
+              <span style="font-size:18px;color:rgba(244,239,230,0.74);">丑孩子立于雨雾与质疑之中，成了赛博世界的新晋哈姆雷特。</span>
+            </div>
+          </div>
+
+          <div class="poem-col">
+            <div class="poem-card">
+              <div style="font-family:'EB Garamond',serif;font-size:16px;letter-spacing:0.2em;color:#ffd38c;margin-bottom:5px;" data-layout-ignore>ABANDONED CHILD LORE · 二创“弃子文学”代表作</div>
+              “生母惧我，长兄厌我；似龙非龙，似蛙非蛙空悲切！”
+            </div>
+
+            <div class="fanart-trio">
+              <div id="fan1" class="fan-card">
+                <img src="assets/images/fanart/BV1boaW6PEko.jpg" alt="Unable to Reunite with Mother" />
+                <div class="fan-label">《永世不能与生母相认吗》</div>
+              </div>
+              <div id="fan2" class="fan-card">
+                <img src="assets/images/fanart/BV14jnb62EMn.jpg" alt="Mother Returns" />
+                <div class="fan-label">《突然回来的妈妈》(512万播)</div>
+              </div>
+              <div id="fan3" class="fan-card">
+                <img src="assets/images/fanart/BV1N9YA6zEvw.jpg" alt="Leftover Bones for Self" />
+                <div class="fan-label">《儿食剩骨，正餐奉母！》</div>
+              </div>
+            </div>
+
+            <div class="comments-stack">
+              <div id="cmt1" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@桃饱想会员 · B站高赞热评</span><span>👍 2,120</span></div>
+                <div class="cmt-txt">“玩梗一起玩，被告一人抗”——母子相认的尽头，是又好笑又心酸的避险跑路。</div>
+              </div>
+              <div id="cmt2" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@地下海的Zombies · 评论区追认</span><span>👍 276</span></div>
+                <div class="cmt-txt">“糊涂啊，这些二创里的亲妈都是假的，你真正的亲妈是‘纲手[百豪]’。”</div>
+              </div>
+              <div id="cmt3" class="cmt-card">
+                <div class="cmt-meta" data-layout-ignore><span>@七月的一只三花猫 · 同人长评摘录</span><span>社区共鸣</span></div>
+                <div class="cmt-txt">“大家都觉得这个畸变体丑得荒诞好笑，可二创故事里的它，只是想找回造出自己的人。”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S11 (23.5 - 30.0s): Verified Trace Creators + Creator Privacy -->
+      <div id="s11-enter" class="beat-pane s11-pane">
+        <div class="s11-top">
+          <div class="s11-card">
+            <div class="up-avatar">
+              <img src="assets/images/avatars/BV1Z1d5BVEGs_avatar.jpg" alt="乌一666 Avatar" />
+            </div>
+            <div style="flex:1;">
+              <div class="det-meta">BV1Z1d5BVEGs · 146万播</div>
+              <div class="det-name" style="font-size:32px;">乌一666</div>
+              <div class="det-desc" style="font-size:21px;">《奶蛙最原始的图片是从哪来的?》三部曲溯源</div>
+            </div>
+            <div class="s11-cover"><img src="assets/images/covers/BV1Z1d5BVEGs_cover.jpg" alt="Wuyi Cover" /></div>
+          </div>
+
+          <div class="s11-card">
+            <div class="up-avatar">
+              <img src="assets/images/avatars/BV1ndMk65EwM_avatar.jpg" alt="看仙碎 Avatar" />
+            </div>
+            <div style="flex:1;">
+              <div class="det-meta">BV1ndMk65EwM · 141万播</div>
+              <div class="det-name" style="font-size:32px;">看仙碎</div>
+              <div class="det-desc" style="font-size:21px;">实锤星野原始档 · 全网“寻找奶蛙之母”</div>
+            </div>
+            <div class="s11-cover"><img src="assets/images/covers/BV1ndMk65EwM_cover.jpg" alt="Kanxiansui Cover" /></div>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="sora-small"><img src="assets/images/gangshou-avatar.png" alt="纲手[百豪] Avatar" /></div>
+          <div style="flex:1;">
+            <div style="font-size:28px;font-weight:700;color:#ff8f7a;">原个人作者“纲手[百豪]”与星野原档公告</div>
+            <div style="font-size:24px;color:rgba(244,239,230,0.88);margin-top:4px;">原智能体已转为私密/无法搜索分享，普通个人作者低调退居幕后。</div>
+          </div>
+          <div style="font-size:32px;font-weight:700;color:#ffd996;">“寻找奶蛙之母！”</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // S08 (0 - 8.5s)
+        tl.fromTo(".s08-left .up-badge", { y: 12, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.3);
+        tl.fromTo(".case-banner", { y: 14, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 2.6);
+        tl.fromTo("#sp-think", { x: 0 }, { x: -840, duration: 1.0, ease: "steps(5)", repeat: 7 }, 0.2);
+        tl.fromTo("#s08-exit", { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.45, ease: "power2.in" }, 8.1);
+
+        // S09 (8.5 - 17.0s)
+        tl.fromTo("#s09-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.5);
+        tl.fromTo(".ev-phone", { y: 18, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.65, stagger: 1.5, ease: "power2.out" }, 8.7);
+        tl.fromTo(".hot-comment", { y: 14, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 13.5);
+        tl.set("#s09-exit", { opacity: 0 }, 16.95);
+
+        // S10 (17.0 - 23.5s)
+        tl.fromTo("#s10-enter", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 17.0);
+        tl.fromTo(
+          ["#fan1", "#fan2", "#fan3"],
+          { y: 18, scale: 0.9, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.36, stagger: 0.28, ease: "back.out(1.4)" },
+          17.2
+        );
+        tl.fromTo(
+          ["#cmt1", "#cmt2", "#cmt3"],
+          { x: 24, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.42, stagger: 1.05, ease: "power3.out" },
+          18.15
+        );
+        tl.set("#s10-exit", { opacity: 0 }, 23.45);
+
+        // S11 (23.5 - 30.0s)
+        tl.fromTo("#s11-enter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 23.5);
+
+        window.__timelines["scene-lost-media"] = tl;
+      })();
+    </script>
+  </div>
+</template>

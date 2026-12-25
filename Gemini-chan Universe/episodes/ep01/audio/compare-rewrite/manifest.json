@@ -1,0 +1,161 @@
+{
+  "model": "s3-pro-free",
+  "voice_id": "a59edc4841314f749e14894888cfca46",
+  "voice": "Gemini (xan box)",
+  "speed": 1.15,
+  "sample_rate": 44100,
+  "mp3_kbps": 128,
+  "paths_relative_to": "episodes/ep01",
+  "compare": "audio/compare-rewrite/EP01_05_12_25_B_compare.mp3",
+  "comparison": [
+    {
+      "index": 5,
+      "role": "gemini",
+      "original": "audio/compare-xanbox/lines/05_S01_gemini.mp3",
+      "original_text": "[flat annoyed] 行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。",
+      "original_voice_id": "a59edc4841314f749e14894888cfca46",
+      "original_s": 4.3102,
+      "start": 0.0,
+      "trial": "audio/compare-rewrite/lines/05_S01_xanbox.mp3",
+      "words": "哎，安全带先别系。把门再开一下。这回轻点儿关，我这门金贵着呢。",
+      "trial_s": 5.0776,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/05a_S01_xanbox.mp3",
+          "tts": "[firm, cutting in] 哎，安全带先别系。[matter-of-fact] 把门再开一下。"
+        },
+        {
+          "file": "audio/compare-rewrite/lines/05b_S01_xanbox.mp3",
+          "tts": "[unhurried, slightly annoyed] 这回轻点儿关，[dead serious] 我这门金贵着呢。"
+        }
+      ],
+      "inserted_pause_s": 0.48,
+      "new_start": 4.8602
+    },
+    {
+      "index": 12,
+      "role": "gemini",
+      "original": "audio/compare-xanbox/lines/12_S02_gemini.mp3",
+      "original_text": "[cheerful polite] 我要打方向盘呀，手冻僵了咱俩一起撞大运啊？",
+      "original_voice_id": "a59edc4841314f749e14894888cfca46",
+      "original_s": 3.2131,
+      "start": 10.9378,
+      "trial": "audio/compare-rewrite/lines/12_S02_xanbox.mp3",
+      "words": "我得打方向呀。手冻僵了，咱俩一起撞大运啊？",
+      "trial_s": 3.5265,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/12_S02_xanbox.mp3",
+          "tts": "[bright, matter-of-fact] 我得打方向呀。[slower, questioning] 手冻僵了，咱俩一起撞大运啊？"
+        }
+      ],
+      "new_start": 14.7008
+    },
+    {
+      "index": 25,
+      "role": "deepseek",
+      "original": "audio/lines/25_S06_deepseek.mp3",
+      "original_text": "[stunned, angry] 这离车站还有三百米呢！",
+      "original_voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "original_s": 2.1159,
+      "start": 19.2273,
+      "trial": "audio/compare-rewrite/lines/25_S06_xanbox.mp3",
+      "words": "还差三百米呢，你咋就结单了？",
+      "trial_s": 2.351,
+      "takes": [
+        {
+          "file": "audio/compare-rewrite/lines/25_S06_xanbox.mp3",
+          "tts": "[incredulous] 还差三百米呢，[annoyed, rising pitch] 你咋就结单了？"
+        }
+      ],
+      "new_start": 21.8933
+    }
+  ],
+  "S01": {
+    "preview": "audio/compare-rewrite/S01_B_readthrough.mp3",
+    "segments": [
+      {
+        "id": "A",
+        "request_s": 5,
+        "start": 0.0,
+        "cues": [
+          {
+            "line": 1,
+            "speaker": "Gemini 娘",
+            "start": 1.98,
+            "in": 2.1,
+            "out": 2.66,
+            "words": "报下尾号。"
+          },
+          {
+            "line": 2,
+            "speaker": "大肥鱼",
+            "start": 2.9643,
+            "in": 3.11,
+            "out": 4.65,
+            "words": "六六七七。"
+          }
+        ],
+        "trim_s": 4.7929
+      },
+      {
+        "id": "B",
+        "request_s": 5,
+        "start": 4.7929,
+        "cues": [
+          {
+            "line": 3,
+            "speaker": "Gemini 娘",
+            "start": 0.08,
+            "in": 0.22,
+            "out": 1.72,
+            "words": "哈哈哈，六七六七！"
+          },
+          {
+            "line": 4,
+            "speaker": "大肥鱼",
+            "start": 2.0108,
+            "in": 2.15,
+            "out": 4.2,
+            "words": "扎啤吧你，六六七七。"
+          }
+        ],
+        "trim_s": 4.4141
+      },
+      {
+        "id": "C",
+        "request_s": 8,
+        "start": 9.2069,
+        "cues": [
+          {
+            "line": "05a",
+            "speaker": "Gemini 娘",
+            "start": 0.06,
+            "in": 0.19,
+            "out": 2.19,
+            "words": "哎，安全带先别系。把门再开一下。"
+          },
+          {
+            "line": "05b",
+            "speaker": "Gemini 娘",
+            "start": 2.891,
+            "in": 3.03,
+            "out": 4.98,
+            "words": "这回轻点儿关，我这门金贵着呢。"
+          },
+          {
+            "line": 6,
+            "speaker": "大肥鱼",
+            "start": 5.2176,
+            "in": 5.37,
+            "out": 7.47,
+            "words": "……大冷天折腾人。"
+          }
+        ],
+        "trim_s": 7.6992
+      }
+    ],
+    "duration_s": 16.9061
+  },
+  "duration_s": 24.2443
+}

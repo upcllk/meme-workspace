@@ -1,0 +1,24 @@
+{
+  "id": "02B-GPT-水上礼仪课",
+  "pair": "GPT",
+  "title": "水上礼仪课",
+  "chapter": "午后出走",
+  "scene": "正午蓝天，城市湖面上一艘天鹅脚踏船。GPT 在右座优雅端坐，膝盖侧斜，双手撑着漂亮的小白蕾丝阳伞。Gemini 在左座飞快踩踏板，一脸累瘫地回头瞪她，船后溅起水花。水面低视角。",
+  "dialogue": [
+    [
+      "GPT",
+      "分工合作，效率最高。"
+    ],
+    [
+      "Gemini",
+      "那你倒是把伞往我这边挪挪！"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 GPT，白发白龙角，小白龙翅、白鳞龙尾，珍珠白盘花礼裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n正午蓝天，城市湖面上一艘天鹅脚踏船。GPT 在右座优雅端坐，膝盖侧斜，双手撑着漂亮的小白蕾丝阳伞。Gemini 在左座飞快踩踏板，一脸累瘫地回头瞪她，船后溅起水花。水面低视角。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png"
+  ],
+  "output": "../../输出/GPT/02B-GPT-水上礼仪课.png"
+}

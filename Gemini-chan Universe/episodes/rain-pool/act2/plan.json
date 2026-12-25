@@ -1,0 +1,19 @@
+{
+  "Driver": {
+    "frames": 158,
+    "seed": 773628,
+    "prompt": "One continuous hand-drawn Japanese anime close-up from the dashboard. The adult cat-eared driver from <Picture 1> remains exactly on model with lavender hair, pink and gold eyes, four-point star clip and yellow reflective vest. Driving through rain at night. Hands stay on the steering wheel, gaze mainly on the road. Warm headlights pass gently over her face. Follow the supplied Mandarin speech with natural lip shapes. At 0.29 s she asks with breezy mock patience: “刚才让你打快车，直送你家门口。你咋不打呢？” A tiny sideways glance in the rear-view mirror on the question. Between 3.25 and 4.87 seconds she falls silent, lips closed while listening, eyes returning to the road. Then one raised eyebrow and a very dry, offhand “那你叫唤个啥？” She closes her lips. One shot. No other speakers, no writing or captions."
+  },
+  "Passenger": {
+    "frames": 124,
+    "seed": 773627,
+    "last": "Phone.png",
+    "prompt": "One continuous cinematic hand-drawn anime shot, rainy taxi at night. The adult blue-haired passenger from <Picture 1> in her navy and white frilled maid outfit instantly snaps out of her melancholy. She pulls her cheek off her hand, sits bolt upright and turns towards the driver just off camera, eyebrows pinched in disbelief. Within the first 1.4 seconds she thrusts a black smartphone up beside her face on screen left, screen facing the camera. She keeps it up at eye level until the end. The map is pale, two distinct routes fork left and right, blue and red. Her mouth opens at 0.87 seconds, speaking fast and indignant in exact sync with the Mandarin voice: “沟槽的，我去城东，她去城西！你管这叫顺路？” Her eyes widen on the question. Her lips close after the last syllable. Subtle passing lights and moving rain streaks behind. Fixed camera, single passenger only, no cuts or subtitles."
+  },
+  "Reply": {
+    "frames": 124,
+    "seed": 773629,
+    "last": "Rest.png",
+    "prompt": "One uninterrupted hand-drawn anime medium close-up in the same rainy taxi at night. The same adult blue-haired maid from <Picture 1> holds the same black smartphone on screen left with the same blue and red map facing the viewer. From 0.25 to 1.25 seconds she blurts out a loud indignant Mandarin reply, “贵六块啊！” Match her lips to the supplied audio, a strong open vowel at the end. She listens to the unseen driver, frozen with the phone up and a blank stare. At 2.7 seconds her jaw hangs open for one beat with nothing to say. Her shoulders slump. She lowers the phone straight down out of view into her lap, turns left towards the rainy window, and props her cheek in her now empty palm. Her mouth stays closed and she wistfully gazes at lights outside, the same defeated resting pose as the last frame. Keep the window on screen left. Gentle rain reflections. No more speech, no camera cuts, no subtitles, no other people."
+  }
+}

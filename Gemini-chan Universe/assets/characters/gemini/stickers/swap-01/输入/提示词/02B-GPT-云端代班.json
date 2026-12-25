@@ -1,0 +1,25 @@
+{
+  "id": "02B-GPT-云端代班",
+  "pair": "GPT",
+  "step": "互动",
+  "dialogue": [
+    [
+      "GPT",
+      "说好一人端一杯呢？"
+    ],
+    [
+      "Gemini",
+      "我这杯已经上云了。"
+    ]
+  ],
+  "pose": "右边 GPT 双手稳稳地端着自己的透明水杯，侧目看向左边、笑容僵住，眉毛一高一低。左边白衣 Gemini 双手枕在脑后，吹着口哨装无辜。两人正中间，GPT 的蓝白色胖云团正吃力地顶着 Gemini 那杯透明水，表情皱成一团，溅出两滴水。两杯水的位置清楚可见。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../closet-01/输出/03-GPT-有事问云.png",
+    "../../../../../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Draw ONE single square transparent die-cut reaction sticker showing TWO DISTINCT adult AI mascots as super cute 2.5-head chibi girls interacting after switching outfits. Both are fully dressed. One moment only. Reference 1 already shows the correct LEFT character and exact left outfit, and the exquisite tiny pixel-art style to match for both. Reference 2 provides ONLY the RIGHT character's face, hair, eye color and species features, DISCARD her clothes. Reference 3 provides ONLY the RIGHT character's purple Gemini star dress, DISCARD the face, ears and hair in 3. Please follow these assignments literally. No further swapping. One Gemini on the LEFT only and her different friend on the RIGHT only. Strictly two characters, no clones. Both about the same short size and cute round faces, small limbs, fully visible heads to shoes. Position them close, facing inward, eyelines and hands connect them around one shared action. Their feet and skirts form separate clear silhouettes. \nLEFT is always Gemini with periwinkle-to-lavender violet curls, small side buns, purple cat ears, curved ahoge, one fluffy purple cat tail, prismatic four-point star clip at viewer right, pink eye on viewer left and golden eye on viewer right. No glasses. The left girl wears ONLY the costume shown in image 1. \nRIGHT girl always wears the complete Gemini outfit from reference 3: deep royal purple and white star dress with faceted four-point star on bodice, closed waist with gold waist chain, starry violet bell sleeves with gold piping and white frilled cuffs, flared purple skirt over white petticoat, white ankle ruffles and purple Mary Jane shoes. She keeps her own hair, eyes and ears from 2. No purple cat ears on the right girl.\n左边 Gemini 的造型按图一，穿GPT的服装：珍珠白高领白龙礼服，银色盘花结腰链，淡紫白飘袖，白鞋。左边只有猫耳和紫色猫尾，不画龙角、龙尾或翅膀。\n右边是GPT，辨认特征：雪白长卷发、淡紫眼、一对短白色弯龙角，白色盘花发饰、尖耳，背后小白龙翼，一根白色鳞片龙尾，只属于右边 GPT。 必须穿图三紫色星裙。两位发色、头饰和眼睛不可混在一起。只取各自角色造型，下述新动作替换所有参考图中的动作。只画下文提到的道具。\n右边 GPT 双手稳稳地端着自己的透明水杯，侧目看向左边、笑容僵住，眉毛一高一低。左边白衣 Gemini 双手枕在脑后，吹着口哨装无辜。两人正中间，GPT 的蓝白色胖云团正吃力地顶着 Gemini 那杯透明水，表情皱成一团，溅出两滴水。两杯水的位置清楚可见。\nMatch reference 1's high-resolution Japanese pixel-art sprite finish exactly, clean plum stepped linework, clustered pixel highlights, soft cel shading, twinkling eyes, expressive blush. Square canvas with clear space around both heads, accessories, tails and feet. Crisp unified white sticker keyline wrapping the pair together; transparent alpha background. No text, words, speech balloons, subtitles, split panels, collages or scenery. Do not draw any extra views from the model sheets.",
+  "output": "../../输出/02B-GPT-云端代班.png"
+}

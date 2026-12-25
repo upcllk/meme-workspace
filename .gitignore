@@ -1,6 +1,15 @@
 # 本机项目仓库软链接
 /pig-pet-mac
 
+# 本地独立子仓库（含各自 .git，不纳入根仓库）
+/naiwa-pixel-mv/
+/%E5%A5%B6%E6%80%BB%E8%BF%9B%E8%A1%8C%E6%9B%B2_Codex%E7%B4%A0%E6%9D%90%E5%8C%85_v2/
+
+# 本地临时压缩包与重复音频素材
+/%E5%A5%B6%E6%80%BB%E8%BF%9B%E8%A1%8C%E6%9B%B2_Codex%E7%B4%A0%E6%9D%90%E5%8C%85_v2.zip
+/泽亦轩 - 朋友的酒（DJ版） - 前2分28秒.mp3
+/泽亦轩 - 朋友的酒（DJ版） - 前2分28秒.lrc
+
 # 本地编辑器状态与系统文件
 .DS_Store
 .vscode/

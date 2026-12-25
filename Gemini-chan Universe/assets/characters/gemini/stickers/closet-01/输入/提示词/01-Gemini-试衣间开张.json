@@ -1,0 +1,18 @@
+{
+  "id": "01-Gemini-试衣间开张",
+  "key": "gemini",
+  "usage": "今天换八套，算八份工钱吗？",
+  "persona": "本色开场 · 精打细算的打工猫",
+  "costume": "原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。",
+  "pose": "她眨起金眼，露出一颗小虎牙，满脸得意，像时装秀小主持人。一手高高举着一只小小的空金色三角衣架，衣架顶端有粉色蝴蝶结，另一手掌心向上摊着一颗亮闪闪的金币，勾起一侧小腿，裙摆旋开，尾巴也弯成衣架钩的形状。两个小星光点缀。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+    "../../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions, detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. No telescope, teacher glasses, pointer, calendar, starscape or pose from reference 2. Only the third image's outfit, not an overlay on the purple outfit.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n原版蓝紫星空蓬裙、白色多层蕾丝、紫金大袖、腰链、星星鞋。\n她眨起金眼，露出一颗小虎牙，满脸得意，像时装秀小主持人。一手高高举着一只小小的空金色三角衣架，衣架顶端有粉色蝴蝶结，另一手掌心向上摊着一颗亮闪闪的金币，勾起一侧小腿，裙摆旋开，尾巴也弯成衣架钩的形状。两个小星光点缀。\n全图只出现一位穿着图三衣服的 Gemini 娘。服装配色、裙摆、袖型、鞋子来自图三，保留图二的猫耳、发型、星夹与像素质感。禁止拼图。",
+  "output": "../../备选/01-Gemini-试衣间开张.png",
+  "prop": "金色衣架与金币"
+}

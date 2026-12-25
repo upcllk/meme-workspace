@@ -1,0 +1,482 @@
+{
+  "version": "v2-xanbox",
+  "total_duration_s": 108.92082,
+  "shot_totals_s": {
+    "S01": 16.6188,
+    "S02": 19.8541,
+    "S03": 11.3271,
+    "S04": 15.5082,
+    "S05": 14.4841,
+    "S06": 18.4778,
+    "S07": 12.6508
+  },
+  "beats": [
+    {
+      "type": "beat",
+      "shot": "S01",
+      "duration_s": 0.6,
+      "note": "雪夜上车摔门“砰”",
+      "start_s": 0.0
+    },
+    {
+      "type": "beat",
+      "shot": "S02",
+      "duration_s": 2.0,
+      "note": "轻关门“咔哒”+启动+冷风呼呼",
+      "start_s": 16.61878
+    },
+    {
+      "type": "beat",
+      "shot": "S03",
+      "duration_s": 1.5,
+      "note": "绿烟“嘶——”+狂按降窗键“哒哒哒”",
+      "start_s": 36.47286
+    },
+    {
+      "type": "beat",
+      "shot": "S04",
+      "duration_s": 1.5,
+      "note": "雪地急打方向打滑“吱——”+巷子颠簸“哐当”",
+      "start_s": 47.8
+    },
+    {
+      "type": "beat",
+      "shot": "S05",
+      "duration_s": 2.5,
+      "note": "黄金脚法两轮：窜→急刹“吱”→再窜→急刹+铁盆“哐啷”",
+      "start_s": 63.30816
+    },
+    {
+      "type": "beat",
+      "shot": "S06",
+      "duration_s": 1.8,
+      "note": "刹停+中控落锁“咔哒”+远处车站空镜",
+      "start_s": 77.79224
+    },
+    {
+      "type": "beat",
+      "shot": "S07",
+      "duration_s": 1.4,
+      "note": "解锁“咔哒”+下车踩雪",
+      "start_s": 96.27
+    },
+    {
+      "type": "beat",
+      "shot": "S07",
+      "duration_s": 1.2,
+      "note": "车门整扇摔掉砸雪地“哐当”",
+      "start_s": 99.46347
+    },
+    {
+      "type": "beat",
+      "shot": "S07",
+      "duration_s": 1.0,
+      "note": "抱紧铁饭盆滑步狂奔雪尘",
+      "start_s": 103.02939
+    },
+    {
+      "type": "beat",
+      "shot": "S07",
+      "duration_s": 0.8,
+      "note": "空门框愣住+猫耳蔫掉",
+      "start_s": 105.87061
+    }
+  ],
+  "lines": [
+    {
+      "index": 1,
+      "shot": "S01",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[calm flat deadpan] 报下尾号。",
+      "file": "lines/01_S01_gemini.mp3",
+      "start_s": 0.6,
+      "duration_s": 0.91429,
+      "pause_after_s": 0.35,
+      "ab_start_s": 0.0
+    },
+    {
+      "index": 2,
+      "shot": "S01",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[shivering] 六六七七。",
+      "file": "../lines/02_S01_deepseek.mp3",
+      "start_s": 1.86429,
+      "duration_s": 1.82857,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 3,
+      "shot": "S01",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[sudden smug chuckle] 哈哈哈，六七六七！",
+      "file": "lines/03_S01_gemini.mp3",
+      "start_s": 3.99286,
+      "duration_s": 1.88082,
+      "pause_after_s": 0.3,
+      "ab_start_s": 3.1786
+    },
+    {
+      "index": 4,
+      "shot": "S01",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[deadpan annoyed] 扎啤吧你，六六七七。",
+      "file": "../lines/04_S01_deepseek.mp3",
+      "start_s": 6.17367,
+      "duration_s": 2.40327,
+      "pause_after_s": 0.35
+    },
+    {
+      "index": 5,
+      "shot": "S01",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[flat annoyed] 行了先别系安全带，重关。门金贵，摔太响了，推开轻点拉上。",
+      "file": "lines/05_S01_gemini.mp3",
+      "start_s": 8.92694,
+      "duration_s": 4.3102,
+      "pause_after_s": 0.4,
+      "ab_start_s": 8.2902
+    },
+    {
+      "index": 6,
+      "shot": "S01",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[sighing, muttering] ……大冷天折腾人。",
+      "file": "../lines/06_S01_deepseek.mp3",
+      "start_s": 13.63714,
+      "duration_s": 2.48163,
+      "pause_after_s": 0.5
+    },
+    {
+      "index": 7,
+      "shot": "S02",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[shivering, sharp] 暖风开一下，冷死了。",
+      "file": "../lines/07_S02_deepseek.mp3",
+      "start_s": 18.61878,
+      "duration_s": 2.0898,
+      "pause_after_s": 0.35
+    },
+    {
+      "index": 8,
+      "shot": "S02",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[straight-faced] 开着呢，自然风。热风掉续航，要吹？加钱。",
+      "file": "lines/08_S02_gemini.mp3",
+      "start_s": 21.05857,
+      "duration_s": 3.65714,
+      "pause_after_s": 0.35,
+      "ab_start_s": 18.7831
+    },
+    {
+      "index": 9,
+      "shot": "S02",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[exasperated, fast] 十二块八没暖风，退我两块！",
+      "file": "../lines/09_S02_deepseek.mp3",
+      "start_s": 25.06571,
+      "duration_s": 2.3249,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 10,
+      "shot": "S02",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[innocent sweet smile] 退不了一点。冷点清醒，省得坐过站。",
+      "file": "lines/10_S02_gemini.mp3",
+      "start_s": 27.69061,
+      "duration_s": 2.84735,
+      "pause_after_s": 0.35,
+      "ab_start_s": 27.4735
+    },
+    {
+      "index": 11,
+      "shot": "S02",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[pointing, furious] 那你自个儿抱个暖手宝？",
+      "file": "../lines/11_S02_deepseek.mp3",
+      "start_s": 30.88796,
+      "duration_s": 1.67184,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 12,
+      "shot": "S02",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[cheerful polite] 我要打方向盘呀，手冻僵了咱俩一起撞大运啊？",
+      "file": "lines/12_S02_gemini.mp3",
+      "start_s": 32.8598,
+      "duration_s": 3.21306,
+      "pause_after_s": 0.4,
+      "ab_start_s": 34.5443
+    },
+    {
+      "index": 13,
+      "shot": "S03",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[choking, disgusted] 车里啥构思味儿啊？窗户怎么打不开？",
+      "file": "../lines/13_S03_deepseek.mp3",
+      "start_s": 37.97286,
+      "duration_s": 3.29143,
+      "pause_after_s": 0.35
+    },
+    {
+      "index": 14,
+      "shot": "S03",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[calm polite] 我锁着呢。开窗加风阻，费电。",
+      "file": "lines/14_S03_gemini.mp3",
+      "start_s": 41.61429,
+      "duration_s": 2.40327,
+      "pause_after_s": 0.3,
+      "ab_start_s": 42.5294
+    },
+    {
+      "index": 15,
+      "shot": "S03",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[proud gentle smile] 忍忍，免费香薰，别人想闻还没呢。",
+      "file": "lines/15_S03_gemini.mp3",
+      "start_s": 44.31755,
+      "duration_s": 3.08245,
+      "pause_after_s": 0.4,
+      "ab_start_s": 48.8949
+    },
+    {
+      "index": 16,
+      "shot": "S04",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[anxious, fast] 导航让走高架，你拐这儿干嘛？",
+      "file": "../lines/16_S04_deepseek.mp3",
+      "start_s": 49.3,
+      "duration_s": 2.24653,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 17,
+      "shot": "S04",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[calm flat] 高架五块，走巷子省五块。",
+      "file": "lines/17_S04_gemini.mp3",
+      "start_s": 51.84653,
+      "duration_s": 2.19429,
+      "pause_after_s": 0.3,
+      "ab_start_s": 56.3053
+    },
+    {
+      "index": 18,
+      "shot": "S04",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[proud gentle smile] 你看我多替你着想，少交五块过路费。",
+      "file": "lines/18_S04_gemini.mp3",
+      "start_s": 54.34082,
+      "duration_s": 2.48163,
+      "pause_after_s": 0.3,
+      "ab_start_s": 62.0961
+    },
+    {
+      "index": 19,
+      "shot": "S04",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[furious, fast] 多绕八分钟，我赶车呢！你扎啤吧？",
+      "file": "../lines/19_S04_deepseek.mp3",
+      "start_s": 57.12245,
+      "duration_s": 2.87347,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 20,
+      "shot": "S04",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[sweet deadpan] 急什么，多坐八分钟你就赚了呀。",
+      "file": "lines/20_S04_gemini.mp3",
+      "start_s": 60.29592,
+      "duration_s": 2.61224,
+      "pause_after_s": 0.4,
+      "ab_start_s": 68.6445
+    },
+    {
+      "index": 21,
+      "shot": "S05",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[nauseous, shouting] 老牧师的，你脚抽筋了？",
+      "file": "../lines/21_S05_deepseek.mp3",
+      "start_s": 65.80816,
+      "duration_s": 2.42939,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 22,
+      "shot": "S05",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[calm proud] 别叫，黄金脚法，省电。",
+      "file": "lines/22_S05_gemini.mp3",
+      "start_s": 68.53755,
+      "duration_s": 2.42939,
+      "pause_after_s": 0.3,
+      "ab_start_s": 75.2973
+    },
+    {
+      "index": 23,
+      "shot": "S05",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[flat teasing] 一脚电门一脚刹，电费全省回来了。",
+      "file": "lines/23_S05_gemini.mp3",
+      "start_s": 71.26694,
+      "duration_s": 2.69061,
+      "pause_after_s": 0.3,
+      "ab_start_s": 81.6106
+    },
+    {
+      "index": 24,
+      "shot": "S05",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[furious] 十八码的，早饭全晃出来了！停车！",
+      "file": "../lines/24_S05_deepseek.mp3",
+      "start_s": 74.25755,
+      "duration_s": 3.13469,
+      "pause_after_s": 0.4
+    },
+    {
+      "index": 25,
+      "shot": "S06",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[stunned, angry] 这离车站还有三百米呢！",
+      "file": "../lines/25_S06_deepseek.mp3",
+      "start_s": 79.59224,
+      "duration_s": 2.11592,
+      "pause_after_s": 0.3
+    },
+    {
+      "index": 26,
+      "shot": "S06",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[sweet flat] 前面不好掉头，费电。走两步正好暖和。",
+      "file": "lines/26_S06_gemini.mp3",
+      "start_s": 82.00816,
+      "duration_s": 2.92571,
+      "pause_after_s": 0.3,
+      "ab_start_s": 88.4463
+    },
+    {
+      "index": 27,
+      "shot": "S06",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[soft sweet smile] 下车可以，先点五星嘛。",
+      "file": "lines/27_S06_gemini.mp3",
+      "start_s": 85.23388,
+      "duration_s": 1.98531,
+      "pause_after_s": 0.3,
+      "ab_start_s": 95.8829
+    },
+    {
+      "index": 28,
+      "shot": "S06",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[furious] 不开暖风还扔半路，凭啥五星？",
+      "file": "../lines/28_S06_deepseek.mp3",
+      "start_s": 87.51918,
+      "duration_s": 2.63837,
+      "pause_after_s": 0.35
+    },
+    {
+      "index": 29,
+      "shot": "S06",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "尼美舒利，你点不点？",
+      "file": "lines/29_S06_gemini.mp3",
+      "start_s": 90.50755,
+      "duration_s": 1.38449,
+      "pause_after_s": 1.0,
+      "ab_start_s": 101.2557
+    },
+    {
+      "index": 30,
+      "shot": "S06",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[defeated, fast] 我超威……已老实，五星！",
+      "file": "../lines/30_S06_deepseek.mp3",
+      "start_s": 92.89204,
+      "duration_s": 2.97796,
+      "pause_after_s": 0.4
+    },
+    {
+      "index": 31,
+      "shot": "S07",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[cheerful waving] 慢走哦，记得轻点——",
+      "file": "lines/31_S07_gemini.mp3",
+      "start_s": 97.67,
+      "duration_s": 1.59347,
+      "pause_after_s": 0.2,
+      "ab_start_s": 105.5053
+    },
+    {
+      "index": 32,
+      "shot": "S07",
+      "role": "deepseek",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "[cold smug smirk] 修门钱从那五块里扣！",
+      "file": "../lines/32_S07_deepseek.mp3",
+      "start_s": 100.66347,
+      "duration_s": 2.11592,
+      "pause_after_s": 0.25
+    },
+    {
+      "index": 33,
+      "shot": "S07",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[panicked shouting] 我造密码，别跑！",
+      "file": "lines/33_S07_gemini.mp3",
+      "start_s": 104.02939,
+      "duration_s": 1.54122,
+      "pause_after_s": 0.3,
+      "ab_start_s": 110.1729
+    },
+    {
+      "index": 34,
+      "shot": "S07",
+      "role": "gemini",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "[blank deadpan] ……坏了，这下玩大了。",
+      "file": "lines/34_S07_gemini.mp3",
+      "start_s": 106.67061,
+      "duration_s": 1.7502,
+      "pause_after_s": 0.5,
+      "ab_start_s": 114.6576
+    }
+  ],
+  "model": "s3-pro-free",
+  "gemini_speed": 1.15
+}

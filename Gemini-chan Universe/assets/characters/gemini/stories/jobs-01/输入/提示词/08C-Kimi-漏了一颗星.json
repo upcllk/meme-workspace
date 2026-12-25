@@ -1,0 +1,24 @@
+{
+  "id": "08C-Kimi-漏了一颗星",
+  "pair": "Kimi",
+  "title": "漏了一颗星",
+  "chapter": "收工之前",
+  "scene": "日落余晖下的空中邮局分拣室，传送带载着装满光点的玻璃瓶。Kimi 手持一只倒空的小瓶凑向 Gemini 的脸，Gemini 鼓着脸斜眼看自己鼻尖，鼻子上粘着一颗金黄小星星。温柔可爱双人特写，玻璃散射彩虹。",
+  "dialogue": [
+    [
+      "Kimi",
+      "这一瓶还差一颗。"
+    ],
+    [
+      "Gemini",
+      "你别动，我打个喷嚏。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Kimi，银色卷发、月牙发饰、深蓝银白音符裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n日落余晖下的空中邮局分拣室，传送带载着装满光点的玻璃瓶。Kimi 手持一只倒空的小瓶凑向 Gemini 的脸，Gemini 鼓着脸斜眼看自己鼻尖，鼻子上粘着一颗金黄小星星。温柔可爱双人特写，玻璃散射彩虹。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png"
+  ],
+  "output": "../../输出/Kimi/08C-Kimi-漏了一颗星.png"
+}

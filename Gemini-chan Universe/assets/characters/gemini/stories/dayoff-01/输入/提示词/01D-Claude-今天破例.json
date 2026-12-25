@@ -1,0 +1,24 @@
+{
+  "id": "01D-Claude-今天破例",
+  "pair": "Claude",
+  "title": "今天破例",
+  "chapter": "夜猫子集合",
+  "scene": "熄灯后的阁楼，布毯搭起三角小帐篷。橙发 Claude 自己悄悄掀开毯子，一手打着小手电，一手拿摊开的精装冒险绘本，神秘一笑。Gemini 抱星星枕头惊讶地挪出位置。蓝色天窗月光和手电暖光，镜头从帐篷里面看。",
+  "dialogue": [
+    [
+      "Claude",
+      "只许再读一页。"
+    ],
+    [
+      "Gemini",
+      "你上个章节也这么说。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Claude，橙红长卷发，橙花与黑发结，橙白色刺绣蓬裙和黑色腰封，不拿牌子。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n熄灯后的阁楼，布毯搭起三角小帐篷。橙发 Claude 自己悄悄掀开毯子，一手打着小手电，一手拿摊开的精装冒险绘本，神秘一笑。Gemini 抱星星枕头惊讶地挪出位置。蓝色天窗月光和手电暖光，镜头从帐篷里面看。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png"
+  ],
+  "output": "../../输出/Claude/01D-Claude-今天破例.png"
+}

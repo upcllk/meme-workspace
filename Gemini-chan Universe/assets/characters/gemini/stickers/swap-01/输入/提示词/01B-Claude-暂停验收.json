@@ -1,0 +1,25 @@
+{
+  "id": "01B-Claude-暂停验收",
+  "pair": "Claude",
+  "step": "互动",
+  "dialogue": [
+    [
+      "Claude",
+      "我量一下，马上就好。"
+    ],
+    [
+      "Gemini",
+      "暂停！改衣服得算加班。"
+    ]
+  ],
+  "pose": "右边橙发 Claude 一脸认真，低头借一枚小木夹将自己身上过长的紫色星纹袖口夹短，软尺从袖边垂下，只画短刻度。左边 Gemini 慌忙踮脚凑过来，一手举红边白底暂停牌，牌上两道红色竖杠，另一手护着袖尖的四芒星，双耳紧张压低，满脸赔笑。两人围着中间的同一只衣袖。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../closet-01/输出/02-Claude-礼貌暂停.png",
+    "../../../../../Q版人设图/Claude娘-Q版人设图-v2.png",
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png"
+  ],
+  "prompt": "Draw ONE single square transparent die-cut reaction sticker showing TWO DISTINCT adult AI mascots as super cute 2.5-head chibi girls interacting after switching outfits. Both are fully dressed. One moment only. Reference 1 already shows the correct LEFT character and exact left outfit, and the exquisite tiny pixel-art style to match for both. Reference 2 provides ONLY the RIGHT character's face, hair, eye color and species features, DISCARD her clothes. Reference 3 provides ONLY the RIGHT character's purple Gemini star dress, DISCARD the face, ears and hair in 3. Please follow these assignments literally. No further swapping. One Gemini on the LEFT only and her different friend on the RIGHT only. Strictly two characters, no clones. Both about the same short size and cute round faces, small limbs, fully visible heads to shoes. Position them close, facing inward, eyelines and hands connect them around one shared action. Their feet and skirts form separate clear silhouettes. \nLEFT is always Gemini with periwinkle-to-lavender violet curls, small side buns, purple cat ears, curved ahoge, one fluffy purple cat tail, prismatic four-point star clip at viewer right, pink eye on viewer left and golden eye on viewer right. No glasses. The left girl wears ONLY the costume shown in image 1. \nRIGHT girl always wears the complete Gemini outfit from reference 3: deep royal purple and white star dress with faceted four-point star on bodice, closed waist with gold waist chain, starry violet bell sleeves with gold piping and white frilled cuffs, flared purple skirt over white petticoat, white ankle ruffles and purple Mary Jane shoes. She keeps her own hair, eyes and ears from 2. No purple cat ears on the right girl.\n左边 Gemini 的造型按图一，穿Claude的服装：橙花胸针、米白短披肩、黑金腰封和橙黑拼片的奶油色刺绣中长蓬裙，米色系带靴。\n右边是Claude，辨认特征：橙红长卷发，温暖琥珀双眼，画面右鬓的多瓣橙花与黑蝴蝶结、米色垂带与金流苏。普通人类少女。图二只认其中橙发正面的人物，不复制设定板。 必须穿图三紫色星裙。两位发色、头饰和眼睛不可混在一起。只取各自角色造型，下述新动作替换所有参考图中的动作。只画下文提到的道具。\n右边橙发 Claude 一脸认真，低头借一枚小木夹将自己身上过长的紫色星纹袖口夹短，软尺从袖边垂下，只画短刻度。左边 Gemini 慌忙踮脚凑过来，一手举红边白底暂停牌，牌上两道红色竖杠，另一手护着袖尖的四芒星，双耳紧张压低，满脸赔笑。两人围着中间的同一只衣袖。\nMatch reference 1's high-resolution Japanese pixel-art sprite finish exactly, clean plum stepped linework, clustered pixel highlights, soft cel shading, twinkling eyes, expressive blush. Square canvas with clear space around both heads, accessories, tails and feet. Crisp unified white sticker keyline wrapping the pair together; transparent alpha background. No text, words, speech balloons, subtitles, split panels, collages or scenery. Do not draw any extra views from the model sheets.",
+  "output": "../../输出/01B-Claude-暂停验收.png"
+}

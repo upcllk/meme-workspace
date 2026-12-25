@@ -1,0 +1,216 @@
+{
+  "episode": "ep02",
+  "model": "s3-pro-free",
+  "speed": 1.15,
+  "sample_rate": 44100,
+  "source_mp3_kbps": 128,
+  "mix_mp3_kbps": 192,
+  "paths_relative_to": "episodes/ep02",
+  "note": "首轮按标签稿逐句合成。text 为定稿，tagged_text 为合成输入。单句为原声，两版合集只调整间隔与增益，末句截去尾部静音。均未混入音效、音乐。",
+  "preview": {
+    "file": "audio/EP02_preview_full.mp3",
+    "duration_s": 65.85615
+  },
+  "timed": {
+    "file": "audio/EP02_timed.mp3",
+    "duration_s": 80.52227
+  },
+  "timed_shot_starts_s": [
+    0,
+    15,
+    35,
+    58,
+    72
+  ],
+  "timed_cues": [
+    {
+      "start_s": 50.75,
+      "end_s": 52.25,
+      "note": "最后一条快讯砸屏"
+    },
+    {
+      "start_s": 52.25,
+      "end_s": 52.75,
+      "note": "死寂"
+    },
+    {
+      "start_s": 52.75,
+      "end_s": 53.8,
+      "note": "大阳线冲破天花板，接电流声"
+    },
+    {
+      "start_s": 70.82,
+      "end_s": 71.5,
+      "note": "快速倒数 3、2、1 三声提示音"
+    },
+    {
+      "start_s": 71.5,
+      "end_s": 72.0,
+      "note": "爆仓弹窗，咕噜米贴片与定格"
+    },
+    {
+      "start_s": 80.52227,
+      "note": "切黑"
+    }
+  ],
+  "lines": [
+    {
+      "id": "1A",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "天天弹个‘额度已用完’，卡得跟 PPT 似的，这破玩意儿也配跟我抢饭碗？哥几个看好了，今天先开个 10 倍，空死它。",
+      "tagged_text": "[smug, dismissive, fast-paced] 天天弹个“额度已用完”，卡得跟 PPT 似的，这破玩意儿也配跟我抢饭碗？[confident] 哥几个看好了，今天先开个 10 倍，空死它。",
+      "file": "audio/lines/01_S01A_gemini.mp3",
+      "duration_s": 7.88898,
+      "mix_gain_db": -1,
+      "preview_start_s": 0.0,
+      "timed_start_s": 1.0
+    },
+    {
+      "id": "1B",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "啧，轻轻松松。华尔街那帮扎啤，还是得让姐教他们怎么做人。",
+      "tagged_text": "[scoffing] 啧，轻轻松松。[smug, deadpan] 华尔街那帮扎啤，还是得让姐教他们怎么做人。",
+      "file": "audio/lines/02_S01B_gemini.mp3",
+      "duration_s": 4.75429,
+      "mix_gain_db": -2,
+      "take_note": "“啧”听感接近一声“哼”。",
+      "preview_start_s": 8.28898,
+      "timed_start_s": 9.85
+    },
+    {
+      "id": "2A",
+      "role": "deepseek",
+      "voice": "蓝色大肥鱼",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "姐、姐，跌这么多了……要不咱见好就收吧？我怕它突然反弹……",
+      "tagged_text": "[nervous, timid, soft voice] 姐、姐，跌这么多了……[hesitant] 要不咱见好就收吧？我怕它突然反弹……",
+      "file": "audio/lines/03_S02A_deepseek.mp3",
+      "duration_s": 5.66857,
+      "mix_gain_db": -4.5,
+      "preview_start_s": 13.89327,
+      "timed_start_s": 16.1
+    },
+    {
+      "id": "2B",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "少废话，你懂个锤子趋势？这叫底部破位，马上退市归零！现在不追空，你比我还人机！",
+      "tagged_text": "[impatient, dismissive] 少废话，你懂个锤子趋势？这叫底部破位，马上退市归零！[mocking] 现在不追空，你比我还人机！",
+      "file": "audio/lines/04_S02B_gemini.mp3",
+      "duration_s": 6.24327,
+      "mix_gain_db": -1.5,
+      "preview_start_s": 19.67184,
+      "timed_start_s": 22.1
+    },
+    {
+      "id": "2C",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "加钱！全仓空进去！今晚游艇嫩模，别问，问就是姐的实力！",
+      "tagged_text": "[excited, shouting slightly, fast-paced] 加钱！全仓空进去！[confident, bragging] 今晚游艇嫩模，别问，问就是姐的实力！",
+      "file": "audio/lines/05_S02C_gemini.mp3",
+      "duration_s": 4.54531,
+      "mix_gain_db": -1,
+      "preview_start_s": 26.2651,
+      "timed_start_s": 29.8
+    },
+    {
+      "id": "3A",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "切，小反弹，技术性回调！涨上去正好给我加空，拉高均价！",
+      "tagged_text": "[scoffing, casually dismissing] 切，小反弹，技术性回调！涨上去正好给我加空，拉高均价！",
+      "file": "audio/lines/06_S03A_gemini.mp3",
+      "duration_s": 4.54531,
+      "mix_gain_db": -1.5,
+      "preview_start_s": 31.56041,
+      "timed_start_s": 37.15
+    },
+    {
+      "id": "3B",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "假突破！绝对是主力诱多！这扎啤庄家，拉这么高谁接盘啊？我再补！不信它不砸下来！",
+      "tagged_text": "[tense, forcing confidence] 假突破！绝对是主力诱多！[irritated] 这扎啤庄家，拉这么高谁接盘啊？[determined, frantic] 我再补！不信它不砸下来！",
+      "file": "audio/lines/07_S03B_gemini.mp3",
+      "duration_s": 6.19102,
+      "mix_gain_db": -1.5,
+      "preview_start_s": 36.49571,
+      "timed_start_s": 44.45
+    },
+    {
+      "id": "3C",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "……不是，你有完没完啊？！",
+      "tagged_text": "[stunned, long pause] ……不是，[panicked, voice breaking, shouting] 你有完没完啊？！",
+      "file": "audio/lines/08_S03C_gemini.mp3",
+      "duration_s": 1.95918,
+      "mix_gain_db": -4,
+      "preview_start_s": 43.68673,
+      "timed_start_s": 53.8
+    },
+    {
+      "id": "4A",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "补你老牧啊！我裤衩子都押进去了！喂？券商吗？刚才手滑点的，给我撤单！听见没有，撤了！",
+      "tagged_text": "[furious, panicked, shouting] 补你老牧啊！我裤衩子都押进去了！[desperate, fast-paced] 喂？券商吗？刚才手滑点的，给我撤单！听见没有，撤了！",
+      "file": "audio/lines/09_S04A_gemini.mp3",
+      "duration_s": 6.47837,
+      "mix_gain_db": -3,
+      "preview_start_s": 46.29592,
+      "timed_start_s": 59.0
+    },
+    {
+      "id": "4B",
+      "role": "broker",
+      "voice": "客服萌",
+      "voice_id": "2c12651a1eed4331b552820c5410a894",
+      "text": "亲，下单落锁，退不了一点哦。亏钱建议您先从自己身上找找原因呢。",
+      "tagged_text": "[overly cheerful, robotic customer service tone] 亲，下单落锁，退不了一点哦。[polite, flat] 亏钱建议您先从自己身上找找原因呢。",
+      "file": "audio/lines/10_S04B_broker.mp3",
+      "duration_s": 4.98939,
+      "mix_gain_db": 0,
+      "preview_start_s": 52.96429,
+      "timed_start_s": 65.8
+    },
+    {
+      "id": "5A",
+      "role": "deepseek",
+      "voice": "蓝色大肥鱼",
+      "voice_id": "fe50cdf3040449298470d58ff0991e1d",
+      "text": "姐……中午饭点到了，今天还有白饭吃吗？",
+      "tagged_text": "[timid, hopeful, soft voice] 姐……中午饭点到了，今天还有白饭吃吗？",
+      "file": "audio/lines/11_S05A_deepseek.mp3",
+      "duration_s": 4.3102,
+      "mix_gain_db": -3,
+      "preview_start_s": 59.25367,
+      "timed_start_s": 73.8
+    },
+    {
+      "id": "5B",
+      "role": "gemini",
+      "voice": "Gemini (xan box)",
+      "voice_id": "a59edc4841314f749e14894888cfca46",
+      "text": "……这下玩大了。",
+      "tagged_text": "[exhausted, defeated, flat soft voice] [sigh] ……这下玩大了。",
+      "file": "audio/lines/12_S05B_gemini.mp3",
+      "duration_s": 2.11592,
+      "mix_gain_db": -1,
+      "take_note": "叹气后实读“这一下玩大了”。",
+      "preview_start_s": 63.88388,
+      "timed_start_s": 78.55
+    }
+  ]
+}

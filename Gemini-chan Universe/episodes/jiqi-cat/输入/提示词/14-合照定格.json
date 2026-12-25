@@ -1,0 +1,22 @@
+{
+  "id": "14-合照定格",
+  "lines": [
+    22,
+    23
+  ],
+  "lyrics": [
+    "歪着脑袋挤一团 乱七八糟比个耶",
+    "咔嚓一声 这张极其满意"
+  ],
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../输出/01-先夸为敬-v3.png",
+    "../chibi_happy.png",
+    "../../../../assets/characters/Q版人设图/DeepSeek娘-Q版人设图.png",
+    "../../../../assets/characters/Q版人设图/ChatGPT娘-Q版人设图.png",
+    "../../../../assets/characters/Q版人设图/Claude娘-Q版人设图.png"
+  ],
+  "prompt": "Draw ONE individual transparent reaction sticker of Gemini-chan. Image 1 is the exact approved 2.5-head Gemini sprite. Keep her proportions, palette, dress and face exactly. Change the pose, hands, expression and props completely. Remove the calendar, thumbs-up and symbols from reference 1 unless the new action explicitly needs them. Image 2 is the exact target for CHIBI anatomy and pixel art style. Reillustrate Gemini in that style, keeping her own design. \nPrecisely 2.5 heads tall, counting from the crown of the skull to the soles excluding cat ears and ahoge. One round head, then one head of compact body with layered skirt, then only half a head for the legs and shoes together. Petite, dainty proportions like the second sprite. Slim little tapered ankles, small elegant shoes, small expressive hands kept near the body. A soft flared skirt reaching the knees. No long legs or chunky limbs. Voluminous curls billow around the body, filling a rounded silhouette.\nGemini: periwinkle blue hair fading to lavender curled ends, small twin hair buns, purple cat ears and a single curved ahoge. One fluffy purple cat tail. When eyes are open, pink eye on viewer left, golden eye on viewer right. A faceted four-point star clip on the gold-eye side. Purple and white star dress with white puff sleeves, gold-trimmed violet bell sleeves, tiny waist chain, layered white lace petticoat, ruffled white ankle socks and small violet Mary Janes. Keep her own colors.\nHigh resolution Japanese pixel-art sprite, thin dark plum outlines with visible pixel steps and carefully clustered highlights, warm soft cel shading, eyelash details and tiny blush lines, hand-drawn emote accents. Even white die-cut sticker border, centered with clear breathing room, all hair, ornaments and shoes inside frame, true transparent alpha. Only one cohesive scene, never a sheet, no multi-panel, no text, watermark, background or shadow.\n单一场景，四个人紧紧挤在一起的欢乐自拍，四个脑袋有高低错落但不是格子。最前面的 Gemini 歪着脑袋笑得露小虎牙，脸旁比剪刀手。图3蓝发鲸鳍耳女仆DeepSeek从左侧笑着探头，图4白发双龙角的白裙ChatGPT从右侧探头，图5橙发花朵黑丝带白披肩的Claude在后方正中闭眼大笑。四张脸都完整可见。四人半身紧贴形成一个团，一枚相机闪光，几片彩色纸屑，无边框无拍立得无照片套图。",
+  "output": "../../输出/14-合照定格.png"
+}

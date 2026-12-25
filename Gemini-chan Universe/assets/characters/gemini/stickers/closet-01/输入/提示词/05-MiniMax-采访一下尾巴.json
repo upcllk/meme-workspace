@@ -1,0 +1,18 @@
+{
+  "id": "05-MiniMax-采访一下尾巴",
+  "key": "minimax",
+  "usage": "采访不到人，采访自己也算交稿。",
+  "persona": "就地取材 · 糊弄交差",
+  "costume": "按图三记者装，奶油白报童帽配珊瑚红蝴蝶结、小白衬衫、内衬粉色的浅米色长风衣、棕色格纹及膝裙、红白运动鞋。胸前记者证用波形图标代替文字。带一只装着小场记板的米色斜挎记者包。",
+  "pose": "小记者兴奋地向前俯身，一只手把橘色大海螺当作麦克风，凑近自己从旁边翘起来的紫色猫尾巴尖，另一只手把迷你黑色录音笔举在胸前，毛茸茸的灰色防风罩。她看着自己的尾巴，一脸耍小聪明的得意坏笑，眨起粉眼，嘴角笑开，一脚向后翘起。尾巴尖上有几道小小的惊讶射线。画面只出现一个角色，不需要相框或其他人物。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../../../../../../episodes/jiqi-cat/输入/Gemini-脸型.png",
+    "../../../../../../../episodes/jiqi-cat/输出/02-从宇宙讲起.png",
+    "../服装/minimax.jpg"
+  ],
+  "prompt": "Create one full-body die-cut chibi reaction sticker. The sole character is ALWAYS Gemini-chan from references 1 and 2. This is her playing dress-up. Reference 1 defines her face and identity; reference 2 defines her short 2.5-head proportions (crown to chin = 40% of standing height without ears, round cheeks, tiny chin, very compact torso, dainty short legs), detailed high resolution pixel-art and sticker finish. Reference 3 is a COSTUME pattern only. Dress Gemini in the exact clothes of reference 3 scaled to her small body. Show the full silhouette of this costume from collar to hem and shoes. No second person, no model sheet, no panels. Ignore all hair, eye, anatomy and body proportions in reference 3.\nKeep the recognizable face of reference 2, tapered cheeks, tiny chin, pink eye at viewer left and golden eye at viewer right, purple cat ears with pink interiors, one curved ahoge, little side buns and flowing periwinkle blue hair with violet lavender curls. Always her original large prismatic four-point star hair clip with a dangling star chain at viewer right; one fluffy purple cat tail. Style the hair behind the shoulders to reveal the new clothes. No alternate ears or horns. Cute family-friendly doll clothes, covered torso, no exposed midriff, skirt covers knees, delicate short legs and small shoes. Only props specifically requested in the scene below. Use only the outfit of reference 3.\nSquare 1:1 high resolution Japanese pixel art, neat dark plum stepped outlines, finely clustered pixels and shiny hair highlights, soft cel shading, expressive brows, blush, very readable at chat size. Clean thin white die-cut outline around a single compact design with true transparent alpha around it. All parts inside a 5 percent transparent margin. No background, floor, caption, words, watermark or poster text.\n按图三记者装，奶油白报童帽配珊瑚红蝴蝶结、小白衬衫、内衬粉色的浅米色长风衣、棕色格纹及膝裙、红白运动鞋。胸前记者证用波形图标代替文字。带一只装着小场记板的米色斜挎记者包。\n小记者兴奋地向前俯身，一只手把橘色大海螺当作麦克风，凑近自己从旁边翘起来的紫色猫尾巴尖，另一只手把迷你黑色录音笔举在胸前，毛茸茸的灰色防风罩。她看着自己的尾巴，一脸耍小聪明的得意坏笑，眨起粉眼，嘴角笑开，一脚向后翘起。尾巴尖上有几道小小的惊讶射线。画面只出现一个角色，不需要相框或其他人物。\n只画一只 Gemini 换装，表演的是偷懒、省钱、耍小聪明的打工猫 Gemini 本人。道具和服装都需清晰辨认。一个独立透明贴纸。",
+  "output": "../../输出/05-MiniMax-采访一下尾巴.png",
+  "prop": "橙色海螺和录音笔"
+}

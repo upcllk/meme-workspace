@@ -1,0 +1,206 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 74% 58% at 50% 48%, rgba(44, 34, 26, 0.42) 0%, rgba(5, 7, 14, 0.96) 76%),
+        repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 5px);
+    }
+    .clues-layout {
+      position: absolute;
+      inset: 146px 84px 220px 84px;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .clue-panel {
+      height: 550px;
+      padding: 26px 28px;
+      border: 1px solid rgba(213, 169, 101, 0.38);
+      background: rgba(11, 13, 21, 0.92);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .clue-eyebrow {
+      font-family: "EB Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: rgba(243, 186, 100, 0.88);
+    }
+    .clue-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #f4efe6;
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+    .clue-img-box {
+      width: 100%;
+      height: 310px;
+      border: 1px solid rgba(213, 169, 101, 0.35);
+      overflow: hidden;
+      background: #07080d;
+    }
+    .clue-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .clue-note {
+      font-size: 22px;
+      color: rgba(244, 239, 230, 0.8);
+      line-height: 1.42;
+    }
+    .false-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 12px 0;
+    }
+    .false-item {
+      padding: 16px 20px;
+      border-left: 3px solid #ff5f46;
+      background: rgba(255, 95, 70, 0.08);
+      font-size: 24px;
+      color: #f4efe6;
+      line-height: 1.38;
+    }
+    .stamp-false {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 10px;
+      border: 1.5px solid #ff5f46;
+      color: #ff8773;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .naming-card {
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 211, 140, 0.5);
+      background: rgba(243, 186, 100, 0.1);
+      text-align: center;
+    }
+    .naming-big {
+      font-size: 56px;
+      font-weight: 700;
+      color: #ffd996;
+      text-shadow: 0 0 26px rgba(243, 186, 100, 0.55);
+    }
+    .patina-bars {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border: 1px dashed rgba(213, 169, 101, 0.45);
+      font-size: 24px;
+      color: rgba(244, 239, 230, 0.85);
+    }
+    .crawl-wrap {
+      position: absolute;
+      right: 120px;
+      bottom: 196px;
+      width: 170px;
+      height: 170px;
+      overflow: hidden;
+    }
+    .crawl-img {
+      height: 170px;
+      width: auto;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-drifting" data-width="1920" data-height="1080">
+    <div id="s04-stage" class="stage-box">
+      <div class="ambient-grid" data-layout-ignore data-layout-allow-overflow></div>
+
+      <div class="clues-layout">
+        <!-- Clue 1: 恐龙世 Dec 2024 Disappeared Screenshot -->
+        <div id="clue-1" class="clue-panel">
+          <div>
+            <div class="clue-eyebrow">CLUE A · DEC 2024 ARCHIVE</div>
+            <div class="clue-title">《恐龙世》停更断头截图</div>
+          </div>
+          <div class="clue-img-box">
+            <img src="assets/images/keyframes/kf_konglongshi_archive.png" alt="Konglongshi Archive" />
+          </div>
+          <div class="clue-note">带“星野”底部水印配文《奶龙，你怎么了？》，随账号封禁停更而沉没。</div>
+        </div>
+
+        <!-- Clue 2: Rumors & Street Flyer Lore -->
+        <div id="clue-2" class="clue-panel">
+          <div>
+            <div class="clue-eyebrow">CLUE B · URBAN LEGEND &amp; MISATTRIBUTION</div>
+            <div class="clue-title">断档引发的三大早期误判</div>
+          </div>
+          <div class="false-list">
+            <div class="false-item">
+              误认 <b>AI奇幻工坊（2025.03）</b> `#季洪行` 二创贴为原图 <span class="stamp-false">非源头</span>
+            </div>
+            <div class="false-item">
+              街拍整活：<b>商场给路人发“奶蛙传单”</b>，路人一脸茫然更显诡异
+            </div>
+            <div class="false-item">
+              <b>144P 微信群聊无限转发</b>：出处彻底清零，沦为赛博幽灵
+            </div>
+          </div>
+          <div class="clue-note">考据来源：乌一666 (`BV1Z1d5BVEGs`) · 看仙碎 (`BV1ndMk65EwM`)</div>
+        </div>
+
+        <!-- Clue 3: First Named Dragon-Frog / Naiwa -->
+        <div id="clue-3" class="clue-panel">
+          <div>
+            <div class="clue-eyebrow">CLUE C · 2025.01 NAMING MOMENT</div>
+            <div class="clue-title">群众起名：从“龙蛙”到“奶蛙”</div>
+          </div>
+          <div class="naming-card">
+            <div style="font-size:20px;color:rgba(243,186,100,0.88);">2025-01-25 评论区首现称呼</div>
+            <div class="naming-big">奶蛙 / 龙蛙</div>
+          </div>
+          <div class="patina-bars">
+            <span>原生画质 1080P</span>
+            <span style="color:#ff846e;font-weight:700;">→ 群聊包浆 144P</span>
+          </div>
+          <div class="clue-note">所有人都用过这张发癫黄图，却没人能说出它最初的名字。</div>
+        </div>
+      </div>
+
+      <div id="crawl-wrap" class="crawl-wrap" data-layout-ignore>
+        <img id="crawl-strip" class="crawl-img" src="assets/sprites/sprite-crawl.png" alt="Crawling Naiwa" data-layout-ignore data-layout-allow-overflow />
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#clue-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.15);
+        tl.fromTo("#clue-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.2);
+        tl.fromTo("#clue-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 5.6);
+        tl.fromTo("#crawl-wrap", { opacity: 0, x: 260 }, { opacity: 1, x: -1420, duration: 11.5, ease: "none" }, 2.0);
+        // 8 frames at 170px per frame -> 7 steps
+        tl.fromTo("#crawl-strip", { x: 0 }, { x: -1190, duration: 0.8, ease: "steps(7)", repeat: 14 }, 2.0);
+        window.__timelines["scene-drifting"] = tl;
+      })();
+    </script>
+  </div>
+</template>

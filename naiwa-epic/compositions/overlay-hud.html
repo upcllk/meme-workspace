@@ -1,0 +1,246 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .hud-top-left {
+      position: absolute;
+      left: 60px;
+      top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .series-en {
+      font-family: "EB Garamond", serif;
+      font-size: 16px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(243, 186, 100, 0.88);
+    }
+    .series-zh {
+      font-family: "STSongLocal", serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f4efe6;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(243, 186, 100, 0.58);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+    }
+    .series-accent {
+      display: inline-block;
+      color: #ffd38c;
+      text-shadow: 0 0 18px rgba(243, 186, 100, 0.9);
+      margin: 0 2px;
+    }
+    .hud-top-right {
+      position: absolute;
+      right: 60px;
+      top: 40px;
+      text-align: right;
+    }
+    .stamp-place {
+      font-family: "EB Garamond", serif;
+      font-size: 15px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 230, 0.68);
+    }
+    .stamp-year {
+      font-family: "Playfair Display", serif;
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 0.95;
+      color: rgba(244, 239, 230, 0.92);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8);
+    }
+    .hud-bottom-left {
+      position: absolute;
+      left: 60px;
+      bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "STSongLocal", "EB Garamond", serif;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: rgba(244, 239, 230, 0.48);
+    }
+    .footer-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(243, 186, 100, 0.68);
+    }
+  </style>
+
+  <div id="root" data-composition-id="overlay-hud" data-width="1920" data-height="1080">
+    <!-- 8 Dynamic Story-Driven Top-Left Titles -->
+    <div id="hud-t1-clip" class="clip" data-start="0" data-duration="13.0">
+      <div id="hud-t1" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.01 · AN ACCIDENT IN LATENT SPACE</div>
+        <div class="series-zh">算力<span class="series-accent">边缘</span>的意外</div>
+      </div>
+    </div>
+
+    <div id="hud-t2-clip" class="clip" data-start="13.0" data-duration="20.0">
+      <div id="hud-t2" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.02 · A GHOST INSIDE XINGYE</div>
+        <div class="series-zh">星野里的<span class="series-accent">一条幽灵</span></div>
+      </div>
+    </div>
+
+    <div id="hud-t3-clip" class="clip" data-start="33.0" data-duration="20.0">
+      <div id="hud-t3" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.03 · THE FIRST CYBER BELLY LAUGH</div>
+        <div class="series-zh">赛博第一次<span class="series-accent">笑</span>出声</div>
+      </div>
+    </div>
+
+    <div id="hud-t4-clip" class="clip" data-start="53.0" data-duration="30.0">
+      <div id="hud-t4" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.04 · THE LOST MEDIA MANHUNT</div>
+        <div class="series-zh">失传媒体<span class="series-accent">通缉令</span></div>
+      </div>
+    </div>
+
+    <div id="hud-t5-clip" class="clip" data-start="83.0" data-duration="15.53">
+      <div id="hud-t5" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.05 · THE FROG FINDS ITS MOTHER</div>
+        <div class="series-zh">小奶蛙<span class="series-accent">找到妈妈</span></div>
+      </div>
+    </div>
+
+    <div id="hud-t6-clip" class="clip" data-start="98.53" data-duration="18.97">
+      <div id="hud-t6" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.06 · THE NAI-VERSE EXPANSION</div>
+        <div class="series-zh">奶式宇宙<span class="series-accent">大爆炸</span></div>
+      </div>
+    </div>
+
+    <div id="hud-t7-clip" class="clip" data-start="117.50" data-duration="26.95">
+      <div id="hud-t7" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.07 · GREAT ART &amp; 100+ CAMPUSES</div>
+        <div class="series-zh">大油画时代与<span class="series-accent">百所高校</span></div>
+      </div>
+    </div>
+
+    <div id="hud-t8-clip" class="clip" data-start="144.45" data-duration="14.60">
+      <div id="hud-t8" class="hud-top-left">
+        <div class="series-en" data-layout-ignore>CH.08 · NO MASTER, ONLY LAUGHTER</div>
+        <div class="series-zh">无主之梗 · <span class="series-accent">免费狂欢</span></div>
+      </div>
+    </div>
+
+    <!-- Synchronized Top-Right Stamps -->
+    <div id="hud-s1-clip" class="clip" data-start="0" data-duration="13.0">
+      <div id="stamp-1" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>XINGYE APP · 23:23</div>
+        <div class="stamp-year">2024.10.02</div>
+      </div>
+    </div>
+
+    <div id="hud-s2-clip" class="clip" data-start="13.0" data-duration="20.0">
+      <div id="stamp-2" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>GROUP CHATS · 144P ERA</div>
+        <div class="stamp-year">2024—2025</div>
+      </div>
+    </div>
+
+    <div id="hud-s3-clip" class="clip" data-start="33.0" data-duration="20.0">
+      <div id="stamp-3" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>GUICHU REMIX · 472M+</div>
+        <div class="stamp-year">2025 Q4</div>
+      </div>
+    </div>
+
+    <div id="hud-s4-clip" class="clip" data-start="53.0" data-duration="30.0">
+      <div id="stamp-4" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>BILIBILI FORENSICS · 1.4M+</div>
+        <div class="stamp-year">2026.07—08</div>
+      </div>
+    </div>
+
+    <div id="hud-s5-clip" class="clip" data-start="83.0" data-duration="15.53">
+      <div id="stamp-5" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>2024 ORIGIN → 2026 REUNION</div>
+        <div class="stamp-year">2026.08</div>
+      </div>
+    </div>
+
+    <div id="hud-s6-clip" class="clip" data-start="98.53" data-duration="18.97">
+      <div id="stamp-6" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>NAI FAMILY · CREATOR RELAY</div>
+        <div class="stamp-year">2026</div>
+      </div>
+    </div>
+
+    <div id="hud-s7-clip" class="clip" data-start="117.50" data-duration="26.95">
+      <div id="stamp-7" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>OIL PAINTINGS · MILK FROG</div>
+        <div class="stamp-year">100+ CAMPUSES</div>
+      </div>
+    </div>
+
+    <div id="hud-s8-clip" class="clip" data-start="144.45" data-duration="14.60">
+      <div id="stamp-8" class="hud-top-right">
+        <div class="stamp-place" data-layout-ignore>DECENTRALIZED COMMONS</div>
+        <div class="stamp-year">2024—2026</div>
+      </div>
+    </div>
+
+    <div id="hud-footer-clip" class="clip" data-start="0" data-duration="159.05" data-layout-ignore>
+      <div id="hud-bl" class="hud-bottom-left">
+        <span class="footer-dot"></span>
+        <span>@奶娃宇宙档案 · 导演剪辑版</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const chapters = [
+        { tSel: "#hud-t1", sSel: "#stamp-1", t: 0.0, d: 13.0 },
+        { tSel: "#hud-t2", sSel: "#stamp-2", t: 13.0, d: 20.0 },
+        { tSel: "#hud-t3", sSel: "#stamp-3", t: 33.0, d: 20.0 },
+        { tSel: "#hud-t4", sSel: "#stamp-4", t: 53.0, d: 30.0 },
+        { tSel: "#hud-t5", sSel: "#stamp-5", t: 83.0, d: 15.53 },
+        { tSel: "#hud-t6", sSel: "#stamp-6", t: 98.53, d: 18.97 },
+        { tSel: "#hud-t7", sSel: "#stamp-7", t: 117.50, d: 26.95 },
+        { tSel: "#hud-t8", sSel: "#stamp-8", t: 144.45, d: 14.60 },
+      ];
+
+      chapters.forEach(({ tSel, sSel, t }, idx) => {
+        tl.fromTo(
+          tSel,
+          { opacity: idx === 0 ? 0.6 : 0, x: idx === 0 ? 0 : -14, filter: idx === 0 ? "blur(0px)" : "blur(4px)" },
+          { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" },
+          t
+        );
+        tl.fromTo(
+          sSel,
+          { opacity: idx === 0 ? 0.6 : 0, y: -8, filter: "blur(5px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" },
+          t + 0.05
+        );
+      });
+
+      tl.fromTo("#hud-bl", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.3);
+
+      window.__timelines["overlay-hud"] = tl;
+    })();
+  </script>
+</template>

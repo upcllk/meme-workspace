@@ -1,0 +1,126 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "STSongLocal";
+      src: url("assets/fonts/STSong.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070e;
+      font-family: "STSongLocal", "EB Garamond", serif;
+    }
+    .stage-box { position: absolute; inset: 0; }
+    .blueprint-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 74% 58% at 50% 48%, rgba(20, 42, 76, 0.45) 0%, rgba(7, 11, 22, 0.96) 76%),
+        repeating-linear-gradient(to right, rgba(130, 175, 255, 0.04) 0px, rgba(130, 175, 255, 0.04) 1px, transparent 1px, transparent 80px),
+        repeating-linear-gradient(to bottom, rgba(130, 175, 255, 0.04) 0px, rgba(130, 175, 255, 0.04) 1px, transparent 1px, transparent 80px);
+    }
+    .formula-layout {
+      position: absolute;
+      inset: 148px 96px 210px 96px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .card-panel {
+      height: 520px;
+      padding: 40px 44px;
+      border: 1px solid rgba(130, 175, 255, 0.34);
+      background: rgba(10, 14, 24, 0.9);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .card-anom {
+      border-color: rgba(243, 186, 100, 0.58);
+      background: radial-gradient(circle at 75% 42%, rgba(243, 186, 100, 0.14) 0%, rgba(12, 14, 22, 0.94) 72%);
+    }
+    .tag-blue { font-family: "EB Garamond", serif; font-size: 16px; letter-spacing: 0.24em; color: rgba(145, 195, 255, 0.85); }
+    .tag-gold { font-family: "EB Garamond", serif; font-size: 16px; letter-spacing: 0.24em; color: #ffd38c; }
+    .big-num { font-family: "Playfair Display", serif; font-size: 98px; font-weight: 700; line-height: 1; }
+    .num-dim { color: rgba(205, 220, 244, 0.45); position: relative; display: inline-block; }
+    .strike-bar {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 52%;
+      height: 6px;
+      background: #ff5640;
+      box-shadow: 0 0 18px rgba(255, 86, 64, 0.9);
+      transform-origin: left center;
+    }
+    .num-gold { color: #ffd996; text-shadow: 0 0 38px rgba(243, 186, 100, 0.65); }
+    .panel-title { font-size: 36px; font-weight: 700; color: #f4efe6; }
+    .panel-desc { font-size: 25px; color: rgba(244, 239, 230, 0.8); line-height: 1.45; }
+    .frog-peek {
+      position: absolute;
+      right: 26px;
+      bottom: 24px;
+      height: 225px;
+      width: auto;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85));
+    }
+    .quote-chip {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px dashed rgba(243, 186, 100, 0.55);
+      background: rgba(243, 186, 100, 0.1);
+      color: #ffd38c;
+      font-size: 24px;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-formula" data-width="1920" data-height="1080">
+    <div id="s02-stage" class="stage-box">
+      <div class="blueprint-bg" data-layout-ignore data-layout-allow-overflow></div>
+      <div class="formula-layout">
+        <div id="card-std" class="card-panel">
+          <div class="tag-blue">COMMERCIAL SPEC · SEVENTH IMPRESSION</div>
+          <div class="num-dim">
+            <span class="big-num">1.000</span>
+            <span id="red-strike" class="strike-bar"></span>
+          </div>
+          <div>
+            <div class="panel-title">合家欢标准模型 · 奶龙</div>
+            <div class="panel-desc">对称萌系五官 · 商业可控人设 · 零意外渲染</div>
+          </div>
+        </div>
+
+        <div id="card-anom" class="card-panel card-anom">
+          <div class="tag-gold">PERSONAL USER DRIFT · NOT COMMERCIAL</div>
+          <div class="big-num num-gold">0.0033</div>
+          <div>
+            <div class="panel-title">个人玩家失误 · 凸肚黑手怪蛙</div>
+            <div class="panel-desc">非商业团队打造 · 网友“纲手[百豪]”随手跑偏 · 野生畸变</div>
+          </div>
+          <div id="prompt-chip" class="quote-chip">开场白：“（开心）奶奶！奶奶！”</div>
+          <img id="anom-img" class="frog-peek" src="assets/images/naiwa-front.png" alt="Naiwa Front" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#card-std", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+        tl.fromTo("#red-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power4.out" }, 0.85);
+        tl.fromTo("#card-anom", { opacity: 0, x: 30, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.65, ease: "power3.out" }, 1.25);
+        tl.fromTo("#anom-img", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 1.65);
+        tl.fromTo("#prompt-chip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.3);
+        window.__timelines["scene-formula"] = tl;
+      })();
+    </script>
+  </div>
+</template>

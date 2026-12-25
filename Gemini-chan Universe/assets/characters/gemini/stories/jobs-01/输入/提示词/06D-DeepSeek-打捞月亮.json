@@ -1,0 +1,24 @@
+{
+  "id": "06D-DeepSeek-打捞月亮",
+  "pair": "DeepSeek",
+  "title": "打捞月亮",
+  "chapter": "深夜加班",
+  "scene": "海港夜市收摊后，圆月在漆黑海面映出一片碎金。低机位贴水面。Gemini 趴在栈桥边用长柄网兜捞水中月亮倒影，网里有闪亮的水滴。DeepSeek 头上小银盆，蹲在旁边把一个玻璃罐凑过来接光，十分认真。",
+  "dialogue": [
+    [
+      "DeepSeek",
+      "这一罐怎么定价？"
+    ],
+    [
+      "Gemini",
+      "月光免费，拧盖另算。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 DeepSeek，深蓝长卷发，鲸鳍耳和蓝鲸尾，蓝白鲸鱼图案女仆裙，头顶一只小银饭盆。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n海港夜市收摊后，圆月在漆黑海面映出一片碎金。低机位贴水面。Gemini 趴在栈桥边用长柄网兜捞水中月亮倒影，网里有闪亮的水滴。DeepSeek 头上小银盆，蹲在旁边把一个玻璃罐凑过来接光，十分认真。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/106B-DeepSeek-雨水不另收费.png"
+  ],
+  "output": "../../输出/DeepSeek/06D-DeepSeek-打捞月亮.png"
+}

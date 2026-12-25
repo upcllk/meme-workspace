@@ -1,0 +1,24 @@
+{
+  "id": "01A-Claude-入住几位",
+  "pair": "Claude",
+  "title": "入住几位",
+  "chapter": "开门营业",
+  "scene": "清晨阳光照进胡桃木旅馆前台，嵌满黄铜钥匙的格架。Claude 摊开厚厚的登记簿惊讶探头，Gemini 满脸堆笑打开老皮箱，箱里三只小奶猫整齐地探出头。镜头从箱子边缘略微仰拍。",
+  "dialogue": [
+    [
+      "Claude",
+      "您只登记了一位呀。"
+    ],
+    [
+      "Gemini",
+      "这三位算随身行李。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 Claude，橙红长卷发，橙花与黑发结，橙白色刺绣蓬裙和黑色腰封，不拿牌子。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n清晨阳光照进胡桃木旅馆前台，嵌满黄铜钥匙的格架。Claude 摊开厚厚的登记簿惊讶探头，Gemini 满脸堆笑打开老皮箱，箱里三只小奶猫整齐地探出头。镜头从箱子边缘略微仰拍。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png"
+  ],
+  "output": "../../输出/Claude/01A-Claude-入住几位.png"
+}

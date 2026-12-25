@@ -1,0 +1,24 @@
+{
+  "id": "04A-MiniMax-风力刚刚好",
+  "pair": "MiniMax",
+  "title": "风力刚刚好",
+  "chapter": "开门营业",
+  "scene": "朝霞中的海边防波堤，海浪拍起细白浪花。MiniMax 拿着麦克风顶风采访，双脚稳稳站立。Gemini 双手攥紧一把被海风吹翻的鹅黄色雨伞，双脚刚离地，猫耳吹向一边，大惊失色。飞舞的水滴闪金光。",
+  "dialogue": [
+    [
+      "MiniMax",
+      "请描述一下现场风力！"
+    ],
+    [
+      "Gemini",
+      "你再问晚点就得连线了！"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 MiniMax，戴粉白记者帽的珊瑚色短发记者，米白风衣格子短裙采访包。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n朝霞中的海边防波堤，海浪拍起细白浪花。MiniMax 拿着麦克风顶风采访，双脚稳稳站立。Gemini 双手攥紧一把被海风吹翻的鹅黄色雨伞，双脚刚离地，猫耳吹向一边，大惊失色。飞舞的水滴闪金光。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png"
+  ],
+  "output": "../../输出/MiniMax/04A-MiniMax-风力刚刚好.png"
+}

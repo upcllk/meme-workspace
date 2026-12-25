@@ -1,0 +1,24 @@
+{
+  "id": "05C-GLM-影子多了两只耳朵",
+  "pair": "GLM",
+  "title": "影子多了两只耳朵",
+  "chapter": "等太阳下班",
+  "scene": "日落海边白墙旁，画面偏广，右侧 GLM 专心举起双手做飞鸟手影，白墙被金橙余晖照亮。Gemini 偷偷蹲到她身旁，让自己猫耳的影子恰好叠在鸟头上，抿嘴窃笑。两人和手影都能看到。",
+  "dialogue": [
+    [
+      "GLM",
+      "鸟怎么会长猫耳朵？"
+    ],
+    [
+      "Gemini",
+      "新物种，论文记得带我。"
+    ]
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Draw ONE new full-bleed horizontal 3:2 anime cinematic storybook still (1536x1024). The reference image is ONLY a character and art style guide, NOT a scene to replicate. Keep both characters' original costumes, hairstyles, face shapes and finely shaded, luminous 2.5-head chibi proportions from it. New composition, new actions, location, props and lighting following the scene below. Keep two distinct fully dressed characters in an expressive shared moment. Crisp delicate anime linework, glints in jewel eyes, rich cel shading, soft reflected light on hair, evocative atmospheric depth, charming visual comedy, clear readable silhouettes, primary characters large enough to see their expressions. Natural hands, exactly two arms each. No text, captions, legible signs or speech bubbles, no sticker cutout, no white border, no montage.\n画面左边是 Gemini，蓝紫渐变卷发、双侧小髻、猫耳、呆毛、紫色毛绒猫尾、画面左眼玫红右眼金黄、金眼侧四芒星发夹，穿自己的深紫金边星裙和紫色星星喇叭袖。画面右边是 GLM，齐刘海黑长直，白发带，黑色Z发饰，黑白学院裙。各穿各自原设，不交换服饰。去掉参考图旧场景的道具。只画以下的一幕，构图和视角要有新意。\n日落海边白墙旁，画面偏广，右侧 GLM 专心举起双手做飞鸟手影，白墙被金橙余晖照亮。Gemini 偷偷蹲到她身旁，让自己猫耳的影子恰好叠在鸟头上，抿嘴窃笑。两人和手影都能看到。",
+  "references": [
+    "../../../seasons-01/输出/春日溜号/105B-GLM-春困也算实验.png"
+  ],
+  "output": "../../输出/GLM/05C-GLM-影子多了两只耳朵.png"
+}

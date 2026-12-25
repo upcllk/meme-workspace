@@ -1,0 +1,17 @@
+{
+  "id": "04-Grok-使出吃奶的劲",
+  "key": "grok",
+  "usage": "我抬得动！地板不肯撒手！",
+  "persona": "嘴硬的打工猫 · 抡不起来也要逞强",
+  "costume": "图三黑金哥特式蓬裙，酒红色高立领和深红内衬、金色斜环腰链和黑色蝴蝶结、白色蕾丝边黑喇叭长袖、黑色小皮鞋。两耳之间歪戴小小的黑金月牙冠，两侧小黑蝙蝠结。",
+  "pose": "两脚分开，屈膝后仰，双手前后分开用力抬起黑金长柄双刃斧，斧刃刚刚离地。",
+  "tool": "imagegen",
+  "transparent_background": true,
+  "references": [
+    "../../输出/04-Grok-斧头太重了.png",
+    "../服装/grok.png"
+  ],
+  "prompt": "请重画图一这张独立的 Q 版 Gemini 娘穿 Grok 黑金裙装贴纸，保留同一个可爱的角色、原来比例、原来的服装和黑金 X 形双刃长柄巨斧。图二只参考斧头构造和服饰，不取它的发色和身材。唯一的剧情变化：她不再靠着竖直的斧柄犯困，而是在拼尽全力用两只手把地面上沉得离谱的巨斧抬起来。要让人第一眼就看出她使出了吃奶的力气，偏偏只抬起来两毫米！\nRedraw pose completely. Weightlifting comedy, full body slight three-quarter front view. The very heavy enormous black double axe head with golden X cutout is DOWN at the BOTTOM LEFT of the frame, just barely lifted from the ground, filling the lower left third; two tiny dust puffs directly underneath. The long rigid black-and-gold shaft goes DIAGONALLY from that low axe head up towards the RIGHT past her waist, nearly horizontal like a heavy barbell. No upright staff. Gemini stands on the RIGHT side leaning backwards away from the blade, BOTH little hands visibly wrapped around this SAME shaft IN FRONT OF HER BELLY, separated by a full hand-width along it. One hand is low close to the axe head and one is higher beside her right hip. Clearly visible clenched knuckles and curled fingers, both arms tense, shoulders hunched, knees bent in a wide stance, tiny shoes firmly braced apart, body pulled forward by the weight while trying to lean back as a counterweight. No extra hands or handles. Short vibrating motion lines by both fists and by the blade. The enormous weight should feel barely movable.\n双眼用力挤成 ><，眉头向下拧紧，腮帮子憋得通红鼓鼓的，咬紧一小排白牙，额角甩出两颗蓝色大汗珠，双耳飞机耳，尾巴绷得笔直向后翘，手臂和膝边几笔颤抖线。让人看了心疼又想笑。保持图一紫色渐变卷发、星钻发夹、黑金月牙小皇冠、黑裙与酒红内衬、蕾丝喇叭袖、小蝙蝠结、黑鞋。2.5头身，精致像素阶梯线条和赛璐璐高光，完整白色模切描边。保持斧头全貌和双脚在画内，四边有透明留白。1:1 square canvas, true transparent alpha background, one character and one axe, no text, no frame, no scenery, no ground plane.",
+  "output": "../../备选/04-Grok-使出吃奶的劲.png",
+  "prop": "黑金 X 形双刃长柄战斧"
+}

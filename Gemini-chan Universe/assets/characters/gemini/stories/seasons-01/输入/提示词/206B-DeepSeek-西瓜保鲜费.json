@@ -1,0 +1,28 @@
+{
+  "id": "206B-DeepSeek-西瓜保鲜费",
+  "pair": "DeepSeek",
+  "title": "西瓜保鲜费",
+  "theme": "盛夏奇遇",
+  "episode": 2,
+  "step": "B",
+  "setting": "向日葵田边的乡村小溪，夏天正午，柳荫蝉鸣，冰凉的溪水里放着一个网兜装的大西瓜。DeepSeek 头顶小银饭盆。",
+  "pose": "追拍，西瓜顺水漂走，DeepSeek 拎着裙边趟浅水去追，蓝色鲸尾甩出水花，Gemini 在岸上伸长紫猫尾钩住网兜绳，饭盆歪了，表情慌张。",
+  "dialogue": [
+    [
+      "DeepSeek",
+      "运费谁出！"
+    ],
+    [
+      "Gemini",
+      "别慌，快递拦截了！"
+    ]
+  ],
+  "references": [
+    "../../../../../双版素材/Gemini娘/Q版/A01_三视图_正面.png",
+    "../../../../../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png"
+  ],
+  "tool": "imagegen",
+  "transparent_background": false,
+  "prompt": "Paint ONE gorgeous full-bleed landscape anime illustration, 3:2 wide. A cinematic slice of life with two distinct equally tiny 2.5-head tall chibi AI mascots. Use each reference for the respective character's face, hair AND OWN ORIGINAL COSTUME. Keep them in their own outfits. One girl from reference 1 at left, one from reference 2 at right, each only once. Convert any adult proportions or turnaround sheet to matching small cute chibi style. Two arms each, tiny hands, round faces and short limbs, fully dressed. New expressions, gestures and composition. Natural interaction with a shared visual focus. Luminous expressive jewel eyes, refined line art and detailed cel shading, atmosphere and light affecting hair and clothes, richly painted environmental depth, lovely foreground details. The two characters should fill most of frame. No sticker, no white outlines, no lettering, no overlays, no speech bubbles, no placards, no multiple panels.\n左侧图一 Gemini 穿自己的深紫金边四芒星裙，白色荷叶边、星宝石、宽大紫喇叭袖、紫鞋，蓝紫渐变长卷发、双侧小发髻、紫色猫耳、呆毛和单根毛绒紫猫尾。画面左眼粉红右眼金黄，星夹在金眼一侧。右侧图二 DeepSeek：深蓝渐变长发、海蓝眼、鲸鳍耳、深蓝分叉鲸尾、白发箍；自己的海军蓝金边女仆裙与印小蓝鲸的白围裙，头上有一只小银饭盆（道具取下使用时不要重复画）。 两人一律各穿自己的原装，头饰不混用。只画下面情节需要的道具。\n环境与光线：向日葵田边的乡村小溪，夏天正午，柳荫蝉鸣，冰凉的溪水里放着一个网兜装的大西瓜。DeepSeek 头顶小银饭盆。\n画面只画这个瞬间：追拍，西瓜顺水漂走，DeepSeek 拎着裙边趟浅水去追，蓝色鲸尾甩出水花，Gemini 在岸上伸长紫猫尾钩住网兜绳，饭盆歪了，表情慌张。",
+  "output": "../../输出/盛夏奇遇/206B-DeepSeek-西瓜保鲜费.png"
+}

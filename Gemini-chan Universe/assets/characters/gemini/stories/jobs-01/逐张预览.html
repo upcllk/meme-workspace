@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试工第一天 · Gemini 娘与八位搭档</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;background:var(--bg,#faf6ef);color:#2a253c;transition:background .4s}main{max-width:1470px;margin:auto;padding:clamp(15px,3vw,48px)}button,select,a{appearance:none;cursor:pointer;font:inherit;text-decoration:none;color:inherit;border:1px solid #39244b24;border-radius:12px;background:#ffffffa6;padding:9px 14px}button:hover,a:hover,select:hover{border-color:var(--tone)}button[aria-pressed=true],.download{background:var(--tone);color:white;border-color:var(--tone)}header,nav,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px}header b{font-family:Georgia,"STSong",serif;font-size:clamp(1.2rem,2.2vw,1.8rem);letter-spacing:.08em}header b span,.kicker,.count{color:var(--tone)}nav{gap:6px}nav button{font-size:14px;border-radius:30px;padding:7px 17px}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:clamp(20px,3vw,52px);align-items:center}
+figure{margin:0;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 16px 52px #33203f19;background:#241a34;aspect-ratio:1.5}img{display:block;width:100%;height:100%;position:absolute;object-fit:contain;cursor:pointer}
+.kicker{font-size:13px;letter-spacing:.09em;font-weight:bold}.row{gap:6px}.tools{margin-top:22px;flex-wrap:wrap;justify-content:start;font-size:14px}.tools a{padding:7px 10px}
+select{font-size:14px;background:#ffffffb0;padding:7px 12px}h1{font-family:Georgia,"STSong",serif;line-height:1.3;font-size:clamp(1.6rem,2.65vw,2.5rem);margin:.45em 0 .68em}blockquote{font-size:clamp(1rem,1.27vw,1.26rem);padding:13px 17px;margin:0 6% 12px 0;border-radius:4px 18px 18px 18px;background:#fffdf8;box-shadow:0 3px 15px #4f36300a}blockquote+blockquote{background:#ece6ff;border-radius:18px 4px 18px 18px;margin:0 0 20px 6%}strong{font-size:.76em;color:var(--tone);display:block}blockquote+blockquote strong{color:#674399}.step button{flex:1;font-size:15px;padding:8px 3px}
+footer{margin-top:22px;font-size:14px}footer span{font-size:13px;opacity:.68}#line{flex:1;display:flex;gap:4px}#line button{padding:8px 0;border:0;flex:1;background:none}#line button:after{content:"";height:5px;border-radius:4px;display:block;background:#38263a26}#line button[aria-pressed=true]:after,#line button:hover:after{background:var(--tone)}#line button:nth-child(4n){margin-right:5px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #3c8fce}#error{position:absolute;color:white}
+@media(max-width:890px){article{display:block}header{flex-wrap:wrap;gap:12px;margin-bottom:13px}nav{flex:1;min-width:min(100%,395px)}nav button{flex:1;white-space:nowrap;font-size:13px;padding:7px 4px}figure{margin-bottom:18px;border-radius:14px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools,.row:first-child,#talk,h1{grid-column:1/-1}h1{margin:0}blockquote{padding:8px 14px;margin-bottom:8px}blockquote+blockquote{margin-bottom:4px}.tools{margin:0;justify-content:start}.step{grid-column:1/-1}footer span{display:none}footer{margin-top:16px}#line{gap:2px}}
+@media(max-width:560px){aside{display:block}h1{margin:9px 0}blockquote+blockquote{margin-bottom:14px}.tools{margin-top:10px;justify-content:start}footer button{padding:8px}#line button:nth-child(4n){margin-right:2px}}
+figure:fullscreen{width:100vw;height:100vh;border-radius:0}nav button{padding-inline:clamp(5px,1.2vw,18px)}@media(max-width:560px){nav button{padding-inline:2px;font-size:12px}#line{flex-wrap:wrap;gap:2px}#line button{flex:1 0 5%;padding:4px 0}#line button:nth-child(4n){margin-right:0}}</style></head>
+<body><main>
+<header><b><span>✦</span> 试工第一天</b><nav id="periods" aria-label="选择时段"></nav></header>
+<article>
+<figure><img id="art" alt="" title="点一下看下一张"><span id="error" hidden>请将完整素材包解压后打开</span></figure>
+<aside>
+<div class="row"><label><select id="pick" aria-label="切换搭档"></select> ▾</label><div class="kicker" id="counter"></div></div>
+<h1 id="title"></h1><div id="talk" aria-live="polite"></div>
+<div class="row step"><button id="random">随便逛逛</button><button id="large">放大看</button></div>
+<div class="tools"><a id="save" class="download" download>保存原图</a><a id="input" target="_blank">提示词</a><a id="ref" target="_blank">造型参考</a></div>
+</aside></article>
+<footer><button id="prev">← 上一张</button><div id="line" aria-label="全部故事"></div><span id="count" class="count"></span><button id="next">下一张 →</button></footer>
+</main>
+<script>
+const data=[
+  {
+    "id": "01A-Claude-入住几位",
+    "pair": "Claude",
+    "chapter": "开门营业",
+    "title": "入住几位",
+    "dialogue": [
+      [
+        "Claude",
+        "您只登记了一位呀。"
+      ],
+      [
+        "Gemini",
+        "这三位算随身行李。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "19ca007b34cacfb85b6e98ecc583eb6263723ba87abb9bfe3526d44f4cd71d89",
+    "input": "输入/提示词/01A-Claude-入住几位.json",
+    "reference": "../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png",
+    "output": "输出/Claude/01A-Claude-入住几位.png"
+  },
+  {
+    "id": "01B-Claude-这铃真好使",
+    "pair": "Claude",
+    "chapter": "午间忙场",
+    "title": "这铃真好使",
+    "dialogue": [
+      [
+        "Claude",
+        "请问又有什么需要？"
+      ],
+      [
+        "Gemini",
+        "嘘，我在测你多久能到。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "ff02ce1494aa9c3501fe34ec4cf45d464d27ae45f1e444a1f9e0aae04472473a",
+    "input": "输入/提示词/01B-Claude-这铃真好使.json",
+    "reference": "../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png",
+    "output": "输出/Claude/01B-Claude-这铃真好使.png"
+  },
+  {
+    "id": "01C-Claude-请帮忙推一下",
+    "pair": "Claude",
+    "chapter": "收工之前",
+    "title": "请帮忙推一下",
+    "dialogue": [
+      [
+        "Claude",
+        "车上怎么又多了一件？"
+      ],
+      [
+        "Gemini",
+        "员工接驳。顺路的事。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "162816b467206aaa98c43003fdd088fadbb0359b3b5121f696707afcaf3a3c6f",
+    "input": "输入/提示词/01C-Claude-请帮忙推一下.json",
+    "reference": "../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png",
+    "output": "输出/Claude/01C-Claude-请帮忙推一下.png"
+  },
+  {
+    "id": "01D-Claude-枕头还合适吗",
+    "pair": "Claude",
+    "chapter": "深夜加班",
+    "title": "枕头还合适吗",
+    "dialogue": [
+      [
+        "Claude",
+        "试睡报告什么时候交？"
+      ],
+      [
+        "Gemini",
+        "明早。得测个整觉。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "139e938d12c2bf522fea1691a6e5bcbcbf3ae8848af10f7286ff25152b376c22",
+    "input": "输入/提示词/01D-Claude-枕头还合适吗.json",
+    "reference": "../seasons-01/输出/春日溜号/101B-Claude-借春天一页.png",
+    "output": "输出/Claude/01D-Claude-枕头还合适吗.png"
+  },
+  {
+    "id": "02A-GPT-第一杯给谁",
+    "pair": "GPT",
+    "chapter": "开门营业",
+    "title": "第一杯给谁",
+    "dialogue": [
+      [
+        "GPT",
+        "这杯是给客人展示的。"
+      ],
+      [
+        "Gemini",
+        "我给你展示一下喝法。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "6e6a60cf8370ae8dafc932c520d33d20ce82b24f8868b4f368783170c6762b74",
+    "input": "输入/提示词/02A-GPT-第一杯给谁.json",
+    "reference": "../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png",
+    "output": "输出/GPT/02A-GPT-第一杯给谁.png"
+  },
+  {
+    "id": "02B-GPT-摆盘的艺术",
+    "pair": "GPT",
+    "chapter": "午间忙场",
+    "title": "摆盘的艺术",
+    "dialogue": [
+      [
+        "GPT",
+        "留白，才能突出主角。"
+      ],
+      [
+        "Gemini",
+        "我找到主角了。饭呢？"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "bbf2e5b9a03240e4a52a57fb17f0247487b8f693e2957e1e33c53d50d1d340ed",
+    "input": "输入/提示词/02B-GPT-摆盘的艺术.json",
+    "reference": "../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png",
+    "output": "输出/GPT/02B-GPT-摆盘的艺术.png"
+  },
+  {
+    "id": "02C-GPT-平衡大师",
+    "pair": "GPT",
+    "chapter": "收工之前",
+    "title": "平衡大师",
+    "dialogue": [
+      [
+        "GPT",
+        "别慌，茶一滴都没洒。"
+      ],
+      [
+        "Gemini",
+        "那好，晚饭我也救回来了！"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d50628f0e97e9f8a0690cd8d19a37312ce8cd6e4bdcb9e3e63d7f8031910e9b4",
+    "input": "输入/提示词/02C-GPT-平衡大师.json",
+    "reference": "../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png",
+    "output": "输出/GPT/02C-GPT-平衡大师.png"
+  },
+  {
+    "id": "02D-GPT-闭店独奏",
+    "pair": "GPT",
+    "chapter": "深夜加班",
+    "title": "闭店独奏",
+    "dialogue": [
+      [
+        "GPT",
+        "你什么时候学的打击乐？"
+      ],
+      [
+        "Gemini",
+        "洗了八百个杯子就会了。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "ed35c1e1d92856f6dae67db3149ae7ea6b6c83eb7e0aeb79ab419cc26c4b5d27",
+    "input": "输入/提示词/02D-GPT-闭店独奏.json",
+    "reference": "../seasons-01/输出/春日溜号/102B-GPT-两边都端平.png",
+    "output": "输出/GPT/02D-GPT-闭店独奏.png"
+  },
+  {
+    "id": "03A-Grok-开山第一斧",
+    "pair": "Grok",
+    "chapter": "开门营业",
+    "title": "开山第一斧",
+    "dialogue": [
+      [
+        "Grok",
+        "说好今天砍够过冬的柴！"
+      ],
+      [
+        "Gemini",
+        "我先把牙签的单结了。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "461e39cdcf0b3c8432e4198dce8d3a263b2e9f7ee2e9b4447d051eb0ad46f525",
+    "input": "输入/提示词/03A-Grok-开山第一斧.json",
+    "reference": "../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png",
+    "output": "输出/Grok/03A-Grok-开山第一斧.png"
+  },
+  {
+    "id": "03B-Grok-恶龙看牙",
+    "pair": "Grok",
+    "chapter": "午间忙场",
+    "title": "恶龙看牙",
+    "dialogue": [
+      [
+        "Grok",
+        "它一紧张就喷火！"
+      ],
+      [
+        "Gemini",
+        "再问问它刷没刷牙。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "838f4aef14bdb7c6e770c3fad9c78555afd9dee8749f0ca999b5790e560211ee",
+    "input": "输入/提示词/03B-Grok-恶龙看牙.json",
+    "reference": "../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png",
+    "output": "输出/Grok/03B-Grok-恶龙看牙.png"
+  },
+  {
+    "id": "03C-Grok-头号替身",
+    "pair": "Grok",
+    "chapter": "收工之前",
+    "title": "头号替身",
+    "dialogue": [
+      [
+        "Grok",
+        "决斗戏，你就让它上？"
+      ],
+      [
+        "Gemini",
+        "片酬归我，挨揍归它。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8272a70c8ad233cbf894f476f8c428f4118ffb6a2896de54f42f34b6f945ed32",
+    "input": "输入/提示词/03C-Grok-头号替身.json",
+    "reference": "../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png",
+    "output": "输出/Grok/03C-Grok-头号替身.png"
+  },
+  {
+    "id": "03D-Grok-黑夜巡逻队",
+    "pair": "Grok",
+    "chapter": "深夜加班",
+    "title": "黑夜巡逻队",
+    "dialogue": [
+      [
+        "Grok",
+        "守夜又想偷懒？"
+      ],
+      [
+        "Gemini",
+        "它有翅膀，还自带夜视。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "79396c44c1e37b6489267bf674a1edb2aff8b045aeca64c038568c6598d76781",
+    "input": "输入/提示词/03D-Grok-黑夜巡逻队.json",
+    "reference": "../seasons-01/输出/春日溜号/103B-Grok-大魔王的花环.png",
+    "output": "输出/Grok/03D-Grok-黑夜巡逻队.png"
+  },
+  {
+    "id": "04A-MiniMax-风力刚刚好",
+    "pair": "MiniMax",
+    "chapter": "开门营业",
+    "title": "风力刚刚好",
+    "dialogue": [
+      [
+        "MiniMax",
+        "请描述一下现场风力！"
+      ],
+      [
+        "Gemini",
+        "你再问晚点就得连线了！"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "25dba6a6c072ae4a5b743d8c5b4e4c07c733e36be910556678b90bb9459e65c7",
+    "input": "输入/提示词/04A-MiniMax-风力刚刚好.json",
+    "reference": "../seasons-01/输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png",
+    "output": "输出/MiniMax/04A-MiniMax-风力刚刚好.png"
+  },
+  {
+    "id": "04B-MiniMax-谁在抢镜",
+    "pair": "MiniMax",
+    "chapter": "午间忙场",
+    "title": "谁在抢镜",
+    "dialogue": [
+      [
+        "MiniMax",
+        "这位嘉宾是你请的？"
+      ],
+      [
+        "Gemini",
+        "一根管两场，包特写。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "5e937f0daf2e1ef5c9d29b5de84ff745c50ccf0fd8dbf6fb0d710459cc2962b5",
+    "input": "输入/提示词/04B-MiniMax-谁在抢镜.json",
+    "reference": "../seasons-01/输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png",
+    "output": "输出/MiniMax/04B-MiniMax-谁在抢镜.png"
+  },
+  {
+    "id": "04C-MiniMax-补一个日落",
+    "pair": "MiniMax",
+    "chapter": "收工之前",
+    "title": "补一个日落",
+    "dialogue": [
+      [
+        "MiniMax",
+        "太阳都下山了，还怎么补拍？"
+      ],
+      [
+        "Gemini",
+        "这颗还能切八个机位。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "64fe734e802e9b55187b05d24b6e0103c94d2e8a53a6765eb6754b756522be75",
+    "input": "输入/提示词/04C-MiniMax-补一个日落.json",
+    "reference": "../seasons-01/输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png",
+    "output": "输出/MiniMax/04C-MiniMax-补一个日落.png"
+  },
+  {
+    "id": "04D-MiniMax-本台突发",
+    "pair": "MiniMax",
+    "chapter": "深夜加班",
+    "title": "本台突发",
+    "dialogue": [
+      [
+        "MiniMax",
+        "有人举报夜班餐少了一份。"
+      ],
+      [
+        "Gemini",
+        "等我咽下去再辟谣。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "354fe1a581083377e8cd176b16a321d82a7d4fc9dbb5c28fd298779b4291acb4",
+    "input": "输入/提示词/04D-MiniMax-本台突发.json",
+    "reference": "../seasons-01/输出/春日溜号/104A-MiniMax-风把新闻吹跑了.png",
+    "output": "输出/MiniMax/04D-MiniMax-本台突发.png"
+  },
+  {
+    "id": "05A-GLM-闸机认谁",
+    "pair": "GLM",
+    "chapter": "开门营业",
+    "title": "闸机认谁",
+    "dialogue": [
+      [
+        "GLM",
+        "你把脸转过来呀。"
+      ],
+      [
+        "Gemini",
+        "尾巴也能打卡，我就不用来了。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "2b26ff1bb18fc645cfcccd5260ce57598baa7587f4d9b2a3018db081f5945a7e",
+    "input": "输入/提示词/05A-GLM-闸机认谁.json",
+    "reference": "../seasons-01/输出/春日溜号/105B-GLM-春困也算实验.png",
+    "output": "输出/GLM/05A-GLM-闸机认谁.png"
+  },
+  {
+    "id": "05B-GLM-泡泡超预算",
+    "pair": "GLM",
+    "chapter": "午间忙场",
+    "title": "泡泡超预算",
+    "dialogue": [
+      [
+        "GLM",
+        "我让你加一滴。"
+      ],
+      [
+        "Gemini",
+        "滴完了。瓶子也空了。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "1d0a246f800df9b5cbef43422fab6586ba3ab4e8a9693e41ada4d00de19edbee",
+    "input": "输入/提示词/05B-GLM-泡泡超预算.json",
+    "reference": "../seasons-01/输出/春日溜号/105B-GLM-春困也算实验.png",
+    "output": "输出/GLM/05B-GLM-泡泡超预算.png"
+  },
+  {
+    "id": "05C-GLM-磁力寻宝",
+    "pair": "GLM",
+    "chapter": "收工之前",
+    "title": "磁力寻宝",
+    "dialogue": [
+      [
+        "GLM",
+        "演示磁力，怎么还趴下了？"
+      ],
+      [
+        "Gemini",
+        "快，底下还有两块！"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "fa44356fb1b5f4256bb979eb1557a73d0a7da9f21f10919dab10a7adf14f3357",
+    "input": "输入/提示词/05C-GLM-磁力寻宝.json",
+    "reference": "../seasons-01/输出/春日溜号/105B-GLM-春困也算实验.png",
+    "output": "输出/GLM/05C-GLM-磁力寻宝.png"
+  },
+  {
+    "id": "05D-GLM-宇宙开小差",
+    "pair": "GLM",
+    "chapter": "深夜加班",
+    "title": "宇宙开小差",
+    "dialogue": [
+      [
+        "GLM",
+        "这片星云昨天还没有耳朵。"
+      ],
+      [
+        "Gemini",
+        "今天起，冠名费找我结。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "9057eb6c405813a1508edadbf7351a1e529f31ad2ed189f9bb757c104e69f863",
+    "input": "输入/提示词/05D-GLM-宇宙开小差.json",
+    "reference": "../seasons-01/输出/春日溜号/105B-GLM-春困也算实验.png",
+    "output": "输出/GLM/05D-GLM-宇宙开小差.png"
+  },
+  {
+    "id": "06A-DeepSeek-一鱼两卖",
+    "pair": "DeepSeek",
+    "chapter": "开门营业",
+    "title": "一鱼两卖",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "鱼卖给谁？"
+      ],
+      [
+        "Gemini",
+        "游客买放生，猫买座位。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "61ae47cf8ee268968f68f7ced489c6a5f0cd66b64b4392e63c54e7a2448cc20f",
+    "input": "输入/提示词/06A-DeepSeek-一鱼两卖.json",
+    "reference": "../seasons-01/输出/春日溜号/106B-DeepSeek-雨水不另收费.png",
+    "output": "输出/DeepSeek/06A-DeepSeek-一鱼两卖.png"
+  },
+  {
+    "id": "06B-DeepSeek-冰山刨到哪",
+    "pair": "DeepSeek",
+    "chapter": "午间忙场",
+    "title": "冰山刨到哪",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "草莓味，够红了吧？"
+      ],
+      [
+        "Gemini",
+        "我给它取名叫雪山日出。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "e084545e138be79486729fc6d09917495101fbdfb05f76fa7391ffc00af16204",
+    "input": "输入/提示词/06B-DeepSeek-冰山刨到哪.json",
+    "reference": "../seasons-01/输出/春日溜号/106B-DeepSeek-雨水不另收费.png",
+    "output": "输出/DeepSeek/06B-DeepSeek-冰山刨到哪.png"
+  },
+  {
+    "id": "06C-DeepSeek-顺风快递",
+    "pair": "DeepSeek",
+    "chapter": "收工之前",
+    "title": "顺风快递",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "怎么保证它送到对岸？"
+      ],
+      [
+        "Gemini",
+        "那边的薯条比咱们便宜。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "1afb061a28f4881178a15c630b10dc6c5620d211a16861d56982e29f22dfca5e",
+    "input": "输入/提示词/06C-DeepSeek-顺风快递.json",
+    "reference": "../seasons-01/输出/春日溜号/106B-DeepSeek-雨水不另收费.png",
+    "output": "输出/DeepSeek/06C-DeepSeek-顺风快递.png"
+  },
+  {
+    "id": "06D-DeepSeek-打捞月亮",
+    "pair": "DeepSeek",
+    "chapter": "深夜加班",
+    "title": "打捞月亮",
+    "dialogue": [
+      [
+        "DeepSeek",
+        "这一罐怎么定价？"
+      ],
+      [
+        "Gemini",
+        "月光免费，拧盖另算。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "23dc9195aa81e065f4edc0a4c276cdeb305200cb5fd42ca734d19697dd8cc37d",
+    "input": "输入/提示词/06D-DeepSeek-打捞月亮.json",
+    "reference": "../seasons-01/输出/春日溜号/106B-DeepSeek-雨水不另收费.png",
+    "output": "输出/DeepSeek/06D-DeepSeek-打捞月亮.png"
+  },
+  {
+    "id": "07A-Qwen-茶园新手",
+    "pair": "Qwen",
+    "chapter": "开门营业",
+    "title": "茶园新手",
+    "dialogue": [
+      [
+        "Qwen",
+        "说好只采最嫩的芽呢？"
+      ],
+      [
+        "Gemini",
+        "我把它家属也接来了。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "cedc03156b074ef50fc4157596025de192f8d3b531a03768b7b510d0ff4f9a3b",
+    "input": "输入/提示词/07A-Qwen-茶园新手.json",
+    "reference": "../seasons-01/输出/春日溜号/107A-Qwen-纸鸢捞猫.png",
+    "output": "输出/Qwen/07A-Qwen-茶园新手.png"
+  },
+  {
+    "id": "07B-Qwen-风扇师傅",
+    "pair": "Qwen",
+    "chapter": "午间忙场",
+    "title": "风扇师傅",
+    "dialogue": [
+      [
+        "Qwen",
+        "客人只说稍微凉一点。"
+      ],
+      [
+        "Gemini",
+        "急着下班，给他快进到秋天。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "beedb969ae3b25b88d7794da3ca7913dd23c329ac7ff243303ed1410ef7a6665",
+    "input": "输入/提示词/07B-Qwen-风扇师傅.json",
+    "reference": "../seasons-01/输出/春日溜号/107A-Qwen-纸鸢捞猫.png",
+    "output": "输出/Qwen/07B-Qwen-风扇师傅.png"
+  },
+  {
+    "id": "07C-Qwen-猫尾落款",
+    "pair": "Qwen",
+    "chapter": "收工之前",
+    "title": "猫尾落款",
+    "dialogue": [
+      [
+        "Qwen",
+        "这道远山用的什么笔？"
+      ],
+      [
+        "Gemini",
+        "限量一支。还得喂饭。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "f364524df17370644e5a28ac03740738b06b2956d000f2126d99e608cc2ddc3d",
+    "input": "输入/提示词/07C-Qwen-猫尾落款.json",
+    "reference": "../seasons-01/输出/春日溜号/107A-Qwen-纸鸢捞猫.png",
+    "output": "输出/Qwen/07C-Qwen-猫尾落款.png"
+  },
+  {
+    "id": "07D-Qwen-戏班缺只兔",
+    "pair": "Qwen",
+    "chapter": "深夜加班",
+    "title": "戏班缺只兔",
+    "dialogue": [
+      [
+        "Qwen",
+        "玉兔怎么长了四只耳朵？"
+      ],
+      [
+        "Gemini",
+        "旁边那对算群演，得加钱。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "2b16938c528b73d7bb5f972b6ddae4199e06f50f4b0f3a9ef022563b44f48ac7",
+    "input": "输入/提示词/07D-Qwen-戏班缺只兔.json",
+    "reference": "../seasons-01/输出/春日溜号/107A-Qwen-纸鸢捞猫.png",
+    "output": "输出/Qwen/07D-Qwen-戏班缺只兔.png"
+  },
+  {
+    "id": "08A-Kimi-云朵验货",
+    "pair": "Kimi",
+    "chapter": "开门营业",
+    "title": "云朵验货",
+    "dialogue": [
+      [
+        "Kimi",
+        "这朵云要寄去山那边。"
+      ],
+      [
+        "Gemini",
+        "我先替收件人靠五分钟。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "f62df9993113659264c8171d4ba1fe2499d9dbfb575ec7e5e4f5384da860907f",
+    "input": "输入/提示词/08A-Kimi-云朵验货.json",
+    "reference": "../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png",
+    "output": "输出/Kimi/08A-Kimi-云朵验货.png"
+  },
+  {
+    "id": "08B-Kimi-音符送信",
+    "pair": "Kimi",
+    "chapter": "午间忙场",
+    "title": "音符送信",
+    "dialogue": [
+      [
+        "Kimi",
+        "最后那封也寄出去吗？"
+      ],
+      [
+        "Gemini",
+        "快吹回来！那是我工资！"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "69124c8b9056305d6e52bfc6c3312bc94ef967523a60cfab1a8194ab4378c4ab",
+    "input": "输入/提示词/08B-Kimi-音符送信.json",
+    "reference": "../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png",
+    "output": "输出/Kimi/08B-Kimi-音符送信.png"
+  },
+  {
+    "id": "08C-Kimi-漏了一颗星",
+    "pair": "Kimi",
+    "chapter": "收工之前",
+    "title": "漏了一颗星",
+    "dialogue": [
+      [
+        "Kimi",
+        "这一瓶还差一颗。"
+      ],
+      [
+        "Gemini",
+        "你别动，我打个喷嚏。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "dee97395887c6447d29615b1277c713f5e3e6d5bd5f8b1c24117d8620196a051",
+    "input": "输入/提示词/08C-Kimi-漏了一颗星.json",
+    "reference": "../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png",
+    "output": "输出/Kimi/08C-Kimi-漏了一颗星.png"
+  },
+  {
+    "id": "08D-Kimi-寄给明天的我",
+    "pair": "Kimi",
+    "chapter": "深夜加班",
+    "title": "寄给明天的我",
+    "dialogue": [
+      [
+        "Kimi",
+        "要寄到明天早上吗？"
+      ],
+      [
+        "Gemini",
+        "寄下周一，走最慢的。"
+      ]
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "17e582fa1aeeb0f90e584452dc1324d41b1f9386e5a69c45efb016cc664a3493",
+    "input": "输入/提示词/08D-Kimi-寄给明天的我.json",
+    "reference": "../seasons-01/输出/春日溜号/108B-Kimi-月亮的倒影.png",
+    "output": "输出/Kimi/08D-Kimi-寄给明天的我.png"
+  }
+]
+;
+const $=id=>document.getElementById(id);
+const tones=[['#fff5e7','#a04b25'],['#e9f7f0','#156856'],['#fff0ed','#a03d4d'],['#efedfa','#4b4688']];
+let i=0;
+const button=(title,cb,label)=>{let b=document.createElement('button');b.textContent=title;b.onclick=cb;b.title=label;b.setAttribute('aria-label',label);return b};
+let tabs=tones.map((_,k)=>button(data[k].chapter,()=>show(i-i%4+k),data[k].chapter));
+$('periods').replaceChildren(...tabs);
+data.forEach((r,k)=>{if(k%4===0)$('pick').add(new Option('Gemini × '+r.pair,k/4))});
+let track=data.map((r,k)=>button('',()=>show(k),r.id));
+$('line').replaceChildren(...track);
+function show(n){
+ i=(n+data.length)%data.length;
+ const r=data[i],t=i%4;
+ document.body.style.setProperty('--bg',tones[t][0]);document.body.style.setProperty('--tone',tones[t][1]);
+ $('error').hidden=true;
+ $('art').src=$('save').href=r.output;
+ $('art').alt='Gemini × '+r.pair+' · '+r.title;
+ $('save').download=r.id+'.png';
+ $('input').href=r.input;$('ref').href=r.reference;
+ $('pick').value=String(Math.floor(i/4));$('title').textContent=r.title;
+ $('counter').textContent=r.chapter+' · '+r.id.slice(0,3);
+ $('count').textContent=String(i+1).padStart(2,'0')+' / '+data.length;
+ $('talk').replaceChildren(...r.dialogue.map(([name,line])=>{let q=document.createElement('blockquote'),s=document.createElement('strong');s.textContent=name;q.append(s,line);return q}));
+ tabs.forEach((el,j)=>el.setAttribute('aria-pressed',String(t===j)));
+ track.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ try{history.replaceState(null,'','#'+r.id.slice(0,3))}catch{}
+}
+$('art').onerror=()=>{$('error').hidden=false};
+$('pick').onchange=()=>show(4*Number($('pick').value)+i%4);
+$('next').onclick=$('art').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+$('random').onclick=()=>show(i+1+Math.floor(Math.random()*(data.length-1)));
+$('large').onclick=()=>{let el=$('art').parentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>window.open(data[i].output));else window.open(data[i].output)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(Math.max(0,data.findIndex(r=>r.id.slice(0,3)===location.hash.slice(1))));
+</script></body></html>
