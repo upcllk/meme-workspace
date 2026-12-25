@@ -26,7 +26,8 @@ RETIRED_SHEETS = {
 EPIC = 'naiwa-epic/assets/'
 PIG = '.agents/skills/pig-generator/references/base/pig-base.md'
 CREDIT = CHAR + 'SOURCES_AND_CREDITS.md'
-DOUBLE = CHAR + '双版素材/README.md'
+DOUBLE = 'characters/_notes/dual-README.md'
+ROOT_CHAR = 'characters/'
 BIBLE = AI + 'docs/bible/visual-voice-cards.md'
 LORE = 'docs/naiwa/README.md'
 SPEC = 'naiwa-epic/SPEC.md'
@@ -263,8 +264,48 @@ def epic(p):
     return laugh(p, False)
 
 
+def root_char_art(p):
+    name = p.stem
+    parts = p.relative_to(ROOT_CHAR).parts
+    if len(parts) < 3:
+        return
+    who, ver_en = parts[0], parts[1]
+    if who not in AI_IDS or ver_en not in ('original', 'chibi'):
+        return
+    version = ORIGINAL if ver_en == 'original' else 'Q版'
+    match = re.fullmatch(r'([A-E]\d+)_([^_]+)_(.+)', name)
+    if match:
+        code, kind, title = match.groups()
+        gen = ver_en == 'chibi' or code.startswith('E')
+        kind = {'道具': '局部细节', '元素': '局部细节', '服装': '服装', '侧脸': '侧脸',
+                '三视图': '三视图', '表情': '表情'}.get(kind, kind)
+        return item(who, version, kind, title, 'AI 补画' if gen else '设定板拆分', DOUBLE)
+    spec = {'sheet-overview': ('设定板', '完整人设 · 服装与局部细节'),
+            'expressions-02': ('表情', '八种表情 · 合集'),
+            'turnaround-01': ('三视图', '正面 / 侧面 / 背面')}
+    if name in spec:
+        return item(who, 'Seed 版' if who == 'doubao' else ORIGINAL, *spec[name],
+                    'lmy414 · 社区设定', CREDIT)
+    if name.startswith('adult-'):
+        return item(who, ORIGINAL, '立绘', '全身立绘', 'ZipZipPipe · Pixiv', CREDIT)
+    if name.startswith('chibi-'):
+        return item(who, 'Q版', '立绘', 'Q 版原始截帧', 'ZipZipPipe · 视频截帧', CREDIT)
+    if name.startswith('turnaround-') and 'aigengtu' in name:
+        q = 'chibi' in name
+        return item(who, 'Q版' if q else ORIGINAL, '三视图', '两头身蓝裙' if q else '长裙女仆',
+                    'aigengtu · 作者待核', CREDIT)
+    if name == 'official-doubao-avatar':
+        return item(who, '官方头像', '头像', '官方头像', '豆包 · 非开放许可', CREDIT)
+    if name.startswith('generated-doubao-'):
+        sheet = 'turnaround' in name
+        return item(who, '黑衣版', '三视图' if sheet else '立绘', '黑衣 · ' + ('正侧背' if sheet else '全身'),
+                    '社区生成', CREDIT)
+
+
 def classify(p):
     path, name = p.as_posix(), p.stem
+    if path.startswith(ROOT_CHAR):
+        return root_char_art(p)
     if path.startswith(CHAR):
         return ai_art(p)
     if path.startswith(EP):
