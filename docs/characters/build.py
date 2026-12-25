@@ -40,6 +40,11 @@ ROLES = {
     'chatgpt': ('ChatGPT 娘', '白龙娘 GPT娘', '银白长发、龙角与龙尾。原版的服装和道具细节收在整张设定板上。'),
     'doubao': ('豆包娘', '豆包 邻家萌妹', '官方头像与黑衣社区造型。与紫发 Seedance 娘分开建档。'),
     'seedance': ('Seedance 娘', 'Seed 娘 豆包Seed', '紫蓝渐变侧马尾、SEED 工牌、录音笔与手绘平板，随身带豆包小玩偶。'),
+    'glm': ('GLM 娘', 'Z.AI 智谱娘', '乌黑长直发配幽蓝挑染、Z 字蝴蝶结与黑皮厚书，学院派优等生。'),
+    'grok': ('Grok 娘', 'xAI 小魔王', '金发双马尾、小王冠与黑金双刃 X 战斧，张扬中二小魔王。'),
+    'kimi': ('Kimi 娘', '月之暗面', '银白渐蓝长发、五线谱星月裙、三棱镜彩虹与长笛，空灵文艺气质。'),
+    'minimax': ('MiniMax 娘', '海螺 海螺娘', '珊瑚橙短发、场记板包、毛绒录音笔与海螺，元气制作人。'),
+    'qwen': ('Qwen 娘', '通义千问 千问娘', '蓝紫侧麻花辫、中式贝雷帽、蓝白折扇与绣花手袋，清雅国风。'),
     'naiwa': ('奶蛙', '奶娃 奶总 乃琳 龙蛙 Milk Frog', '单张角色参考用通用设定图，多图按需补充手、足、眼、嘴。视频首帧用实际场景画面。'),
     'naidan': ('奶蛋', 'NaiDan', '蛋形轮廓。另收录社区贴纸和相关作品封面。'),
     'naishu': ('奶鼠', 'NaiShu', '圆耳鼠形。立绘、贴纸中的同一文件已合并显示。'),
@@ -48,7 +53,7 @@ ROLES = {
     'naigou': ('奶狗', 'NaiGou', '垂耳、四足，张嘴大笑的犬形家族成员。'),
     'pig': ('小猪', 'Pig 猪猪', '四足、黑色豆豆眼、粉色猪鼻与卷尾。基准图为二维手绘。'),
 }
-AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao', 'seedance']
+AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao', 'seedance', 'glm', 'grok', 'kimi', 'minimax', 'qwen']
 FAMILY = ['naiwa', 'naidan', 'naishu', 'naidou', 'dounai', 'naigou']
 with (HERE / 'stickers.tsv').open(encoding='utf8') as f:
     STICKERS = {r['file']: (r['character'], r['title']) for r in csv.DictReader(f, delimiter='\t')}
@@ -284,6 +289,8 @@ def root_char_art(p):
     spec = {'sheet-overview': ('设定板', '完整人设 · 服装与局部细节'),
             'expressions-02': ('表情', '八种表情 · 合集'),
             'turnaround-01': ('三视图', '正面 / 侧面 / 背面')}
+    if name.endswith('-ref'):
+        return item(who, version, '立绘', '社区参考图', 'ZipZipPipe · ai-girls', 'characters/' + who + '/README.md')
     if name in spec:
         return item(who, 'Seed 版' if who == 'seedance' else ORIGINAL, *spec[name],
                     'lmy414 · 社区设定', CREDIT)
