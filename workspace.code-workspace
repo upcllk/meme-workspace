@@ -3,10 +3,6 @@
 		{
 			"name": "meme-workspace",
 			"path": "."
-		},
-		{
-			"name": "pig-pet-mac",
-			"path": "pig-pet-mac"
 		}
 	],
 	"settings": {
