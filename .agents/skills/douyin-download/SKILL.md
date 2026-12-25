@@ -38,6 +38,7 @@ uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '<链
 2. **Cookie 使用原则**：
    - 先尝试不带 Cookie 调用 `yt-dlp`。
    - 仅当报错提示需要 Fresh cookies，且**用户明确指定某个本机浏览器**时，才追加 `--cookies-from-browser <browser>`（如 `firefox`、`chrome`、`edge`、`safari`）。
+   - **已知实测限制**：`yt-dlp 2026.10.21` 即使成功读取本机 Edge Cookie（以及开启 `--impersonate chrome`），请求 `/aweme/v1/web/aweme/detail/` 仍可能返回 `HTTP Error 403: Forbidden`（随后统一提示 `Fresh cookies are needed`）。遇到该情况说明当前 `yt-dlp` 的 `DouyinIE` 未通过抖音接口校验，不要反复重试或尝试绕过反爬，直接如实报告失败阶段与报错；详见工作区 `docs/issues/2026-12-25-yt-dlp-douyin-edge-cookies-403.md`。
    - 不要索要、打印、导出、保存或提交 Cookie 文件、密码或验证码。
 3. **风控与合规边界**：
    - 遇到验证码、登录墙、私密作品、区域限制或反爬拦截时，如实说明并停止。
