@@ -43,3 +43,11 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 - **Fish Audio `s3-pro-free`**：不支持自定义 `--speed`（会报 HTTP 400）。需放慢时可精简文本 + 加 `[long-break]` / `[extremely slow]`，或后期调速。
 - **本机无 `ffmpeg` 时用 PyAV**：`av` 在 `.venv` 中可用；编码音视频时必须显式设置 `vf.time_base = Fraction(1, fps)` 与 `rf.time_base = Fraction(1, 44100)`，否则 `out.mux()` 会报 `Invalid argument (22)`。
 - **视频归档**：仓库 `.gitignore` 已忽略 `*.mp4` / `*.mov` / `*.webm` / `*.mkv` / `*.avi`，仅提交图片与 Markdown 元数据。
+
+## 5. 长视频动作复刻与后期实测经验（四小天鹅 / 芭蕾沉淀）
+1. **严格连续接力**：不要拿 2 段不相邻切片循环/倒放拼整首歌。必须按原片连续时间轴切片提取黑底白线轮廓（`reference_video`）→ `lock_first_frame` 接上一段实际尾帧（拼接时剔除接缝重复的第 0 帧）→ `ref_image_1` 全程固定锚定最初的干净首帧防漂移。
+2. **多人换角先验首帧**：用 `qwen_image_2.1_turbo` 把原片多人替换成目标角色后，**必须先验收首帧图**再提交视频渲染；大远景群演多时容易漏替换。
+3. **快节奏舞蹈提示词**：禁用 `slow-motion` / `glides serenely` 等慢词，明确写 `NO slow motion`、`real-time full-speed`、`rapid`、`brisk`，并只写 2–3 个清晰连贯动作（如落地蹲→两圈旋转→滑步跃起）。
+4. **`LoadVideo` 输出过滤**：ComfyUI `/history` 中 `LoadVideo` 节点也会把 `type: "input"` 的参考视频放进 `outputs`；下载成片必须精确读取 `SaveVideo` 节点 ID，不要遍历全量 `outputs`。
+5. **暗场无损提亮**：无需重跑 AI，用 PyAV + NumPy 对每帧套 Gamma LUT（`np.clip(np.power(x, 0.72) * 1.12 + 0.03, 0, 1)`），抬暗部与中间调同时保住白衣高光不过曝。
+6. **起唱对齐与音量**：先听/测音频包络定位人声起唱点（如前奏过长直接裁到起唱前 `0.2s` 并加 `0.08s` 微淡入防爆音）；ASMR 气声干声偏轻时可无损放大 `2x–3.5x`（核对峰值 `< 0.96` 零削波）。
