@@ -1,0 +1,1 @@
+﻿| DeepSeek 娘（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/` + `turnarounds/` | 深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装；铁饭盆出现时一般顶在头上（允许例外） | 蓝色大肥鱼（`大大大肥鱼`，[`fe50cdf3...`](https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/)） | `[impatient, sharp fast delivery]` / `[pause]` |
