@@ -1,0 +1,104 @@
+---
+name: douyin-download
+description: 解析抖音/Douyin 分享口令、v.douyin.com 短链、modal_id 参数链接、iesdouyin 分享页或纯视频 ID，并通过 yt-dlp 下载单条抖音视频、独立音频或整理项目素材。不用于绕过登录/验证码/反爬校验。
+---
+
+# 抖音视频解析与素材下载
+
+## 与 `bilibili-download` 的核心差异
+
+`yt-dlp` 内置了 `Douyin` 提取器，但有两处关键限制：
+
+1. **只匹配标准网页视频 URL**：仅接受 `https://www.douyin.com/video/<aweme_id>`，不直接识别 App 分享口令、`v.douyin.com` 短链、`iesdouyin.com/share/video/<id>`、`modal_id=<id>` 参数链接和纯数字 ID。
+2. **通常需要新鲜 Cookie**：提取器调用 `https://www.douyin.com/aweme/v1/web/aweme/detail/?aweme_id=<id>`。当未携带包含 `s_v_web_id` 的新鲜 Cookie 时，可能直接报错 `Fresh cookies (not necessarily logged in) are needed`。该 Cookie 不一定要求已登录账号，但必须来自用户本机已访问过抖音且明确指定的浏览器。
+
+因此本 Skill 采用「先用脚本规范化链接 → 再交给 `yt-dlp` 下载」的流程。
+
+## 第一步：解析与规范化链接
+
+从工作区根目录运行 [parse_douyin_url.py](scripts/parse_douyin_url.py)。支持直接粘贴整段抖音分享口令、短链、网页链接或纯数字 ID。脚本只做本地正则提取和短链重定向解析（直连、不读取代理环境变量、不读取 Cookie）。
+
+```bash
+uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '7.12 复制打开抖音，看看【示例】 https://v.douyin.com/xxxx/ ...'
+uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py 'https://www.douyin.com/jingxuan?modal_id=7412345678901234567'
+uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py 'https://www.iesdouyin.com/share/video/7412345678901234567/'
+uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py 7412345678901234567
+uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '<链接1>' '<链接2>' --delay 2 4
+```
+
+- **离线解析**：仅提取已知长链/ID 而不想发任何网络请求时，加 `--no-resolve`。
+- **结果字段**：单项输入返回单个 JSON 对象；多项输入返回 `{ "results": [...], "duplicates_skipped": [...] }`。
+  - `type: "video"`：可直接把 `canonical_url` 交给 `yt-dlp`。
+  - `type: "note"`：抖音图文笔记，当前 `yt-dlp` `Douyin` 提取器不支持下载图文笔记；直接向用户说明，不要强行重试。
+  - 遇到短链重定向失败、验证码页或风控拦截时，脚本会记录 `error` 并退出码为 1，不自动重试或绕过。
+
+## 直连下载与代理规避规范
+
+1. **优先直连**：抖音 CDN 与接口在走本地代理/海外节点时更容易触发风控、限速或断流。执行解析和下载前，清理 `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` 并设置 `NO_PROXY="*"`（`no_proxy="*"`）。
+2. **Cookie 使用原则**：
+   - 先尝试不带 Cookie 调用 `yt-dlp`。
+   - 仅当报错提示需要 Fresh cookies，且**用户明确指定某个本机浏览器**时，才追加 `--cookies-from-browser <browser>`（如 `firefox`、`chrome`、`edge`、`safari`）。
+   - 不要索要、打印、导出、保存或提交 Cookie 文件、密码或验证码。
+3. **风控与合规边界**：
+   - 遇到验证码、登录墙、私密作品、区域限制或反爬拦截时，如实说明并停止。
+   - 不绕过付费/私密权限，不自动求解验证码，不自动安装来源不明的第三方下载/签名脚本。
+
+## 下载流程
+
+使用现有的 `yt-dlp` 下载，使用 `ffmpeg` 合并音视频或无损提取音轨。不要为单次下载另造下载器。
+
+1. 检查 `yt-dlp`、`ffmpeg`、`ffprobe` 是否可用。用户未指定保存位置时：
+   - macOS / Linux 默认使用 `~/Downloads/douyin`
+   - Windows 默认使用 `$env:USERPROFILE\Videos\douyin`
+   - 保存到项目时，先检查目标项目的 `AGENTS.md` 和 Git 状态，遵循其素材目录规则；`meme-workspace` 根仓库不存放独立素材库。
+2. 先用 `parse_douyin_url.py` 得到 `canonical_url`（`https://www.douyin.com/video/<aweme_id>`）。
+3. 下载前可先用 `yt-dlp --no-playlist -F "<canonical_url>"` 查看实际可用格式（注意区分是否有水印格式、编码和分辨率），默认选择最高可用音视频并合并为 MP4。
+4. 默认只下载单条视频，不跟随合集/用户主页播放列表（`--no-playlist --no-overwrites --windows-filenames`）。
+5. 抖音 `yt-dlp` 元数据差异：
+   - `channel` 通常是作者昵称（推荐用于目录名）。
+   - `uploader` 有时是抖音号/内部 ID（如 `6897520xka`），可作为 `channel` 缺失时的回退。
+   - `title` 可能包含换行、话题 `#tag` 和 emoji，使用 `--windows-filenames` 并结合目录模板清理非法字符。
+6. 独立音频提取：优先保留来源音频编码。若已下载视频，先检查音轨编码，再用 `ffmpeg -i <输入> -map 0:a:0 -vn -c:a copy <输出>` 无损提取；容器不兼容时才转码并说明。
+
+## 默认目录结构
+
+- 普通抖音视频：`根目录/<作者昵称>/<发布日期>/<标题 [视频ID]>/<标题 [视频ID]>.mp4`
+  - 目录名优先取 `channel`（缺失回退 `uploader`，再缺失用“未知发布者”）。
+  - 发布日期取 `upload_date` 并格式化为 `YYYY-MM-DD`（缺失用“未知日期”）。
+  - 避免覆盖已有文件；同名文件已存在时先核对。
+
+## 常用命令
+
+**macOS / Linux（bash/zsh）**：
+
+```bash
+# 1. 先解析短链或口令拿到 canonical_url
+URL=$(uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '<分享口令或链接>' | python3 -c 'import json,sys; print(json.load(sys.stdin)["canonical_url"])')
+
+# 2. 直连探测可用画质（需要时加 --cookies-from-browser <browser>）
+env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u all_proxy NO_PROXY="*" no_proxy="*" \
+  yt-dlp --no-playlist -F "$URL"
+
+# 3. 下载最高画质单条视频
+DEST="$HOME/Downloads/douyin"
+env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u all_proxy NO_PROXY="*" no_proxy="*" \
+  yt-dlp --no-playlist --no-overwrites --windows-filenames \
+  -f "bv*+ba/b" --merge-output-format mp4 \
+  -P "$DEST" \
+  -o "%(channel,uploader|未知发布者)s/%(upload_date>%Y-%m-%d|未知日期)s/%(title).80s [%(id)s]/%(title).80s [%(id)s].%(ext)s" \
+  "$URL"
+```
+
+**Windows（PowerShell）**：
+
+```powershell
+$env:no_proxy="*"; $env:NO_PROXY="*"; Remove-Item Env:HTTP_PROXY,Env:HTTPS_PROXY,Env:ALL_PROXY -ErrorAction SilentlyContinue
+$DEST = "$env:USERPROFILE\Videos\douyin"
+yt-dlp --no-playlist --no-overwrites --windows-filenames -f "bv*+ba/b" --merge-output-format mp4 -P $DEST -o "%(channel,uploader|未知发布者)s/%(upload_date>%Y-%m-%d|未知日期)s/%(title).80s [%(id)s]/%(title).80s [%(id)s].%(ext)s" "<canonical_url>"
+```
+
+仅在用户明确指定本机已访问过抖音的浏览器时追加 `--cookies-from-browser <browser>`（如 `firefox`、`chrome`、`edge`、`safari`）。若提示浏览器 Cookie 数据库被占用，可提示用户关闭对应浏览器或改用其他已指定浏览器。
+
+## 下载后核验
+
+下载完成后用 `ffprobe` 核对文件是否可读、视频/音频编码、分辨率、时长和大小，并向用户报告实际保存路径与可用画质。若遇到失败，明确说明失败阶段（短链解析 / 元数据提取 / Cookie 缺失 / 媒体下载）和实际报错，不猜测原因。
