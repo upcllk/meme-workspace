@@ -281,6 +281,10 @@ def mj_art(p):
     if sub == '芭蕾舞':
         ver = '天鹅湖白裙' if 'GrandJete' in name else '终局铠甲·芭蕾'
         return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', doc, EXTRA)
+    if sub == '四小天鹅':
+        if name.startswith('参考-'):
+            return item('reference', 'BV1au4y1F77d', '资料', '四小天鹅 · ' + name, 'B站参考 BV1au4y1F77d', doc, REF)
+        return item('thanos', '天鹅湖白裙', '关键帧', '四小天鹅 · ' + name, 'MJ 宇宙 · 四小天鹅', doc, EXTRA)
     return item('thanos', '通用版', '资料', name, 'MJ 宇宙 · 灭霸', doc, REF)
 
 
