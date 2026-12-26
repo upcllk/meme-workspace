@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Gemini 娘 | [新版正面](Gemini娘-Q版正面-v2.png) · [新版整板](Gemini娘-Q版人设图.png) | 先用[原始截帧](../gemini/base/chibi-zipzippipe-BV1tE9XBbErS-11s.png)重画站姿，再以新版正面、截帧和[成年正面](../双版素材/Gemini娘/原版/A01_三视图_正面.png)生成整板。正面画面左眼粉、右眼金，星夹在金眼侧。比例优先看新版正面。[旧正面](../双版素材/Gemini娘/Q版/A01_三视图_正面.png)留作对照。 |
 | DeepSeek 娘 | [鲸鱼女仆](DeepSeek娘-Q版人设图.png) | [成年正面](../双版素材/DeepSeek娘/原版/A01_三视图_正面.png)与 [Q 版正面](../双版素材/DeepSeek娘/Q版/A01_三视图_正面.png)，沿用及膝裙和小鲸鱼围裙。 |
-| Claude 娘 | [修长版](Claude娘-Q版人设图.png) · [圆脸版](Claude娘-Q版人设图-v2.png) | 修长版约五头身，参考[成年正面](../双版素材/Claude娘/原版/A01_三视图_正面.png)与 [Q 版正面](../双版素材/Claude娘/Q版/A01_三视图_正面.png)。圆脸版约三头半，参考[抱书正面](../gemini/stickers/closet-01/Claude比例修订/Claude娘-Q版正面-纹章书.png)与[原始截帧](../claude/base/chibi-zipzippipe-BV1tE9XBbErS-17s.png)。两种造型并列保留，年龄感只作选图参考。 |
+| Claude 娘 | [修长版](Claude娘-Q版人设图.png) · [圆脸版](Claude娘-Q版人设图-v2.png) | 修长版约五头身，参考[成年正面](../双版素材/Claude娘/原版/A01_三视图_正面.png)与 [Q 版正面](../双版素材/Claude娘/Q版/A01_三视图_正面.png)。圆脸版约三头半，参考[抱书正面](../gemini/stickers/closet-01/Claude比例修订/Claude娘-Q版正面-纹章书.png)与[原始截帧](../claude/base/chibi-zipzippipe-BV1tE9XBbErS-17s.png)。现将修长版作为少女版、圆脸版作为小孩版，成年版使用[成年正面](../claude/original/A01_三视图_正面.png)。保留原文件名。 |
 | ChatGPT 娘 | [白龙娘](ChatGPT娘-Q版人设图.png) | 依据 [Q 版截帧](../chatgpt/base/chibi-zipzippipe-BV1tE9XBbErS-23s.png)补画，修正初稿背面多余的尾尖。 |
 | 豆包娘 | [黑衣版](豆包娘-Q版人设图.png) | 参照社区黑衣版[全身图](../doubao/base/generated-doubao-fullbody.jpg)和[三视图](../doubao/base/generated-doubao-turnaround.jpg)转绘为二维 Q 版。与紫发 Seed 版分开使用。 |
 

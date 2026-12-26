@@ -29,3 +29,7 @@
 - 一只摸鱼的可莉《AI娘人设讨论之MiniMax》（[BV1kK1aztE2u](https://www.bilibili.com/video/BV1kK1aztE2u/)，含官方“小海螺”公告出处与片场导演共创）
 - ZipZipPipe 设定原帖：[立绘](https://www.bilibili.com/opus/1236803362705375305)
 - 完整设定板外链：[lmy414/ai-chan-sheets · 08 海螺 AI](https://github.com/lmy414/ai-chan-sheets/tree/171116808adad57f1c0ec347ff50c07d5095676f/%E8%AE%BE%E5%AE%9A%E5%9B%BE/08_MiniMax%E5%A8%98_%E6%B5%B7%E8%9E%BAAI)（CC BY-NC-SA 4.0）
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/minimax-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

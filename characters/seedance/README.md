@@ -36,3 +36,7 @@
 - [`HABAI182/ai-girls-atlas` · Seed 人设档案](https://github.com/HABAI182/ai-girls-atlas/blob/main/encyclopedia/personas/seed.md) · [Seedance 角色页（larcgpt 导演椅版）](https://github.com/HABAI182/ai-girls-atlas/blob/main/characters/seedance/README.md)
 - 一只摸鱼的可莉《AI娘人设讨论之Seed（豆包）》（[BV1JGWj6kEyN](https://www.bilibili.com/video/BV1JGWj6kEyN/)）及高赞评论“去掉傻子设定强化艺术长板的豆包”
 - 上游设定板拆分自 `lmy414/ai-chan-sheets`（沿用 CC BY-NC-SA 4.0）；另参考 [`larcgpt/ai-model-musume`](https://github.com/larcgpt/ai-model-musume) 独立企划
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/seedance-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。
