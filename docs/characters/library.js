@@ -17,7 +17,7 @@ const castNames = r => Object.keys(r.cast).map(nameOf).join(' / ')
 const label = r => Object.entries(r.cast).map(([id,v])=>nameOf(id)+' · '+v).join(' / ')
 const scopeOrder = ['设定','衍生','镜头','试稿','资料','待整理']
 const kindOrder = ['设定板','立绘','三视图','表情','侧脸','服装','局部细节','头像','动作','动图','精灵图','贴纸','二创','名画','关键帧','实物','封面','档案','场景参考','待整理']
-const versionOrder = ['通用版','原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版']
+const versionOrder = ['通用版','原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版','终局铠甲','终局铠甲·芭蕾','蓝白校服','天鹅湖白裙','碎花围裙','经典重甲','经典金甲','居家/校服']
 const isNaiwaSheet = r => r.cast.naiwa==='通用版' && r.kind==='设定板'
 const isChibiSheet = r => r.kind==='设定板' && r.path.includes('/Q版人设图/')
 const kinds = r => isChibiSheet(r) ? ['设定板','三视图','表情','服装','局部细节'] :
@@ -112,7 +112,7 @@ function options(){
 function heading(){
   const id=state.id, role=roles[id]
   let text=role?.[2] || (id==='picked'?'跨角色选择会保存在当前浏览器。选 2 至 4 份即可并排对照。':'可用空格组合关键词，例如「大肥鱼 Q版 侧脸」。点击图片看大图，点右上角加号选取。')
-  let docs=ai.includes(id)?link(links.ai,'人设与配音')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:links.lore,'角色说明'):''
+  let docs=ai.includes(id)?link(links.ai,'人设与配音')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:id==='thanos'?links.thanos:links.lore,'角色说明'):''
   if(ai.slice(0,3).includes(id))docs+=link(links.double,'补画说明')
   if(ai.slice(0,2).includes(id))docs+=link('Gemini-chan Universe/episodes/ep01/voices.html','EP01 试音')+link('Gemini-chan Universe/episodes/rain-pool/README.md','雨夜预演')
   if(id==='naiwa')docs='<a class="action" href="#naiwa?version=通用版">通用版五图</a>'+link(links.general,'通用提示词')+docs+link('naiwa-epic/assets/audio/','笑声音源')+link('naiwa-epic/SPEC.md','纪录片资料')
