@@ -27,15 +27,15 @@
 
 ## 三、五位 AI 娘视觉锚点与配音参数卡
 
-> **配音总路线（已拍板）**：主用 **Fish Audio** 现成社区音色（在线生成 / API 调用），配合 **英文半角方括号 `[...]` 情绪与副语言标签** 控制反差演技（旧版 S1 才是 `(...)`）；3 个魔性词仍建议固化为独立 SFX 贴片。
+> **配音总路线（已拍板）**：主用 **Fish Audio** 现成社区音色（在线生成 / API 调用），配合 **英文半角方括号 `[...]` 情绪与副语言标签** 控制反差演技（旧版 S1 才是 `(...)`）；**ChatGPT 娘已改为本地离线 `Qwen3-TTS-12Hz-1.7B-Base-4bit` 克隆固定母音**（见 [`assets/voices/chatgpt/README.md`](../../assets/voices/chatgpt/README.md)）；3 个魔性词仍建议固化为独立 SFX 贴片。
 
-| 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（换衣不换） | Fish Audio 锁定音色（ID / 链接） | 推荐语气标签模板 |
+| 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（换衣不换） | 锁定音色（Fish Audio ID 或本地模型） | 推荐语气标签 / 配方 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | **紫蓝渐变长发、异色瞳、猫耳/双子星元素** | **默认 B · [Gemini (xan box)](https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/)**<br>保留 A · [哈Gemi](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/)<br>备选 · [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/) | `--model s3-pro-free --speed 1.15`；按剧情自由搭配 `[...]` 语气标签（冷狠句如 `尼美舒利` 优先 `[calm, flat, deadpan]` 或无标签，避免过度甜腻） |
-| **ChatGPT 娘**（白龙娘） | `assets/characters/chatgpt/base/` + `turnarounds/` | **银白色长发、西方龙角/龙尾、高贵大姐头** | `待拍板`（候选：[`央视播音腔1`](https://fish.audio/zh-CN/m/188fedbaa43e40508a8fefdaddac66c6/) / [`董卿`](https://fish.audio/zh-CN/m/a77af925ec904f468fe386e64deb8942/)） | 前半句端水播音腔，后半句 `[forcing a smile, holding back anger]` |
-| **DeepSeek 娘**（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/` + `turnarounds/` | **深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装**；**铁饭盆出现时一般顶在头上**（允许例外） | **蓝色大肥鱼**（`大大大肥鱼`，[`fe50cdf3...`](https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/)） | `[impatient, sharp fast delivery]` / `[pause]` |
-| **Claude 娘**（克劳姬/圣女） | `assets/characters/claude/base/` + `turnarounds/` | **橙色长发、厚书本、严谨圣女/风纪委员气质** | 主推 **理智书卷克劳德**（`flower Sun`，[`09cc8c7b...`](https://fish.audio/zh-CN/m/09cc8c7be7414dddb2c501f566ae62e7/)）<br>备选：[`克劳德`](https://fish.audio/zh-CN/m/6057d32dade54aae8e1065ff76270725/) | `[hesitant, overly polite and nervous]` / `[sighing]` |
-| **豆包娘**（邻家萌妹） | `assets/characters/doubao/base/` + `turnarounds/` | **官方圆润亲和邻家少女、元气治愈系笑脸** | `待拍板`（候选：[`豆包`](https://fish.audio/zh-CN/m/33f931ec7a8749c88cda37f1100a4809/) / [`豆包-清澈梓梓-01`](https://fish.audio/zh-CN/m/da679c6d5f6b4c3bb52cfd236bd1943c/)） | `[bright, cheerful, excited fast delivery]` |
+| **Gemini 娘**（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | **紫蓝渐变长发、异色瞳、猫耳/双子星元素** | **当前主力 · [哈Gemi](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/)**（`0a42cea0961a418583a6f3d583d16e72`）<br>备选 · [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/)<br>*(原 B 版 `Gemini (xan box)` `a59edc48...` 已于 2026-12-26 实测 404 下架)* | `--model s3-pro-free`（剪辑按需提速至 `1.15x`）；冷狠句优先 `[calm, flat, deadpan]` 或强调重点词，避免过度甜腻 |
+| **ChatGPT 娘**（白龙娘） | `assets/characters/chatgpt/base/` + `turnarounds/` | **银白色长发、西方龙角/龙尾、高贵大姐头** | **已锁定 · 本地 `Qwen3-TTS-12Hz-1.7B-Base-4bit`**<br>母音：[`chatgpt-ref-v1.wav`](../../assets/voices/chatgpt/chatgpt-ref-v1.wav)（`4.89s`）<br>配方：[`assets/voices/chatgpt/README.md`](../../assets/voices/chatgpt/README.md) | 声线：年轻清冷知性女声、端水播音腔；`VoiceDesign` `seed=42` `1.08x` 句号收尾，`Base-4bit` `seed=7` `cap_pauses(0.22s)` 克隆 |
+| **DeepSeek 娘**（蓝色大肥鱼/鲸鱼娘） | `assets/characters/deepseek/base/` + `turnarounds/` | **深蓝白发、鲸鱼发饰与鲸鱼尾、实用女仆装**；**铁饭盆出现时一般顶在头上**（允许例外） | **已锁定 · 蓝色大肥鱼**（`大大大肥鱼`，[`fe50cdf3...`](https://fish.audio/zh-CN/m/fe50cdf3040449298470d58ff0991e1d/)） | `[impatient, sharp fast delivery]` / `[pause]` |
+| **Claude 娘**（克劳姬/圣女） | `assets/characters/claude/base/` + `turnarounds/` | **橙色长发、厚书本、严谨圣女/风纪委员气质** | **已锁定 · 理智书卷克劳德**（`flower Sun`，[`09cc8c7b...`](https://fish.audio/zh-CN/m/09cc8c7be7414dddb2c501f566ae62e7/)）<br>备选：[`克劳德`](https://fish.audio/zh-CN/m/6057d32dade54aae8e1065ff76270725/) | `[hesitant, overly polite and nervous]` / `[sighing]` |
+| **豆包娘**（邻家萌妹） | `assets/characters/doubao/base/` + `turnarounds/` | **官方圆润亲和邻家少女、元气治愈系笑脸** | **已锁定 · [豆包](https://fish.audio/zh-CN/m/33f931ec7a8749c88cda37f1100a4809/)**（`33f931ec7a8749c88cda37f1100a4809`）<br>备选：[`豆包-清澈梓梓-01`](https://fish.audio/zh-CN/m/da679c6d5f6b4c3bb52cfd236bd1943c/) | `[bright, cheerful, excited fast delivery]` |
 
 ### Fish Audio 情绪与节奏速查
 - **基础情绪**：`[happy]` `[excited]` `[angry]` `[sad]` `[calm]` `[embarrassed]`
