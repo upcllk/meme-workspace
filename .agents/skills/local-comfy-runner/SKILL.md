@@ -60,6 +60,6 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 | :--- | :--- | :--- |
 | 创作新场景、多人群舞、快出预览 | **`MiniMax-H3 Ref2VA`**（Tela） | **`~1.3 分钟`** |
 | 单人灵动独舞、微表情、不在意远处行人严格复刻 | **`WanAnimate2`**（`ref_str=0.85`） | **`~5 分钟`** |
-| 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~15 分钟`**（`sdpa`, 6 步） |
+| 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~5.3 分钟`**（`sageattn`, 4 步） / `~15 分钟`（`sdpa`, 6 步） |
 
 > 避坑：本机 `WanAnimateToVideo` v1 + `Wan2_2-Animate-14B_fp8_scaled_e4m3fn_KJ_v2` 的 `background_video` 模式会把掩码内输入像素（原女孩/灰/黑/虚化补洞）硬拷贝回画面，实景换人优先直接上 `MoCha 14B`。详情见 `docs/issues/2026-12-26-wananimate-换角灵动感与背景动态实测.md`。

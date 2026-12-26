@@ -84,6 +84,7 @@
 | 双 LoRA 加速实测（`lightx2v` + `relight`，6 步 `CFG=1.0`） | `对比-镜02-双LoRA提速与掩码对照-1280x720.mp4` | `1280×720` · 30fps · `3.20s` | 从 ModelScope 直连下载并校验 SHA256（`WanAnimate_relight_lora_fp16`、`lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16`），单镜耗时从 **`1367.8s`（22.8 分）降至 `223.6s`（3.7 分，提速 `6.1×`）**。四组对照（`rawbg` 漏回黑发女孩、`InvertMask` 锁死灰洞、`128` 灰洞与 `0` 黑洞均保留平涂边）+ 追加第 5 组 `OpenCV Telea` 修复底板（`s02_m1_lora_cleanplate.mp4`，`288.9s`，虚化补洞反而覆盖灭霸下半身）彻底证实：本机 `WanAnimateToVideo` v1 + `Wan2_2-Animate-14B_fp8_scaled_e4m3fn_KJ_v2` 会把 `background_video` 的掩码内像素硬拷贝回画面，**不适合直接走单步 `background_video` 实景换人**。 |
 | **`MoCha 14B` 端到端实景换人（冠军）** | `试片-镜02-MoCha-832x480.mp4` | `832×480` · 30fps · `903.7s` | **本机目前综合效果最强**：经 ModelScope 国内直连下载并校验 SHA256（`Wan2_1_mocha-14B-preview_fp8_e4m3fn_scaled_KJ.safetensors`，`13.36 GB`）+ `lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16`（`601 MB`），挂载 `ComfyUI-WanVideoWrapper`（`BlockSwap=40`, `6 步 CFG=1.0`, `dpm++_sde`, `WanVideoTextEmbedBridge` 复用现有 T5），仅用**单首帧 mask + `ref1=首帧-02` + `ref2=灭霸高清正脸`**，**100% 保留原片动态背景（白面包车前进、右侧行人真实走动、推镜视差）+ 零纯色遮罩边 + 零头发泄露 + 电影级光影与灵动紫身舞姿**。 |
 | `MoCha` 终极四版并排对照 | `对比-镜02-MoCha对比-1280x720.mp4` | `1280×720` · 30fps · `2.70s` | 左上原片、右上 `Wan2 (0.85)`、左下 `WanAnimate v1 双LoRA灰洞`、右下 `MoCha 14B 单首帧mask` |
+| `MoCha` `sageattn` + 4 步提速实测 | `对比-镜02-MoCha-6步sdpa-vs-4步sageattn-1280x360.mp4` | `1280×360` · 30fps · `2.70s` | 阿里云镜像直连安装 `triton-windows 3.9.0.post30` + `sageattention 1.0.6` 后，同镜 2（`81` 帧，种子 `7502`）从 **`903.7s`（15m04s）降至 `318.5s`（5m19s，提速 `2.84×`）**，画质肉眼几乎无损 |
 
 ## 本机三档换角/视频模型选型速查
 
@@ -91,7 +92,7 @@
 | :--- | :--- | :--- |
 | 创作新场景、多人群舞、快出预览 | **`MiniMax-H3 Ref2VA`**（Tela） | **`~1.3 分钟`** |
 | 单人灵动独舞、微表情、不在意远处行人严格复刻 | **`WanAnimate2`**（`ref_str=0.85`） | **`~5 分钟`** |
-| 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~15 分钟`**（`sdpa`, 6 步） |
+| 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~5.3 分钟`**（`sageattn`, 4 步） / `~15 分钟`（`sdpa`, 6 步） |
 | 方法 2：后期模拟运镜 | `试片-镜02-方法2-模拟运镜-832x480.mp4` | `832×480` · 30fps · `~1s` | 零成本缓解“照片墙死板感”（`scale 1.0 → 1.12` + 微幅横移），但白面包车与行人本身仍静止 |
 | 方法 3：`WanAnimate2` 降强度 `0.85` + 动态背景提示词 | `试片-镜02-方法3-Wan2降强度0.85-832x480.mp4` | `832×480` · 30fps · `339.3s` | **目前本机最实用平衡点**：仅将 `reference_image_strength` 从 `1.15` 降至 `0.85` 并在提示词写清运镜与车流/行人运动，**白面包车真的往前开出左侧画面**（右侧行人动态仍较弱），同时 **100% 锁住灭霸肌肉紫身、长袖开衫与灵动舞姿**（零头发/浅肤色泄露）。微瑕：画面对比度略高、栏杆鸽子随推进淡出 |
 | 四版并排对照 | `对比-镜02-背景动态三法对照-1280x720.mp4` | `1280×720` · 30fps · `3.20s` | 左上原片、右上方法 1、左下方法 2、右下方法 3，同步叠加 `2.73s` 起原片 AAC 配乐 |
