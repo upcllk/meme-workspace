@@ -10,6 +10,8 @@
 # 本地编辑器状态与系统文件
 .DS_Store
 .vscode/
+__pycache__/
+*.pyc
 
 # 大体积视频文件不纳入 Git（按需在对应 Markdown 文档中记录生成元数据）
 *.mp4

@@ -333,7 +333,9 @@ def classify(p):
 
 def excluded(p):
     path = p.as_posix()
-    if path.startswith(EP + 'rain-pool/work/') and (p.parent.name == 'frames' or p.stem.isnumeric()):
+    if path.startswith(EP + 'rain-pool/work/') and (
+        p.parent.name in ('frames', 'glass', 'clay', 'depth', 'qc', 'input') or p.stem.isnumeric()
+    ):
         return '预演帧'
     if path.startswith('naiwa-epic/.hyperframes/') or (p.parts[0].startswith('%E5%') and p.parts[1] == 'out'):
         return '成片抽帧'
