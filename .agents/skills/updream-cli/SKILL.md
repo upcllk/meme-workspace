@@ -117,7 +117,10 @@ updream node get <node_id>                      # result_url；history_count/lat
 
 ## Q4 参考音频验收
 
-- 生成前用 `model get vidu-q4 --type video` 查当前操作限制。此次 Preview 的全能参考 `ref2v` 支持最多 3 段参考音频，普通图生视频上限为 0。把说话人、唯一逐字台词、停顿和动作写入提示词。原生声音、参考音色、复用原录音和逐字对口型要分别验证。
+- 生成前用 `model get vidu-q4 --type video` 查当前操作限制。此次 Preview 的全能参考 `ref2v` 配置写明支持最多 3 段参考音频，普通图生视频上限为 0。**但 2026-12-26 EP03 实测确认：`vidu-q4` `ref2v` 只能稳定通过 `1` 条参考音频**（同时挂 2 条短 MP3 会在 `progress: 20` / 约 10s 报脱敏 `INTERNAL_ERROR`）。同镜多句台词必须先用 `ffmpeg` 按 `0.18s–0.35s` 气口合并为 **1 条** `44100Hz` 单声道 WAV 再挂入。见[实测记录](../../../docs/issues/2026-12-26-vidu-q4-ref2v-多条参考音频报-internal-error.md)。
+- **CLI 创建视频节点避坑**：`node create --model` 只写顶层 `model_name`，网页端实际读 `node_config.params`——须同步写入 `model`、`videoRouteSelectionMode: "manual"`（否则会变成智能识别 `"smart"`）、`activeTab`、`generateType`、`aspectRatio`、`resolution`、`paramValues`、`ref_images`、`ref_audios`，并回读核验。
+- **网页端 `audio -> video` 连线坑**：即使 CLI 清空了 `params.ref_audios` 且把连线设成 `--reference false`，网页端提交仍可能把已连线的音频节点注入请求；需彻底不用某段音频时，直接删除 `audio -> video` 连线并刷新网页。
+- 把说话人、唯一逐字台词、停顿和动作写入提示词。原生声音、参考音色、复用原录音和逐字对口型要分别验证。
 - EP01 S06 在 CLI 0.2.0 通过 `--params-json` 传了 `ref_images`、`ref_audios` 两组项目素材 URL 和 `audio=true`。成片有声，台词正确，任务 `data.result.source_params` 只有图片引用，节点历史 `reference_audios` 为空。该传法的参考音频效果未证实，不能据此判断丢失在哪一层或断言模型不支持音频。
 - 回读 `task get` 时若 `source_params` 是 JSON 字符串，先解析再查字段。通过 `node get --full` 按任务 ID 匹配对应历史，比较引用数量和原声。余额以完成后冻结释放时为准。遇到缺失先查接口和素材绑定，不自动再付费重跑。见[实测记录](../../../docs/issues/2026-12-20-vidu-q4-参考音频未回显.md)。
 
