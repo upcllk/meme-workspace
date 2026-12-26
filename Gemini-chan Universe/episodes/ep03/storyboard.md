@@ -8,8 +8,8 @@
 
 | 角色 | 本集唯一引用定妆图 | 分镜生成注意 |
 | :--- | :--- | :--- |
-| **Gemini 娘** | `../../assets/characters/gemini/outfits/ep03-office-lunch-badge.jpg` | 保持紫蓝渐变发、异色瞳（左粉红/右金黄）、猫耳、蓝底工牌；原设单薄短裙不加外套 |
-| **DeepSeek 娘** | `../../assets/characters/deepseek/outfits/ep03-office-lunch-basin.jpg` | 头顶**仅 1 只**旧不锈钢铁饭盆，呆毛从盆后绕出；泡面用纸碗 |
+| **Gemini 娘** | `../../assets/characters/gemini/outfits/ep03-office-lunch-badge.png` | 保持紫蓝渐变发、异色瞳（左粉红/右金黄）、猫耳、蓝底工牌（睁眼微笑版）；原设单薄短裙不加外套 |
+| **DeepSeek 娘** | `../../assets/characters/deepseek/outfits/ep03-office-lunch-basin.png` | 睁眼微笑无顶盆母版（同步自 Updream 实拍）；镜内按需扣**仅 1 只**旧不锈钢铁饭盆，呆毛从盆后绕出；泡面用纸碗 |
 | **ChatGPT 娘** | `../../assets/characters/chatgpt/outfits/ep03-office-lunch-down-jacket.jpg` | 白龙角、龙翼从羽绒服肩袖间露出、端热茶；**坐姿时明确写“毛毯铺在膝头和大腿上”** |
 | **豆包娘** | `../../assets/characters/doubao/outfits/ep03-office-lunch.jpg` | 深棕波波头、黑 T 黑裤、蓝底工牌、捧手机灿烂笑 |
 | **Claude 娘** | `../../assets/characters/claude/outfits/ep03-office-lunch-badge.jpg` | 橙花发饰、短斗篷、蓝底工牌、食指举起/紧张冒汗 |

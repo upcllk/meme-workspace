@@ -7,8 +7,8 @@
 - **本集空景母图**：
   - [office-bg.jpg](assets/office-bg.jpg)（9:16 午休关灯办公室空景，墙上挂钟指针待后期贴 `12:30`、空调屏显待后期贴 `18℃ 制冷`）
 - **本集定妆图（已验收锁死）**：
-  - Gemini 娘：[ep03-office-lunch-badge.jpg](../../assets/characters/gemini/outfits/ep03-office-lunch-badge.jpg)
-  - DeepSeek 娘：[ep03-office-lunch-basin.jpg](../../assets/characters/deepseek/outfits/ep03-office-lunch-basin.jpg)
+  - Gemini 娘：[ep03-office-lunch-badge.png](../../assets/characters/gemini/outfits/ep03-office-lunch-badge.png)（睁眼微笑版，同步自 Updream 第一幕实拍节点 `109618802`）
+  - DeepSeek 娘：[ep03-office-lunch-basin.png](../../assets/characters/deepseek/outfits/ep03-office-lunch-basin.png)（睁眼微笑无顶盆母版，同步自 Updream 第一幕实拍节点 `109627997`）
   - ChatGPT 娘：[ep03-office-lunch-down-jacket.jpg](../../assets/characters/chatgpt/outfits/ep03-office-lunch-down-jacket.jpg)
   - 豆包娘：[ep03-office-lunch.jpg](../../assets/characters/doubao/outfits/ep03-office-lunch.jpg)
   - Claude 娘：[ep03-office-lunch-badge.jpg](../../assets/characters/claude/outfits/ep03-office-lunch-badge.jpg)
