@@ -45,7 +45,7 @@ ROLES = {
     'dounai': ('豆奶', 'DouNai', '人形、深色短发。与「奶豆」分开索引。'),
     'naigou': ('奶狗', 'NaiGou', '垂耳、四足，张嘴大笑的犬形家族成员。'),
     'pig': ('小猪', 'Pig 猪猪', '四足、黑色豆豆眼、粉色猪鼻与卷尾。基准图为二维手绘。'),
-    'thanos': ('灭霸', 'Thanos 紫薯精 灭建国 扎啤', '蓝紫色光头、宽厚竖纹方下巴。含终局金黑战甲、蓝白高中校服、天鹅湖白裙等设定，及 ASMR、广播体操、芭蕾舞、四小天鹅与碎花围裙厨师等 MJ 宇宙二创。'),
+    'thanos': ('灭霸', 'Thanos 紫薯精 灭建国 扎啤', '蓝紫色光头、宽厚竖纹方下巴。基准造型含终局金黑战甲、蓝白高中校服与天鹅湖白裙，另有衍生二创造型。'),
 }
 AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao']
 FAMILY = ['naiwa', 'naidan', 'naishu', 'naidou', 'dounai', 'naigou']
@@ -268,25 +268,26 @@ def mj_art(p):
     path, name = p.as_posix(), p.stem
     if not path.startswith('MJ-Universe/characters/灭霸/'):
         return None
-    doc = 'MJ-Universe/characters/灭霸/README.md'
+    base = 'MJ-Universe/characters/灭霸/'
+    doc = base + 'README.md'
     sub = p.parent.name
     if sub == '设定图':
         ver = '终局铠甲' if '终局铠甲' in name else ('蓝白校服' if '校服' in name else ('天鹅湖白裙' if ('天鹅湖' in name or '芭蕾' in name) else '经典重甲'))
         return item('thanos', ver, '设定板', name, 'MJ 宇宙 · 角色设定图', doc, CORE)
     if sub == 'ASMR':
         ver = '终局铠甲' if '终局铠甲' in name else ('经典金甲' if '经典金甲' in name else '居家/校服')
-        return item('thanos', ver, '关键帧', 'ASMR · ' + name, 'MJ 宇宙 · 深夜 ASMR', doc, EXTRA)
+        return item('thanos', ver, '关键帧', 'ASMR · ' + name, 'MJ 宇宙 · 深夜 ASMR', base + 'ASMR/README.md', EXTRA)
     if sub == '广播体操':
-        return item('thanos', '蓝白校服', '关键帧', '广播体操 · ' + name, 'MJ 宇宙 · 广播体操', doc, EXTRA)
+        return item('thanos', '蓝白校服', '关键帧', '广播体操 · ' + name, 'MJ 宇宙 · 广播体操', base + '广播体操/README.md', EXTRA)
     if sub == '芭蕾舞':
         ver = '天鹅湖白裙' if 'GrandJete' in name else '终局铠甲·芭蕾'
-        return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', doc, EXTRA)
+        return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', base + '芭蕾舞/README.md', EXTRA)
     if sub == '四小天鹅':
         if name.startswith('参考-'):
-            return item('reference', 'BV1au4y1F77d', '资料', '四小天鹅 · ' + name, 'B站参考 BV1au4y1F77d', doc, REF)
-        return item('thanos', '天鹅湖白裙', '关键帧', '四小天鹅 · ' + name, 'MJ 宇宙 · 四小天鹅', doc, EXTRA)
+            return item('reference', 'BV1au4y1F77d', '资料', '四小天鹅 · ' + name, 'B站参考 BV1au4y1F77d', base + '四小天鹅/README.md', REF)
+        return item('thanos', '天鹅湖白裙', '关键帧', '四小天鹅 · ' + name, 'MJ 宇宙 · 四小天鹅', base + '四小天鹅/README.md', EXTRA)
     if sub == '厨师':
-        return item('thanos', '碎花围裙', '二创', '厨师 · ' + name, 'MJ 宇宙 · 碎花围裙厨师', doc, EXTRA)
+        return item('thanos', '碎花围裙', '二创', '厨师 · ' + name, 'MJ 宇宙 · 碎花围裙厨师', base + '厨师/README.md', EXTRA)
     return item('thanos', '通用版', '资料', name, 'MJ 宇宙 · 灭霸', doc, REF)
 
 
