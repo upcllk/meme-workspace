@@ -266,29 +266,32 @@ def epic(p):
 
 def mj_art(p):
     path, name = p.as_posix(), p.stem
-    if not path.startswith('MJ-Universe/characters/灭霸/'):
-        return None
-    base = 'MJ-Universe/characters/灭霸/'
-    doc = base + 'README.md'
-    sub = p.parent.name
-    if sub == '设定图':
-        ver = '终局铠甲' if '终局铠甲' in name else ('蓝白校服' if '校服' in name else ('天鹅湖白裙' if ('天鹅湖' in name or '芭蕾' in name) else '经典重甲'))
-        return item('thanos', ver, '设定板', name, 'MJ 宇宙 · 角色设定图', doc, CORE)
-    if sub == 'ASMR':
-        ver = '终局铠甲' if '终局铠甲' in name else ('经典金甲' if '经典金甲' in name else '居家/校服')
-        return item('thanos', ver, '关键帧', 'ASMR · ' + name, 'MJ 宇宙 · 深夜 ASMR', base + 'ASMR/README.md', EXTRA)
-    if sub == '广播体操':
-        return item('thanos', '蓝白校服', '关键帧', '广播体操 · ' + name, 'MJ 宇宙 · 广播体操', base + '广播体操/README.md', EXTRA)
-    if sub == '芭蕾舞':
-        ver = '天鹅湖白裙' if 'GrandJete' in name else '终局铠甲·芭蕾'
-        return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', base + '芭蕾舞/README.md', EXTRA)
-    if sub == '四小天鹅':
-        if name.startswith('参考-'):
-            return item('reference', 'BV1au4y1F77d', '资料', '四小天鹅 · ' + name, 'B站参考 BV1au4y1F77d', base + '四小天鹅/README.md', REF)
-        return item('thanos', '天鹅湖白裙', '关键帧', '四小天鹅 · ' + name, 'MJ 宇宙 · 四小天鹅', base + '四小天鹅/README.md', EXTRA)
-    if sub == '厨师':
-        return item('thanos', '碎花围裙', '二创', '厨师 · ' + name, 'MJ 宇宙 · 碎花围裙厨师', base + '厨师/README.md', EXTRA)
-    return item('thanos', '通用版', '资料', name, 'MJ 宇宙 · 灭霸', doc, REF)
+    if path.startswith('MJ-Universe/characters/灭霸/'):
+        base = 'MJ-Universe/characters/灭霸/'
+        doc = base + 'README.md'
+        sub = p.parent.name
+        if sub == '设定图':
+            ver = '终局铠甲' if '终局铠甲' in name else ('蓝白校服' if '校服' in name else ('天鹅湖白裙' if ('天鹅湖' in name or '芭蕾' in name) else '经典重甲'))
+            return item('thanos', ver, '设定板', name, 'MJ 宇宙 · 角色设定图', doc, CORE)
+        if sub == '厨师':
+            return item('thanos', '碎花围裙', '二创', '厨师 · ' + name, 'MJ 宇宙 · 碎花围裙厨师', base + '厨师/README.md', EXTRA)
+        return item('thanos', '通用版', '资料', name, 'MJ 宇宙 · 灭霸', doc, REF)
+    if path.startswith('MJ-Universe/episodes/灭霸-'):
+        sub = p.parent.name
+        ep_doc = f'MJ-Universe/episodes/{sub}/README.md'
+        if sub == '灭霸-ASMR':
+            ver = '终局铠甲' if '终局铠甲' in name else ('经典金甲' if '经典金甲' in name else '居家/校服')
+            return item('thanos', ver, '关键帧', 'ASMR · ' + name, 'MJ 宇宙 · 深夜 ASMR', ep_doc, EXTRA)
+        if sub == '灭霸-广播体操':
+            return item('thanos', '蓝白校服', '关键帧', '广播体操 · ' + name, 'MJ 宇宙 · 广播体操', ep_doc, EXTRA)
+        if sub == '灭霸-芭蕾舞':
+            ver = '天鹅湖白裙' if 'GrandJete' in name else '终局铠甲·芭蕾'
+            return item('thanos', ver, '关键帧', '芭蕾舞 · ' + name, 'MJ 宇宙 · 艺术馆芭蕾', ep_doc, EXTRA)
+        if sub == '灭霸-四小天鹅':
+            if name.startswith('参考-'):
+                return item('reference', 'BV1au4y1F77d', '资料', '四小天鹅 · ' + name, 'B站参考 BV1au4y1F77d', ep_doc, REF)
+            return item('thanos', '天鹅湖白裙', '关键帧', '四小天鹅 · ' + name, 'MJ 宇宙 · 四小天鹅', ep_doc, EXTRA)
+    return None
 
 
 def classify(p):
