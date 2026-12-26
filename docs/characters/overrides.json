@@ -238,5 +238,55 @@
     "source": "明明不顺路 · 第三幕",
     "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
     "scope": "镜头"
+  },
+  "Gemini-chan Universe/assets/characters/chatgpt/outfits/ep03-office-lunch-down-jacket.jpg": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 原设外包羽绒服",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/claude/outfits/ep03-office-lunch-badge.jpg": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 挂脖工牌版",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/deepseek/outfits/ep03-office-lunch-basin.jpg": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 头顶铁饭盆与工牌",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/doubao/outfits/ep03-office-lunch.jpg": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 日系二次元工牌版",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/outfits/ep03-office-lunch-badge.jpg": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 挂脖工牌版",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
   }
 }
