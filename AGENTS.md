@@ -21,6 +21,7 @@
 
 - **角色档案**：生成或选用角色素材前先查 [角色档案](docs/characters/index.html)；增删改素材后按 [更新说明](docs/characters/README.md) 重建并校验索引。
 - **角色冷归档**：各角色主说明文档（如 `docs/naiwa/README.md`、`MJ-Universe/characters/<角色>/README.md`）只保存基准设定、外观/人设、梗库与固定音色等稳定信息；节目、单集、视频成片参数、剪辑版本、抽帧验收与生成记录一律放入对应主题子目录 `README.md` 或 `episodes/`，不混入角色主档案。
+- **大视频云盘归档**：`*.mp4` 等大体积视频由 `.gitignore` 忽略不入 Git；终版定稿按需上传至 Google Drive `meme-workspace/<子项目>/episodes/<节目>/`（默认不开启公开分享），校验远端大小与 MD5/哈希一致后，将 Drive 文件 ID、访问链接及字节数回写至对应节目 `README.md`（不写入角色冷归档主文档，不写本地绝对路径），且未获确认前保留本地原件。
 - **奶蛙知识库**：维护在 [docs/naiwa/](docs/naiwa/README.md)。视频模型只有一个角色参考位时使用 [通用设定图](docs/naiwa/references/general/奶蛙通用设定图.png)；多参考位按需补充局部细节，首帧使用实际场景画面。
 - **子项目入口**：
   - [Gemini-chan Universe](Gemini-chan%20Universe/AGENTS.md)（创作基线与禁令）
