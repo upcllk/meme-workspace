@@ -1,4 +1,14 @@
 {
+  "characters/doubao/teen/豆包娘-少女版定妆-蓝挂绳手机.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "豆包娘 · 少女版蓝挂绳手机定妆",
+    "source": "AI 生成",
+    "doc": "characters/doubao/teen/蓝挂绳手机定妆.md"
+  },
   "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-crayon-costume.png": {
     "cast": {
       "gemini": "Q版"
