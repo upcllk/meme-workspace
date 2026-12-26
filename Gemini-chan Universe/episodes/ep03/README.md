@@ -4,6 +4,8 @@
 - **文档入口**：
   - [剧本定稿](script.md)
   - [分镜与混音清单](storyboard.md)
+- **本集空景母图**：
+  - [office-bg.jpg](assets/office-bg.jpg)（9:16 午休关灯办公室空景，墙上挂钟指针待后期贴 `12:30`、空调屏显待后期贴 `18℃ 制冷`）
 - **本集定妆图（已验收锁死）**：
   - Gemini 娘：[ep03-office-lunch-badge.jpg](../../assets/characters/gemini/outfits/ep03-office-lunch-badge.jpg)
   - DeepSeek 娘：[ep03-office-lunch-basin.jpg](../../assets/characters/deepseek/outfits/ep03-office-lunch-basin.jpg)
