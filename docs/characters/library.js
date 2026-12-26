@@ -113,7 +113,8 @@ function options(){
 function heading(){
   const id=state.id, role=roles[id]
   let text=role?.[2] || (id==='picked'?'跨角色选择会保存在当前浏览器。选 2 至 4 份即可并排对照。':'可用空格组合关键词，例如「大肥鱼 Q版 侧脸」。点击图片看大图，点右上角加号选取。')
-  let docs=ai.includes(id)?link(links.ai,'人设与配音')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:id==='thanos'?links.thanos:links.lore,'角色说明'):''
+  let docs=ai.includes(id)?link('characters/'+id+'/README.md','角色说明')+link(links.aiGirls,'AI 娘总表')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:id==='thanos'?links.thanos:links.lore,'角色说明'):''
+  if(ai.slice(0,5).includes(id))docs+=link(links.ai,'人设与配音（旧五位）')
   if(ai.slice(0,3).includes(id))docs+=link(links.double,'补画说明')
   if(ai.slice(0,2).includes(id))docs+=link('Gemini-chan Universe/episodes/ep01/voices.html','EP01 试音')+link('Gemini-chan Universe/episodes/rain-pool/README.md','雨夜预演')
   if(id==='naiwa')docs='<a class="action" href="#naiwa?version=通用版">通用版五图</a>'+link(links.general,'通用提示词')+docs+link('naiwa-epic/assets/audio/','笑声音源')+link('naiwa-epic/SPEC.md','纪录片资料')

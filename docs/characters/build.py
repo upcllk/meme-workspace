@@ -368,6 +368,9 @@ def classify(p):
                     p.suffix[1:].upper(), '透明动图示例', '.agents/skills/gif-transparent-background/SKILL.md', EXTRA)
     if path == 'naiwa-pixel-mv/public/naiwa-front.png':
         return item('naiwa', '经典版', '立绘', '正面 · 像素 MV 输入', '像素 MV', 'naiwa-pixel-mv/README.md')
+    if path in ('naiwa_mario_concept.png', 'naiwa_mario_pixel_preview.png'):
+        title = '马里奥像素概念图' if 'concept' in name else '马里奥像素精灵表预览'
+        return item('naiwa', '像素版', '二创', title, 'motion_kit · 像素动画', 'motion_kit/README.md', EXTRA)
     if path.startswith('docs/exports/gemini-share-test/assets/'):
         names = {'01_model_01': '南瓜屠夫', '02_model_01': '万圣节南瓜', '03_model_01': '万圣节面具',
                  '06_model_02': '楼梯倒爬', '10_model_01': '电视爬出', '10_model_02': '破门',
@@ -455,7 +458,7 @@ def serialize(key, rows):
     meta = ''
     if key == 'catalog':
         meta = 'const roles = ' + encode(ROLES) + '\n'
-        meta += 'const links = ' + encode(dict(ai=BIBLE, credits=CREDIT, double=DOUBLE, lore=LORE, general=GENERAL + "README.md", pig=PIG, thanos='MJ-Universe/characters/灭霸/README.md')) + '\n'
+        meta += 'const links = ' + encode(dict(ai=BIBLE, aiGirls='characters/ai-girls.md', credits=CREDIT, double=DOUBLE, lore=LORE, general=GENERAL + "README.md", pig=PIG, thanos='MJ-Universe/characters/灭霸/README.md')) + '\n'
     return meta + 'const ' + key + ' = [\n' + ''.join(encode(r) + ',\n' for r in rows) + ']\n'
 
 
