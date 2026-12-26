@@ -1,4 +1,14 @@
 {
+  "characters/gemini/teen/Gemini娘-冷脸定妆-蓝底Q版工牌.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "Gemini 娘 · 冷脸蓝底 Q 版工牌定妆",
+    "source": "AI 生成",
+    "doc": "characters/gemini/teen/冷脸蓝底工牌定妆.md"
+  },
   "characters/doubao/teen/豆包娘-少女版定妆-蓝底Q版工牌.png": {
     "cast": {
       "doubao": "少女版"
