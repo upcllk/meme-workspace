@@ -1,3 +1,3 @@
 interface:
-  display_name: "B站素材下载"
-  short_description: "用 yt-dlp 下载 B 站视频或音频，并按需裁切处理"
+  display_name: "B 站作者查询与素材下载"
+  short_description: "查 B 站作者、投稿、合集和近期视频动态，分析连续播放表现，下载视频、音频或字幕"

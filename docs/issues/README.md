@@ -10,6 +10,8 @@
 
 - [gdrive 插件限流、子进程鉴权丢失与 JSON 输出差异](2026-12-26-gdrive-插件限流、子进程鉴权丢失与-json-输出差异.md)：Antigravity gdrive 需在 Shell 包装器内直调，mutate mkdir --json 实际输出纯文本，readonly info --json 不含 md5Checksum，且共享 OAuth 项目易触发 403 限流。
 
+- [yt-dlp 下载抖音视频时携带 Edge Cookie 仍返回 HTTP 403](2026-12-25-yt-dlp-douyin-edge-cookies-403.md)：记录 `yt-dlp 2026.10.21` 实测提取 Edge Cookie 后，默认及 `--impersonate chrome` 仍被抖音 Web 详情接口返回 403 的证据与边界。
+
 - [角色图册索引写入报错 Errno 22](2026-12-24-角色图册索引写入报错-errno-22.md)：直接写入失败时，可用原生成器输出到同目录临时文件，核对差异后替换单个索引并校验。
 
 - [雨夜车窗分层合成与运动复测](2026-12-24-雨夜车窗分层合成与运动复测.md)：把 Blender 车流与 Tela 人物分层，按相邻切点检查灯光位移，避免静止雨滴干扰。
@@ -61,3 +63,5 @@
 
 - [奶蛙改图的修改边界与表情迁移](2026-10-29-naiwa-edit-boundaries.md)：记录改造范围与表情基准混淆，以及通用规则改进。
 - [Windows 上 B 站下载的浏览器登录态读取问题](2026-10-29-bilibili-windows-browser-cookies.md)：记录 Edge 读取失败与 Firefox 登录态下载验证。
+- [内置生图服务因 COS 域名私网解析失败](2026-11-07-imagegen-cos-private-dns.md)：记录生图调用被私网地址防护拦截、影响全部调用类型的证据与待确认项。
+- [B 站视频详情可查，UP 主投稿列表仍可能返回 HTTP 412](2026-12-22-bilibili-author-uploads.md) 记录请求失败步骤、批量查询间隔、受限时保留合集的方法和公开动态的取样边界。

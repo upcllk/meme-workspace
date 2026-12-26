@@ -1,0 +1,4 @@
+interface:
+  display_name: "一命速通 · 动作卡点剪辑"
+  short_description: "从现有素材选故事、逐动作对鼓点，用原声停拍剪出一命速通短片"
+  default_prompt: "用 $one-life-edit 把这批素材剪成一命速通群像版，动作卡点，原声说完，不震屏。"

@@ -26,7 +26,8 @@ RETIRED_SHEETS = {
 EPIC = 'naiwa-epic/assets/'
 PIG = '.agents/skills/pig-generator/references/base/pig-base.md'
 CREDIT = CHAR + 'SOURCES_AND_CREDITS.md'
-DOUBLE = CHAR + '双版素材/README.md'
+DOUBLE = 'characters/_notes/dual-README.md'
+ROOT_CHAR = 'characters/'
 BIBLE = AI + 'docs/bible/visual-voice-cards.md'
 LORE = 'docs/naiwa/README.md'
 SPEC = 'naiwa-epic/SPEC.md'
@@ -37,7 +38,13 @@ ROLES = {
     'deepseek': ('DeepSeek 娘', '大肥鱼 蓝色大肥鱼 鲸鱼娘', '蓝白女仆装、鲸鳍耳和鲸尾。冬装有铁盆手提、头顶两种状态。'),
     'claude': ('Claude 娘', '克劳姬 克劳德 圣女', '橙色长发、花饰与纹章书。留意原版和 Q 版披肩、腰封的差异。'),
     'chatgpt': ('ChatGPT 娘', '白龙娘 GPT娘', '银白长发、龙角与龙尾。原版的服装和道具细节收在整张设定板上。'),
-    'doubao': ('豆包娘', '豆包 Seed 邻家萌妹', '官方头像、黑衣社区造型与紫发 Seed 设定分开归类。后两者均为社区参考。'),
+    'doubao': ('豆包娘', '豆包 邻家萌妹', '官方头像与黑衣社区造型。与紫发 Seedance 娘分开建档。'),
+    'seedance': ('Seedance 娘', 'Seed 娘 豆包Seed', '紫蓝渐变侧马尾、SEED 工牌、录音笔与手绘平板，随身带豆包小玩偶。'),
+    'glm': ('GLM 娘', 'Z.AI 智谱娘', '乌黑长直发配幽蓝挑染、Z 字蝴蝶结与黑皮厚书，学院派优等生。'),
+    'grok': ('Grok 娘', 'xAI 小魔王', '金发双马尾、小王冠与黑金双刃 X 战斧，张扬中二小魔王。'),
+    'kimi': ('Kimi 娘', '月之暗面', '银白渐蓝长发、五线谱星月裙、三棱镜彩虹与长笛，空灵文艺气质。'),
+    'minimax': ('MiniMax 娘', '海螺 海螺娘', '珊瑚橙短发、场记板包、毛绒录音笔与海螺，元气制作人。'),
+    'qwen': ('Qwen 娘', '通义千问 千问娘', '蓝紫侧麻花辫、中式贝雷帽、蓝白折扇与绣花手袋，清雅国风。'),
     'naiwa': ('奶蛙', '奶娃 奶总 乃琳 龙蛙 Milk Frog', '单张角色参考用通用设定图，多图按需补充手、足、眼、嘴。视频首帧用实际场景画面。'),
     'naidan': ('奶蛋', 'NaiDan', '蛋形轮廓。另收录社区贴纸和相关作品封面。'),
     'naishu': ('奶鼠', 'NaiShu', '圆耳鼠形。立绘、贴纸中的同一文件已合并显示。'),
@@ -47,7 +54,7 @@ ROLES = {
     'pig': ('小猪', 'Pig 猪猪', '四足、黑色豆豆眼、粉色猪鼻与卷尾。基准图为二维手绘。'),
     'thanos': ('灭霸', 'Thanos 紫薯精 灭建国 扎啤', '蓝紫色光头、宽厚竖纹方下巴。基准造型含终局金黑战甲、蓝白高中校服与天鹅湖白裙，另有衍生二创造型。'),
 }
-AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao']
+AI_IDS = ['gemini', 'deepseek', 'claude', 'chatgpt', 'doubao', 'seedance', 'glm', 'grok', 'kimi', 'minimax', 'qwen']
 FAMILY = ['naiwa', 'naidan', 'naishu', 'naidou', 'dounai', 'naigou']
 with (HERE / 'stickers.tsv').open(encoding='utf8') as f:
     STICKERS = {r['file']: (r['character'], r['title']) for r in csv.DictReader(f, delimiter='\t')}
@@ -294,10 +301,52 @@ def mj_art(p):
     return None
 
 
+def root_char_art(p):
+    name = p.stem
+    parts = p.relative_to(ROOT_CHAR).parts
+    if len(parts) < 3:
+        return
+    who, ver_en = parts[0], parts[1]
+    if who not in AI_IDS or ver_en not in ('original', 'chibi'):
+        return
+    version = ORIGINAL if ver_en == 'original' else 'Q版'
+    match = re.fullmatch(r'([A-E]\d+)_([^_]+)_(.+)', name)
+    if match:
+        code, kind, title = match.groups()
+        gen = ver_en == 'chibi' or code.startswith('E')
+        kind = {'道具': '局部细节', '元素': '局部细节', '服装': '服装', '侧脸': '侧脸',
+                '三视图': '三视图', '表情': '表情'}.get(kind, kind)
+        return item(who, version, kind, title, 'AI 补画' if gen else '设定板拆分', DOUBLE)
+    spec = {'sheet-overview': ('设定板', '完整人设 · 服装与局部细节'),
+            'expressions-02': ('表情', '八种表情 · 合集'),
+            'turnaround-01': ('三视图', '正面 / 侧面 / 背面')}
+    if name.endswith('-ref'):
+        return item(who, version, '立绘', '社区参考图', 'ZipZipPipe · ai-girls', 'characters/' + who + '/README.md')
+    if name in spec:
+        return item(who, 'Seed 版' if who == 'seedance' else ORIGINAL, *spec[name],
+                    'lmy414 · 社区设定', CREDIT)
+    if name.startswith('adult-'):
+        return item(who, ORIGINAL, '立绘', '全身立绘', 'ZipZipPipe · Pixiv', CREDIT)
+    if name.startswith('chibi-'):
+        return item(who, 'Q版', '立绘', 'Q 版原始截帧', 'ZipZipPipe · 视频截帧', CREDIT)
+    if name.startswith('turnaround-') and 'aigengtu' in name:
+        q = 'chibi' in name
+        return item(who, 'Q版' if q else ORIGINAL, '三视图', '两头身蓝裙' if q else '长裙女仆',
+                    'aigengtu · 作者待核', CREDIT)
+    if name == 'official-doubao-avatar':
+        return item(who, '官方头像', '头像', '官方头像', '豆包 · 非开放许可', CREDIT)
+    if name.startswith('generated-doubao-'):
+        sheet = 'turnaround' in name
+        return item(who, '黑衣版', '三视图' if sheet else '立绘', '黑衣 · ' + ('正侧背' if sheet else '全身'),
+                    '社区生成', CREDIT)
+
+
 def classify(p):
     path, name = p.as_posix(), p.stem
     if path.startswith('MJ-Universe/'):
         return mj_art(p)
+    if path.startswith(ROOT_CHAR):
+        return root_char_art(p)
     if path.startswith(CHAR):
         return ai_art(p)
     if path.startswith(EP):

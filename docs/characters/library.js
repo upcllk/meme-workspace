@@ -5,7 +5,7 @@ const url = p => '../../' + p.split('/').map(encodeURIComponent).join('/')
 const link = (p, label, cls='') => `<a class="${cls}" href="${url(p)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`
 const unique = list => [...new Set(list)]
 const roleIds = Object.keys(roles)
-const ai = roleIds.slice(0,5)
+const ai = roleIds.slice(0,11)
 const lookup = new Map()
 for(const id of roleIds){
   for(const word of [id,roles[id][0].replaceAll(' ',''),...roles[id][1].split(' ')]){
@@ -49,7 +49,8 @@ const covers = new Map()
 for(const id of roleIds){
   const row = id==='naiwa' ? catalog.find(isNaiwaSheet) :
     id==='thanos' ? catalog.find(r=>r.cast.thanos && r.path.includes('终局铠甲-四视图设定图.png')) :
-    catalog.find(r=>r.cast[id] && (ai.includes(id) ? r.path.endsWith('/expressions-02.jpg') : r.kind==='立绘'))
+    catalog.find(r=>r.cast[id] && (ai.includes(id) ? r.path.endsWith('/expressions-02.jpg') : r.kind==='立绘')) ||
+    catalog.find(r=>r.cast[id] && (r.kind==='立绘' || r.kind==='设定板'))
   if(row) covers.set(id,row)
 }
 let picked = new Set()
@@ -71,8 +72,8 @@ function home(){
   const card = (id,i)=>{
     const count=groups.filter(g=>g.some(r=>r.cast[id])).length
     const row=covers.get(id)
-    const subtitle = ['原版 · Q版 · 冬装 · 雨夜','原版 · Q版 · 冬装 · 雨夜','原版 · Q版','原版 · Q版','官方头像 · 黑衣版 · Seed 版'][i]
-    return `<a href="#${id}" class="card"><div class="portrait" style="--color:${color[i]}">
+    const subtitle = ['原版 · Q版 · 冬装 · 雨夜','原版 · Q版 · 冬装 · 雨夜','原版 · Q版','原版 · Q版','官方头像 · 黑衣版'][i]
+    return `<a href="#${id}" class="card"><div class="portrait" style="--color:${color[i % color.length]}">
       ${row?`<img src="${url(row.path)}" alt="">`:''}</div>
       <div class="info"><div class="line"><strong>${nameOf(id)}</strong><span>${count} 份</span></div>
       ${subtitle?`<small>${subtitle}</small>`:''}</div></a>`
@@ -85,12 +86,12 @@ function home(){
   $('home').innerHTML=`<div class="title"><div><h1>角色总览</h1>
     <p>${roleIds.length} 位角色　 /　${groups.length} 份素材　 /　${countBy(r=>r.scope==='设定')} 份设定参考</p></div>
     <a class="action" href="#all">浏览全部素材　→</a></div>
-    <h2 class="group">AI 娘 <span>05</span></h2>
-    <div class="shelf">${cards.slice(0,5).join('')}</div>
+    <h2 class="group">AI 娘 <span>11</span></h2>
+    <div class="shelf">${cards.slice(0,11).join('')}</div>
     <h2 class="group">奶娃家族与小猪 <span>07</span></h2>
-    <div class="shelf smallCards">${cards.slice(5,12).join('')}</div>
-    <h2 class="group">MJ 宇宙 <span>${String(cards.slice(12).length).padStart(2,'0')}</span></h2>
-    <div class="shelf smallCards">${cards.slice(12).join('')}</div>
+    <div class="shelf smallCards">${cards.slice(11,18).join('')}</div>
+    <h2 class="group">MJ 宇宙 <span>${String(cards.slice(18).length).padStart(2,'0')}</span></h2>
+    <div class="shelf smallCards">${cards.slice(18).join('')}</div>
     <h2 class="group">按用途查找</h2>
     <div class="row quick">${kindOrder.slice(0,7).concat(['动作','精灵图','贴纸']).map(k=>jump('kind='+k,k,countBy(r=>kinds(r).includes(k)))).join('')}
     ${['镜头','试稿','资料','待整理'].map(s=>{const n=countBy(r=>r.scope===s);return n?jump('scope='+s,s,n):''}).join('')}</div>`

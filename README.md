@@ -13,6 +13,13 @@ meme 相关子项目、知识库与项目级 Agent Skills 的统一入口。
 
 项目级 Agent Skills 位于 [`.agents/skills/`](.agents/skills/)。
 
+## 创作记录
+
+- [一命速通 · 动作卡点剪辑](.agents/skills/one-life-edit/SKILL.md) 支持同曲换主题、群像选镜、原声停拍和按动作锚点复剪。
+- [《一命速通天线宝宝》从灵感到双停拍定稿](docs/one-life-teletubbies.md) 记录选镜、动作卡点、原声停拍和复查方法，可供同曲剪辑参考。
+- [弗雷尔卓德民谣：词库与二创构思记录](docs/freljord-folk-memes.md) 汇总五大母本词库、韵脚速查表、音频换词路线与《废儿飞》草稿。
+- [Gemini 梗笔记 · 极其猫](docs/gemini-memes.md) 收录外号、口头禅、道具和二创出处，附[《极其猫的随波逐流》中文填词与逐句字数](docs/gemini-kaminomanimani.md)。
+
 ## 知识库与角色设定
 
 - [**打开角色档案**](docs/characters/index.html) · [使用与更新说明](docs/characters/README.md)　统一检索五位 AI 娘、奶娃家族和小猪的设定、版本、表情、局部细节及镜头参考。

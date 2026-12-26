@@ -1,0 +1,3 @@
+﻿| Gemini 娘（哈基米/猫娘） | `assets/characters/gemini/base/` + `turnarounds/` | 紫蓝渐变长发、异色瞳、猫耳/双子星元素 | 默认 B · [Gemini (xan box)](https://fish.audio/zh-CN/m/a59edc4841314f749e14894888cfca46/)
+保留 A · [哈Gemi](https://fish.audio/zh-CN/m/0a42cea0961a418583a6f3d583d16e72/)
+备选 · [`猫系少女Gemini`](https://fish.audio/zh-CN/m/1c10c38b06ff4468befc9991cdecf17e/) | `--model s3-pro-free --speed 1.15`；按剧情自由搭配 `[...]` 语气标签（冷狠句如 `尼美舒利` 优先 `[calm, flat, deadpan]` 或无标签，避免过度甜腻） |
