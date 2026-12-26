@@ -15,3 +15,4 @@
 - 规格：`480×640`（竖屏 3:4），24 fps，`75.04s`（1801 帧），约 `13.0 MB`，合成 74s 交响歌剧音频
 - 生成参数：本机 Tela H3 **仅一采快速档**（`Ref2VA Turbo 8步`，`175` 帧/段，正常倍速快节奏真跳舞编舞，约 `85s/段`），复用 `b01 / b02 / b03 / b04 / b05` 五段按音乐段落卡拍剪辑
 - 抽帧验收：`00:00–01:06` 全程连贯真跳舞（展臂转身、高速旋转、天鹅湖跳跃、花瓣谢幕鞠躬），脸型与服饰高度一致
+- Google Drive 备份（仅本人可见）：[打开视频](https://drive.google.com/file/d/1LBhCUqtyeAIGaTtF_i9Ar1QZxAuXSu4Z/view?usp=drivesdk) · 文件 ID：`1LBhCUqtyeAIGaTtF_i9Ar1QZxAuXSu4Z` · 目录：`meme-workspace/MJ-Universe/episodes/灭霸-芭蕾舞/`（ID：`1pG2mk4Oo8oFHM-0q0-qRQC2uC9lKtKbS`）· 字节数：`13643282`（已核对远端一致）· 本地 MD5：`3a5b62b05808591c2ae0a713c1a89761`
