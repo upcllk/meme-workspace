@@ -31,3 +31,7 @@
 - 一只摸鱼的可莉《AI娘人设讨论之Grok》（[BV1XeWX6AEja](https://www.bilibili.com/video/BV1XeWX6AEja/)）及评论区“魔丸”概括
 - ZipZipPipe 设定原帖：[立绘](https://www.bilibili.com/opus/1233069202138464289) · [壁纸（“友善的吸血鬼”文案出处）](https://www.bilibili.com/opus/1242345863367360520)
 - 完整设定板外链：[lmy414/ai-chan-sheets · 09 金发吸血鬼](https://github.com/lmy414/ai-chan-sheets/tree/171116808adad57f1c0ec347ff50c07d5095676f/%E8%AE%BE%E5%AE%9A%E5%9B%BE/09_Grok%E5%A8%98_xAI)（CC BY-NC-SA 4.0）
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/grok-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

@@ -37,3 +37,7 @@
 
 ## 来源与署名
 - 豆包黑衣版来自社区生成参考，官方头像及原形象商标归相应权利人所有。详情见 [`Gemini-chan Universe/assets/characters/SOURCES_AND_CREDITS.md`](../../Gemini-chan%20Universe/assets/characters/SOURCES_AND_CREDITS.md)。
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/豆包娘-少女版设定图-修正版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

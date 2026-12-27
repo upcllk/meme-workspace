@@ -33,3 +33,7 @@
 - ZipZipPipe 设定原帖：[立绘](https://www.bilibili.com/opus/1233069202138464289) · [非对称三视图](https://www.bilibili.com/opus/1238267551429951496) · [壁纸](https://www.bilibili.com/opus/1238972892433088535)
 - 完整设定板外链：[lmy414/ai-chan-sheets · 06 Moonshot](https://github.com/lmy414/ai-chan-sheets/tree/171116808adad57f1c0ec347ff50c07d5095676f/%E8%AE%BE%E5%AE%9A%E5%9B%BE/06_Kimi%E5%A8%98_Moonshot)（CC BY-NC-SA 4.0）
 - 社区开源桌宠：[Momoyeyu/kimi-chan-pet](https://github.com/Momoyeyu/kimi-chan-pet)（美术 CC BY-NC 4.0，代码 MIT）
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/kimi-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

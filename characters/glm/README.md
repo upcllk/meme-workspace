@@ -32,3 +32,7 @@
 - 一只摸鱼的可莉《AI娘人设讨论之GLM》（[BV134Wq6XEUi](https://www.bilibili.com/video/BV134Wq6XEUi/)）及评论区考据
 - ZipZipPipe 设定原帖：[立绘](https://www.bilibili.com/opus/1233069202138464289) · [三视图](https://www.bilibili.com/opus/1238267551429951496) · [壁纸](https://www.bilibili.com/opus/1239259160558698497) · [GLM 5.4 狐狸装](https://www.bilibili.com/opus/1273891088199843843)
 - 完整设定板外链：[lmy414/ai-chan-sheets · 01 阔耳狐娘](https://github.com/lmy414/ai-chan-sheets/tree/171116808adad57f1c0ec347ff50c07d5095676f/%E8%AE%BE%E5%AE%9A%E5%9B%BE/01_%E6%99%BA%E8%B0%B1GLM%E5%A8%98_%E9%98%94%E8%80%B3%E7%8B%90%E5%A8%98)（CC BY-NC-SA 4.0）
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/glm-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

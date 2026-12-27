@@ -27,3 +27,7 @@
 - 一只摸鱼的可莉《AI娘人设讨论之千问》（[BV14iWU6jEfM](https://www.bilibili.com/video/BV14iWU6jEfM/)）及评论区考据
 - ZipZipPipe 设定原帖：[立绘](https://www.bilibili.com/opus/1233069202138464289) · [新版配色三视图](https://www.bilibili.com/opus/1238267551429951496) · [壁纸](https://www.bilibili.com/opus/1239583108485873687)
 - 完整设定板外链：[lmy414/ai-chan-sheets · 05 Qwen](https://github.com/lmy414/ai-chan-sheets/tree/171116808adad57f1c0ec347ff50c07d5095676f/%E8%AE%BE%E5%AE%9A%E5%9B%BE/05_%E9%80%9A%E4%B9%89%E5%8D%83%E9%97%AE%E5%A8%98_Qwen)（CC BY-NC-SA 4.0）
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/qwen-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

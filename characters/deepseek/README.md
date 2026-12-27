@@ -38,3 +38,7 @@
 ## 来源与署名
 - 鲸鱼娘原始设定：**上善无形**；女仆装设计：**ZipZipPipe（胖次狐）**；社区底图由 `shuaizenge/ai-girls` 整理，成年设定板拆分自 `lmy414/ai-chan-sheets`（CC BY-NC-SA 4.0）。
 - 网络梗参考：[萌娘百科 · DeepSeek娘](https://zh.moegirl.org.cn/zh-hans/DeepSeek%E5%A8%98)。
+
+## 少女版设定
+
+未指定年龄时优先参考[少女版动作设定板](teen/deepseek-少女版设定图-动作版.png)。设定板含正侧背、表情、全身动作与配饰细节。生成稿中的遮挡部分和动作细节含推定内容，使用时可对照原设核验。

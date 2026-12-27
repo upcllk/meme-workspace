@@ -27,3 +27,7 @@
 ## 说明与署名
 - 底层图集来源与补画记录见 [`_notes/`](_notes/)（含 `q-sheets-README.md`、`dual-README.md`）。
 - 某一部作品专属的改编人设与配音卡（例如 `Gemini-chan Universe`）请前往对应项目仓库目录查阅。
+
+## 默认年龄版本
+
+未指定年龄时优先使用少女版。Claude 使用[修长 Q 版](claude/chibi/Claude娘-Q版人设图.png)，其余角色的少女版动作设定板见各角色档案。小孩版和成年版继续保留。

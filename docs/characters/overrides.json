@@ -1,4 +1,64 @@
 {
+  "characters/deepseek/teen/DeepSeek娘-微笑定妆-倒扣饭盆.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "DeepSeek 娘 · 微笑倒扣饭盆定妆",
+    "source": "AI 生成",
+    "doc": "characters/deepseek/teen/微笑蓝底工牌定妆.md"
+  },
+  "characters/gemini/teen/Gemini娘-微笑定妆-蓝底Q版工牌.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "Gemini 娘 · 微笑蓝底 Q 版工牌定妆",
+    "source": "AI 生成",
+    "doc": "characters/gemini/teen/微笑蓝底工牌定妆.md"
+  },
+  "characters/deepseek/teen/DeepSeek娘-微笑定妆-蓝底Q版工牌.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "DeepSeek 娘 · 微笑蓝底 Q 版工牌定妆",
+    "source": "AI 生成",
+    "doc": "characters/deepseek/teen/微笑蓝底工牌定妆.md"
+  },
+  "characters/gemini/teen/Gemini娘-冷脸定妆-蓝底Q版工牌.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "Gemini 娘 · 冷脸蓝底 Q 版工牌定妆",
+    "source": "AI 生成",
+    "doc": "characters/gemini/teen/冷脸蓝底工牌定妆.md"
+  },
+  "characters/doubao/teen/豆包娘-少女版定妆-蓝底Q版工牌.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "豆包娘 · 蓝底 Q 版工牌定妆",
+    "source": "AI 生成",
+    "doc": "characters/doubao/teen/蓝挂绳手机定妆.md"
+  },
+  "characters/doubao/teen/豆包娘-少女版定妆-蓝挂绳手机.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "定妆",
+    "title": "豆包娘 · 少女版蓝挂绳手机定妆",
+    "source": "AI 生成",
+    "doc": "characters/doubao/teen/蓝挂绳手机定妆.md"
+  },
   "Gemini-chan Universe/assets/characters/gemini/scenes/toilet-daydream-crayon-costume.png": {
     "cast": {
       "gemini": "Q版"
@@ -208,5 +268,55 @@
     "source": "明明不顺路 · 第三幕",
     "doc": "Gemini-chan Universe/episodes/rain-pool/act3/README.md",
     "scope": "镜头"
+  },
+  "Gemini-chan Universe/assets/characters/chatgpt/outfits/ep03-office-lunch-down-jacket.jpg": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 原设外包羽绒服",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/claude/outfits/ep03-office-lunch-badge.jpg": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 挂脖工牌版",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/doubao/outfits/ep03-office-lunch.jpg": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 日系二次元工牌版",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/outfits/ep03-office-lunch-badge.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 挂脖工牌版（睁眼微笑）",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "Gemini-chan Universe/assets/characters/deepseek/outfits/ep03-office-lunch-basin.jpg": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "服装",
+    "title": "办公室午休 · 睁眼微笑头顶铁饭盆",
+    "source": "EP03 · 午休10分钟感官谋杀",
+    "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
   }
 }

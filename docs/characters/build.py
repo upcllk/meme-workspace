@@ -392,7 +392,7 @@ def excluded(p):
     if path.startswith('naiwa-epic/.hyperframes/') or (p.parts[0].startswith('%E5%') and p.parts[1] == 'out'):
         return '成片抽帧'
     if path.startswith(EP) and (p.name in ('check.jpg', 'timeline.jpg', 'S07_compare.jpg', 'S07_576_AB.jpg')
-                                or p.name in ('scene-car-winter.png', 'scene-trading-room.png')):
+                                or p.name in ('scene-car-winter.png', 'scene-trading-room.png', 'office-bg.jpg')):
         return '空景与对比图'
     if path.startswith(EPIC + 'images/avatars/') or path.startswith(EPIC + 'images/gangshou-avatar'):
         return '作者头像'

@@ -1,0 +1,14 @@
+{
+  "title": "闭馆倒计时",
+  "characters": [
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "reference_paths": [
+    "characters/claude/chibi/Claude娘-Q版人设图.png",
+    "characters/chatgpt/teen/chatgpt-少女版设定图-动作版.png",
+    "characters/gemini/teen/gemini-少女版设定图-动作版.png"
+  ],
+  "prompt": "绘制一张横向或方形透明底日系群像互动贴纸，主题图书馆闭馆前五分钟，场景 闭馆倒计时。参考图依次对应 claude、chatgpt、gemini，每张设定板只取正面人物的少女版约五头身造型与标志服饰，绝对不要复制设定板排版。每位只出现一次，保留各自脸型发型服装配饰，人物同一画风。Claude 抱着纹章书认真指着腕表提醒闭馆，GPT 白龙前辈端庄托着慌张蓝白云团，Gemini 猫娘从两人中间探头抱一摞快倒的书，猫尾巴努力托住最上面一本。三人互相看着对方，动作有自然接触与视线交流。 画完整全身，构图紧凑，动作有夸张喜剧感与互动，角色大小协调，细节清晰，白色模切边，透明背景。只保留互动所需书本道具，不画图书馆场景和地板，无文字无对白框无水印。"
+}

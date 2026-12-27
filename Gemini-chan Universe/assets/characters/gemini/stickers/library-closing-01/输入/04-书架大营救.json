@@ -1,0 +1,16 @@
+{
+  "title": "书架大营救",
+  "characters": [
+    "seedance",
+    "doubao",
+    "gemini",
+    "claude"
+  ],
+  "reference_paths": [
+    "characters/seedance/teen/seedance-少女版设定图-动作版.png",
+    "characters/doubao/teen/豆包娘-少女版设定图-修正版.png",
+    "characters/gemini/teen/gemini-少女版设定图-动作版.png",
+    "characters/claude/chibi/Claude娘-Q版人设图.png"
+  ],
+  "prompt": "绘制一张横向或方形透明底日系群像互动贴纸，主题图书馆闭馆前五分钟，场景 书架大营救。参考图依次对应 seedance、doubao、gemini、claude，每张设定板只取正面人物的少女版约五头身造型与标志服饰，绝对不要复制设定板排版。每位只出现一次，保留各自脸型发型服装配饰，人物同一画风。一摞书摇摇欲坠，Seedance 举着录音笔和腰挂迷你豆包玩偶，豆包黑短发用双手接书，Gemini 猫尾托住滑落的书，Claude 抱纹章书伸手帮忙，四人惊讶又搞笑地合力接书。 画完整全身，构图紧凑，动作有夸张喜剧感与互动，角色大小协调，细节清晰，白色模切边，透明背景。只保留互动所需书本道具，不画图书馆场景和地板，无文字无对白框无水印。"
+}

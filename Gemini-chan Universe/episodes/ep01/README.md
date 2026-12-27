@@ -31,3 +31,15 @@
 双击 [timeline.html](timeline.html) 默认播放 B 版 108.92 秒配音，可切换 A 版 110.96 秒配音，点击分镜或台词可跳转。页面使用本集 `keyframes/` 和对应版本的全集 MP3。原版全集、原版单句和早期试音未纳入版本控制，单独克隆仓库需另备。页面内嵌两版节拍与台词快照，点“读取清单”可临时加载对应版本的清单。
 
 [S07 远景试片](clips/S07_far_hailuo_h3_768p_5s.mp4) 单独查看。试片约 5.18 秒，整镜配音约 12.81 秒。预览页在狂奔动作开始时从首帧切到远景尾帧，动作和音效仅作文字提示。
+
+## 样片与连看云盘归档（大视频不入 Git）
+
+> 本目录 `clips/` 下 27 支 MP4 及匹配 `.gitignore` 的 35 个音频/清单文件已移出 Git 跟踪（本地原件保留并由 `.gitignore` 忽略）。当前 5 支最新样片/连看已备份至 Google Drive `meme-workspace/Gemini-chan Universe/episodes/ep01/`（ID：`1jT7Zv8a3JetOKU7VzgZzE-WbxvD_gptO`，默认仅本人可见；`gdrive readonly info` 未返回 `md5Checksum`，以下记录本地 MD5 供下载校验）：
+
+| 文件名 | 文件 ID | 字节数（已核对远端一致） | 本地 MD5 | 链接 |
+| :--- | :--- | ---: | :--- | :--- |
+| `S01_S02A_v3_native_cut.mp4` | `11t7gyxOF3Znf6lVVnRCWYjy7WzwalBCT` | `12281615` | `670d1087a5f2bb476a0a7b5a2bb3e35d` | [打开](https://drive.google.com/file/d/11t7gyxOF3Znf6lVVnRCWYjy7WzwalBCT/view?usp=drivesdk) |
+| `S01_v2_vidu_q4_720p_14s.mp4` | `1yv9YKP0gMSZ3UlXVwCPFcdoQuxr2WZ1z` | `9202003` | `7aa248548ea65ab99e9c1f3928833987` | [打开](https://drive.google.com/file/d/1yv9YKP0gMSZ3UlXVwCPFcdoQuxr2WZ1z/view?usp=drivesdk) |
+| `S02A_v3_vidu_q4_720p_10s.mp4` | `1Ra7nCE4sS0R7JZOZSTcfew1_WSFJeiyE` | `4897379` | `3c3b6b42a311399ab5bae1ad6be22f90` | [打开](https://drive.google.com/file/d/1Ra7nCE4sS0R7JZOZSTcfew1_WSFJeiyE/view?usp=drivesdk) |
+| `S06_27_28_29_door_review.mp4` | `1fgivTabMYl1CuqKKzQBBGmsHk8wzLh2k` | `6148922` | `a953a96cf8bbeb8766e133657a204091` | [打开](https://drive.google.com/file/d/1fgivTabMYl1CuqKKzQBBGmsHk8wzLh2k/view?usp=drivesdk) |
+| `S07_far_hailuo_h3_768p_5s.mp4` | `1bWgfdyOI-cW3yT8PmSmBZd6zepoTbKyn` | `2502228` | `dee2506f7470f11e6cb396b7ae379040` | [打开](https://drive.google.com/file/d/1bWgfdyOI-cW3yT8PmSmBZd6zepoTbKyn/view?usp=drivesdk) |
