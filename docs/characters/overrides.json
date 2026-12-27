@@ -318,5 +318,25 @@
     "title": "办公室午休 · 睁眼微笑头顶铁饭盆",
     "source": "EP03 · 午休10分钟感官谋杀",
     "doc": "Gemini-chan Universe/episodes/ep03/storyboard.md"
+  },
+  "characters/lulu/噜噜-角色设定图.png": {
+    "cast": {
+      "lulu": "橙裤版"
+    },
+    "scope": "设定",
+    "kind": "设定板",
+    "title": "噜噜 · 正侧背三视图与四种表情",
+    "source": "水豚噜噜与噜妹 · AI 二创",
+    "doc": "characters/lulu/README.md"
+  },
+  "characters/lumei/噜妹-角色设定图.png": {
+    "cast": {
+      "lumei": "睡帽版"
+    },
+    "scope": "设定",
+    "kind": "设定板",
+    "title": "噜妹 · 正侧背三视图与四种表情",
+    "source": "水豚噜噜与噜妹 · AI 二创",
+    "doc": "characters/lumei/README.md"
   }
 }

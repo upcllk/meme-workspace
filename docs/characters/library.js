@@ -6,6 +6,7 @@ const link = (p, label, cls='') => `<a class="${cls}" href="${url(p)}" target="_
 const unique = list => [...new Set(list)]
 const roleIds = Object.keys(roles)
 const ai = roleIds.slice(0,11)
+const capy = ['lulu','lumei']
 const lookup = new Map()
 for(const id of roleIds){
   for(const word of [id,roles[id][0].replaceAll(' ',''),...roles[id][1].split(' ')]){
@@ -20,7 +21,9 @@ const kindOrder = ['设定板','立绘','三视图','表情','侧脸','服装','
 const versionOrder = ['通用版','原版','Q版','冬装','雨夜版','交易室造型','经典版','Seed 版','黑衣版','官方头像','手绘版','动画版','像素版','社区版','终局铠甲','终局铠甲·芭蕾','蓝白校服','天鹅湖白裙','碎花围裙','经典重甲','经典金甲','居家/校服']
 const isNaiwaSheet = r => r.cast.naiwa==='通用版' && r.kind==='设定板'
 const isChibiSheet = r => r.kind==='设定板' && r.path.includes('/Q版人设图/')
-const kinds = r => isChibiSheet(r) ? ['设定板','三视图','表情','服装','局部细节'] :
+const isCapySheet = r => r.kind==='设定板' && capy.some(id=>r.cast[id])
+const kinds = r => isCapySheet(r) ? ['设定板','三视图','表情'] :
+  isChibiSheet(r) ? ['设定板','三视图','表情','服装','局部细节'] :
   isNaiwaSheet(r) ? ['设定板','三视图'] : [r.kind]
 const rank = (list,k) => list.includes(k) ? list.indexOf(k) : list.length
 const collator = new Intl.Collator('zh-CN',{numeric:true})
@@ -29,7 +32,8 @@ const allPaths = catalog.concat(typeof local === 'undefined' ? [] : local)
 const byHash = new Map()
 function searchable(r){
   const alias = Object.keys(r.cast).map(id=>roles[id]?.[1]).join(' ')
-  const tags = r.cast.naiwa==='通用版' ? (isNaiwaSheet(r)?'人设图 设定图 三视图 总图 角色参考 正面 侧面 背面 手部 足部':'局部 放大 特写') :
+  const tags = isCapySheet(r) ? '噜噜噜妹 噜噜和噜妹 水豚 角色参考 设定图 人设图 正面 侧面 背面 '+roles[Object.keys(r.cast)[0]][2] :
+    r.cast.naiwa==='通用版' ? (isNaiwaSheet(r)?'人设图 设定图 三视图 总图 角色参考 正面 侧面 背面 手部 足部':'局部 放大 特写') :
     ({'立绘':'全身 人设','局部细节':'道具 元素 局部 放大 特写 配饰','设定板':'人设图 设定图 三视图 表情 服装 局部 放大 道具',
     '三视图':'转面 视图','侧脸':'侧面 特写','精灵图':'动作 序列','贴纸':'表情包 梗图'})[r.kind] || ''
   return [label(r),castNames(r).replaceAll(' ',''),alias,tags,r.path,r.scope,r.source,r.kind,r.title,r.alpha?'透明 通道':''].join(' ').toLowerCase()
@@ -78,7 +82,7 @@ function home(){
       <div class="info"><div class="line"><strong>${nameOf(id)}</strong><span>${count} 份</span></div>
       ${subtitle?`<small>${subtitle}</small>`:''}</div></a>`
   }
-  const cards=roleIds.map(card)
+  const cards=roleIds.filter(id=>!capy.includes(id)).map(card)
   const countBy=f=>groups.filter(g=>g.some(f)).length
   function jump(key,title,count){
     return `<a class="action" href="#all?${key}">${title}<span>${count}</span></a>`
@@ -90,6 +94,8 @@ function home(){
     <div class="shelf">${cards.slice(0,11).join('')}</div>
     <h2 class="group">奶娃家族与小猪 <span>07</span></h2>
     <div class="shelf smallCards">${cards.slice(11,18).join('')}</div>
+    <h2 class="group">水豚噜噜与噜妹 <span>02</span></h2>
+    <div class="shelf smallCards">${capy.map((id,i)=>card(id,i+18)).join('')}</div>
     <h2 class="group">MJ 宇宙 <span>${String(cards.slice(18).length).padStart(2,'0')}</span></h2>
     <div class="shelf smallCards">${cards.slice(18).join('')}</div>
     <h2 class="group">按用途查找</h2>
@@ -113,7 +119,12 @@ function options(){
 function heading(){
   const id=state.id, role=roles[id]
   let text=role?.[2] || (id==='picked'?'跨角色选择会保存在当前浏览器。选 2 至 4 份即可并排对照。':'可用空格组合关键词，例如「大肥鱼 Q版 侧脸」。点击图片看大图，点右上角加号选取。')
-  let docs=ai.includes(id)?link('characters/'+id+'/README.md','角色说明')+link(links.aiGirls,'AI 娘总表')+link(links.credits,'来源与署名'):role?link(id==='pig'?links.pig:id==='thanos'?links.thanos:links.lore,'角色说明'):''
+  let docs=role?link(ai.includes(id)||capy.includes(id)?'characters/'+id+'/README.md':links[id]||links.lore,'角色说明'):''
+  if(ai.includes(id))docs+=link(links.aiGirls,'AI 娘总表')+link(links.credits,'来源与署名')
+  if(capy.includes(id)){
+    const partner=capy.find(other=>other!==id)
+    docs+=`<a class="action" href="#${partner}">看${nameOf(partner)}</a>`
+  }
   if(ai.slice(0,5).includes(id))docs+=link(links.ai,'人设与配音（旧五位）')
   if(ai.slice(0,3).includes(id))docs+=link(links.double,'补画说明')
   if(ai.slice(0,2).includes(id))docs+=link('Gemini-chan Universe/episodes/ep01/voices.html','EP01 试音')+link('Gemini-chan Universe/episodes/rain-pool/README.md','雨夜预演')
@@ -219,9 +230,11 @@ const naiwaAreas = [
 function focusArea(area){
   const box=$('canvas'),img=$('big')
   const row=current[index]
-  if(isChibiSheet(row)){
-    // 横版左侧为转面，右侧从上到下依次为表情、服装、局部。
-    const [x,y,w,h]=[[.35,.5,.70,1],[.845,.265,.31,.53],[.845,.63,.31,.33],[.845,.87,.31,.28]][area]
+  if(isChibiSheet(row)||isCapySheet(row)){
+    // 水豚设定板上下两排，AI 娘 Q 版设定板左右分栏。
+    const regions=isCapySheet(row) ? [[.5,.30,1,.60],[.5,.80,1,.40]] :
+      [[.35,.5,.70,1],[.845,.265,.31,.53],[.845,.63,.31,.33],[.845,.87,.31,.28]]
+    const [x,y,w,h]=regions[area]
     box.classList.add('zoom')
     img.style.width=Math.min(box.clientWidth/w,box.clientHeight*row.w/row.h/h)+'px'
     img.style.height='auto'
@@ -255,7 +268,7 @@ function show(i){
     <code>${esc(v.path)}</code><div class="row">
     ${link(v.path,'原图','action')}<button data-copy="${j}">复制相对路径</button>
     ${v.doc?link(v.doc,'说明'):''}</div></div>`).join('')
-  const areas=isNaiwaSheet(r)?naiwaAreas.map(a=>a[0]):['三视图','表情','服装','局部细节']
+  const areas=isCapySheet(r)?['三视图','表情']:isNaiwaSheet(r)?naiwaAreas.map(a=>a[0]):['三视图','表情','服装','局部细节']
   const regions=r.kind==='设定板'?`<p>放大设定板区域</p><div class="row">${areas.map((t,j)=>`<button data-area="${j}">${t}</button>`).join('')}</div>`:''
   $('detail').innerHTML=`<div class="stage"><div class="canvas" id="canvas"><img id="big" src="${url(r.path)}" alt="${esc(r.title)}" width="${r.w}" height="${r.h}" data-do="zoom"></div>
     <div class="ops"><button aria-label="上一张" data-do="prev">←</button>
