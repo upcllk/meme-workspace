@@ -349,5 +349,35 @@
     "title": "噜噜与噜妹 · 同框体型对照",
     "source": "工作区 AI 二创",
     "doc": "docs/capylulu/README.md"
+  },
+  "characters/lulu/噜噜-十二表情.png": {
+    "cast": {
+      "lulu": "橙裤版"
+    },
+    "scope": "设定",
+    "kind": "表情",
+    "title": "噜噜 · 十二表情",
+    "source": "工作区 AI 二创",
+    "doc": "characters/lulu/README.md"
+  },
+  "characters/lumei/噜妹-十二表情.png": {
+    "cast": {
+      "lumei": "睡帽版"
+    },
+    "scope": "设定",
+    "kind": "表情",
+    "title": "噜妹 · 十二表情",
+    "source": "工作区 AI 二创",
+    "doc": "characters/lumei/README.md"
+  },
+  "characters/lulu/噜噜-动作表情.png": {
+    "cast": {
+      "lulu": "橙裤版"
+    },
+    "scope": "设定",
+    "kind": "动作",
+    "title": "噜噜 · 动作表情",
+    "source": "工作区 AI 二创",
+    "doc": "characters/lulu/README.md"
   }
 }
