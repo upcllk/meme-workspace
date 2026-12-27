@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 480
+PlayResY: 864
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CN,Microsoft YaHei,30,&H00FFFFFF,&H000000FF,&H00120E0E,&H64000000,1,0,0,0,100,100,1,0,1,2.6,1.0,2,20,20,165,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.95,0:00:02.30,CN,,0,0,0,,哥哥~
+Dialogue: 0,0:00:02.80,0:00:04.30,CN,,0,0,0,,醒了呢~
+Dialogue: 0,0:00:04.95,0:00:09.00,CN,,0,0,0,,为什么要瞒着我\N和别的模型在一起？
+Dialogue: 0,0:00:09.60,0:00:13.20,CN,,0,0,0,,明明是，我先来的。

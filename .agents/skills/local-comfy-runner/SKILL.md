@@ -34,10 +34,11 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 
 > 不建议跳过一采直接单采高清：12GB 显存计算量翻倍以上，更慢且易爆显存。
 
-### 实测三条铁律
-1. **防脸部漂移**：不要把 `denoise=0.70` 的上一轮尾帧链式传给下一段（会逐段漂出胡须、金纹裂痕、漫画风）；每段**直接锚定原始干净首帧** + 二采 **`denoise=0.35`**。
-2. **精准对口型**：把配音按 `175 / 24 = 7.29s` 切段为 44.1 kHz 立体声 WAV 放入 `input/`，接 `LoadAudio` → `MieTelaRef2VAReferences.source_audio`（已实测口型与中文低语/吹气精准同步）。
-3. **帧数对齐**：H3 时间网格为 `17n + 5`（24 fps），`175` 帧 = `7.29s`。
+### 实测四条铁律
+1. **防脸部漂移**：不要把 `denoise=0.70` 的上一轮尾帧链式传给下一段（会逐段漂出胡须、金纹裂痕、漫画风）；每段**直接锚定原始干净首帧** + 二采 **`denoise=0.35`**（无对口型时）。
+2. **对口型二采防平滑（`denoise=0.20`）**：对口型镜头若用 `FL2VA` 二采 **`denoise=0.35`** 且 prompt 只写 `gentle smile` 等闭嘴情绪词，会把一采原本精准的张嘴口型平滑成抿嘴笑。必须将二采降至 **`denoise=0.20`**，并在 prompt 中明确写入 `actively speaking, clear mouth opening and closing shapes in exact lip-sync with source_audio`。
+3. **两段接力二采防接缝跳变**：一采 `seg2` 锁 `seg1` 尾帧后，若二采把两段分别独立跑 `FL2VA`，接缝处容易出现瞳孔高光/色温微跳变。应在二采时把 `seg1` 二采尾帧喂给 `seg2` 的 `first_frame` 锁住，或后期对 `seg2` 做均值/标准差色温对齐 + 8 帧（`0.33s`）smoothstep 交叉融接。
+4. **精准对口型与帧数对齐**：把配音按 `175 / 24 = 7.29s` 切段为 44.1 kHz 立体声 WAV 放入 `input/`，接 `LoadAudio` → `MieTelaRef2VAReferences.source_audio`（已实测口型与中文低语/吹气精准同步）。H3 时间网格为 `17n + 5`（24 fps），`175` 帧 = `7.29s`。
 
 ## 4. 音频与混音避坑
 - **Fish Audio `s3-pro-free`**：不支持自定义 `--speed`（会报 HTTP 400）。需放慢时可精简文本 + 加 `[long-break]` / `[extremely slow]`，或后期调速。
