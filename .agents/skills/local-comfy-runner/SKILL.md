@@ -58,8 +58,18 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 
 | 需求 | 选用模型 | 实测速度（`480p` 单镜） |
 | :--- | :--- | :--- |
+| **原生 720p 对口型/二次元表演** | **`LTX-2.5 22B distilled INT8`** | **`~2.2 分钟`**（`1280×704`, 193 帧 / `8.04s`） |
 | 创作新场景、多人群舞、快出预览 | **`MiniMax-H3 Ref2VA`**（Tela） | **`~1.3 分钟`** |
 | 单人灵动独舞、微表情、不在意远处行人严格复刻 | **`WanAnimate2`**（`ref_str=0.85`） | **`~5 分钟`** |
 | 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~5.3 分钟`**（`sageattn`, 4 步） / `~15 分钟`（`sdpa`, 6 步） |
 
 > 避坑：本机 `WanAnimateToVideo` v1 + `Wan2_2-Animate-14B_fp8_scaled_e4m3fn_KJ_v2` 的 `background_video` 模式会把掩码内输入像素（原女孩/灰/黑/虚化补洞）硬拷贝回画面，实景换人优先直接上 `MoCha 14B`。详情见 `docs/issues/2026-12-26-wananimate-换角灵动感与背景动态实测.md`。
+
+## 7. `LTX-2.5 22B` 原生 720p 音频驱动对口型配方（实测 2m12s）
+- 模型组件：`UNETLoader`（`LTX25\ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors`）、`CLIPLoader`（`gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors`, `type: ltxv`）、`VAELoader`（`ltx-2.5-video-vae-bf16.safetensors` / `ltx-2.5-audio-vae-bf16.safetensors`）。
+- 推荐参数：`1280×704`（32 倍数），帧数 `8n+1`（如 `193` 帧 = `8.04s`），`8` 步 `euler` + `CFGGuider(cfg=1.0)` + `LTXVScheduler`。
+- **四个必踩避坑点**：
+  1. **必须用 `VAEDecodeTiled`**（`tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8`）：193 帧普通 `VAEDecode` 会在 12 GB 显存下打满抖动卡死，切分块后全程只要 `~54s`（480p）/ `~132s`（720p）。
+  2. **不要接 `LTXVAudioVideoMask` 或 `LTXVReferenceAudio`**：会覆盖 `LTXVImgToVideoInplace` 的首帧锁定掩码，导致人物/背景完全失锁漂成纯文生视频。
+  3. **正确锁干声写法**：`LTXVImgToVideoInplace(strength=1.0, bypass=False)` 直接连 `LTXVConcatAVLatent.video_latent`；音频走 `LTXVAudioVAEEncode` → `SetLatentNoiseMask`（接 `SolidMask(0.0)`）→ `LTXVConcatAVLatent.audio_latent`，`CreateVideo` 直接复用原始干声 WAV。
+  4. **prompt 严禁写引号台词正文**：`Gemma 4 12B` 会把引号内的中文烧成底部乱码字幕；音频驱动模式下只描述角色表情、口型张合、情绪与动作，即可得到零字幕纯净画面。
