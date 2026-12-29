@@ -79,7 +79,7 @@ def ai_art(p):
     if p.parent.as_posix() == CHAR + 'gemini/outfits/naiwa/捧腹大笑':
         return item('naiwa', 'Gemini 星裙版', '贴纸', '捧腹大笑 · ' + name,
                     'Gemini 娘服饰 · AI 生成', (p.parent / 'README.md').as_posix(), EXTRA)
-    series = {'duos-01': '双人互动', 'groups-01': '群像互动'}
+    series = {'duos-01': '双人互动', 'groups-01': '群像互动', 'groups-02': '群像互动第二辑'}
     if p.parent.parent.parent.as_posix() == CHAR + 'gemini/stickers' and p.parent.parent.name in series:
         manifest = p.parent.parent / '清单.json'
         entry = next(row for row in json.loads(manifest.read_text(encoding='utf8'))

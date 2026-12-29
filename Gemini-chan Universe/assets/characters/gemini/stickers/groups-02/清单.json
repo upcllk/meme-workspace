@@ -1,0 +1,727 @@
+[
+  {
+    "name": "01-龙舟赛/01-谁来打鼓.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 龙舟赛：四人坐进迷你龙舟抢着打鼓",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "eae703ec44f7160bb131775d15c38b4bf8cf19053dbeba1b22e0ac49c2588a5d"
+  },
+  {
+    "name": "01-龙舟赛/02-划不动了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 龙舟赛：三人反向划桨鼓手抓狂",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1753,
+      897
+    ],
+    "sha256": "421fccc454f42bfee0f10c54285524283468b419f80492305042e6e6aacaddfa"
+  },
+  {
+    "name": "01-龙舟赛/03-捞鼓槌.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 龙舟赛：船头一人趴着捞落水鼓槌另三人拉住腰",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "8013dc278b06568c331836235ab7aafe799182a76e2160962a44b2b299cddeb2"
+  },
+  {
+    "name": "01-龙舟赛/04-水花大战.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 龙舟赛：龙舟急转四人互相泼水",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "499f5f9180a4fb97f515f7563d2b18b15b889f0b48c8a7c07a3b247cf368df1f"
+  },
+  {
+    "name": "01-龙舟赛/05-粽子冠军.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 龙舟赛：四人举起巨大粽子奖杯",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "374f7b5be405a7b6f06becfd7a7531429fb056e0a1a1bbeb80a62ce1ec89d892"
+  },
+  {
+    "name": "02-猫咪理发店/01-这怎么梳.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 猫咪理发店：三人拿梳子围着炸毛白猫发愁",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8ade80651edd72a2faedbbf6ad134470e5b794d218a329cd41dfed22398e51ed"
+  },
+  {
+    "name": "02-猫咪理发店/02-满天猫毛.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 猫咪理发店：吹风机把猫毛吹到三人脸上",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "41c4fa939df701ee84bfe58dfee1b06dd5253c379ef31a781cd8bb9fa0b9a2c4"
+  },
+  {
+    "name": "02-猫咪理发店/03-蝴蝶结.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 猫咪理发店：三人合力给胖猫打粉色蝴蝶结",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "bdbe7763ecb73568cbf26b2f38b127b6f7d1adf1bf397129607383fb9fde4678"
+  },
+  {
+    "name": "02-猫咪理发店/04-毛线阵.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 猫咪理发店：白猫用毛线把三人绕成一团",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "664ede5582b5d7857354fcd219582781e778612c36c307b4668c11408ddf1e50"
+  },
+  {
+    "name": "02-猫咪理发店/05-同款猫耳.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 猫咪理发店：三人顶着相同猫耳发型对镜傻笑",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "1689d86d1a724f8eb08faf4b5c09fac3709d391529bcbfc6a891ca0fa738c511"
+  },
+  {
+    "name": "03-超市抢购/01-最后一盒.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 超市抢购：四人同时抓住最后一盒半价草莓",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "4e02b9aba8d474e206446d865686532df594a0834ebd5c9e5f3ac89f5211d6d7"
+  },
+  {
+    "name": "03-超市抢购/02-零食塔.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 超市抢购：四人给小推车叠出摇晃的零食高塔",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1312,
+      1199
+    ],
+    "sha256": "6ea32885963e8fe18d3d8ca4cc573ad0ba0e3095843686761aa747ee9abfaced"
+  },
+  {
+    "name": "03-超市抢购/03-快追.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 超市抢购：购物车失控一人坐车三人追",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "ce201bbce2b04310f8a325c80c0329452051c17738f44df63bd5edef0760112d"
+  },
+  {
+    "name": "03-超市抢购/04-小票好长.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 超市抢购：收银机吐出超长小票缠住四人",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "bdf487ad9a0afb98e59c0afef23481a6cdcabbd4e84401ac4e6aa441bb4384a3"
+  },
+  {
+    "name": "03-超市抢购/05-凑一凑.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 超市抢购：四人蹲地翻空钱包凑硬币",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "4fec2999d0d4ac4566982b9e1c3355dd9dd60410469e4185391f3c01c27cf64c"
+  },
+  {
+    "name": "04-风筝节/01-蝴蝶起飞.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 风筝节：三人展开巨型蝴蝶风筝",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "cfd6d6aea424ece47609c27c817f80b93c71d04f40c49eaf4c69c8dd663ff437"
+  },
+  {
+    "name": "04-风筝节/02-跑反了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 风筝节：一人举风筝两人放线反向跑",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "81e48166d5242a40ee00b52f5868f29604db34aa38fce17928a38fbef81aca9f"
+  },
+  {
+    "name": "04-风筝节/03-抓紧线轴.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 风筝节：三人死抱线轴双脚离地",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "788561d882c9ca85931353d670ac99e1ee0d0c6d4f9b1f598b0cba1a2b4f6dcf"
+  },
+  {
+    "name": "04-风筝节/04-挂树上了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 风筝节：风筝挂矮树三人叠罗汉去够",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1312,
+      1199
+    ],
+    "sha256": "5c0fb2e7368af7f78d106d8e95d50bbe536e933ddd9b6402e19b13b05229dbf8"
+  },
+  {
+    "name": "04-风筝节/05-我们也会飞.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 风筝节：三人一起披着蝴蝶风筝装蝴蝶",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8a7a293e4de9e7a41f8634354764eae1244eeacd1bfd32d238624b6a701b3524"
+  },
+  {
+    "name": "05-鬼屋探险/01-谁走第一个.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 鬼屋探险：四人紧贴排队前头人举小南瓜灯",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png"
+    ],
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "bc747617b3425000d070c65f5e98192278f310496c846bfba4dd6a385dadb2d1"
+  },
+  {
+    "name": "05-鬼屋探险/02-谁拍我.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 鬼屋探险：白布小幽灵从背后拍最后一人肩膀",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png"
+    ],
+    "size": [
+      1753,
+      897
+    ],
+    "sha256": "589cc5506cdecd51722d9d429e92da8057e4b3522d3f235472872ca139572b8d"
+  },
+  {
+    "name": "05-鬼屋探险/03-肩膀借我躲躲.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 鬼屋探险：四人尖叫抱作一团小幽灵也吓哭",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "a87ec9fc8c4bcae8eccaa8466aa2a7de2c2d343660ef23d004239d4a4904a669"
+  },
+  {
+    "name": "05-鬼屋探险/04-原来是你.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 鬼屋探险：四人掀开白布发现是小黑猫",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "317fa3e5c08232e6a7210b237dabeb22ba5955e90dd176e913d4c9ff820c1e3b"
+  },
+  {
+    "name": "05-鬼屋探险/05-轮到我们吓人.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 鬼屋探险：四人一起披白床单伸猫爪吓唬观众",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "b2e68cab7a7b696d470eb42ad70d83b1d6f314f6634ffe353aff2475d37d5ad8"
+  },
+  {
+    "name": "06-奶茶实验室/01-超大珍珠.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 奶茶实验室：三人围看一颗比杯口大的黑珍珠",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "e284eb8e13e3b992677cc585fcf6e5253332b1218245370ed781ea4fca419ac9"
+  },
+  {
+    "name": "06-奶茶实验室/02-接住了没.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 奶茶实验室：摇杯盖子飞起同伴拿杯子接",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8fd2ebf91447ec9faa49c79e1dbfb2faf58b1f6ca85c60244085b69051f672fd"
+  },
+  {
+    "name": "06-奶茶实验室/03-一起喝.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 奶茶实验室：三人用超长吸管喝同一杯奶茶",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "171df9a92141a0d5436cb6a945a3db7bc3f94ccef2724dd1e843a6309ecb7148"
+  },
+  {
+    "name": "06-奶茶实验室/04-吸不动了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 奶茶实验室：珍珠卡住吸管三人鼓脸使劲吸",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "ab0f4d719349083fc1dec58d284a89025c1034c2ef973afe44187e64c17b4515"
+  },
+  {
+    "name": "06-奶茶实验室/05-满脸珍珠.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 奶茶实验室：三人抱着空巨杯珍珠粘满脸",
+    "refs": [
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "132025c3614531d743c208f8b28633e557cbdc57ec2dca7510bb237f7f926663"
+  },
+  {
+    "name": "07-碰碰车/01-狭路相逢.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 碰碰车：四人分乘两辆小小的粉蓝碰碰车互相挑衅",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "f0ea2c0b254acc6b950ca98c0d4f5292dae3030f5ab382c1f3941317a4f5af86"
+  },
+  {
+    "name": "07-碰碰车/02-眼冒金星.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 碰碰车：两车相撞四人头顶弹出小星星",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "00066c4f056dddb30d76920b60fa6d33f5e638f904254cd5b34196da17143d87"
+  },
+  {
+    "name": "07-碰碰车/03-谁先让让.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 碰碰车：两辆车屁股贴屁股四人扭头瞪眼",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8862cef8edbf43019537bf6cc0ee1f9cde64d5be9119906ad6ac57ed05270909"
+  },
+  {
+    "name": "07-碰碰车/04-夹心小鸭.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 碰碰车：两车挤住一个巨大充气鸭四人惊慌",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "171581a8fe3f9f6d8f4bdcf1bf26c186c57785ee37ee6c81902f68b7914c5b99"
+  },
+  {
+    "name": "07-碰碰车/05-坐扁了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 碰碰车：四人坐在瘪掉的充气鸭上大笑",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png",
+      "../../../../../../characters/grok/chibi/grok-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d5f5fe5ee8fed8b2ad548089a7e17d7085aef46da80efc28dbab384ebf8b1bb9"
+  },
+  {
+    "name": "08-盆栽小队/01-发芽了吗.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 盆栽小队：三人用放大镜盯住盆里一颗小芽",
+    "refs": [
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "26a899eda88fff7f15d87481857d57bdf9ac792edbaadb1d4ea6a31864710342"
+  },
+  {
+    "name": "08-盆栽小队/02-浇多了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 盆栽小队：三把喷壶同时浇水把花盆淹没",
+    "refs": [
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "7fb8272c015d2112be7e61d7b6188f6ece5b97c740f9d4799f8cc152de1ecb3e"
+  },
+  {
+    "name": "08-盆栽小队/03-藤蔓牵手.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 盆栽小队：一株藤蔓长出缠住三人手腕",
+    "refs": [
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "91ced2e0126523e2f2c02507576216e4786cf0a85bd77a882307e51185970d45"
+  },
+  {
+    "name": "08-盆栽小队/04-叶下访客.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 盆栽小队：三人躲在一片巨大绿叶下偷看蜗牛",
+    "refs": [
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d697cd64ef2062b0ff000656e365458c0814f3989044b74aa657cda91a7b5812"
+  },
+  {
+    "name": "08-盆栽小队/05-太阳花合影.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 盆栽小队：三人合抱盛开巨大向日葵笑脸朝镜头",
+    "refs": [
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/chatgpt/chibi/ChatGPT娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png"
+    ],
+    "size": [
+      1312,
+      1199
+    ],
+    "sha256": "c67f020cd6b01560a409cba569d7bbb9e7131a5e07a98524dc154c58dc8e1bf4"
+  },
+  {
+    "name": "09-年夜饭/01-年年有鱼.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 年夜饭：四人围桌合力抬起巨大红烧鱼",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "a4312ed6d179cd6e1f7b0ff6c919ab03d9763b26ef4d6e93ba83df49e2936dae"
+  },
+  {
+    "name": "09-年夜饭/02-最后一颗.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 年夜饭：四双筷子同时夹一颗丸子",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "691b3d4456215a727dcb648460b7f446517318dc86c7e2dfd0fd23aad77457f4"
+  },
+  {
+    "name": "09-年夜饭/03-干杯.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 年夜饭：四人举果汁杯碰杯溅到脸上",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "16697b8d41638e25ee6dd731d362bc4af64bfd42c3ca6fd5880f474f6161bbdc"
+  },
+  {
+    "name": "09-年夜饭/04-你多吃点.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 年夜饭：四人抢着往彼此碗里夹菜堆成山",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d10f6c8c89c9dc491ab9bc9aa6556029ebdeca8f61570b0a2986ecb0facaa786"
+  },
+  {
+    "name": "09-年夜饭/05-给你拜年.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 4 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Purple catgirl viewer left pink eye right golden eye with star clip on gold side. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 年夜饭：四人钻进一只巨大金边红包探头拜年",
+    "refs": [
+      "../../../../../../characters/gemini/chibi/Gemini娘-Q版人设图.png",
+      "../../../../../../characters/claude/chibi/Claude娘-Q版人设图-v2.png",
+      "../../../../../../characters/deepseek/chibi/DeepSeek娘-Q版人设图.png",
+      "../../../../../../characters/qwen/chibi/qwen-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "2b81e373bb75d285277d727886eb278b792d170e3abd59458704f670f2e0dcfc"
+  },
+  {
+    "name": "10-电影院/01-抢座位.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 电影院：三人抢坐正中间唯一红椅子",
+    "refs": [
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "4410fec4704aaffe754b5ee94e94143abd53fda9497378a69749a2c4b8b5004f"
+  },
+  {
+    "name": "10-电影院/02-恐龙出屏.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 电影院：三人戴红蓝眼镜伸手接立体小恐龙",
+    "refs": [
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "4fa9b9860ec59ea0738e695b544333ee2deaa99b9d37023d2dbee02f8b41fb75"
+  },
+  {
+    "name": "10-电影院/03-爆米花雨.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 电影院：惊吓中爆米花桶冲上天",
+    "refs": [
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "609c8597a49fd6cadb5f14f2e1ca534e2d453d0a292dbdd541b745157f75e87c"
+  },
+  {
+    "name": "10-电影院/04-左右为难.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 电影院：左右两人各靠中间人一边肩膀睡着",
+    "refs": [
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "ac1f65a020fc8bba48c72db0ab586d5bc3dae6d929ab03609623eb530afb11cc"
+  },
+  {
+    "name": "10-电影院/05-纸巾不够了.png",
+    "prompt": "One standalone die cut sticker, transparent PNG, compact playful group composition. Exactly 3 DIFFERENT girls all equally tiny 2.3-head chibi, ONE from EACH reference in order, all faces clearly visible. Match individual hair, costume and accessories faithfully, no handheld things from model sheets. Beautiful Japanese anime, sparkling eyes, blush, precise colored outlines, glossy rich cel shading, expressive contrasting reactions, strong visual gag. Thick white contour around entire single group. Empty transparent padding. No text, no borders or panels, no background or scenery, just essential small props. 电影院：三人用一条连抽纸巾哭成泪人",
+    "refs": [
+      "../../../../../../characters/doubao/chibi/豆包娘-Q版人设图.png",
+      "../../../../../../characters/glm/chibi/glm-ref.png",
+      "../../../../../../characters/kimi/chibi/kimi-ref.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "bc49381afac1655abe0848211bfaf08be8e0354dc3a0525c4ffdd989d0f9c7ca"
+  }
+]
