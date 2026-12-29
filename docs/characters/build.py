@@ -79,6 +79,13 @@ def ai_art(p):
     if p.parent.as_posix() == CHAR + 'gemini/outfits/naiwa/捧腹大笑':
         return item('naiwa', 'Gemini 星裙版', '贴纸', '捧腹大笑 · ' + name,
                     'Gemini 娘服饰 · AI 生成', (p.parent / 'README.md').as_posix(), EXTRA)
+    if p.parent.parent.as_posix() == CHAR + 'gemini/stickers/duos-01':
+        manifest = p.parent.parent / '清单.json'
+        entry = next(row for row in json.loads(manifest.read_text(encoding='utf8'))
+                     if row['name'] == p.relative_to(p.parent.parent).as_posix())
+        who = ' '.join(ref.split('/characters/')[-1].split('/')[0] for ref in entry['refs'])
+        return item(who, 'Q版', '贴纸', p.parent.name[3:] + ' · ' + name[3:],
+                    '双人互动 · AI 生成', (p.parent.parent / '预览.html').as_posix(), EXTRA)
     if p.parent.as_posix() == CHAR + 'gemini/stickers/daily-01/输出':
         return item('gemini', 'Q版', '贴纸', name.replace('-', ' · ', 1),
                     '今天也很忙 · AI 生成', (p.parent.parent / 'README.md').as_posix(), EXTRA)
