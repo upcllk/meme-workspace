@@ -1,4 +1,68 @@
 {
+  "Gemini-chan Universe/episodes/umbrella/insert.png": {
+    "cast": {
+      "gemini": "少女版",
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "动作草图",
+    "title": "你带伞了吗？ · 收伞、价签与挽臂特写",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
+  "Gemini-chan Universe/episodes/umbrella/gemini.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "动画设定",
+    "title": "你带伞了吗？ · Gemini 动画转面",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
+  "Gemini-chan Universe/episodes/umbrella/deepseek.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "动画设定",
+    "title": "你带伞了吗？ · 鲸鱼动画转面",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
+  "Gemini-chan Universe/episodes/umbrella/contact.png": {
+    "cast": {
+      "gemini": "少女版",
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "动作草图",
+    "title": "你带伞了吗？ · 挽臂动作",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
+  "Gemini-chan Universe/episodes/umbrella/a.png": {
+    "cast": {
+      "gemini": "少女版",
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "分镜",
+    "title": "你带伞了吗？ · 分镜上篇",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
+  "Gemini-chan Universe/episodes/umbrella/b.png": {
+    "cast": {
+      "gemini": "少女版",
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "分镜",
+    "title": "你带伞了吗？ · 分镜下篇",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/episodes/umbrella/README.md"
+  },
   "characters/deepseek/teen/DeepSeek娘-微笑定妆-倒扣饭盆.png": {
     "cast": {
       "deepseek": "少女版"
