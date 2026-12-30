@@ -27,6 +27,8 @@
 
 ## 三、五位 AI 娘视觉锚点与配音参数卡
 
+> **Updream 视频配音**请直接选用[五人定稿音色参考](../../assets/voices/updream/README.md)，已包含语速调整。
+
 > **配音总路线（已拍板）**：**Claude 娘已锁定[本地 Qwen3-TTS 母音与试音](../../assets/voices/claude/README.md)**。Gemini、DeepSeek、豆包主用 **Fish Audio** 现成社区音色（在线生成 / API 调用），配合 **英文半角方括号 `[...]` 情绪与副语言标签** 控制反差演技（旧版 S1 才是 `(...)`）；**ChatGPT 娘已改为本地离线 `Qwen3-TTS-12Hz-1.7B-Base-4bit` 克隆固定母音**（见 [`assets/voices/chatgpt/README.md`](../../assets/voices/chatgpt/README.md)）；3 个魔性词仍建议固化为独立 SFX 贴片。
 
 | 角色 | 社区原设底图路径（见 `SOURCES_AND_CREDITS.md`） | 视觉锁死锚点（换衣不换） | 锁定音色（Fish Audio ID 或本地模型） | 推荐语气标签 / 配方 |
