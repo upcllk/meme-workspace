@@ -38,3 +38,13 @@
 ## 演出讨论稿
 
 [Updream 逐镜复审与动画人设试验](review/notes.md) · [离线节奏预演](review/animatic.html)。供比较，未替换原分镜、定妆图或线上节点。
+
+## 颜艺试稿（仅归档）
+
+正片沿用原动画人设。以下六格图仅供回看，默认不用于分镜、生成参考或剪辑。
+
+- [Gemini 娘](review/exaggerated-faces/gemini.png)
+- [DeepSeek 娘](review/exaggerated-faces/deepseek.png)
+- [豆包 娘](review/exaggerated-faces/doubao.png)
+- [Claude 娘](review/exaggerated-faces/claude.png)
+- [ChatGPT 娘](review/exaggerated-faces/chatgpt.png)

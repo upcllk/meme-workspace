@@ -379,5 +379,55 @@
     "title": "噜噜 · 动作表情",
     "source": "工作区 AI 二创",
     "doc": "characters/lulu/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/review/exaggerated-faces/gemini.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "颜艺",
+    "title": "Gemini 娘 · EP03 夸张颜艺六格（仅归档）",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/review/exaggerated-faces/deepseek.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "颜艺",
+    "title": "DeepSeek 娘 · EP03 夸张颜艺六格（仅归档）",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/review/exaggerated-faces/doubao.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "颜艺",
+    "title": "豆包 娘 · EP03 夸张颜艺六格（仅归档）",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/review/exaggerated-faces/claude.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "颜艺",
+    "title": "Claude 娘 · EP03 夸张颜艺六格（仅归档）",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/review/exaggerated-faces/chatgpt.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "试稿",
+    "kind": "颜艺",
+    "title": "ChatGPT 娘 · EP03 夸张颜艺六格（仅归档）",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/README.md"
   }
 }
