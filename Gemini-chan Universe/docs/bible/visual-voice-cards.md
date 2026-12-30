@@ -39,6 +39,8 @@
 
 ### Fish Audio 情绪与节奏速查
 - **基础情绪**：`[happy]` `[excited]` `[angry]` `[sad]` `[calm]` `[embarrassed]`
+- 日常喜剧对白以 **5.6～6.3 字/秒** 为试听参考。按实际念出的汉字数除以整句秒数，计入句内停顿。保留笑点前的停顿和角色反应，短句以听感为准。
+- Gemini、DeepSeek、豆包可分别从约 5.6、5.8、5.9 字/秒起试。Claude 沿用已认可的原速母音。ChatGPT 保留从容的解释口吻，允许低于参考区间。每句按原始语速单独调整，避免对已提速素材重复加速。
 - Gemini 娘的长句若太赶，可在转折处试加 `[break]`。[EP01 第 5 句对照](../../episodes/ep01/audio/compare-xanbox/05_S01_compare.mp3)保持 1.15 倍语速，加两处短停顿后全句由 4.31 秒变为 4.62 秒。标签不保证停顿时长，需要精确卡点时分段拼接，单独留白。
 - **[副语言与停顿](https://docs.fish.audio/developer-guide/core-features/emotions)**：`[break]`（短停顿） `[long-break]`（长停顿） `[laughing]` `[chuckling]` `[sighing]` `[whispering]` `[soft]` `[clear throat]` `[pause]` `[long pause]`
 - **局部包裹**：`<whisper>只压低这几个字</whisper>`
