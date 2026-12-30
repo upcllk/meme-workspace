@@ -12,6 +12,8 @@
 | 转成生成提示 | [prompt-engineering](prompt-engineering/SKILL.md) | 谁说、谁动、时长、参考图、唯一动作终点 |
 | 试片剪辑 | [edit-assembly](edit-assembly/SKILL.md) | 气口、动作声、死寂、镜头余量和剪掉的内容 |
 
+动画演出按[逐镜设计](storyboard-shot-design/SKILL.md)选视点，再用[动态分镜与律表](storyboard-design/references/timing.md)核时。剪辑沿用同一份镜号和切点记录。
+
 ## 同一环节有不同建议时
 
 - 以用户已确认的剧情、预算、音色和本项目[制作流程](../../Gemini-chan%20Universe/docs/bible/production-pipeline.md)为准。公开技能中的示例、工具名、镜头数、迭代次数和参考素材上限均为方法参考。模型可选参数以当前操作配置为准。复审不自动提交生成、不上传、不改定稿。
