@@ -1,0 +1,38 @@
+[
+  {
+    "theme": "旋转茶杯",
+    "action": "围着薄荷色巨型茶杯挑座位",
+    "refs": [
+      "../../../../../../characters/gemini/teen/gemini-少女版设定图-动作版.png",
+      "../../../../../../characters/claude/teen/Claude娘-少女版设定图-动作修正版.png",
+      "../../../../../../characters/chatgpt/teen/chatgpt-少女版设定图-动作版.png",
+      "../../../../../../characters/grok/teen/grok-少女版设定图-动作版.png",
+      "../../../../../../characters/qwen/teen/qwen-少女版设定图-动作版.png"
+    ],
+    "prompt": "Single gorgeous Japanese anime die cut sticker on transparent background. Exactly 5 distinct girls ONE from each reference, all faces visible, normal graceful slender 6.5 heads tall shoujo anime proportions, small heads, long limbs, strictly NOT chibi, faithful to design sheets. Youthful candid friendship, shy smiles, soft blush, subtle gestures and exchanged glances, flowing hair, fine sparkling rim light. Camera: high overhead diagonal looking down. Preserve their individual costumes hair and accessories, no weapons. Purple catgirl viewer left pink eye right gold with star clip. Blue whale maid if present has blue eyes. Theme park.  Glossy detailed cel shading, sparkling eyes, natural delicate expressions, graceful hand gestures, tight group sharing props, thick white cutline, transparent padding all sides. No text or panels or background. 旋转茶杯 围着薄荷色巨型茶杯挑座位",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "4435dcb40d61cb2ed89e864a83c4c5f68a0ebd18bb3308ed8978b5b1c9129469",
+    "name": "01-旋转茶杯/01-围着薄荷色巨型茶杯挑座位.png"
+  },
+  {
+    "theme": "旋转茶杯",
+    "action": "一同转动金色方向盘",
+    "refs": [
+      "../../../../../../characters/gemini/teen/gemini-少女版设定图-动作版.png",
+      "../../../../../../characters/claude/teen/Claude娘-少女版设定图-动作修正版.png",
+      "../../../../../../characters/chatgpt/teen/chatgpt-少女版设定图-动作版.png",
+      "../../../../../../characters/grok/teen/grok-少女版设定图-动作版.png",
+      "../../../../../../characters/qwen/teen/qwen-少女版设定图-动作版.png"
+    ],
+    "prompt": "Single gorgeous Japanese anime die cut sticker on transparent background. Exactly 5 distinct girls ONE from each reference, all faces visible, normal graceful slender 6.5 heads tall shoujo anime proportions, small heads, long limbs, strictly NOT chibi, faithful to design sheets. Youthful candid friendship, shy smiles, soft blush, subtle gestures and exchanged glances, flowing hair, fine sparkling rim light. Camera: side profile moving tracking shot. Preserve their individual costumes hair and accessories, no weapons. Purple catgirl viewer left pink eye right gold with star clip. Blue whale maid if present has blue eyes. Theme park.  Glossy detailed cel shading, sparkling eyes, natural delicate expressions, graceful hand gestures, tight group sharing props, thick white cutline, transparent padding all sides. No text or panels or background. 旋转茶杯 一同转动金色方向盘",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "94bae2578a6388381cc405b4349d80b01371ff42a6d86fb8d92c4d7c3fba0000",
+    "name": "01-旋转茶杯/02-一同转动金色方向盘.png"
+  }
+]
