@@ -429,5 +429,205 @@
     "title": "ChatGPT 娘 · EP03 夸张颜艺六格（仅归档）",
     "source": "工作区 AI 二创",
     "doc": "Gemini-chan Universe/episodes/ep03/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Gemini-model.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "Gemini娘 · EP03 ③版三视图",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Gemini-faces.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "十二格表情",
+    "title": "Gemini娘 · EP03 ③版十二格表情",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Gemini-head.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "头部与口型",
+    "title": "Gemini娘 · EP03 ③版头部与口型",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Gemini-pose.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "坐姿动作",
+    "title": "Gemini娘 · EP03 ③版坐姿动作",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/DeepSeek-model.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "DeepSeek娘 · EP03 ③版三视图",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/DeepSeek-faces.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "十二格表情",
+    "title": "DeepSeek娘 · EP03 ③版十二格表情",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/DeepSeek-head.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "头部与口型",
+    "title": "DeepSeek娘 · EP03 ③版头部与口型",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/DeepSeek-pose.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "坐姿动作",
+    "title": "DeepSeek娘 · EP03 ③版坐姿动作",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Doubao-model.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "豆包娘 · EP03 ③版三视图",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Doubao-faces.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "十二格表情",
+    "title": "豆包娘 · EP03 ③版十二格表情",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Doubao-head.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "头部与口型",
+    "title": "豆包娘 · EP03 ③版头部与口型",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Doubao-pose.png": {
+    "cast": {
+      "doubao": "少女版"
+    },
+    "scope": "设定",
+    "kind": "坐姿动作",
+    "title": "豆包娘 · EP03 ③版坐姿动作",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Claude-model.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "Claude娘 · EP03 ③版三视图",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Claude-faces.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "十二格表情",
+    "title": "Claude娘 · EP03 ③版十二格表情",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Claude-head.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "头部与口型",
+    "title": "Claude娘 · EP03 ③版头部与口型",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/Claude-pose.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "设定",
+    "kind": "坐姿动作",
+    "title": "Claude娘 · EP03 ③版坐姿动作",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/ChatGPT-model.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "ChatGPT娘 · EP03 ③版三视图",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/ChatGPT-faces.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "十二格表情",
+    "title": "ChatGPT娘 · EP03 ③版十二格表情",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/ChatGPT-head.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "头部与口型",
+    "title": "ChatGPT娘 · EP03 ③版头部与口型",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "Gemini-chan Universe/episodes/ep03/assets/cast-v3/ChatGPT-pose.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "坐姿动作",
+    "title": "ChatGPT娘 · EP03 ③版坐姿动作",
+    "source": "工作区 AI 二创",
+    "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
   }
 }
