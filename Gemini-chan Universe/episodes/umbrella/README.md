@@ -23,3 +23,10 @@
 ## 草图使用边界
 
 A、B 只读构图和走位，服装、发夹方向及包带以个人转面正面为准。A3–5 用路桩检查鲸鱼的落脚点。旧版入伞时店檐仍在头顶，容易看成鲸鱼折返。新版先让 Gemini 跑过雨地，等她到身边才恢复双人跟拍。B1 是掉伞前的包口位置，正式镜头取包口特写，保留挽臂到伞落地，不能演成主动翻包。B3 回用于后段只取往下看的眼神。伞落地后至捡回前，两人不能先迈步。
+
+## Updream 归档状态（2026-12-30）
+
+- **状态**：已归档（暂缓生成，因当前积分成本偏高，后续再评估跑片）
+- **画布链接**：[【归档】你带伞了吗？｜VIQD4 16:9 540P](https://www.updream.cn/canvas?project=396614219509567488)
+- **配置**：`vidu-q4` 全能参考（`ref2v`），`16:9` · `540p` · `audio: true`，12 主镜 + 1 独立价签特写（已删收伞特写）
+- **参考方案**：画风与造型采用精致插画原设（[Gemini 少女版设定图](../../../characters/gemini/teen/gemini-少女版设定图-v1.png)、[DeepSeek 少女版设定图](../../../characters/deepseek/teen/deepseek-少女版设定图-v1.png)，仅 07 包口微距保留 [gemini.png](gemini.png) 小棕包参考）；动作与构图采用黑白分镜线稿（`a.png`、`b.png`、`contact.png`、`insert.png`）；对白镜按顺序挂载定稿母音（`../../assets/voices/updream/gemini-updream-v1.wav`、`deepseek-updream-v1.wav`），无对白镜不挂音频。
