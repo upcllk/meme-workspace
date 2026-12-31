@@ -1,4 +1,92 @@
 {
+  "characters/gemini/teen/gemini-少女版表情板-v1.png": {
+    "cast": {"gemini": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Gemini 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/gemini/README.md"
+  },
+  "characters/kimi/teen/kimi-少女版表情板-v1.png": {
+    "cast": {"kimi": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Kimi 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/kimi/README.md"
+  },
+  "characters/claude/teen/claude-少女版表情板-v1.png": {
+    "cast": {"claude": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Claude 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/claude/README.md"
+  },
+  "characters/deepseek/teen/deepseek-少女版表情板-v1.png": {
+    "cast": {"deepseek": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "DeepSeek 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/deepseek/README.md"
+  },
+  "characters/qwen/teen/qwen-少女版表情板-v1.png": {
+    "cast": {"qwen": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Qwen 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/qwen/README.md"
+  },
+  "characters/glm/teen/glm-少女版表情板-v1.png": {
+    "cast": {"glm": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "GLM 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/glm/README.md"
+  },
+  "characters/minimax/teen/minimax-少女版表情板-v1.png": {
+    "cast": {"minimax": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "MiniMax 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/minimax/README.md"
+  },
+  "characters/grok/teen/grok-少女版表情板-v1.png": {
+    "cast": {"grok": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Grok 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/grok/README.md"
+  },
+  "characters/chatgpt/teen/chatgpt-少女版表情板-v1.png": {
+    "cast": {"chatgpt": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "ChatGPT 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/chatgpt/README.md"
+  },
+  "characters/doubao/teen/doubao-少女版表情板-v1.png": {
+    "cast": {"doubao": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "豆包娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/doubao/README.md"
+  },
+  "characters/seedance/teen/seedance-少女版表情板-v1.png": {
+    "cast": {"seedance": "少女版"},
+    "scope": "设定",
+    "kind": "表情板",
+    "title": "Seedance 娘 · 少女版六格表情板",
+    "source": "AI 生成",
+    "doc": "characters/seedance/README.md"
+  },
   "Gemini-chan Universe/assets/characters/gemini/stories/summer-engawa-01/01-井水冰西瓜.png": {
     "cast": {"qwen": "少女版", "gemini": "少女版", "deepseek": "少女版"},
     "scope": "衍生",
