@@ -1,0 +1,6 @@
+interface:
+  display_name: "幻想插画高清精修（构想存档）"
+  short_description: "仅记录大远景人物与环境高清精修的设计思路，暂不处理图片"
+  default_prompt: "请回顾 $fantasy-illustration-hd 的精修构想，仅讨论方案。"
+policy:
+  allow_implicit_invocation: false
