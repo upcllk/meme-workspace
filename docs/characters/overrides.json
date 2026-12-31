@@ -1,4 +1,44 @@
 {
+  "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/01-海边小卖部的冰棍.png": {
+    "cast": {"gemini": "少女版", "grok": "少女版"},
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "盛夏海岸巡礼 · 海边小卖部的冰棍",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/README.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/02-海滨公交站牌.png": {
+    "cast": {"chatgpt": "少女版", "deepseek": "少女版"},
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "盛夏海岸巡礼 · 海滨公交站牌",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/README.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/03-铁路道口树影.png": {
+    "cast": {"kimi": "少女版", "glm": "少女版"},
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "盛夏海岸巡礼 · 铁路道口树影",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/README.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/04-老街冰果店.png": {
+    "cast": {"doubao": "少女版", "seedance": "少女版"},
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "盛夏海岸巡礼 · 老街冰果店",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/README.md"
+  },
+  "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/05-港口防波堤.png": {
+    "cast": {"qwen": "少女版", "claude": "少女版", "minimax": "少女版"},
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "盛夏海岸巡礼 · 港口防波堤",
+    "source": "AI 生成",
+    "doc": "Gemini-chan Universe/assets/characters/gemini/stories/summer-coast-01/README.md"
+  },
   "characters/gemini/teen/gemini-少女版表情板-v1.png": {
     "cast": {"gemini": "少女版"},
     "scope": "设定",
