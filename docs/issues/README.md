@@ -8,6 +8,8 @@
 
 ## 记录索引
 
+- [WanAnimate 换角灵动感、身材锁定与背景动态实测](2026-12-26-wananimate-换角灵动感与背景动态实测.md)：对照 H3 轮廓、`WanAnimate2`（`1.15` vs `0.85`）与 `WanAnimateToVideo` v1（双 LoRA 提速 `6.1×` 及 5 组掩码），记录背影参考防穿帮、长镜接力与 v1 `background_video` 硬拷贝遮罩边的结论。
+
 - [gdrive 插件限流、子进程鉴权丢失与 JSON 输出差异](2026-12-26-gdrive-插件限流、子进程鉴权丢失与-json-输出差异.md)：Antigravity gdrive 需在 Shell 包装器内直调，mutate mkdir --json 实际输出纯文本，readonly info --json 不含 md5Checksum，且共享 OAuth 项目易触发 403 限流。
 
 - [yt-dlp 下载抖音视频时携带 Edge Cookie 仍返回 HTTP 403](2026-12-25-yt-dlp-douyin-edge-cookies-403.md)：记录 `yt-dlp 2026.10.21` 实测提取 Edge Cookie 后，默认及 `--impersonate chrome` 仍被抖音 Web 详情接口返回 403 的证据与边界。

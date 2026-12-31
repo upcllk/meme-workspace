@@ -34,10 +34,11 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 
 > 不建议跳过一采直接单采高清：12GB 显存计算量翻倍以上，更慢且易爆显存。
 
-### 实测三条铁律
-1. **防脸部漂移**：不要把 `denoise=0.70` 的上一轮尾帧链式传给下一段（会逐段漂出胡须、金纹裂痕、漫画风）；每段**直接锚定原始干净首帧** + 二采 **`denoise=0.35`**。
-2. **精准对口型**：把配音按 `175 / 24 = 7.29s` 切段为 44.1 kHz 立体声 WAV 放入 `input/`，接 `LoadAudio` → `MieTelaRef2VAReferences.source_audio`（已实测口型与中文低语/吹气精准同步）。
-3. **帧数对齐**：H3 时间网格为 `17n + 5`（24 fps），`175` 帧 = `7.29s`。
+### 实测四条铁律
+1. **防脸部漂移**：不要把 `denoise=0.70` 的上一轮尾帧链式传给下一段（会逐段漂出胡须、金纹裂痕、漫画风）；每段**直接锚定原始干净首帧** + 二采 **`denoise=0.35`**（无对口型时）。
+2. **对口型二采防平滑（`denoise=0.20`）**：对口型镜头若用 `FL2VA` 二采 **`denoise=0.35`** 且 prompt 只写 `gentle smile` 等闭嘴情绪词，会把一采原本精准的张嘴口型平滑成抿嘴笑。必须将二采降至 **`denoise=0.20`**，并在 prompt 中明确写入 `actively speaking, clear mouth opening and closing shapes in exact lip-sync with source_audio`。
+3. **两段接力二采防接缝跳变**：一采 `seg2` 锁 `seg1` 尾帧后，若二采把两段分别独立跑 `FL2VA`，接缝处容易出现瞳孔高光/色温微跳变。应在二采时把 `seg1` 二采尾帧喂给 `seg2` 的 `first_frame` 锁住，或后期对 `seg2` 做均值/标准差色温对齐 + 8 帧（`0.33s`）smoothstep 交叉融接。
+4. **精准对口型与帧数对齐**：把配音按 `175 / 24 = 7.29s` 切段为 44.1 kHz 立体声 WAV 放入 `input/`，接 `LoadAudio` → `MieTelaRef2VAReferences.source_audio`（已实测口型与中文低语/吹气精准同步）。H3 时间网格为 `17n + 5`（24 fps），`175` 帧 = `7.29s`。
 
 ## 4. 音频与混音避坑
 - **Fish Audio `s3-pro-free`**：不支持自定义 `--speed`（会报 HTTP 400）。需放慢时可精简文本 + 加 `[long-break]` / `[extremely slow]`，或后期调速。
@@ -53,3 +54,23 @@ description: 本机 ComfyUI 出图（qwen_image_2.1_turbo）与 Tela H3 视频/�
 6. **起唱对齐与音量**：先听/测音频包络定位人声起唱点（如前奏过长直接裁到起唱前 `0.2s` 并加 `0.08s` 微淡入防爆音）；ASMR 气声干声偏轻时可无损放大 `2x–3.5x`（核对峰值 `< 0.96` 零削波）。
 7. **跨曲目卡点（DP Beat-Lock）**：参考舞蹈与目标配乐 BPM 不同时，用动态规划节拍追踪分别提取原舞音频与目标配乐拍点，先裁掉视频开头静止站姿帧，再逐拍 1:1 分段重映射（例如 `98 BPM → 140 BPM`，均速约 `1.43x`），并在目标曲静默停顿/尾吼处接谢幕或高潮跳切。
 8. **清除参考视频中的多余群演**：若原片两侧有伴舞/路人入画，务必在送入 `reference_video` 前将轮廓视频左右边缘置黑（远景拉远镜头先按主体居中放大裁切再提轮廓）；对已渲染片里的最外侧小露边，可采样内侧深色背景柱渐变柔化擦除。
+
+## 6. 本机三档换角/视频模型选型速查（`RTX 4070 Ti 12 GB`）
+
+| 需求 | 选用模型 | 实测速度（`480p` 单镜） |
+| :--- | :--- | :--- |
+| **原生 720p 对口型/二次元表演** | **`LTX-2.5 22B distilled INT8`** | **`~2.2 分钟`**（`1280×704`, 193 帧 / `8.04s`） |
+| 创作新场景、多人群舞、快出预览 | **`MiniMax-H3 Ref2VA`**（Tela） | **`~1.3 分钟`** |
+| 单人灵动独舞、微表情、不在意远处行人严格复刻 | **`WanAnimate2`**（`ref_str=0.85`） | **`~5 分钟`** |
+| 电影级实景换人（车流/行人/运镜/调色 1:1 保留） | **`MoCha 14B`**（`WanVideoWrapper`） | **`~5.3 分钟`**（`sageattn`, 4 步） / `~15 分钟`（`sdpa`, 6 步） |
+
+> 避坑：本机 `WanAnimateToVideo` v1 + `Wan2_2-Animate-14B_fp8_scaled_e4m3fn_KJ_v2` 的 `background_video` 模式会把掩码内输入像素（原女孩/灰/黑/虚化补洞）硬拷贝回画面，实景换人优先直接上 `MoCha 14B`。详情见 `docs/issues/2026-12-26-wananimate-换角灵动感与背景动态实测.md`。
+
+## 7. `LTX-2.5 22B` 原生 720p 音频驱动对口型配方（实测 2m12s）
+- 模型组件：`UNETLoader`（`LTX25\ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors`）、`CLIPLoader`（`gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors`, `type: ltxv`）、`VAELoader`（`ltx-2.5-video-vae-bf16.safetensors` / `ltx-2.5-audio-vae-bf16.safetensors`）。
+- 推荐参数：`1280×704`（32 倍数），帧数 `8n+1`（如 `193` 帧 = `8.04s`），`8` 步 `euler` + `CFGGuider(cfg=1.0)` + `LTXVScheduler`。
+- **四个必踩避坑点**：
+  1. **必须用 `VAEDecodeTiled`**（`tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8`）：193 帧普通 `VAEDecode` 会在 12 GB 显存下打满抖动卡死，切分块后全程只要 `~54s`（480p）/ `~132s`（720p）。
+  2. **不要接 `LTXVAudioVideoMask` 或 `LTXVReferenceAudio`**：会覆盖 `LTXVImgToVideoInplace` 的首帧锁定掩码，导致人物/背景完全失锁漂成纯文生视频。
+  3. **正确锁干声写法**：`LTXVImgToVideoInplace(strength=1.0, bypass=False)` 直接连 `LTXVConcatAVLatent.video_latent`；音频走 `LTXVAudioVAEEncode` → `SetLatentNoiseMask`（接 `SolidMask(0.0)`）→ `LTXVConcatAVLatent.audio_latent`，`CreateVideo` 直接复用原始干声 WAV。
+  4. **prompt 严禁写引号台词正文**：`Gemma 4 12B` 会把引号内的中文烧成底部乱码字幕；音频驱动模式下只描述角色表情、口型张合、情绪与动作，即可得到零字幕纯净画面。
