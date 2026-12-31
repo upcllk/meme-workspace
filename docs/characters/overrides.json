@@ -957,5 +957,165 @@
     "title": "ChatGPT娘 · EP03 ③版坐姿动作",
     "source": "工作区 AI 二创",
     "doc": "Gemini-chan Universe/episodes/ep03/assets/cast-v3/README.md"
+  },
+  "generated-images/当世界变得很大/01-DeepSeek-下一滴雨.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 下一滴雨",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/02-Gemini-太阳还有五分钟才会落下.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 太阳还有五分钟才会落下",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/03-Claude-风经过琴弦的时候.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 风经过琴弦的时候",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/04-ChatGPT-冰川正在离开.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 冰川正在离开",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/05-Kimi-最后一班雪.png": {
+    "cast": {
+      "kimi": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 最后一班雪",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/06-Grok-凌晨两点，列车仍在运行.png": {
+    "cast": {
+      "grok": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 凌晨两点，列车仍在运行",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/07-Kimi-雾从白瓷山口来.png": {
+    "cast": {
+      "kimi": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 雾从白瓷山口来",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/08-Grok-最后一圈.png": {
+    "cast": {
+      "grok": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 最后一圈",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/09-DeepSeek-白帆升起来的午后.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 白帆升起来的午后",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/10-Claude-墨潮.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 墨潮",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/11-Gemini-第二个黄昏.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 第二个黄昏",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/12-ChatGPT-雨季的第一把伞.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 雨季的第一把伞",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/13-Kimi-被缝住的星空.png": {
+    "cast": {
+      "kimi": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 被缝住的星空",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/14-DeepSeek-车站外的大雨.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 车站外的大雨",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/15-Gemini-早餐前的雪崩.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 早餐前的雪崩",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "generated-images/当世界变得很大/16-Claude-把风留在明信片里.png": {
+    "cast": {
+      "claude": "少女版"
+    },
+    "scope": "衍生",
+    "kind": "插画",
+    "title": "当世界变得很大 · 把风留在明信片里",
+    "source": "AI 生成",
+    "doc": "generated-images/当世界变得很大/prompts.md"
   }
 }
