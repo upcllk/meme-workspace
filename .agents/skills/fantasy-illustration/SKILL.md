@@ -20,7 +20,7 @@ description: 构思、生成、选择审美主题或审片局部精修「少女�
 | 主题文档 | 定位与代表作 | 状态 |
 |---|---|---|
 | [references/styles/fantasy-infrastructure.md](references/styles/fantasy-infrastructure.md) | 奇幻世界的基础设施（《候鸟停靠站》《雾海浮桥的末班夜渡》等） | 已实测稳定 |
-| [references/styles/nature-mechanism.md](references/styles/nature-mechanism.md) | 超现实自然机制（《清洗天空的玻璃》小人物版路线） | 方向已定，待专项实测 |
+| [references/styles/nature-mechanism.md](references/styles/nature-mechanism.md) | 超现实自然机制（《清洗天空的玻璃》《掀开暴风雨的一角》等） | 已首轮实测，支持两档景别 |
 | [references/styles/lived-dreamcore.md](references/styles/lived-dreamcore.md) | 生活痕迹梦核 × 轻奇幻（《风暴与梦核-生活篇》路线） | 方向已定，待专项实测 |
 | [references/styles/closeup-moment.md](references/styles/closeup-moment.md) | 日常微奇迹与微表情特写（《第一场雪是我拆坏的》《偷偷听海》） | 已实测 |
 
