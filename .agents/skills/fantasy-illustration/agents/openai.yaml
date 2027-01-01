@@ -1,4 +1,4 @@
 interface:
   display_name: "少女与不可思议的世界"
-  short_description: "构思奇幻日常，设计自然表演与环境大远景，生成和修订单幅插画"
-  default_prompt: "用 $fantasy-illustration 构思三幅少女与不可思议的世界系列插画，先给场景描述。"
+  short_description: "按多套审美主题构思奇幻日常、写提示词并做通用审图精修"
+  default_prompt: "用 $fantasy-illustration 按指定审美主题构思三幅少女与不可思议的世界系列插画，先给场景描述。"
