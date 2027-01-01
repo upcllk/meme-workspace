@@ -19,10 +19,11 @@ description: 构思、生成、选择审美主题或审片局部精修「少女�
 
 | 主题文档 | 定位与代表作 | 状态 |
 |---|---|---|
-| [references/styles/fantasy-infrastructure.md](references/styles/fantasy-infrastructure.md) | 奇幻世界的基础设施（《候鸟停靠站》《雾海浮桥的末班夜渡》等） | 已实测稳定 |
+| [references/styles/fantasy-infrastructure.md](references/styles/fantasy-infrastructure.md) | 奇幻世界的基础设施（含温柔废土分支与冷门巨兽池，《候鸟停靠站》《断桥高架》等） | 已实测稳定 |
 | [references/styles/nature-mechanism.md](references/styles/nature-mechanism.md) | 超现实自然机制（《清洗天空的玻璃》《掀开暴风雨的一角》等） | 已首轮实测，支持两档景别 |
 | [references/styles/lived-dreamcore.md](references/styles/lived-dreamcore.md) | 生活痕迹梦核 × 轻奇幻（《风暴与梦核-生活篇》路线） | 方向已定，待专项实测 |
 | [references/styles/closeup-moment.md](references/styles/closeup-moment.md) | 日常微奇迹与微表情特写（《第一场雪是我拆坏的》《偷偷听海》） | 已实测 |
+| [references/styles/after-humanity.md](references/styles/after-humanity.md) | 人类消失之后（自然接管空城与旧世界，少女作为最后见证者） | 新方向存档，待试稿验证 |
 
 用户未指定主题时，优先询问想走哪一套，或按其描述的尺度、情绪和媒介只读最匹配的一份。
 
