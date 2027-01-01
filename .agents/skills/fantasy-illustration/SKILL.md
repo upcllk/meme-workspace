@@ -23,7 +23,7 @@ description: 构思、生成、选择审美主题或审片局部精修「少女�
 | [references/styles/nature-mechanism.md](references/styles/nature-mechanism.md) | 超现实自然机制（《清洗天空的玻璃》《掀开暴风雨的一角》等） | 已首轮实测，支持两档景别 |
 | [references/styles/lived-dreamcore.md](references/styles/lived-dreamcore.md) | 生活痕迹梦核 × 轻奇幻（《风暴与梦核-生活篇》路线） | 方向已定，待专项实测 |
 | [references/styles/closeup-moment.md](references/styles/closeup-moment.md) | 日常微奇迹与微表情特写（《第一场雪是我拆坏的》《偷偷听海》） | 已实测 |
-| [references/styles/after-humanity.md](references/styles/after-humanity.md) | 人类消失之后（自然接管空城与旧世界，少女作为最后见证者） | 新方向存档，待试稿验证 |
+| [references/styles/after-humanity.md](references/styles/after-humanity.md) | 人类消失之后（建筑重力演化、真实地标景点被自然接管，《地下铁大厅》《海岸摩天轮》等） | 已实测稳定 |
 
 用户未指定主题时，优先询问想走哪一套，或按其描述的尺度、情绪和媒介只读最匹配的一份。
 
