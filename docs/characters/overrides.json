@@ -1117,5 +1117,45 @@
     "title": "当世界变得很大 · 把风留在明信片里",
     "source": "AI 生成",
     "doc": "generated-images/当世界变得很大/prompts.md"
+  },
+  "characters/deepseek/teen/deepseek-少女版主转面板-v1.png": {
+    "cast": {
+      "deepseek": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "DeepSeek 娘 · 少女版纯净四视图主转面板",
+    "source": "AI 生成",
+    "doc": "characters/deepseek/README.md"
+  },
+  "characters/chatgpt/teen/chatgpt-少女版主转面板-v1.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "ChatGPT 娘 · 少女版纯净四视图主转面板",
+    "source": "AI 生成",
+    "doc": "characters/chatgpt/README.md"
+  },
+  "characters/chatgpt/teen/chatgpt-少女版龙翼开合-v1.png": {
+    "cast": {
+      "chatgpt": "少女版"
+    },
+    "scope": "设定",
+    "kind": "设定板",
+    "title": "ChatGPT 娘 · 少女版龙翼开合专项板",
+    "source": "AI 生成",
+    "doc": "characters/chatgpt/README.md"
+  },
+  "characters/gemini/teen/gemini-少女版主转面板-v1.png": {
+    "cast": {
+      "gemini": "少女版"
+    },
+    "scope": "设定",
+    "kind": "三视图",
+    "title": "Gemini 娘 · 少女版纯净四视图主转面板",
+    "source": "AI 生成",
+    "doc": "characters/gemini/README.md"
   }
 }
