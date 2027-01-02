@@ -1,9 +1,9 @@
 ---
 name: douyin-download
-description: 解析抖音/Douyin 分享口令、v.douyin.com 短链、modal_id 参数链接、iesdouyin 分享页或纯视频 ID，并通过 yt-dlp 下载单条抖音视频、独立音频或整理项目素材。不用于绕过登录/验证码/反爬校验。
+description: 解析抖音/Douyin 分享口令、v.douyin.com 短链、modal_id 参数链接、iesdouyin 分享页或作品 ID，自动识别视频和图文轮播，下载单条视频或按顺序保存图集。不用于绕过登录/验证码/反爬校验。
 ---
 
-# 抖音视频解析与素材下载
+# 抖音视频与图集下载
 
 ## 推荐方案：全自动零 Cookie 下载
 
@@ -12,10 +12,10 @@ description: 解析抖音/Douyin 分享口令、v.douyin.com 短链、modal_id �
 原理：
 1. 自动调用 [parse_douyin_url.py](scripts/parse_douyin_url.py) 将分享口令、`v.douyin.com` 短链、`modal_id` 链接、标准视频链接或纯数字 ID 规范化为 `aweme_id`。
 2. 直连公开移动端分享页 `https://www.iesdouyin.com/share/video/<aweme_id>/`，读取页面内嵌的 `window._ROUTER_DATA` 元数据（作者、发布日期、文案、`video_uri`、分辨率、时长）。
-3. 优先通过 `https://aweme.snssdk.com/aweme/v1/play/?video_id=<uri>&ratio=1080p&line=0` 下载无水印 1080p MP4（失败依次回退 `720p` 及分享页地址）。
+3. 有图片列表时优先按图集处理，即使存在占位播放地址。仅视频优先通过 `https://aweme.snssdk.com/aweme/v1/play/?video_id=<uri>&ratio=1080p&line=0` 下载无水印 1080p MP4（失败依次回退 `720p` 及分享页地址）。
 
 ```bash
-# 全自动下载单条视频（支持口令 / 短链 / modal_id / 网页链接 / 纯 ID）
+# 自动下载单条视频或图集（支持口令 / 短链 / modal_id / 网页链接 / 纯 ID）
 uv run --script .agents/skills/douyin-download/scripts/download_douyin.py '<分享口令或链接>'
 
 # 仅查看元数据，不下载
@@ -30,6 +30,18 @@ uv run --script .agents/skills/douyin-download/scripts/download_douyin.py '<分�
 - Windows：`%USERPROFILE%\Videos\douyin\<作者昵称>\<发布日期>\<标题 [视频ID]>\<标题 [视频ID]>.mp4`
 
 需要提取独立音轨时，下载后用 `ffmpeg -i <输入> -map 0:a:0 -vn -c:a copy <输出>` 无损复制。
+
+## 图文轮播
+
+直接传入原链接，保留完整查询参数并用引号包裹。支持观看历史、搜索页的 `modal_id` 和 `/note/<id>`。离线解析只能根据链接推测类型，最终以下载器读取的分享页为准。
+
+```bash
+python3 .agents/skills/douyin-download/scripts/download_douyin.py 'https://www.douyin.com/user/self?from_tab_name=main&modal_id=7690848818997183994&showTab=record'
+```
+
+- 用 `--metadata-only` 查看 `metadata.type` 和图集的 `image_count`。图集按原顺序在作品目录保存为 `001.webp`、`002.webp` 等，扩展名取自实际图片格式。视频画质和水印选项仅适用于视频。
+- 核对 `files` 数量、文件大小和可读性。出现缺图时报告序号，已下载文件保留，重新运行默认跳过已保存图片。遇到访问限制立即停止。
+- 拿图集做角色参考时逐张查看图片，优先用单张大图核对细节。图集无需转成 MP4 或使用视频提取器。以下 yt-dlp 和 ffprobe 流程仅适用于视频。
 
 ## 仅解析链接（不下载）
 
@@ -46,7 +58,7 @@ uv run --script .agents/skills/douyin-download/scripts/parse_douyin_url.py '<链
 - **离线解析**：仅提取已知长链/ID 而不想发任何网络请求时，加 `--no-resolve`。
 - **结果字段**：单项输入返回单个 JSON 对象；多项输入返回 `{ "results": [...], "duplicates_skipped": [...] }`。
   - `type: "video"`：可交给 `download_douyin.py` 或 `yt-dlp`。
-  - `type: "note"`：抖音图文笔记，暂不支持作为视频下载；直接向用户说明，不要强行重试。
+  - `type: "note"` 表示图文链接，直接交给 `download_douyin.py`。
   - 遇到短链重定向失败、验证码页或风控拦截时，脚本会记录 `error` 并退出码为 1，不自动重试或绕过。
 
 ## 备选方案：`yt-dlp` 与已知限制

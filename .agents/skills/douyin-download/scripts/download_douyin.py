@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Fully automated Douyin single-video downloader via public iesdouyin share page.
+"""Fully automated Douyin video and gallery downloader via public iesdouyin share page.
 
 No cookies, no login, no third-party dependencies. Accepts share copy text,
 v.douyin.com short links, modal_id URLs, iesdouyin/douyin URLs, or numeric IDs.
@@ -13,11 +13,13 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import http.client
 import json
 import os
 import pathlib
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from typing import Any
@@ -112,14 +114,15 @@ def parse_item_from_router_data(data: dict[str, Any], aweme_id: str) -> dict[str
         )
 
     item = item_list[0]
-    if item.get("images") and not (item.get("video") or {}).get("play_addr", {}).get("uri"):
-        raise DownloadError("metadata", f"该作品为图文笔记，不支持作为视频下载: {aweme_id}")
+    images = item.get("images") or []
+    if not images and str(item.get("aweme_type")) == "2":
+        raise DownloadError("metadata", "图文作品缺少图片列表")
 
     video = item.get("video") or {}
     play_addr = video.get("play_addr") or {}
     video_uri = play_addr.get("uri")
     url_list = play_addr.get("url_list") or []
-    if not video_uri and not url_list:
+    if not images and not video_uri and not url_list:
         raise DownloadError("metadata", f"作品缺少视频播放地址: {aweme_id}")
 
     create_time = item.get("create_time")
@@ -131,18 +134,25 @@ def parse_item_from_router_data(data: dict[str, Any], aweme_id: str) -> dict[str
     author = (item.get("author") or {}).get("nickname") or "未知发布者"
     desc = (item.get("desc") or "").strip() or aweme_id
 
-    return {
-        "id": str(item.get("aweme_id") or aweme_id),
+    meta = {
+        "id": aweme_id,
+        "type": "note" if images else "video",
         "title": desc,
         "author": str(author),
         "date": date_str,
         "create_time": create_time,
+        "share_url": f"https://www.iesdouyin.com/share/video/{aweme_id}/",
+    }
+    if images:
+        # 图集也有占位 play_addr，必须先处理图片。
+        return {**meta, "image_count": len(images), "images": images}
+    return {
+        **meta,
         "video_uri": video_uri,
         "playwm_urls": list(url_list),
         "width": video.get("width"),
         "height": video.get("height"),
         "duration_ms": video.get("duration"),
-        "share_url": f"https://www.iesdouyin.com/share/video/{aweme_id}/",
     }
 
 
@@ -252,11 +262,80 @@ def download_stream(
     raise DownloadError("download", "所有候选播放地址均下载失败: " + " | ".join(errors))
 
 
+def image_suffix(header: bytes) -> str:
+    if header.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if header.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if header.startswith(b"RIFF") and header[8:12] == b"WEBP":
+        return ".webp"
+    if header.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif"
+    if header[4:12] in (b"ftypavif", b"ftypavis"):
+        return ".avif"
+    return ""
+
+
+def save_image(http, image: dict, base: pathlib.Path, overwrite: bool) -> dict:
+    for file in sorted(base.parent.glob(base.name + ".*")):
+        if file.is_file() and not overwrite:
+            with file.open("rb") as stream:
+                if image_suffix(stream.read(16)) == file.suffix:
+                    return {"path": str(file), "status": "skipped_exists", "size_bytes": file.stat().st_size}
+
+    urls = (image.get("url_list") or []) + (image.get("download_url_list") or [])
+    reason = "缺少可用图片地址"
+    for url in dict.fromkeys(urls):
+        if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+            continue
+        req = urllib.request.Request(url, headers={"User-Agent": MOBILE_USER_AGENT})
+        try:
+            with http.open(req, timeout=30) as response:
+                content = response.read()
+        except urllib.error.HTTPError as exc:
+            reason = f"HTTP {exc.code}"
+            if exc.code in (401, 403, 429):
+                break
+            continue
+        except (OSError, http.client.HTTPException) as exc:
+            reason = type(exc).__name__
+            continue
+        suffix = image_suffix(content[:16])
+        if not suffix:
+            reason = "响应为空或格式不是受支持的图片"
+            continue
+        target = base.with_suffix(suffix)
+        out = tempfile.NamedTemporaryFile(dir=base.parent, delete=False)
+        temp = pathlib.Path(out.name)
+        try:
+            with out:
+                out.write(content)
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
+        return {"path": str(target), "status": "downloaded", "size_bytes": len(content)}
+    raise DownloadError("download", f"第 {base.name} 张图片下载失败，{reason}")
+
+
+def download_gallery(root: pathlib.Path, meta: dict, overwrite: bool) -> dict:
+    folder = compute_output_path(root, meta).parent
+    folder.mkdir(parents=True, exist_ok=True)
+    http = build_direct_opener()
+    files = []
+    for index, image in enumerate(meta["images"], 1):
+        if not isinstance(image, dict):
+            raise DownloadError("metadata", f"第 {index} 张图片数据异常")
+        files.append(save_image(http, image, folder / f"{index:03d}", overwrite))
+    changed = any(f["status"] == "downloaded" for f in files)
+    return {"status": "downloaded" if changed else "skipped_exists",
+            "path": str(folder), "files": files}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="全自动下载单条抖音视频（通过公开 iesdouyin 分享页，无需 Cookie 或登录）。"
+        description="全自动下载单条抖音视频或图集（通过公开 iesdouyin 分享页，无需 Cookie 或登录）。"
     )
-    parser.add_argument("input", help="抖音分享口令、短链、网页链接或纯数字视频 ID")
+    parser.add_argument("input", help="抖音分享口令、短链、网页链接或纯数字作品 ID")
     parser.add_argument(
         "--output-dir",
         type=pathlib.Path,
@@ -282,20 +361,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--metadata-only",
         action="store_true",
-        help="仅解析并输出元数据 JSON，不下载视频",
+        help="仅解析并输出元数据 JSON，不下载素材",
     )
     args = parser.parse_args(argv)
 
     try:
         parsed = parse_douyin_url.parse_input(args.input, resolve=True)
-        if parsed["type"] == "note":
-            raise DownloadError("input", f"图文笔记暂不支持视频下载: {parsed['canonical_url']}")
         meta = fetch_share_metadata(parsed["id"])
+        root = args.output_dir if args.output_dir is not None else default_output_root()
+        if meta["type"] == "note":
+            # 不向终端输出临时签名地址。
+            summary = {k: v for k, v in meta.items() if k != "images"}
+            result = {"status": "ok"} if args.metadata_only else download_gallery(root, meta, args.overwrite)
+            print(json.dumps({**result, "metadata": summary}, ensure_ascii=False, indent=2))
+            return 0
         if args.metadata_only:
             print(json.dumps({"status": "ok", "metadata": meta}, ensure_ascii=False, indent=2))
             return 0
 
-        root = args.output_dir if args.output_dir is not None else default_output_root()
         dest_path = compute_output_path(root, meta)
         if dest_path.exists() and not args.overwrite:
             print(
@@ -328,6 +411,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
         return 0
+    except OSError as exc:
+        print(json.dumps({"status": "error", "stage": "io", "message": str(exc)}, ensure_ascii=False))
+        return 1
     except parse_douyin_url.ParseError as exc:
         print(
             json.dumps(
